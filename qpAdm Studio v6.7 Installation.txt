@@ -1,5 +1,5 @@
 ================================================================================
-  qpAdm Studio v6.5 by mozy70
+  qpAdm Studio v6.7 by mozy70
   KURULUM VE KULLANIM KILAVUZU  /  INSTALLATION AND USER GUIDE
   (Türkçe: bölüm A  |  English: section B)
 ================================================================================
@@ -10,9 +10,9 @@
 ################################################################################
 
 Klasordeki 3 dosya:
-  - qpAdm Studio v6.5.R         -> programin kendisi (tek dosya)
-  - qpAdm Studio v6.5 Installation.R -> arayuz paketlerini kuran betik
-  - qpAdm Studio v6.5 Installation.txt -> bu kilavuz
+  - qpAdm Studio v6.7.R         -> programin kendisi (tek dosya)
+  - qpAdm Studio v6.7 Installation.R -> arayuz paketlerini kuran betik
+  - qpAdm Studio v6.7 Installation.txt -> bu kilavuz
 
 --------------------------------------------------------------------------------
   KOLAY KURULUM VE BASLATMA: "qpAdm Studio BASLAT.bat" (v6.4 test'ten itibaren)
@@ -20,7 +20,7 @@ Klasordeki 3 dosya:
   "qpAdm Studio BASLAT.bat" paylasim zip'inin icindedir; ayrica bir sey
   indirmeniz gerekmez.
   1) Zip'i bir klasore cikarin (sag tik > Tumunu ayikla). "qpAdm Studio
-     BASLAT.bat", "qpAdm Studio v6.5.R" dosyasinin yaninda durmali (zip'ten
+     BASLAT.bat", "qpAdm Studio v6.7.R" dosyasinin yaninda durmali (zip'ten
      cikinca oyledir).
   2) "qpAdm Studio BASLAT.bat" dosyasina cift tiklayin. Windows bir guvenlik
      uyarisi gosterirse "Calistir" (ya da "Ek bilgi" > "Yine de calistir").
@@ -82,7 +82,7 @@ ADIM 5 -- Program klasoru
   Temiz bir klasor ac (orn. C:\qpadm\) ve 3 dosyayi oraya kopyala.
 
 ADIM 6 -- Arayuz paketleri
-  RStudio'da "qpAdm Studio v6.5 Installation.R" dosyasini ac ve "Source" tusuna bas.
+  RStudio'da "qpAdm Studio v6.7 Installation.R" dosyasini ac ve "Source" tusuna bas.
   Kurulanlar: shiny, bslib, DT, shinyFiles, openxlsx, digest, callr, ggplot2,
   ggpubr, patchwork, scales, ragg, cowplot
   (rlang guncellemesi istenirse bunu RStudio'da DEGIL, duz Rgui'de yap.)
@@ -90,7 +90,7 @@ ADIM 6 -- Arayuz paketleri
 ADIM 7 -- Calistirma
   Session > Set Working Directory > Choose Directory... (program klasorunu sec)
   Console'a:
-      app <- source("qpAdm Studio v6.5.R", encoding = "UTF-8")$value
+      app <- source("qpAdm Studio v6.7.R", encoding = "UTF-8")$value
       shiny::runApp(app)
   Program varsayilan olarak tarayicida acilir: port 7654; o port baska bir
   programca kullaniliyorsa 7655-7699 arasindaki ilk bos port (v6.4). Programi
@@ -126,9 +126,9 @@ SIK KARSILASILAN SORUNLAR
       dosya penceresini acar. Bir pencere zaten aciksa ikincisi acilmaz
       ("zaten acik" uyarisi); acik pencereyi kapatin.
   * ONEMLI -- ZIP ICINDEN CALISTIRMA: Dosyayi ZIP'ten CIKARMADAN calistirma.
-      Yanlis:  C:/qpadm/qpAdm Studio v6.5.zip/qpAdm Studio v6.5.R
+      Yanlis:  C:/qpadm/qpAdm Studio v6.7.zip/qpAdm Studio v6.7.R
       Dogru :  ZIP'i sag tik > "Tumunu ayikla" ile C:/qpadm/ icine cikar, sonra
-               C:/qpadm/qpAdm Studio v6.5.R dosyasini calistir.
+               C:/qpadm/qpAdm Studio v6.7.R dosyasini calistir.
       ZIP icinden calistirinca R dosyayi dogru kodlamayla okuyamaz ve
       "invalid UTF-8" uyarilari ile Turkce karakterler bozulur.
   * ONEMLI -- RSTUDIO KODLAMASI (UTF-8) VE DOSYANIN BOZULMASI
@@ -151,6 +151,75 @@ SIK KARSILASILAN SORUNLAR
       calismasini etkilemez. Asil risk bozuk gorunumun KAYDEDILMESIDIR; dosya
       kisalir ve program acilmaz. Boyle olursa dosyayi ZIP'ten yeniden cikar.
 
+
+--------------------------------------------------------------------------------
+  v6.7 NOTLARI
+--------------------------------------------------------------------------------
+  - Yeni paket YOK.
+  - IMPUTE VCF: imputasyon sitesinin VCF'si (.vcf / .vcf.gz, zip icinde de)
+    ham kit gibi eklenir ve panele hizali bir ek sete donusturulur (set
+    panelle ayni SNP listesini tasir). Kurallar: konum ve haplotip basina ALT
+    tasiyan kayit kazanir (bolunmus cok allelli kayitlardaki sahte REF duser);
+    ayni haplotip icin iki farkli ALT varsa konum eksik; indel kayitlari
+    kullanilmaz; haploid GT homozigot yazilir; panel ciftinin disindaki cagri
+    eksik. GP esigi Veri sekmesinde (varsayilan 0,90; 0 = kapali): cagrilan
+    genotipin olasiligi esigin altindaysa konum eksik. Kartta ve konsolda
+    sahte REF / celiskili / esik alti sayilari; RAW ve Excel'de ek set
+    satirinda "VCF, GP >= x". Cok ornekli VCF'de her ornek bir birey. Ayni VCF
+    ayni esikle yeniden eklenirse onceki donusum kullanilir. Buyuk VCF'yi
+    surukle-birak yerine "Ek set ekle" dugmesiyle secin (dosya yuklenmez).
+  - AYNI KISININ KITLERI: yeni eklenen ham kit yuklu oteki kitlerle
+    karsilastirilir (KING-robust phi). phi >= 0,354 ise "ayni kisi -
+    birlestirilsin mi?" sorulur. Birlestirmede iki kitte ayni cagri kalir,
+    birinde eksik olan otekinden alinir, farkli olan eksik yazilir (FTDNA -
+    MyHeritage gibi firma farklari da boylece duser). Iki kart tek karta iner.
+  - AKRABALIK DENETIMI: qpAdm kosusunun basinda modelin farkli poplarindaki
+    bireyler karsilastirilir (~20.000 SNP): diploid ciftlerde KING-robust phi
+    (ayni kisi / 1. derece / 2. derece), pseudo-haploid bireylerde allel
+    uyumsuzlugu orani (ayni birey; .AG / .SG kopyalari gibi). Bulunursa
+    uyari; satir konsolda, RAW'da ve model Excel'inde ("Kinship check").
+    Kosu durmaz. Ayni bireyler icin sonuc saklanir.
+  - SEKME KAPANINCA: bir kosu ya da islem surerken sekme kapanir ya da sayfa
+    yenilenirse is surer; sayfa yeniden acildiginda kaldigi yerden izlenir ve
+    sonuclar gelir. .bat ile acildiysa program is bitene kadar kapanmaz; is
+    bitince acik sayfa yoksa sonuclar f2cache\jobs klasorune yazilir ve
+    program bir sonraki acilista onlari geri yukler. "Programi kapat" isi
+    durdurup kapatir (onay sorar).
+
+--------------------------------------------------------------------------------
+  v6.6 NOTLARI
+--------------------------------------------------------------------------------
+  - Yeni paket YOK.
+  - TGENO (AADR v66 dagitimi): TGENO bicimli EIGENSTRAT setleri artik
+    secilebilir; program onlari kendi TGENO okuyucusuyla okur. Secimde
+    baslik, birey ve SNP sayilari, dosya boyutu ve .ind/.snp kimlik ozetleri
+    denetlenir; uyusmazsa set secilmez ve nedeni yazilir (or. .ind baska
+    surumden). Denetim sonucu saklanir; ayni dosyalar yeniden secildiginde
+    dosya yeniden taranmaz. Sonuclar ayni verinin PLINK setiyle birebir
+    aynidir (allsnps FALSE ve TRUE, qp3pop, qpDstat, Fst, f4-ratio, Target
+    SNPs). PLINK'e cevirmek artik gerekmez.
+  - EK SETLER: EIGENSTRAT ve TGENO setleri de ek set olur (secici ve
+    surukle-birak .geno/.snp/.ind kabul eder); panel PLINK, EIGENSTRAT ya da
+    TGENO olabilir. Ham kitler EIGENSTRAT / TGENO panele de donusturulur.
+    TGENO panelde frekans onbellegi tek okumayla iki ploidi ayarinin
+    (pseudohaploid duzeltmesi acik / kapali) girislerini birlikte yazar.
+  - Ek set kartinda "Konumla eslenebilir N SNP": SNP kimligi panelde yok ama
+    kromozom, konum ve allel cifti paneldeki bir SNP'yle ayni. Bu SNP'ler
+    kullanilmaz; kart sari olur (set panelin SNP listesine gore yazilmali).
+  - AncestryDNA kitleri: palindromik SNP'lerin (A/T, C/G) cagrilari atilir
+    (Ancestry ham verisinde iplik SNP basina karisik). Sayi kartta ve
+    konsolda. Eski kuralla donusturulmus Ancestry kitleri bir kez yeniden
+    donusturulur.
+  - Arka plan gunlugundeki (RAW'in gunluk bolumu) ek set satiri setin
+    ploidisini yazar: diploid ve pseudo-haploid birey sayisi.
+  - f2 HAVUZLARI: havuz dosyasina panelin imzasi (genotip ve SNP dosyasinin
+    boyutu, tarihi ve icerik ornegi) yazilir. Panel dosyalari degisirse havuz
+    kullanilmaz, yeniden hesaplanir. Eski surumlerin imzasiz havuzlarinda:
+    panel dosyalari havuzdan sonra degismisse yeniden hesaplanir, degilse
+    havuz korunur ve imza eklenir. Havuzu kuran admixtools surumu de yazilir;
+    kurulu surum farkliysa havuz silinmez, konsola ve RAW'a tek satir not
+    duser.
+  - "allele reconciliation" satiri ek setli kosularda 0 iken de yazilir.
 
 --------------------------------------------------------------------------------
   v6.5 NOTLARI
@@ -707,9 +776,9 @@ SIK KARSILASILAN SORUNLAR
 ################################################################################
 
 Three files in the folder:
-  - qpAdm Studio v6.5.R         -> the program itself (single file)
-  - qpAdm Studio v6.5 Installation.R -> script that installs the interface packages
-  - qpAdm Studio v6.5 Installation.txt -> this guide
+  - qpAdm Studio v6.7.R         -> the program itself (single file)
+  - qpAdm Studio v6.7 Installation.R -> script that installs the interface packages
+  - qpAdm Studio v6.7 Installation.txt -> this guide
 
 --------------------------------------------------------------------------------
   EASY INSTALL AND START: "qpAdm Studio BASLAT.bat" (from v6.4 test on)
@@ -717,7 +786,7 @@ Three files in the folder:
   "qpAdm Studio BASLAT.bat" is inside the share zip; nothing else needs to
   be downloaded.
   1) Extract the zip into a folder (right-click > Extract All).
-     "qpAdm Studio BASLAT.bat" must sit next to "qpAdm Studio v6.5.R" (it does
+     "qpAdm Studio BASLAT.bat" must sit next to "qpAdm Studio v6.7.R" (it does
      after extraction).
   2) Double-click "qpAdm Studio BASLAT.bat". If Windows shows a security
      warning, choose "Run" (or "More info" > "Run anyway").
@@ -783,7 +852,7 @@ STEP 5 -- Program folder
   Create a clean folder (e.g. C:\qpadm\) and copy all three files into it.
 
 STEP 6 -- Interface packages
-  Open "qpAdm Studio v6.5 Installation.R" in RStudio and press "Source".
+  Open "qpAdm Studio v6.7 Installation.R" in RStudio and press "Source".
   It installs: shiny, bslib, DT, shinyFiles, openxlsx, digest, callr, ggplot2,
   ggpubr, patchwork, scales, ragg, cowplot
   (If it asks you to update rlang, do that in plain Rgui, NOT in RStudio.)
@@ -791,7 +860,7 @@ STEP 6 -- Interface packages
 STEP 7 -- Running the app
   Session > Set Working Directory > Choose Directory... (pick the program folder)
   Then in the Console:
-      app <- source("qpAdm Studio v6.5.R", encoding = "UTF-8")$value
+      app <- source("qpAdm Studio v6.7.R", encoding = "UTF-8")$value
       shiny::runApp(app)
   The program opens in the browser by default: port 7654; if another program
   uses that port, the first free port between 7655 and 7699 (v6.4). To stop
@@ -827,9 +896,9 @@ COMMON PROBLEMS
       own file dialog. If a dialog is already open a second one is not opened
       ("already open" warning); close the open dialog.
   * IMPORTANT -- DO NOT RUN FROM INSIDE THE ZIP. Extract it first.
-      Wrong:  C:/qpadm/qpAdm Studio v6.5.zip/qpAdm Studio v6.5.R
+      Wrong:  C:/qpadm/qpAdm Studio v6.7.zip/qpAdm Studio v6.7.R
       Right:  right-click the ZIP > "Extract All" into C:/qpadm/, then run
-              C:/qpadm/qpAdm Studio v6.5.R
+              C:/qpadm/qpAdm Studio v6.7.R
       Running from inside the ZIP prevents R from reading the file with the
       correct encoding ("invalid UTF-8" warnings, broken characters).
   * IMPORTANT -- RSTUDIO ENCODING (UTF-8) AND FILE CORRUPTION
@@ -852,6 +921,82 @@ COMMON PROBLEMS
       affect the program. The real risk is SAVING the garbled view; the file
       gets truncated and the program no longer starts. If that happens,
       extract the file again from the ZIP.
+
+--------------------------------------------------------------------------------
+  v6.7 NOTES
+--------------------------------------------------------------------------------
+  - No new packages.
+  - IMPUTED VCF: the VCF of an imputation site (.vcf / .vcf.gz, also inside
+    a zip) is added like a raw kit and converted into an extra set aligned to
+    the panel (the set carries the panel's SNP list). Rules: per position and
+    haplotype the ALT-carrying record wins (the fake REF of split
+    multi-allelic records is dropped); two different ALTs on the same
+    haplotype make the position missing; indel records are not used; haploid
+    GT is written homozygous; a call outside the panel allele pair is missing.
+    The GP threshold is on the Data tab (default 0.90; 0 = off): if the
+    probability of the called genotype is below it, the position is missing.
+    The card and the console give the fake REF / conflicting / below-threshold
+    counts; RAW and Excel show "VCF, GP >= x" in the extra set line. In a
+    multi-sample VCF each sample is one individual. Adding the same VCF with
+    the same threshold again reuses the earlier conversion. Choose a large VCF
+    with the "Add extra set" button instead of drag-and-drop (no upload).
+  - KITS OF THE SAME PERSON: a newly added raw kit is compared with the other
+    loaded kits (KING-robust phi). If phi >= 0.354 the program asks "same
+    person - merge?". Merging keeps identical calls, takes a call missing in
+    one kit from the other and sets differing calls missing (vendor
+    differences such as FTDNA - MyHeritage drop out this way). The two cards
+    become one.
+  - KINSHIP CHECK: at the start of a qpAdm run the individuals of different
+    populations of the model are compared (~20,000 SNPs): KING-robust phi for
+    diploid pairs (same individual / first degree / second degree), allele
+    mismatch ratio for pseudo-haploid individuals (same individual, e.g.
+    .AG / .SG copies). Findings give a warning; the line goes to the console,
+    RAW and the model Excel ("Kinship check"). The run does not stop. Results
+    are kept for the same individuals.
+  - WHEN THE TAB CLOSES: if the tab is closed or the page reloaded while a run
+    or task is in progress, the task continues; when the page is opened again
+    it is followed from where it was and the results arrive. Started with the
+    .bat, the program does not close until the task ends; if no page is open
+    then, the results are written to f2cache\jobs and restored at the next
+    start. "Close the program" stops the task and closes (asks first).
+
+--------------------------------------------------------------------------------
+  v6.6 NOTES
+--------------------------------------------------------------------------------
+  - No new packages.
+  - TGENO (the AADR v66 distribution): EIGENSTRAT sets in TGENO format can
+    now be chosen; the program reads them with its own TGENO reader. On
+    selection the header, the individual and SNP counts, the file size and
+    the .ind/.snp identity hashes are checked; on a mismatch the set is not
+    selected and the reason is shown (e.g. .ind from another release). The
+    check result is kept; choosing the same files again does not rescan the
+    file. Results are identical to the PLINK set of the same data (allsnps
+    FALSE and TRUE, qp3pop, qpDstat, Fst, f4-ratio, Target SNPs). Converting
+    to PLINK is no longer needed.
+  - EXTRA SETS: EIGENSTRAT and TGENO sets can be extra sets too (the picker
+    and drag-and-drop accept .geno/.snp/.ind); the panel may be PLINK,
+    EIGENSTRAT or TGENO. Raw kits are also converted to an EIGENSTRAT / TGENO
+    panel. On a TGENO panel the frequency cache writes the entries for both
+    ploidy settings (pseudohaploid adjustment on / off) from one read.
+  - "N SNPs mappable by position" on the extra set card: the SNP ID is not in
+    the panel, but chromosome, position and allele pair match a panel SNP.
+    These SNPs are not used; the card turns yellow (the set should be written
+    against the panel's SNP list).
+  - AncestryDNA kits: calls at palindromic SNPs (A/T, C/G) are dropped (the
+    strand in Ancestry raw data is mixed per SNP). The count is on the card
+    and in the console. Ancestry kits converted with the old rule are
+    converted once more.
+  - The extra set line in the background log (the log section of RAW) gives
+    the set's ploidy: diploid and pseudo-haploid individuals.
+  - f2 POOLS: the pool file records the panel signature (size, date and a
+    content sample of the genotype and SNP files). If the panel files change
+    the pool is not used and is recomputed. For unsigned pools of earlier
+    versions: recomputed if the panel files changed after the pool was
+    built, otherwise kept and signed. The admixtools version that built the
+    pool is recorded too; if the installed version differs the pool is not
+    deleted and a one-line note goes to the console and RAW.
+  - The "allele reconciliation" line is written in runs with extra sets even
+    when it is 0.
 
 --------------------------------------------------------------------------------
   v6.5 NOTES

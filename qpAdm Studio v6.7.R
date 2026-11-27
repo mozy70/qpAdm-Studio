@@ -1,5 +1,37 @@
 # ============================================================================
-# qpAdm Studio v6.5 by mozy70  -- tek dosya (RStudio icin)
+# qpAdm Studio v6.7 by mozy70  -- tek dosya (RStudio icin)
+# v6.6 (2026-11-27; oneriler claude/qpAdm_Studio_v6.6_oneriler.md; ilerleme claude/qpAdm_Studio_v6.6_ilerleme.md):
+#   v6.6 ADIM 1 (yama_v66_1.py): TGENO paneli (AADR v66 .geno). qps_tg_install: admixtools'un format_info ve
+#   packedancestrymap_to_afs islevleri TGENO'yu taniyan sarmalayicilarla degisir (TGENO olmayan dosyada ozgun islev);
+#   extract_f2, qpadm(prefix), qp3pop/qpdstat/fst/qpf4ratio (genotip oneki), qps_geno_pass, Target SNP ve frekans
+#   onbellegi TGENO'yu okur (M12 + test_v66/tg_esdeger.R: gercek admixtools 2f6957a ile 21/21 BIREBIR). Ana oturumda ve
+#   her arka plan isinde (qps_r_bg) onLoad kancasiyla kurulur. Set secilince kimlik ozeti (EIGENSOFT hash, .ind/.snp)
+#   ve boyut denetimi; sonuc dosya imzasiyla f2cache/tgeno_check.rds'de. Frekans onbelleginde tek okumayla iki giris.
+#   v6.6 ADIM 2 (yama_v66_2.py): EIGENSTRAT/TGENO panelde ham kit (kit .bim'i panel .snp'sinden) ve ek set; EIGENSTRAT/
+#   TGENO ek set (TGENO'da kimlik ozeti); konumla eslenebilir SNP uyarisi (C1); AncestryDNA kitlerinde palindromik SNP'ler
+#   atilir, eski kural ile donusturulmus Ancestry kitleri yeniden donusturulur (C2, kit_rule 2); ek set ploidisi gunlukte.
+#   v6.6 ADIM 3 (yama_v66_3.py): f2 havuzu qps_pool.json'da panel imzasi (psig: genotip ve SNP dosyasinin boyut/tarihi +
+#   ornek; TGENO'da basligi da kapsar), admixtools surumu (adx) ve algo; imza uyusmazsa ya da imzasiz eski havuzdan sonra
+#   panel dosyalari degismisse havuz bayat (.f2_done silinir, yeniden hesaplanir); admixtools farkliysa havuz korunur, not
+#   konsola ve RAW'a (S1, S2). allele reconciliation satiri ek setli koşuda 0 iken de yazilir (S3).
+#   v6.6 ADIM 4 (yama_v66_4.py): surum adi v6.6; ek set ipucu ve secici basligi EIGENSTRAT / TGENO setleri de anar;
+#   kullanilmayan xs_red_eig, rk_red_panel_eig cevirileri kalkti; C4 tamamlama: ek setlerin ploidisi kosu meta'sinda
+#   (RAW basligi + model Excel'i "Extra sets"), havuz notu model Excel'inde ("f2 pool note").
+# v6.7 (2026-11-27; ilerleme claude/qpAdm_Studio_v6.7_ilerleme.md):
+#   v6.7 ADIM 1 (yama_v67_1.py): C3 -- impute VCF (.vcf / .vcf.gz / zip icinde) ham kit yolundan panele hizali PLINK ek set
+#   olur (rk_vcf_convert; konum ve haplotip basina ALT kazanir, sahte REF duser, iki ALT -> eksik, GP esigi, panel cifti
+#   disi eksik); GP esigi Veri sekmesinde (xs_vcf_gp); kartta VCF satiri; RAW/Excel ek set satirinda "VCF, GP >= x".
+#   v6.7 ADIM 2 (yama_v67_2.py): D1 -- yeni eklenen ham kit yuklu kitlerle KING-robust phi ile karsilastirilir; phi >= 0,354
+#   ise onay penceresi; birlestirmede ayni cagri kalir, eksik oteki kitten, celisen eksik; birlesik kit kit klasorunde
+#   (format_code merged), iki kart tek karta iner; ayni ikili yeniden birlestirilirse onbellekten.
+#   v6.7 ADIM 3 (yama_v67_3.py): D2 -- qpAdm kosusunun arka plan isinin basinda model bireyleri (farkli poplar) icin
+#   KING-robust phi (diploid) / rastgele allel uyumsuzlugu orani (pseudo-haploid); ayni kisi / 1. / 2. derece tek satir
+#   uyari (bildirim, konsol, RAW, model Excel'i "Kinship check"); sonuc onbellekte (f2cache/kin_cache.rds).
+#   v6.7 ADIM 4 (yama_v67_4.py): S4 -- oturum biterken arka plan isi suruyorsa (ya da sonucu alinmadiysa) oturum durumu
+#   (rv, k1, rk, pdm_ac, eta_st, k9, rot_view) uygulama duzeyinde saklanir (QPS_ADOPT); acilan ilk yeni oturum durumu
+#   devralir, gozlemciler isi kaldigi yerden izler. .bat'li otomatik kapanma is surerken ertelenir; is bitince bagli oturum
+#   yoksa durum + sonuc + gunlukler f2cache/jobs/orphan.rds'e yazilir, program kapanir; sonraki acilista geri yuklenir.
+#   v6.7 ADIM 5 (yama_v67_5.py): surum adi v6.7.
 # v6.5 (2026-11-15; kararlar claude/qpAdm_Studio_v6.5_kararlari.md; olcum C:\qpAdm\Qpadm studio\olcum_v65):
 #   v6.5 ADIM 1 (yama_v65_1.py): allsnps=TRUE ek setsiz toplu / sirali / on tanimli kosuda TEK GENOTIP GECISI
 #   (qps_geno_pass: 2f6957a f4blockdat_from_geno dongusunun kopyasi; olcumde 3 modelde weights / popdrop / rankdrop /
@@ -351,12 +383,12 @@
 #   "digest","callr","ggplot2","ggpubr","patchwork","scales","ragg"))
 # Calistirma: "qpAdm Studio BASLAT.bat" (cift tik) ya da RStudio'da Session > Set Working Directory > Choose
 #   Directory (program klasoru), sonra
-#   app <- source("qpAdm Studio v6.5.R", encoding = "UTF-8")$value
+#   app <- source("qpAdm Studio v6.7.R", encoding = "UTF-8")$value
 #   shiny::runApp(app)   # tarayicida; port 7654, doluysa 7655-7699 (dosyanin sonundaki options; v6.4)
 # ASLA: runApp("dosya_yolu.R")  -- bkz. DEVIR NOTU Ders 6.
 # ============================================================================
 
-options(shiny.maxRequestSize = max(as.numeric(getOption("shiny.maxRequestSize", 0)), 512 * 1024^2))   # v6.4 test: ham kit yuklemesi (varsayilan 5 MB)
+options(shiny.maxRequestSize = max(as.numeric(getOption("shiny.maxRequestSize", 0)), 8 * 1024^3))   # v6.4 test: ham kit yuklemesi (varsayilan 5 MB); v6.7 (C3): impute VCF icin 8 GB
 suppressPackageStartupMessages({
   library(shiny); library(bslib); library(DT); library(shinyFiles)
   library(admixtools); library(openxlsx); library(digest); library(callr)
@@ -516,7 +548,7 @@ GENO_EXTS <- c("bed", "bim", "fam", "geno", "snp", "ind")
 PICK_SPEC <- list(geno = list(cap = "choose_geno", sfb = "geno", ext = GENO_EXTS),
                   ext  = list(cap = "ext_add_files", sfb = "extfam", ext = c("fam", "ind", "txt", "anno")),
                   pdm  = list(cap = "pdm_pick_cap", sfb = "pdm_sf", ext = c("qpadm", "txt", "tsv", "csv")),   # v6.3 test
-                  xset = list(cap = "xs_pick_cap", sfb = "xs_sf", ext = c("bed", "bim", "fam", "txt", "csv", "tsv", "zip", "gz")))   # v6.4 test: ek setler + ham kitler
+                  xset = list(cap = "xs_pick_cap", sfb = "xs_sf", ext = c("bed", "bim", "fam", "geno", "snp", "ind", "txt", "csv", "tsv", "zip", "gz", "vcf", "bgz")))   # v6.7 (C3): VCF   # v6.6 (K3): EIGENSTRAT/TGENO ek set   # v6.4 test: ek setler + ham kitler
 pick_filters <- function(ext, all_lab = "All files") {
   pat <- paste0("*.", ext, collapse = ";")
   rbind(c(paste0(paste(ext, collapse = " / "), " (", pat, ")"), pat), c(paste0(all_lab, " (*.*)"), "*.*"))
@@ -722,10 +754,41 @@ pool_match <- function(m, prefix, vfam_key, orig, comp, pops, maxmiss, blgsize, 
 # Onbellek klasorune kendi yan dosyamiz. admixtools'un cache_metadata.json'i
 # prefix'i KAYDETMEZ ve eski surumlerde hic yazilmaz; havuz aramasi (v5.5)
 # bu dosyaya dayanacak.
+# v6.6 (S1): panel icerigi imzasi -- genotip ve SNP dosyasinin boyutu ve degisme tarihi + genotip dosyasindan ornek
+# (xs_bed_sample; TGENO'da basligi da kapsar). Etiket dosyasi girmez (sanal etiketler comp / vfam ile ayrilir).
+QPS_PSIG <- new.env()
+qps_panel_sig <- function(prefix) {
+  fs <- geno_fileset(prefix); if (is.null(fs)) return("")
+  pl <- identical(fs$type, "plink"); g <- fs$files[[if (pl) "bed" else "geno"]]; sf <- fs$files[[if (pl) "bim" else "snp"]]
+  k <- paste(normalizePath(g, mustWork = FALSE), file.size(g), as.numeric(file.mtime(g)), file.size(sf), as.numeric(file.mtime(sf)))
+  if (!is.null(QPS_PSIG[[k]])) return(QPS_PSIG[[k]])
+  v <- digest::digest(list(file.size(g), as.numeric(file.mtime(g)), file.size(sf), as.numeric(file.mtime(sf)), xs_bed_sample(g)), algo = "xxhash64"); assign(k, v, envir = QPS_PSIG); v
+}
+pool_add_meta <- function(dir, fields) { m <- pool_read_meta(dir); if (is.null(m)) return(invisible(FALSE)); m$dir <- NULL; for (n in names(fields)) m[[n]] <- fields[[n]]
+  tryCatch({ writeLines(jsonlite_or_dput(m), file.path(dir, "qps_pool.json"), useBytes = TRUE); invisible(TRUE) }, error = function(e) invisible(FALSE)) }
+pool_invalidate <- function(dir, why) { unlink(file.path(dir, ".f2_done")); pool_add_meta(dir, list(stale = why)); invisible(FALSE) }
+# Havuz bu panelin bugunku icerigiyle mi kuruldu. Imzali havuz: imza ayni olmali. Imzasiz (v6.6 oncesi) havuz: panel dosyalari
+# havuzun yazilma tarihinden SONRA degismisse bayat; degilse bugunku imza yazilir, havuz korunur. Bayat havuz gecersiz kilinir.
+pool_psig_src <- function(prefix, orig = NULL) if (!is.null(orig) && nzchar(orig) && !is.null(geno_fileset(orig))) orig else prefix
+pool_sig_ok <- function(m, prefix, orig = NULL) {
+  if (is.null(m) || is.null(m$dir)) return(FALSE); ps <- as.character(m$psig_src %||% "")
+  src <- if (nzchar(ps) && !is.null(geno_fileset(ps))) ps else pool_psig_src(prefix, orig)
+  cur <- tryCatch(qps_panel_sig(src), error = function(e) ""); if (!nzchar(cur)) return(TRUE)
+  if (!is.null(m$psig) && nzchar(as.character(m$psig))) { if (identical(as.character(m$psig), cur)) return(TRUE); return(pool_invalidate(m$dir, "panel content signature changed")) }
+  fs <- geno_fileset(src); bt <- file.mtime(file.path(m$dir, "qps_pool.json")); if (is.na(bt)) bt <- file.mtime(file.path(m$dir, ".f2_done"))   # yan dosyasiz havuz: kurulus ani .f2_done
+  if (!is.na(bt) && any(file.mtime(unname(fs$files[1:2])) > bt, na.rm = TRUE)) return(pool_invalidate(m$dir, "panel files changed after the pool was built"))
+  pool_add_meta(m$dir, list(psig = cur, psig_src = normalizePath(src, mustWork = FALSE))); TRUE
+}
+# v6.6 (S2): havuz baska bir admixtools surumuyle kurulduysa havuz korunur; tek satir not (konsol + RAW).
+pool_adx_note <- function(m) { a <- tryCatch(qps_adx_str(), error = function(e) ""); x <- as.character(m$adx %||% "")
+  if (!nzchar(x) || !nzchar(a) || identical(x, a)) return(NULL)
+  sprintf("note: f2 pool %s was built with admixtools %s; installed admixtools is %s -- pool kept (recompute by deleting the pool if needed)", basename(m$dir %||% "?"), x, a) }
 pool_write_meta <- function(dir, prefix, pops, maxmiss, blgsize, adjph, auto_only, vfam_key, orig = NULL, comp = NULL) {
   m <- list(schema = 1L, prefix = normalizePath(prefix, mustWork = FALSE), pops = sort(unique(pops)), maxmiss = maxmiss, blgsize = blgsize, adjph = adjph, auto_only = auto_only, vfam = vfam_key %||% "", built = format(Sys.time(), "%Y-%m-%dT%H:%M:%S"))
   # v6.2 (Ek): orijinal prefix + pop basina icerik ozeti (eski surumler bu alanlari okumaz, zararsiz).
   if (!is.null(orig) && !is.null(comp) && all(m$pops %in% names(comp))) { m$orig <- orig; m$comp <- as.list(comp[m$pops]) }
+  src <- pool_psig_src(prefix, orig); m$psig <- tryCatch(qps_panel_sig(src), error = function(e) ""); m$psig_src <- normalizePath(src, mustWork = FALSE)   # v6.6 (S1)
+  m$adx <- tryCatch(qps_adx_str(), error = function(e) ""); m$algo <- if (isTRUE(tryCatch(geno_is_tgeno(prefix), error = function(e) FALSE))) "qps66+tgeno" else "qps66"   # v6.6 (S2)
   tryCatch(writeLines(jsonlite_or_dput(m), file.path(dir, "qps_pool.json"), useBytes = TRUE), error = function(e) invisible(NULL))
 }
 
@@ -789,7 +852,7 @@ pool_scan <- function(cache_base) {
 # DIKKAT: farkli pop setleriyle uretilmis klasorler ASLA BIRLESTIRILMEZ; her
 # okuma tek bir tutarli klasorden yapilir (bkz. DEVIR NOTU Bolum 3[1]).
 pool_find <- function(cache_base, prefix, pops, maxmiss, blgsize, adjph, auto_only, vfam_key = "", orig = NULL, comp = NULL) {
-  cand <- Filter(function(m) pool_match(m, prefix, vfam_key, orig, comp, pops, maxmiss, blgsize, adjph, auto_only), pool_scan(cache_base))
+  cand <- Filter(function(m) pool_match(m, prefix, vfam_key, orig, comp, pops, maxmiss, blgsize, adjph, auto_only) && pool_sig_ok(m, prefix, orig), pool_scan(cache_base))   # v6.6 (S1)
   if (!length(cand)) return(NULL)
   cand[[which.min(vapply(cand, function(m) length(m$pops), integer(1)))]]
 }
@@ -801,10 +864,10 @@ pool_find <- function(cache_base, prefix, pops, maxmiss, blgsize, adjph, auto_on
 # sonucta orig + comp doner (yeni havuzun yan dosyasina yazilir).
 resolve_f2 <- function(cache_base, prefix, pops, maxmiss, blgsize, adjph, auto_only, vfam_key = "", panel = NULL, orig = NULL, lm = NULL) {
   comp <- if (!is.null(orig) && !is.null(lm)) pool_comp(lm, pops) else NULL
-  if (!is.null(panel) && pool_ok(panel$dir %||% "") && pool_match(panel, prefix, vfam_key, orig, comp, pops, maxmiss, blgsize, adjph, auto_only))
-    return(list(dir = panel$dir, need = FALSE, src = "panel", orig = orig, comp = comp))
+  if (!is.null(panel) && pool_ok(panel$dir %||% "") && pool_match(panel, prefix, vfam_key, orig, comp, pops, maxmiss, blgsize, adjph, auto_only) && pool_sig_ok(panel, prefix, orig))
+    return(list(dir = panel$dir, need = FALSE, src = "panel", orig = orig, comp = comp, note = pool_adx_note(panel)))
   hit <- pool_find(cache_base, prefix, pops, maxmiss, blgsize, adjph, auto_only, vfam_key, orig, comp)
-  if (!is.null(hit)) return(list(dir = hit$dir, need = FALSE, src = "superset", wider = length(setdiff(hit$pops, pops)) > 0, orig = orig, comp = comp))
+  if (!is.null(hit)) return(list(dir = hit$dir, need = FALSE, src = "superset", wider = length(setdiff(hit$pops, pops)) > 0, orig = orig, comp = comp, note = pool_adx_note(hit)))
   list(dir = f2_cache_dir(cache_base, prefix, pops, maxmiss, blgsize, adjph, auto_only, vfam_key, orig = orig, comp = comp), need = TRUE, src = "new", orig = orig, comp = comp)
 }
 
@@ -1128,7 +1191,7 @@ dolgu_esle <- function(p1, p2, g1, g2) {
 # benzetimi %54,5-63,0 (gelistirme_v64/olcum_esik.txt).
 RK_MISMATCH_YELLOW <- 0.01
 RK_MISMATCH_RED <- 0.10
-RK_EXT <- c("txt", "csv", "tsv", "zip", "gz", "vcf")   # vcf: yalniz birakmada taninip tek satirlik gerekceyle dusmesi icin (Adna ile cevrilir)
+RK_EXT <- c("txt", "csv", "tsv", "zip", "gz", "vcf", "bgz")   # v6.7 (C3): impute VCF ek set olur
 rk_ascii <- function(x) { x <- chartr("çğıöşüÇĞİÖŞÜâîûÂÎÛ", "cgiosuCGIOSUaiuAIU", x)
   y <- iconv(x, "UTF-8", "ASCII//TRANSLIT", sub = "_"); y[is.na(y)] <- gsub("[^ -~]", "_", x[is.na(y)]); y }
 rk_chr <- function(chr) { ch <- sub("^chr", "", trimws(as.character(chr)), ignore.case = TRUE); m <- CHR_MAP[ch]; ch[!is.na(m)] <- unname(m[!is.na(m)]); ch }
@@ -1153,14 +1216,15 @@ rk_name <- function(raw_name, dir, taken = character(0)) {
   n
 }
 # pan: list(prefix, snp (SNP/A1/A2/CHR/POS), key, auto, md5). Doner list(ok = TRUE, prefix, ...) ya da list(ok = FALSE, key, args).
-rk_convert <- function(path, pan, outdir, name, raw_name = basename(path), raw_md5 = unname(tools::md5sum(path)), prog = NULL) {
+rk_convert <- function(path, pan, outdir, name, raw_name = basename(path), raw_md5 = unname(tools::md5sum(path)), prog = NULL, gp_min = RK_VCF_GP, tick = NULL) {
   red <- function(key, ...) list(ok = FALSE, key = key, args = c(list(raw_name), list(...)))
+  if (rk_is_vcf(path)) return(rk_vcf_convert(path, pan, outdir, name, raw_name, raw_md5, gp_min, prog, tick))   # v6.7 (C3): gz gecici dosyaya acilmaz
   pg <- function(st) if (is.function(prog)) try(prog(st), silent = TRUE)   # v6.4 test (saha 1): "read" / "align" / "write"
   pg("read")
   tmp <- tempfile("qps_kit_"); dir.create(tmp, recursive = TRUE, showWarnings = FALSE); on.exit(unlink(tmp, recursive = TRUE), add = TRUE)
   f <- tryCatch(kit_ac(path, tmp), error = function(e) NULL); if (is.null(f) || !file.exists(f)) return(red("rk_red_open"))
   bas <- tryCatch(kit_bas_satirlar(f), error = function(e) character(0)); fmt <- kit_format_tespit(bas)
-  if (identical(fmt, "vcf")) return(red("rk_red_vcf"))
+  if (identical(fmt, "vcf")) return(rk_vcf_convert(f, pan, outdir, name, raw_name, raw_md5, gp_min, prog, tick))   # v6.7 (C3): zip icindeki VCF
   if (identical(fmt, "bilinmiyor")) return(red("rk_red_fmt"))
   bh <- kit_build_tespit(bas)
   nz <- tryCatch(kit_normalize(kit_ham_oku(f, fmt)), error = function(e) NULL)
@@ -1172,6 +1236,8 @@ rk_convert <- function(path, pan, outdir, name, raw_name = basename(path), raw_m
   if (length(hv) < 1000L && identical(bh, "b38")) return(red("rk_red_b38"))
   idx <- match(kk, pan$key); use <- !is.na(idx); use[use] <- pan$auto[idx[use]]
   code <- rep(1L, nrow(pan$snp)); cc <- rk_code(v$gt[use], pan$snp$A1[idx[use]], pan$snp$A2[idx[use]]); code[idx[use]] <- cc
+  npal <- 0L; if (identical(fmt, "ancestry")) {   # v6.6 (C2): AncestryDNA palindromik SNP'lerinde iplik SNP basina karisik (imputasyon raporu B1) -> atilir
+    pal <- paste0(pan$snp$A1[idx[use]], pan$snp$A2[idx[use]]) %in% c("AT", "TA", "CG", "GC"); w <- idx[use][pal & cc != 1L]; npal <- length(w); code[w] <- 1L }
   ncall <- sum(code != 1L); if (!ncall) return(red("rk_red_nocall"))
   mrate <- sum(cc == 1L) / max(1L, sum(use))   # v6.4 (madde 7): eslesen konumlarda allel uyumsuzlugu
   if (mrate > RK_MISMATCH_RED) return(red("rk_red_mismatch", sprintf("%.1f%%", 100 * mrate), fs_fmt_n(sum(cc == 1L)), fs_fmt_n(sum(use))))
@@ -1181,7 +1247,11 @@ rk_convert <- function(path, pan, outdir, name, raw_name = basename(path), raw_m
   pg("write"); dir.create(outdir, recursive = TRUE, showWarnings = FALSE); pre <- file.path(outdir, name)
   tamam <- FALSE; on.exit(if (!tamam) unlink(paste0(pre, c(".bed", ".bim", ".fam", "_kit.txt"))), add = TRUE)   # inceleme 11: yarim donusum iz birakmaz
   con <- file(paste0(pre, ".bed"), "wb"); writeBin(as.raw(c(0x6c, 0x1b, 0x01)), con); writeBin(as.raw(code), con); close(con)
-  if (!isTRUE(file.copy(paste0(pan$prefix, ".bim"), paste0(pre, ".bim"), overwrite = TRUE))) stop("panel .bim could not be copied")
+  if (is.null(pan$type) || identical(pan$type, "plink")) { if (!isTRUE(file.copy(paste0(pan$prefix, ".bim"), paste0(pre, ".bim"), overwrite = TRUE))) stop("panel .bim could not be copied")
+  } else {   # v6.6 (K3): EIGENSTRAT / TGENO panel -> .bim panel .snp'sinin sutunlari (metin olarak, ayni sira)
+    pb <- file.path(outdir, "_panel_snp.bim"); if (!file.exists(pb)) { sn <- suppressWarnings(readr::read_table(paste0(pan$prefix, ".snp"), col_names = XS_COLS_EIG, col_types = readr::cols(.default = readr::col_character()), progress = FALSE))
+      tf <- paste0(pb, ".tmp"); utils::write.table(as.data.frame(sn)[, XS_COLS_PLINK], tf, quote = FALSE, row.names = FALSE, col.names = FALSE, sep = "\t"); file.rename(tf, pb) }
+    if (!isTRUE(file.copy(pb, paste0(pre, ".bim"), overwrite = TRUE))) stop("panel .snp-derived .bim could not be copied") }
   writeLines(sprintf("%s %s%s 0 0 %s -9", name, name, sfx, sx), paste0(pre, ".fam"))
   fa <- unname(FIRMA_ADI[fmt]); if (is.na(fa)) fa <- fmt
   side <- c("#QPS_KIT\t1", sprintf("program\t%s", QPS_VERSION), sprintf("date\t%s", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
@@ -1190,10 +1260,11 @@ rk_convert <- function(path, pan, outdir, name, raw_name = basename(path), raw_m
             sprintf("panel\t%s", pan$prefix), sprintf("panel_bim_md5\t%s", pan$md5), sprintf("rows_raw\t%d", nz$qc$ham), sprintf("rows_valid\t%d", nz$qc$gecerli),
             sprintf("matched_auto\t%d", sum(use)), sprintf("called_auto\t%d", ncall), sprintf("dropped_allele\t%d", sum(cc == 1L)),
             sprintf("build_verified\t%s", if (bver) "yes" else "no"), sprintf("allele_mismatch_rate\t%.6f", mrate), sprintf("duplicate_positions\t%d", as.integer(nz$qc$dup %||% 0L)),   # v6.4 (madde 6, 7, 10)
-            sprintf("sex\t%s", sx), sprintf("iid\t%s%s", name, sfx), "rule\tAdna --23file + N1 (dolgu_esle): call kept only if both alleles are known panel alleles; autosomes only")
+            sprintf("ancestry_palindromic_dropped\t%d", npal), "kit_rule\t2",   # v6.6 (C2)
+            sprintf("sex\t%s", sx), sprintf("iid\t%s%s", name, sfx), "rule\tAdna --23file + N1 (dolgu_esle): call kept only if both alleles are known panel alleles; autosomes only; AncestryDNA kits: palindromic (A/T, C/G) SNPs dropped (strand mixed per SNP)")
   writeLines(enc2utf8(side), paste0(pre, "_kit.txt"), useBytes = TRUE); tamam <- TRUE
   list(ok = TRUE, prefix = pre, name = name, fmt = fmt, build = bh, bo = bo, rows = nz$qc$ham, valid = nz$qc$gecerli, matched = sum(use),
-       called = ncall, bad = sum(cc == 1L), sex = sx, iid = paste0(name, sfx), build_verified = bver, mrate = mrate, dup = as.integer(nz$qc$dup %||% 0L))
+       called = ncall, bad = sum(cc == 1L), sex = sx, iid = paste0(name, sfx), build_verified = bver, mrate = mrate, dup = as.integer(nz$qc$dup %||% 0L), pal = npal)
 }
 # Klasordeki donusturulmus kitler: ham md5 -> onek (ayni panel icin yeniden donusturme yok).
 # v6.4 (madde 6, 7): yan dosyadan build dogrulamasi ve allel uyumsuzluk orani. Eski (v6.4 test) yan dosyalarinda alan yoksa
@@ -1204,11 +1275,238 @@ rk_side_flags <- function(kv) { if (is.null(kv)) return(NULL)
   mr <- suppressWarnings(as.numeric(kv$allele_mismatch_rate %||% NA)); if (!is.finite(mr) && isTRUE(ma > 0)) mr <- mm / ma
   list(verified = identical(bv, "yes"), n_rsid = suppressWarnings(as.numeric(sub("^.*\\(([0-9]+) rsID\\).*$", "\\1", kv$build_check %||% ""))), rate = mr, bad = mm, matched = ma) }
 rk_index <- function(dir) { f <- list.files(dir, "_kit\\.txt$", full.names = TRUE); if (!length(f)) return(list())
-  p <- sub("_kit\\.txt$", "", f); m <- vapply(p, function(x) (rk_read_side(x)$raw_md5 %||% ""), "")
+  p <- sub("_kit\\.txt$", "", f); m <- vapply(p, function(x) { sd <- rk_read_side(x); if (identical(sd$format_code, "ancestry") && !identical(sd$kit_rule, "2")) "" else if (identical(sd$format_code, "vcf")) rk_vcf_key(sd$raw_md5 %||% "", sd$vcf_gp_min) else (sd$raw_md5 %||% "") }, "")   # v6.7 (C3): VCF anahtari GP esigini de icerir   # v6.6 (C2): eski kuralli Ancestry kiti yeniden donusturulur
   ok <- nzchar(m) & file.exists(paste0(p, ".bed")) & file.exists(paste0(p, ".bim")) & file.exists(paste0(p, ".fam")); as.list(stats::setNames(p[ok], m[ok])) }
 # T6: kit panelde de olabilir mi -- firma soneki (.AN/.MH/.23/.FT ...) atilarak Adna'nin cekirdek_id kuralinda ayni kimlik.
+# v6.7 (D1): AYNI KISININ BIRDEN COK HAM KITI -> TEK BIREY. Ayni panele donusturulmus tek bireylik kitler (ayni .bim)
+# karsilastirilir: KING-robust phi = (N_Aa,Aa - 2 * N_AA,aa) / (N_Aa,i + N_Aa,j), ikisinde de cagrili otozomal SNP'lerde
+# (kodlar: 0 = A1/A1, 2 = A1/A2, 3 = A2/A2, 1 = eksik). phi >= 0,354 (2^-1.5) -> ayni kisi (ya da tek yumurta ikizi).
+# Birlestirme: ikisinde ayni -> o cagri; biri eksik -> otekisi; ikisi de cagrili ve farkli -> eksik (FTDNA - MyHeritage
+# sistematik farki da boylece duser). Cikti kit klasorunde birlesik kit (yan dosyada kaynaklar, phi, celisen cagri).
+# v6.7 (D2): MODEL ICI AYNI KISI / YAKIN AKRABA DENETIMI. qpAdm kosusunun arka plan isinin basinda, modelin (toplu
+# kosuda butun modellerin) bireyleri; farkli poplardaki birey ciftleri. Panelden ve ek setlerden esit aralikli otozomal
+# SNP'ler (PLINK'te yalniz o SNP satirlari, paketli GENO'da SNP kayitlari, TGENO'da bireylerin satirlari okunur; metin
+# EIGENSTRAT atlanir). Ikisi de diploid: KING-robust phi (>= 0,354 ayni kisi, >= 0,177 1. derece, >= 0,0884 2. derece).
+# Biri pseudo-haploid: rastgele allel uyumsuzlugu / havuz beklentisi (2p(1-p); READ yaklasimi) < 0,625 -> ayni birey
+# (.AG / .SG kopyasi gibi). Ortak SNP < 2000 -> degerlendirilmez. Sonuc gunluge QPS_KIN_* satirlari; ayni bireyler ve
+# setler icin sonuc onbellekte. Kendi kendine yeter (arka planda): %||% yok, uygulama islevi cagirmaz.
+QPS_KIN_SNP <- 20000L
+QPS_KIN_MAXIND <- 300L
+qps_kin_bg <- function(prefix, pops, xinfo, kin) {
+  t0 <- Sys.time(); nsel <- if (is.null(kin$nsnp)) 20000L else kin$nsnp; maxind <- if (is.null(kin$maxind)) 300L else kin$maxind
+  rt <- function(f) as.data.frame(readr::read_table(f, col_names = FALSE, col_types = readr::cols(.default = readr::col_character()), progress = FALSE))
+  ochr <- function(x) { x <- sub("^chr", "", x, ignore.case = TRUE); suppressWarnings(as.numeric(x)) }
+  fset <- function(p) { if (file.exists(paste0(p, ".bed"))) return(list(type = "plink", geno = paste0(p, ".bed"), snp = paste0(p, ".bim"), ind = paste0(p, ".fam")))
+    if (!file.exists(paste0(p, ".geno"))) return(NULL); h <- readBin(paste0(p, ".geno"), "raw", 48); s <- rawToChar(h[h != as.raw(0)])
+    list(type = if (startsWith(s, "TGENO")) "tgeno" else if (startsWith(s, "GENO")) "packed" else "text", geno = paste0(p, ".geno"), snp = paste0(p, ".snp"), ind = paste0(p, ".ind"), head = s) }
+  snp_tab <- function(fs) { x <- rt(fs$snp); if (identical(fs$type, "plink")) data.frame(id = x[[2]], chr = ochr(x[[1]]), a1 = x[[5]], a2 = x[[6]], stringsAsFactors = FALSE) else data.frame(id = x[[1]], chr = ochr(x[[2]]), a1 = x[[5]], a2 = x[[6]], stringsAsFactors = FALSE) }
+  ind_tab <- function(fs) { x <- rt(fs$ind); if (identical(fs$type, "plink")) data.frame(id = x[[2]], lab = x[[1]], stringsAsFactors = FALSE) else data.frame(id = x[[1]], lab = x[[3]], stringsAsFactors = FALSE) }
+  # dosage: SNP dosyasinin 5. sutun allelinin kopya sayisi (0/1/2/NA); r = SNP satirlari, q = birey satirlari (1'den)
+  rd <- function(fs, nind, nsnp, r, q) { M <- matrix(NA_real_, length(q), length(r)); if (!length(r) || !length(q)) return(M); con <- file(fs$geno, "rb"); on.exit(close(con))
+    if (identical(fs$type, "plink")) { bp <- ceiling(nind / 4); bi <- (q - 1) %/% 4 + 1; sh <- 4^((q - 1) %% 4)
+      for (k in order(r)) { seek(con, 3 + (r[k] - 1) * bp); b <- as.integer(readBin(con, "raw", bp)); M[, k] <- c(2, NA, 1, 0)[(b[bi] %/% sh) %% 4 + 1] }
+    } else if (identical(fs$type, "packed")) { rl <- max(48, ceiling(nind / 4)); bi <- (q - 1) %/% 4 + 1; sh <- 4^(3 - (q - 1) %% 4)
+      for (k in order(r)) { seek(con, rl * r[k]); b <- as.integer(readBin(con, "raw", rl)); v <- (b[bi] %/% sh) %% 4; v[v == 3] <- NA; M[, k] <- v }
+    } else if (identical(fs$type, "tgeno")) { rl <- (file.size(fs$geno) - 48) / nind; bi <- (r - 1) %/% 4 + 1; sh <- 4^(3 - (r - 1) %% 4)
+      for (i in seq_along(q)) { seek(con, 48 + (q[i] - 1) * rl); b <- as.integer(readBin(con, "raw", rl)); v <- (b[bi] %/% sh) %% 4; v[v == 3] <- NA; M[i, ] <- v }
+    } else return(NULL)
+    M }
+  pfs <- fset(prefix); if (is.null(pfs)) { cat("QPS_KIN_SKIP no genotype file\n"); return(invisible(NULL)) }
+  if (identical(pfs$type, "text")) { cat("QPS_KIN_SKIP text EIGENSTRAT panel\n"); return(invisible(NULL)) }
+  ps <- snp_tab(pfs); pi <- ind_tab(pfs); au <- which(!is.na(ps$chr) & ps$chr >= 1 & ps$chr <= 22)
+  sel <- au[unique(round(seq(1, length(au), length.out = min(nsel, length(au)))))]; S <- length(sel)
+  # bireyler: panel (etiket pops'ta) + ek setler (xinfo$sets[[k]]$map: pop -> ham kimlik)
+  who <- list(); qs <- which(pi$lab %in% pops); if (length(qs)) who[[length(who) + 1L]] <- list(src = "panel", fs = pfs, q = qs, id = pi$id[qs], pop = pi$lab[qs], snp = NULL)
+  if (!is.null(xinfo) && length(xinfo$sets)) for (st in xinfo$sets) { mp <- st$map; mp <- mp[names(mp) %in% pops]; if (!length(mp)) next
+    fs <- fset(st$prefix); if (is.null(fs) || identical(fs$type, "text")) next; it <- ind_tab(fs); ids <- unlist(mp, use.names = FALSE); pp <- rep(names(mp), lengths(mp)); q <- match(ids, it$id); ok <- !is.na(q)
+    if (any(ok)) who[[length(who) + 1L]] <- list(src = st$name, fs = fs, q = q[ok], id = ids[ok], pop = pp[ok], set = st) }
+  nall <- sum(vapply(who, function(w) length(w$q), 0L)); capn <- FALSE
+  if (nall > maxind) { capn <- TRUE; up <- unique(unlist(lapply(who, function(w) w$pop))); per <- max(2L, floor(maxind / length(up))); seen <- list()
+    for (k in seq_along(who)) { keep <- logical(length(who[[k]]$q)); for (j in seq_along(keep)) { p <- who[[k]]$pop[j]; c0 <- if (is.null(seen[[p]])) 0L else seen[[p]]; if (c0 < per) { keep[j] <- TRUE; seen[[p]] <- c0 + 1L } }
+      who[[k]]$q <- who[[k]]$q[keep]; who[[k]]$id <- who[[k]]$id[keep]; who[[k]]$pop <- who[[k]]$pop[keep] } }
+  ids <- unlist(lapply(who, function(w) w$id)); pop <- unlist(lapply(who, function(w) w$pop)); n <- length(ids)
+  if (n < 2L || length(unique(pop)) < 2L) { cat(sprintf("QPS_KIN_DONE %d\t0\t0\t%d\t0\n", n, S)); return(invisible(NULL)) }
+  key <- tryCatch(digest::digest(list(kin$psig, lapply(xinfo$sets, function(s) s$sig), sort(paste(pop, ids)), S), algo = "xxhash64"), error = function(e) "")
+  cf <- kin$cache; cc <- if (!is.null(cf) && file.exists(cf)) tryCatch(readRDS(cf), error = function(e) list()) else list()
+  if (nzchar(key) && !is.null(cc[[key]])) { cat(cc[[key]], sep = "\n"); cat("QPS_KIN_CACHED\n"); return(invisible(NULL)) }
+  cat(sprintf("QPS_STAGE kinship check: reading %d SNPs for %d individuals\n", S, n))
+  G <- NULL
+  for (w in who) { if (identical(w$src, "panel")) { M <- rd(w$fs, nrow(pi), nrow(ps), sel, w$q) } else {
+      ss <- snp_tab(w$fs); m <- match(ps$id[sel], ss$id); r <- m[!is.na(m)]; it <- ind_tab(w$fs); Mr <- rd(w$fs, nrow(it), nrow(ss), r, w$q); M <- matrix(NA_real_, length(w$q), S)
+      if (!is.null(Mr) && length(r)) { j <- which(!is.na(m)); same <- ss$a1[r] == ps$a1[sel[j]] & ss$a2[r] == ps$a2[sel[j]]; flip <- ss$a1[r] == ps$a2[sel[j]] & ss$a2[r] == ps$a1[sel[j]]
+        X <- Mr; X[, flip] <- 2 - X[, flip]; X[, !(same | flip)] <- NA; M[, j] <- X } }
+    G <- rbind(G, M) }
+  O <- !is.na(G); Of <- O * 1; Gz <- G; Gz[!O] <- 0
+  H <- (Gz == 1) * Of; A <- (Gz == 2) * Of; B <- (Gz == 0) * Of
+  NB <- tcrossprod(Of); NH <- tcrossprod(H); NO <- tcrossprod(A, B); NO <- NO + t(NO); HJ <- tcrossprod(H, Of); phi <- (NH - 2 * NO) / (HJ + t(HJ))
+  dip <- rowSums(H) > 0
+  set.seed(20261127); X <- ((Gz == 2) | ((Gz == 1) & (matrix(stats::runif(length(Gz)), nrow(Gz)) < 0.5))) * Of
+  MM <- tcrossprod(X, Of - X); MM <- MM + t(MM); pp <- colSums(Gz) / pmax(1, 2 * colSums(Of)); e <- 2 * pp * (1 - pp); E <- tcrossprod(sweep(Of, 2, e, "*"), Of); ratio <- MM / E
+  out <- character(0); np <- 0L
+  for (i in seq_len(n - 1L)) for (j in (i + 1L):n) { if (pop[i] == pop[j] || NB[i, j] < 2000) next; np <- np + 1L; rel <- ""; st <- NA_real_
+    if (dip[i] && dip[j] && is.finite(phi[i, j])) { st <- phi[i, j]; rel <- if (st >= 0.354) "same individual" else if (st >= 0.177) "first-degree relatives" else if (st >= 0.0884) "second-degree relatives" else ""; mt <- "phi" }
+    else if (is.finite(ratio[i, j])) { st <- ratio[i, j]; rel <- if (st < 0.625) "same individual" else ""; mt <- "mismatch ratio" }
+    if (nzchar(rel)) out <- c(out, sprintf("QPS_KIN_PAIR %s\t%s\t%s\t%s\t%s\t%s\t%.3f\t%d", ids[i], pop[i], ids[j], pop[j], rel, mt, st, as.integer(NB[i, j]))) }
+  out <- c(out, sprintf("QPS_KIN_DONE %d\t%d\t%d\t%d\t%.1f%s", n, np, sum(startsWith(out, "QPS_KIN_PAIR")), S, as.numeric(difftime(Sys.time(), t0, units = "secs")), if (capn) "\tcapped" else ""))
+  cat(out, sep = "\n")
+  if (nzchar(key) && !is.null(cf)) { cc[[key]] <- out; if (length(cc) > 200L) cc <- cc[(length(cc) - 199L):length(cc)]; tryCatch(saveRDS(cc, cf), error = function(e) NULL) }
+  invisible(NULL)
+}
+# Gunluk satirlarindan tek satirlik ozet (konsol, RAW, Excel) ve uyari listesi.
+qps_kin_parse <- function(txt) { pr <- grep("^QPS_KIN_PAIR ", txt, value = TRUE); dn <- grep("^QPS_KIN_DONE ", txt, value = TRUE); sk <- grep("^QPS_KIN_(SKIP|ERR) ", txt, value = TRUE)
+  if (!length(dn) && !length(sk)) return(NULL)
+  if (!length(dn)) return(list(done = TRUE, pairs = list(), line = paste0("kinship check: skipped (", sub("^QPS_KIN_(SKIP|ERR) ", "", sk[length(sk)]), ")")))
+  d <- strsplit(sub("^QPS_KIN_DONE ", "", dn[length(dn)]), "\t", fixed = TRUE)[[1]]
+  ps <- lapply(strsplit(sub("^QPS_KIN_PAIR ", "", pr), "\t", fixed = TRUE), function(z) list(i = z[1], pi = z[2], j = z[3], pj = z[4], rel = z[5], mt = z[6], st = as.numeric(z[7]), n = as.integer(z[8])))
+  ln <- if (length(ps)) paste0("kinship check: ", paste(vapply(ps, function(p) sprintf("%s (%s) and %s (%s): %s (%s %.3f, %s SNPs)", p$i, p$pi, p$j, p$pj, p$rel, p$mt, p$st, format(p$n, big.mark = ",")), ""), collapse = "; "))
+        else sprintf("kinship check: no same-individual or close-relative pairs among %s individuals of different populations (%s SNPs%s)", d[1], format(as.numeric(d[4]), big.mark = ","), if (length(d) >= 6 && identical(d[6], "capped")) "; individuals capped per population" else "")
+  list(done = TRUE, pairs = ps, line = ln) }
+RK_SAME_PHI <- 0.354
+rk_kit_codes <- function(prefix, nsnp = NULL) { f <- paste0(prefix, ".bed"); n <- file.size(f) - 3; if (!is.null(nsnp) && !isTRUE(n == nsnp)) return(NULL)
+  as.integer(readBin(f, "raw", n + 3))[-(1:3)] %% 4L }
+rk_king <- function(a, b) { ok <- a != 1L & b != 1L; n <- sum(ok); if (n == 0) return(list(phi = NA_real_, n = 0, disc = 0))
+  x <- a[ok]; y <- b[ok]; ha <- x == 2L; hb <- y == 2L; den <- sum(ha) + sum(hb)
+  opp <- sum((x == 0L & y == 3L) | (x == 3L & y == 0L)); phi <- if (den > 0) (sum(ha & hb) - 2 * opp) / den else NA_real_
+  list(phi = phi, n = n, disc = sum(x != y)) }
+rk_merge_codes <- function(a, b) { o <- ifelse(a == b, a, ifelse(a == 1L, b, ifelse(b == 1L, a, 1L))); as.integer(o) }
+# Yuklu ek setlerden tek bireylik ham kitler (programin donusturdugu; ayni panel). Doner data.frame(name, prefix, md5).
+rk_kits_of <- function(xs) { k <- Filter(function(x) !is.null(x$kit) && isTRUE(x$n_ind == 1L) && x$status %in% c("green", "yellow"), xs)
+  if (!length(k)) return(data.frame(name = character(0), prefix = character(0), key = character(0), stringsAsFactors = FALSE))
+  data.frame(name = names(k), prefix = vapply(k, function(x) x$prefix, ""), key = vapply(k, function(x) x$kit$raw_md5 %||% "", ""), stringsAsFactors = FALSE) }
+rk_merge_key <- function(k1, k2) paste0("merge:", paste(sort(c(k1, k2)), collapse = "+"))
+rk_merge_write <- function(pa, pb, dir, name, key, kg) {
+  a <- rk_kit_codes(pa); b <- rk_kit_codes(pb, length(a)); if (is.null(a) || is.null(b)) stop("kits are not aligned to the same panel")
+  m <- rk_merge_codes(a, b); sa <- rk_read_side(pa) %||% list(); sb <- rk_read_side(pb) %||% list()
+  pre <- file.path(dir, name); tamam <- FALSE; on.exit(if (!tamam) unlink(paste0(pre, c(".bed", ".bim", ".fam", "_kit.txt"))), add = TRUE)
+  con <- file(paste0(pre, ".bed"), "wb"); writeBin(as.raw(c(0x6c, 0x1b, 0x01)), con); writeBin(as.raw(m), con); close(con)
+  if (!isTRUE(file.copy(paste0(pa, ".bim"), paste0(pre, ".bim"), overwrite = TRUE))) stop(".bim could not be copied")
+  sx <- if (identical(sa$sex, sb$sex)) (sa$sex %||% "0") else "0"; writeLines(sprintf("%s %s 0 0 %s -9", name, name, sx), paste0(pre, ".fam"))
+  nm <- function(z) suppressWarnings(as.numeric(z %||% NA)); rt <- max(nm(sa$allele_mismatch_rate), nm(sb$allele_mismatch_rate), na.rm = TRUE); if (!is.finite(rt)) rt <- 0
+  bv <- if (identical(sa$build_verified, "yes") || identical(sb$build_verified, "yes")) "yes" else "no"
+  side <- c("#QPS_KIT\t1", sprintf("program\t%s", QPS_VERSION), sprintf("date\t%s", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
+            sprintf("raw_name\t%s + %s", sa$raw_name %||% basename(pa), sb$raw_name %||% basename(pb)), sprintf("raw_md5\t%s", key), "format\tmerged kits (same person)", "format_code\tmerged",
+            sprintf("build_header\t%s", sa$build_header %||% "unknown"), sprintf("build_check\t%s", if (identical(bv, "yes")) (if (identical(sa$build_verified, "yes")) sa$build_check else sb$build_check) %||% "NA" else (sa$build_check %||% "NA")),
+            sprintf("panel\t%s", sa$panel %||% ""), sprintf("panel_bim_md5\t%s", sa$panel_bim_md5 %||% ""), sprintf("matched_auto\t%d", sum(m != 1L)), sprintf("called_auto\t%d", sum(m != 1L)),
+            sprintf("dropped_allele\t%.0f", sum(nm(sa$dropped_allele), nm(sb$dropped_allele), na.rm = TRUE)), sprintf("build_verified\t%s", bv), sprintf("allele_mismatch_rate\t%.6f", rt),
+            "duplicate_positions\t0", "ancestry_palindromic_dropped\t0", "kit_rule\t2", sprintf("merged_from\t%s\t%s", basename(pa), basename(pb)), sprintf("merged_phi\t%.4f", kg$phi),
+            sprintf("merged_shared\t%.0f", kg$n), sprintf("merged_discordant\t%.0f", kg$disc), sprintf("merged_calls_a\t%d", sum(a != 1L)), sprintf("merged_calls_b\t%d", sum(b != 1L)),
+            sprintf("sex\t%s", sx), sprintf("iid\t%s", name), "rule\tsame person (KING-robust phi >= 0.354): identical calls kept; a call missing in one kit taken from the other; discordant calls set missing")
+  writeLines(enc2utf8(side), paste0(pre, "_kit.txt"), useBytes = TRUE); tamam <- TRUE
+  list(prefix = pre, calls = sum(m != 1L), disc = kg$disc) }
+rk_vcf_key <- function(md5, gp) if (!nzchar(md5 %||% "")) "" else sprintf("%s|gp%.2f", md5, suppressWarnings(as.numeric(gp %||% NA)))   # v6.7 (C3)
 rk_dups <- function(iid, panel_ids) { st <- function(x) sub(paste0("(", paste(gsub(".", "\\.", setdiff(unname(FIRMA_SUFFIX), ""), fixed = TRUE), collapse = "|"), ")$"), "", x)
   ci <- cekirdek_id(st(iid)); panel_ids[cekirdek_id(st(panel_ids)) == ci] }
+
+# v6.7 (C3): IMPUTE VCF -> panele hizali PLINK ek seti (ham kit yolu: cikti panelle ozdes .bim'li, kit_setleri onbelleginde).
+# Kaynak kurallar: imputasyon teknik raporu (vcf_tekil, aadr_yaz; B-R2). Kayit parca parca okunur (QUAL/FILTER/INFO
+# okunmaz), yalniz panelin otozomal konumlari tutulur; gz gecici dosyaya acilmaz.
+# Konum basina allel, haplotip basina (GT'nin 1. ve 2. alani): ALT tasiyan SNV kaydi kazanir (bolunmus kayitlarda sahte REF
+# duser); ayni haplotip icin iki farkli ALT ya da SNV + indel ALT -> konum eksik; indel / "*" alleli -> o haplotip bilinmez
+# (eksik); haploid GT (tek alan) -> homozigot yazilir. GP esigi kaydin cagrilan genotipinin olasiligina uygulanir;
+# bolunmus konumda kayitlardan biri esik altindaysa konum eksik. Panel ciftinin disinda kalan cagri eksik (sayi kartta).
+RK_VCF_GP <- 0.9
+rk_is_vcf <- function(path) { nm <- tolower(basename(path)); if (grepl("\\.vcf(\\.b?gz)?$", nm)) return(TRUE)
+  if (!grepl("\\.(b?gz|txt)$", nm)) return(FALSE)
+  l <- tryCatch({ con <- gzfile(path, "r"); on.exit(close(con)); readLines(con, n = 1L, warn = FALSE) }, error = function(e) character(0))
+  length(l) == 1L && startsWith(l, "##fileformat=VCF") }
+rk_vcf_head <- function(path, nmax = 200000L) { con <- gzfile(path, "r"); on.exit(close(con)); h <- character(0)
+  repeat { l <- readLines(con, n = 5000L, warn = FALSE); if (!length(l)) break; i <- which(startsWith(l, "#CHROM"))
+    if (length(i)) { h <- c(h, l[seq_len(i[1])]); break }; h <- c(h, l); if (length(h) > nmax) break }
+  h }
+# x: ":" ile ayrilmis alanlar; n: alan sirasi (1'den). sep alan ayiricisi.
+rk_vcf_nth <- function(x, n, sep = ":") { out <- rep(NA_character_, length(x)); for (k in unique(n[!is.na(n)])) { w <- which(n == k)
+  out[w] <- if (k == 1L) sub(paste0(sep, ".*$"), "", x[w]) else { pat <- sprintf("^(?:[^%s]*%s){%d}([^%s]*)", sep, sep, k - 1L, sep); y <- sub(paste0(pat, ".*$"), "\\1", x[w], perl = TRUE); y[!grepl(pat, x[w], perl = TRUE)] <- NA_character_; y } }
+  out }
+rk_vcf_write_bim <- function(pan, outdir, pre) {
+  if (is.null(pan$type) || identical(pan$type, "plink")) { if (!isTRUE(file.copy(paste0(pan$prefix, ".bim"), paste0(pre, ".bim"), overwrite = TRUE))) stop("panel .bim could not be copied"); return(invisible()) }
+  pb <- file.path(outdir, "_panel_snp.bim"); if (!file.exists(pb)) { sn <- suppressWarnings(readr::read_table(paste0(pan$prefix, ".snp"), col_names = XS_COLS_EIG, col_types = readr::cols(.default = readr::col_character()), progress = FALSE))
+    tf <- paste0(pb, ".tmp"); utils::write.table(as.data.frame(sn)[, XS_COLS_PLINK], tf, quote = FALSE, row.names = FALSE, col.names = FALSE, sep = "\t"); file.rename(tf, pb) }
+  if (!isTRUE(file.copy(pb, paste0(pre, ".bim"), overwrite = TRUE))) stop("panel .snp-derived .bim could not be copied"); invisible() }
+# Bir ornegin kayit tablosundan konum basina iki allel. d: key, REF, ALT, multi, FORMAT; v: ornek sutunu. Doner list(a, b, n).
+rk_vcf_sample <- function(d, v, gp_min) {
+  fm <- d$FORMAT; uf <- unique(fm); gi <- integer(length(fm)); pi <- rep(NA_integer_, length(fm))
+  for (f in uf) { z <- strsplit(f, ":", fixed = TRUE)[[1]]; w <- fm == f; gi[w] <- match("GT", z); pi[w] <- match("GP", z) }
+  gt <- rk_vcf_nth(v, gi); hap <- !is.na(gt) & !grepl("[/|]", gt)
+  h1 <- suppressWarnings(as.integer(sub("[/|].*$", "", gt))); h2 <- suppressWarnings(as.integer(ifelse(hap, gt, sub("^[^/|]*[/|]", "", gt))))
+  al <- function(h) { o <- rep(NA_character_, length(h)); z <- !is.na(h) & h == 0L; o[z] <- d$REF[z]; one <- !is.na(h) & h == 1L & !d$multi; o[one] <- d$ALT[one]
+    m <- which(!is.na(h) & h >= 1L & d$multi); if (length(m)) o[m] <- mapply(function(s, i) { q <- strsplit(s, ",", fixed = TRUE)[[1]]; if (i <= length(q)) q[i] else NA_character_ }, d$ALT[m], h[m], USE.NAMES = FALSE); o }
+  a1 <- al(h1); a2 <- al(h2); snv <- function(a) !is.na(a) & nchar(a) == 1L & a %in% c("A", "C", "G", "T")
+  ok1 <- snv(a1); ok2 <- snv(a2)
+  gfail <- rep(FALSE, length(v)); hasgp <- !is.na(pi)
+  if (gp_min > 0 && any(hasgp)) { j <- pmin(h1, h2); k <- pmax(h1, h2); ix <- ifelse(hap, h1 + 1L, k * (k + 1L) %/% 2L + j + 1L)
+    gs <- rk_vcf_nth(v, pi); gv <- rep(NA_real_, length(v)); w <- which(hasgp & !is.na(ix) & !is.na(gs)); if (length(w)) gv[w] <- suppressWarnings(as.numeric(rk_vcf_nth(gs[w], ix[w], ",")))
+    gfail <- hasgp & !is.na(h1) & !(is.finite(gv) & gv >= gp_min) }
+  key <- d$key; dk <- duplicated(key) | duplicated(key, fromLast = TRUE)
+  hp <- function(h, a, ok) { r <- rep(NA_character_, length(h)); z <- !is.na(h) & h == 0L & snv(d$REF); r[z] <- d$REF[z]; x <- !is.na(h) & h >= 1L & ok; r[x] <- a[x]; r }
+  s1 <- !dk; A <- hp(h1, a1, ok1); B <- hp(h2, a2, ok2); A[s1 & gfail] <- NA; B[s1 & gfail] <- NA
+  ra <- A[s1]; rb <- B[s1]; rk <- key[s1]; nfake <- 0L; ncon <- 0L
+  if (any(dk)) { w <- which(dk); g <- split(w, key[w])
+    one <- function(ii, h, a, ok) { alt <- unique(a[ii][!is.na(h[ii]) & h[ii] >= 1L & ok[ii]]); oth <- any(!is.na(h[ii]) & h[ii] >= 1L & !ok[ii])
+      ref <- any(!is.na(h[ii]) & h[ii] == 0L); rb0 <- d$REF[ii][!is.na(h[ii]) & h[ii] == 0L & snv(d$REF[ii])]
+      if (length(alt) > 1L || (length(alt) == 1L && oth)) return(c(NA, "c")); if (length(alt) == 1L) return(c(alt, if (ref) "f" else ""))
+      if (oth || !length(rb0)) return(c(NA, "")); c(rb0[1], "") }
+    res <- lapply(g, function(ii) { if (any(gfail[ii])) return(c(NA, NA, "g")); x <- one(ii, h1, a1, ok1); y <- one(ii, h2, a2, ok2); c(x[1], y[1], paste0(x[2], y[2])) })
+    m <- do.call(rbind, res); ra <- c(ra, m[, 1]); rb <- c(rb, m[, 2]); rk <- c(rk, as.numeric(names(g)))
+    nfake <- sum(grepl("f", m[, 3], fixed = TRUE) & !is.na(m[, 1]) & !is.na(m[, 2])); ncon <- sum(grepl("c", m[, 3], fixed = TRUE)) }
+  list(key = rk, a = ra, b = rb, fake = nfake, conflict = ncon, below = length(unique(key[gfail])), hasgp = any(hasgp), hap = sum(hap & !is.na(h1)), gt = sum(!is.na(h1)))
+}
+rk_vcf_convert <- function(path, pan, outdir, name, raw_name = basename(path), raw_md5 = unname(tools::md5sum(path)), gp_min = RK_VCF_GP, prog = NULL, tick = NULL, chunk = 500000L) {
+  red <- function(key, ...) list(ok = FALSE, key = key, args = c(list(raw_name), list(...)))
+  pg <- function(st) if (is.function(prog)) try(prog(st), silent = TRUE)
+  gp_min <- suppressWarnings(as.numeric(gp_min)); if (length(gp_min) != 1L || !is.finite(gp_min) || gp_min < 0) gp_min <- 0
+  pg("read"); h <- tryCatch(rk_vcf_head(path), error = function(e) character(0)); hl <- h[startsWith(h, "#CHROM")]
+  if (!length(hl)) return(red("rk_red_vcf_head"))
+  cn <- strsplit(sub("^#", "", hl[1]), "\t", fixed = TRUE)[[1]]
+  if (length(cn) < 10L || !identical(cn[9], "FORMAT")) return(red("rk_red_vcf_nosample"))
+  smp <- cn[-(1:9)]; ns <- length(smp); cn[-(1:9)] <- paste0("S", seq_len(ns)); bh <- kit_build_tespit(h)
+  pch <- suppressWarnings(as.numeric(rk_chr(pan$snp$CHR))); ppos <- suppressWarnings(as.numeric(pan$snp$POS)); pka <- pch * 1e10 + ppos
+  pk <- ifelse(pan$auto, pka, NA_real_); ukey <- unique(pk[!is.na(pk)])
+  st <- new.env(); st$n <- 0; st$hv <- 0; st$same <- 0; st$keep <- list()
+  cb <- function(x, pos) { st$n <- st$n + nrow(x); kc <- suppressWarnings(as.numeric(rk_chr(x$CHROM))); key <- kc * 1e10 + x$POS
+    if (st$hv < 20000) { rs <- which(grepl("^rs[0-9]+$", x$ID)); ri <- match(x$ID[rs], pan$snp$SNP); w <- !is.na(ri); st$hv <- st$hv + sum(w); st$same <- st$same + sum(key[rs][w] == pka[ri[w]], na.rm = TRUE) }
+    k <- which(!is.na(key) & key %in% ukey & nchar(x$REF) == 1L)
+    if (length(k)) st$keep[[length(st$keep) + 1L]] <- data.frame(key = key[k], REF = toupper(x$REF[k]), ALT = toupper(x$ALT[k]), FORMAT = x$FORMAT[k], as.data.frame(x[k, paste0("S", seq_len(ns)), drop = FALSE]), stringsAsFactors = FALSE)
+    if (is.function(tick)) try(tick(st$n), silent = TRUE) }
+  ct <- do.call(readr::cols, c(list(.default = readr::col_character(), POS = readr::col_double(), QUAL = readr::col_skip(), FILTER = readr::col_skip(), INFO = readr::col_skip())))
+  rd <- tryCatch({ readr::read_tsv_chunked(path, readr::SideEffectChunkCallback$new(cb), chunk_size = chunk, col_names = cn, col_types = ct, skip = length(h), na = character(0), quote = "", progress = FALSE); TRUE }, error = function(e) conditionMessage(e))
+  if (!isTRUE(rd)) return(red("rk_red_err", rd))
+  if (st$n == 0) return(red("rk_red_fmt"))
+  bo <- if (st$hv > 0) st$same / st$hv else NA_real_
+  if (st$hv >= 1000 && bo < 0.9) return(red("rk_red_build", sprintf("%.1f%%", 100 * bo)))
+  if (st$hv < 1000 && identical(bh, "b38")) return(red("rk_red_b38"))
+  pg("align"); d <- if (length(st$keep)) do.call(rbind, st$keep) else NULL; st$keep <- NULL
+  np <- nrow(pan$snp); code <- matrix(1L, np, ns); tot <- c(fake = 0, conflict = 0, below = 0, matched = 0, bad = 0, hap = 0, gt = 0); hasgp <- FALSE
+  if (!is.null(d) && nrow(d)) { d$multi <- grepl(",", d$ALT, fixed = TRUE)
+    for (s in seq_len(ns)) { r <- rk_vcf_sample(d, d[[paste0("S", s)]], gp_min); hasgp <- hasgp || r$hasgp
+      ok <- !is.na(r$a) & !is.na(r$b); m <- match(pk, r$key[ok]); w <- which(!is.na(m)); g <- paste0(r$a[ok][m[w]], r$b[ok][m[w]])
+      cc <- rk_code(g, pan$snp$A1[w], pan$snp$A2[w]); code[w, s] <- cc
+      tot <- tot + c(r$fake, r$conflict, r$below, length(w), sum(cc == 1L), r$hap, r$gt) } }
+  ncall <- sum(code != 1L); if (!ncall) return(red("rk_red_nocall"))
+  mrate <- tot[["bad"]] / max(1, tot[["matched"]])
+  if (mrate > RK_MISMATCH_RED) return(red("rk_red_mismatch", sprintf("%.1f%%", 100 * mrate), fs_fmt_n(tot[["bad"]]), fs_fmt_n(tot[["matched"]])))
+  bver <- st$hv >= 1000
+  pg("write"); dir.create(outdir, recursive = TRUE, showWarnings = FALSE); pre <- file.path(outdir, name)
+  tamam <- FALSE; on.exit(if (!tamam) unlink(paste0(pre, c(".bed", ".bim", ".fam", "_kit.txt"))), add = TRUE)
+  nb <- ceiling(ns / 4); byt <- matrix(0L, np, nb); for (s in seq_len(ns)) { j <- (s - 1L) %/% 4L + 1L; byt[, j] <- byt[, j] + code[, s] * 4L^((s - 1L) %% 4L) }
+  con <- file(paste0(pre, ".bed"), "wb"); writeBin(as.raw(c(0x6c, 0x1b, 0x01)), con); writeBin(as.raw(t(byt)), con); close(con)
+  rk_vcf_write_bim(pan, outdir, pre)
+  ids <- if (ns == 1L) name else make.unique(unname(vapply(rk_ascii(smp), xs_safe_name, "")), sep = "_")
+  writeLines(sprintf("%s %s 0 0 0 -9", ids, ids), paste0(pre, ".fam"))
+  gpt <- if (gp_min > 0 && hasgp) sprintf("%.2f", gp_min) else if (gp_min > 0) "no GP field" else "off"
+  side <- c("#QPS_KIT\t1", sprintf("program\t%s", QPS_VERSION), sprintf("date\t%s", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
+            sprintf("raw_name\t%s", raw_name), sprintf("raw_md5\t%s", raw_md5), "format\tVCF (imputed)", "format_code\tvcf",
+            sprintf("build_header\t%s", { b <- unname(c(b37 = "GRCh37", b38 = "GRCh38")[bh]); if (length(b) != 1L || is.na(b)) "unknown" else b }), sprintf("build_check\t%s", if (is.na(bo)) "NA" else sprintf("%.4f (%d rsID)", bo, as.integer(st$hv))),
+            sprintf("panel\t%s", pan$prefix), sprintf("panel_bim_md5\t%s", pan$md5), sprintf("rows_raw\t%.0f", st$n), sprintf("rows_valid\t%d", if (is.null(d)) 0L else nrow(d)),
+            sprintf("matched_auto\t%.0f", tot[["matched"]]), sprintf("called_auto\t%d", ncall), sprintf("dropped_allele\t%.0f", tot[["bad"]]),
+            sprintf("build_verified\t%s", if (bver) "yes" else "no"), sprintf("allele_mismatch_rate\t%.6f", mrate), "duplicate_positions\t0", "ancestry_palindromic_dropped\t0", "kit_rule\t2",
+            sprintf("vcf_samples\t%d", ns), sprintf("vcf_gp\t%s", gpt), sprintf("vcf_gp_min\t%.2f", gp_min), sprintf("vcf_fake_ref_dropped\t%.0f", tot[["fake"]]), sprintf("vcf_conflicting\t%.0f", tot[["conflict"]]),
+            sprintf("vcf_below_gp\t%.0f", tot[["below"]]), sprintf("vcf_haploid_gt\t%.0f", tot[["hap"]]), "sex\t0", sprintf("iid\t%s", paste(ids, collapse = ",")),
+            "rule\tVCF: per position and haplotype the ALT-carrying SNV record wins (fake REF of split records dropped); two different ALTs -> missing; indels ignored; GP threshold on the called genotype (any failing record of a split position -> missing); call kept only if both alleles are panel alleles; autosomes only")
+  writeLines(enc2utf8(side), paste0(pre, "_kit.txt"), useBytes = TRUE); tamam <- TRUE
+  list(ok = TRUE, prefix = pre, name = name, fmt = "vcf", build = bh, bo = bo, rows = st$n, valid = if (is.null(d)) 0L else nrow(d), matched = tot[["matched"]],
+       called = ncall, bad = tot[["bad"]], sex = "0", iid = ids, build_verified = bver, mrate = mrate, dup = 0L, pal = 0L,
+       vcf = list(gp = gpt, fake = tot[["fake"]], conflict = tot[["conflict"]], below = tot[["below"]], samples = ns))
+}
 
 # --------------------------------------------------------------------------
 # v6.4 test (adim 1): EK SETLER -- birlestirmesiz (sanal) modelleme. Talimat claude/qpAdm_Studio_v6.4_talimat.md; ana
@@ -1278,6 +1576,36 @@ xs_ploidy <- function(bed, nsnp, nind, ntest = 1000L) {
   for (s in 0:3) het[seq(s + 1, by = 4, length.out = bps)] <- rowSums(matrix(bitwAnd(bitwShiftR(v, 2L * s), 3L), nrow = bps) == 2L) > 0
   ifelse(het[seq_len(nind)], 2L, 1L)
 }
+# v6.6 (K3): EIGENSTRAT / TGENO ek set yardimcilari. .ind: 1. sutun kimlik, 3. sutun etiket.
+xs_read_ind <- function(prefix) { d <- utils::read.table(paste0(prefix, ".ind"), header = FALSE, colClasses = "character", fill = TRUE, comment.char = "", quote = "")
+  data.frame(label = trimws(d[[3]]), id = trimws(d[[1]]), stringsAsFactors = FALSE) }
+xs_geno_kind <- function(f) { h <- tryCatch(readBin(f, "raw", 5L), error = function(e) raw(0)); t <- if (length(h)) rawToChar(h[h != as.raw(0)]) else ""
+  if (startsWith(t, "TGENO")) "tgeno" else if (startsWith(t, "GENO")) "packed" else "text" }
+xs_geno_size_ok <- function(f, nsnp, nind) { k <- xs_geno_kind(f); sz <- file.size(f)
+  if (identical(k, "tgeno")) { rl <- ceiling(nsnp / 4); isTRUE(sz == 48 + nind * rl) || isTRUE(rl < 48 && sz == 48 + 48 * nind) }
+  else if (identical(k, "packed")) isTRUE(sz == (nsnp + 1) * max(48, ceiling(nind / 4))) else TRUE }
+# Ploidi (cpp_*_ploidy kurali: ilk ntest SNP'de heterozigot varsa 2, yoksa 1): TGENO, paketli GENO ve metin EIGENSTRAT.
+xs_ploidy_eig <- function(f, nsnp, nind, ntest = 1000L) {
+  n <- min(as.integer(ntest), nsnp); k <- xs_geno_kind(f); if (nind < 1 || n < 1) return(rep(NA_integer_, max(nind, 0)))
+  if (identical(k, "text")) { het <- logical(nind); for (x in readLines(f, n = n, warn = FALSE)) het <- het | (strsplit(x, "")[[1]][seq_len(nind)] %in% "1"); return(ifelse(het, 2L, 1L)) }
+  con <- file(f, "rb"); on.exit(close(con))
+  if (identical(k, "tgeno")) { rl <- ceiling(nsnp / 4); if (rl < 48 && file.size(f) == 48 + 48 * nind) rl <- 48; nb <- ceiling(n / 4); het <- logical(nind)
+    for (i in seq_len(nind)) { seek(con, 48 + (i - 1) * rl); v <- as.integer(readBin(con, "raw", nb))
+      het[i] <- any(as.vector(rbind(bitwAnd(bitwShiftR(v, 6L), 3L), bitwAnd(bitwShiftR(v, 4L), 3L), bitwAnd(bitwShiftR(v, 2L), 3L), bitwAnd(v, 3L)))[seq_len(n)] == 1L) }
+    return(ifelse(het, 2L, 1L)) }
+  bps <- max(48, ceiling(nind / 4)); seek(con, bps); v <- as.integer(readBin(con, "raw", bps * n)); if (length(v) < bps * n) return(rep(NA_integer_, nind)); het <- logical(4 * bps)
+  for (s in 0:3) het[seq(s + 1, by = 4, length.out = bps)] <- rowSums(matrix(bitwAnd(bitwShiftR(v, 6L - 2L * s), 3L), nrow = bps) == 1L) > 0
+  ifelse(het[seq_len(nind)], 2L, 1L)
+}
+# v6.6 (C1): kimligi panelde olmayan ama kromozom + konum + sirasiz allel cifti paneldeki (kimlikle eslesmemis) bir SNP'yle
+# ayni olan ek set SNP'leri. Kullanilmaz; yalniz sayilir (seti yazan program panelin SNP listesine gore yazmali).
+xs_posmap_n <- function(kb, ps) {
+  nc <- function(x) { x <- toupper(sub("^chr", "", trimws(as.character(x)), ignore.case = TRUE)); x[x == "X"] <- "23"; x[x == "Y"] <- "24"; x[x == "XY"] <- "25"; x[x %in% c("M", "MT")] <- "26"; x }
+  ab <- which(is.na(match(kb$SNP, ps$SNP))); if (!length(ab)) return(0L)
+  ky <- function(d, w) paste(nc(d$CHR[w]), d$POS[w], ifelse(d$A1[w] < d$A2[w], paste0(d$A1[w], d$A2[w]), paste0(d$A2[w], d$A1[w])))
+  pw <- which(!(ps$SNP %in% kb$SNP) & !(ps$A1 %in% c("0", ".")) & !(ps$A2 %in% c("0", "."))); kw <- ab[!(kb$A1[ab] %in% c("0", ".")) & !(kb$A2[ab] %in% c("0", "."))]
+  as.integer(sum(ky(kb, kw) %in% ky(ps, pw)))
+}
 xs_safe_name <- function(x) { x <- gsub("[^A-Za-z0-9_.-]+", "_", x); if (!nzchar(x)) "set" else x }
 # Ek set denetimi (saf; sunucu ve sinamalar). pan = list(prefix, snp, ids, labels) ya da NULL (panel yok -> "wait");
 # others = onceki kabul edilmis setler (etiket ve ic ID cakismasi icin). Doner: kart + kosu icin her sey --
@@ -1295,7 +1623,7 @@ xs_bed_sample <- function(f, n = 32L, len = 65536L) { sz <- suppressWarnings(fil
 xs_vsuf <- function(sigs, xpops, lmk) { xk <- sort(vapply(as.character(xpops), function(p) paste0(p, "=", digest::digest(sort(as.character(lmk[[p]])), algo = "xxhash64")), ""))
   paste0("#x:", digest::digest(list(sort(as.character(sigs)), unname(xk)), algo = "xxhash64")) }
 xs_vsuf_of <- function(v) { v <- v %||% ""; if (grepl("#x:", v, fixed = TRUE)) sub("^.*?(#x:.*)$", "\\1", v, perl = TRUE) else "" }
-xs_stamp <- function(prefix) { f <- paste0(prefix, c(".bed", ".bim", ".fam")); paste(file.size(f), as.numeric(file.mtime(f)), collapse = "|") }
+xs_stamp <- function(prefix) { f <- paste0(prefix, c(".bed", ".bim", ".fam")); if (!all(file.exists(f)) && all(file.exists(paste0(prefix, c(".geno", ".snp", ".ind"))))) f <- paste0(prefix, c(".geno", ".snp", ".ind")); paste(file.size(f), as.numeric(file.mtime(f)), collapse = "|") }
 xs_check_set <- function(prefix, pan, others = list(), name = NULL) {
   prefix <- normalizePath(prefix, mustWork = FALSE); nm <- xs_safe_name(name %||% basename(prefix))
   x <- list(name = nm, prefix = prefix, status = "red", why = list(), n_ind = 0L, n_snp = 0L, al = NULL, ploidy = NULL,
@@ -1303,16 +1631,18 @@ xs_check_set <- function(prefix, pan, others = list(), name = NULL) {
   red <- function(key, ...) { x$why <- list(list(key = key, args = list(...))); x }
   fs <- geno_fileset(prefix)
   if (is.null(fs)) return(red("xs_red_files"))
-  if (!identical(fs$type, "plink")) return(red("xs_red_eig"))
+  eig <- !identical(fs$type, "plink"); x$type <- fs$type   # v6.6 (K3): EIGENSTRAT / TGENO ek set
+  if (eig && identical(xs_geno_kind(fs$files[["geno"]]), "tgeno")) { tc <- tryCatch(qps_tg_check_cached(prefix, file.path(CACHE_BASE, "tgeno_check.rds")), error = function(e) list(ok = FALSE, why = "tg_r_head")); if (!isTRUE(tc$ok)) return(red(tc$why %||% "tg_r_head")) }
   x$kit <- tryCatch(rk_read_side(prefix), error = function(e) NULL)   # v6.4 test (adim 3): programin donusturdugu kit
   if (!is.null(pan) && identical(normalizePath(pan$prefix, mustWork = FALSE), prefix)) return(red("xs_red_panel"))
-  fam <- tryCatch(xs_read_fam(prefix), error = function(e) NULL); kb <- tryCatch(xs_read_snp(prefix), error = function(e) NULL)
+  fam <- tryCatch(if (eig) xs_read_ind(prefix) else xs_read_fam(prefix), error = function(e) NULL); kb <- tryCatch(xs_read_snp(prefix), error = function(e) NULL)
   if (is.null(fam) || is.null(kb) || !nrow(fam) || !nrow(kb)) return(red("xs_red_files"))
   x$n_ind <- nrow(fam); x$n_snp <- nrow(kb)
-  bsz <- file.size(fs$files[["bed"]])
-  if (!isTRUE(bsz == 3 + as.numeric(nrow(kb)) * ceiling(nrow(fam) / 4))) return(red("xs_red_bedsize"))
+  gf <- fs$files[[if (eig) "geno" else "bed"]]; sf <- fs$files[[if (eig) "snp" else "bim"]]; lf <- fs$files[[if (eig) "ind" else "fam"]]; bsz <- file.size(gf)
+  if (eig && !xs_geno_size_ok(gf, nrow(kb), nrow(fam))) return(red("xs_red_genosize"))
+  if (!eig && !isTRUE(bsz == 3 + as.numeric(nrow(kb)) * ceiling(nrow(fam) / 4))) return(red("xs_red_bedsize"))
   dup <- unique(fam$id[duplicated(fam$id)]); if (length(dup)) return(red("xs_red_dupiid", paste(utils::head(dup, 3), collapse = ", ")))
-  x$sig <- digest::digest(list(unname(tools::md5sum(fs$files[["bim"]])), unname(tools::md5sum(fs$files[["fam"]])), bsz, as.numeric(file.mtime(fs$files[["bed"]])), xs_bed_sample(fs$files[["bed"]])), algo = "xxhash64")   # v6.4: + .bed ornegi
+  x$sig <- digest::digest(list(unname(tools::md5sum(sf)), unname(tools::md5sum(lf)), bsz, as.numeric(file.mtime(gf)), xs_bed_sample(gf)), algo = "xxhash64")   # v6.4: + .bed ornegi (PLINK setlerde imza degismedi)
   x$stamp <- xs_stamp(prefix)
   if (is.null(pan)) { x$status <- "wait"; x$why <- list(list(key = "xs_st_wait", args = list())); return(x) }
   if (!is.null(x$kit) && length(pan$md5) == 1L && nzchar(x$kit$panel_bim_md5 %||% "") && !identical(x$kit$panel_bim_md5, pan$md5))   # karar 1: her kit kendi paneline
@@ -1321,7 +1651,7 @@ xs_check_set <- function(prefix, pan, others = list(), name = NULL) {
   if (!is.null(kf) && isTRUE(kf$rate > RK_MISMATCH_RED)) return(red("rk_red_mismatch", x$kit$raw_name %||% basename(prefix), sprintf("%.1f%%", 100 * kf$rate), fs_fmt_n(kf$bad), fs_fmt_n(kf$matched)))
   al <- xs_align(kb, pan$snp); x$al <- al$n
   if (al$n[["same"]] + al$n[["flip"]] == 0) return(red("xs_red_nocommon"))
-  pl <- tryCatch(xs_ploidy(fs$files[["bed"]], nrow(kb), nrow(fam)), error = function(e) rep(NA_integer_, nrow(fam)))
+  pl <- tryCatch(if (eig) xs_ploidy_eig(gf, nrow(kb), nrow(fam)) else xs_ploidy(gf, nrow(kb), nrow(fam)), error = function(e) rep(NA_integer_, nrow(fam)))
   x$ploidy <- c(dip = sum(pl == 2L, na.rm = TRUE), hap = sum(pl == 1L, na.rm = TRUE))
   taken <- unique(c(pan$labels, unlist(lapply(others, function(o) names(o$lm)), use.names = FALSE)))
   oid <- unique(c(pan$ids, unlist(lapply(others, function(o) names(o$raw)), use.names = FALSE)))
@@ -1344,11 +1674,18 @@ xs_check_set <- function(prefix, pan, others = list(), name = NULL) {
   if (!is.null(kf)) {   # v6.4 (madde 6, 7)
     if (!isTRUE(kf$verified)) { why <- c(why, list(list(key = "rk_st_build_unverified", args = list(if (is.finite(kf$n_rsid %||% NA)) fs_fmt_n(kf$n_rsid) else "0")))); kyel <- TRUE }
     if (isTRUE(kf$rate > RK_MISMATCH_YELLOW)) { why <- c(why, list(list(key = "rk_st_mismatch", args = list(sprintf("%.1f%%", 100 * kf$rate), fs_fmt_n(kf$bad), fs_fmt_n(kf$matched))))); kyel <- TRUE } }
+  if (!is.null(x$kit) && isTRUE(suppressWarnings(as.integer(x$kit$ancestry_palindromic_dropped %||% "0")) > 0)) why <- c(why, list(list(key = "rk_st_anc_pal", args = list(as.integer(x$kit$ancestry_palindromic_dropped)))))   # v6.6 (C2)
+  if (identical(x$kit$format_code, "vcf")) { kv <- x$kit; nf <- function(z) fs_fmt_n(suppressWarnings(as.numeric(z %||% "0")))   # v6.7 (C3)
+    why <- c(why, list(list(key = "rk_st_vcf", args = list(kv$vcf_gp %||% "?", nf(kv$vcf_fake_ref_dropped), nf(kv$vcf_conflicting), nf(kv$vcf_below_gp)))))
+    if (identical(kv$vcf_gp, "no GP field")) why <- c(why, list(list(key = "rk_st_vcf_nogp", args = list()))) }
+  if (identical(x$kit$format_code, "merged")) why <- c(why, list(list(key = "rk_st_merged", args = list(gsub("\t", " + ", x$kit$merged_from %||% "?", fixed = TRUE), x$kit$merged_phi %||% "?", fs_fmt_n(suppressWarnings(as.numeric(x$kit$merged_discordant %||% "0")))))))   # v6.7 (D1)
   if (length(ren)) why <- c(why, list(list(key = "xs_st_ren", args = list(length(ren), paste(utils::head(unname(fin[ren]), 3), collapse = ", ")))))
   if (length(inp)) why <- c(why, list(list(key = "xs_st_inpanel", args = list(length(inp), paste(utils::head(inp, 3), collapse = ", ")))))
   if (al$n[["absent"]] > 0) why <- c(why, list(list(key = "xs_st_absent", args = list(al$n[["absent"]]))))
+  pmn <- if (al$n[["absent"]] > 0 && !isTRUE(al$n[["ident"]] == 1)) tryCatch(xs_posmap_n(kb, pan$snp), error = function(e) 0L) else 0L   # v6.6 (C1)
+  x$posmap <- pmn; if (pmn > 0) why <- c(why, list(list(key = "xs_st_posmap", args = list(pmn))))
   why <- c(why, list(list(key = "xs_st_ploidy", args = list(x$ploidy[["dip"]], x$ploidy[["hap"]]))))
-  x$why <- why; x$status <- if (al$n[["bad"]] > 0 || length(ren) || length(inp) || kyel) "yellow" else "green"
+  x$why <- why; x$status <- if (al$n[["bad"]] > 0 || length(ren) || length(inp) || kyel || pmn > 0) "yellow" else "green"
   x
 }
 
@@ -1361,13 +1698,16 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   say <- function(...) cat(paste0(...), "\n", sep = "")
   rtab <- function(f, nam) { fn <- if (exists("read_table2", envir = asNamespace("readr"), inherits = FALSE)) get("read_table2", envir = asNamespace("readr")) else readr::read_table
     suppressWarnings(fn(f, col_names = nam, col_types = "ccddcc", progress = FALSE)) }
-  pl <- identical(xi$panel_type, "plink")
-  rdr <- if (pl) admixtools::plink_to_afs else admixtools::packedancestrymap_to_afs
+  pl <- is.null(xi$panel_type) || identical(xi$panel_type, "plink")   # v6.6: tur yoksa PLINK (v6.5 davranisi)
+  gk <- function(f) { h <- tryCatch(readBin(f, "raw", 5L), error = function(e) raw(0)); t <- if (length(h)) rawToChar(h[h != as.raw(0)]) else ""; if (startsWith(t, "TGENO") || startsWith(t, "GENO")) "packed" else "text" }   # v6.6
+  rdr <- if (pl) admixtools::plink_to_afs else if (identical(gk(paste0(xi$panel, ".geno")), "text")) admixtools::eigenstrat_to_afs else admixtools::packedancestrymap_to_afs
   pm <- xi$pmap[intersect(pops, names(xi$pmap))]
   ck <- !is.null(cache_dir) && nzchar(cache_dir) && isTRUE(tryCatch({ dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE); dir.exists(cache_dir) }, error = function(e) FALSE))
   # v6.4 (madde 4): anahtarda admixtools surumu + commit (okuyucunun davranisi degisirse eski frekanslar kullanilmaz)
   adx <- tryCatch({ d <- suppressWarnings(utils::packageDescription("admixtools")); paste(as.character(d$Version), if (is.null(d$RemoteSha)) "" else as.character(d$RemoteSha)) }, error = function(e) "")
-  key <- function(p) digest::digest(list(v = 2L, sig = xi$panel_sig, ids = sort(as.character(pm[[p]])), adjph = isTRUE(adjph), adx = adx), algo = "xxhash64")
+  tgp <- !pl && isTRUE(tryCatch(identical(rawToChar(readBin(paste0(xi$panel, ".geno"), "raw", 5L)), "TGENO"), error = function(e) FALSE))   # v6.6 (K5)
+  tg2 <- tgp && "qps_both" %in% names(formals(rdr))
+  key <- function(p, aj = adjph) digest::digest(if (tgp) list(v = 2L, sig = xi$panel_sig, ids = sort(as.character(pm[[p]])), adjph = isTRUE(aj), adx = adx, tg = 1L) else list(v = 2L, sig = xi$panel_sig, ids = sort(as.character(pm[[p]])), adjph = isTRUE(aj), adx = adx), algo = "xxhash64")
   ff <- if (ck && length(pm)) stats::setNames(file.path(cache_dir, paste0("afs_", vapply(names(pm), key, ""), ".rds")), names(pm)) else character(0)
   sf <- if (ck) file.path(cache_dir, paste0("snp_", digest::digest(list(xi$panel_sig, adx), algo = "xxhash64"), ".rds")) else ""
   put <- function(obj, f) tryCatch({ tmp <- paste0(f, ".tmp"); saveRDS(obj, tmp); file.rename(tmp, f) }, error = function(e) say("frequency cache: could not write (", conditionMessage(e), ")"))
@@ -1380,9 +1720,13 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   say("virtual merge: ", length(pm), " panel population(s) -- from frequency cache ", length(got), ", reading now ", length(miss))
   if (length(miss)) {
     say("QPS_XS_READ panel")   # v6.4 test (saha 1): ilerleme isareti
-    a <- rdr(xi$panel, inds = unname(unlist(pm[miss])), pops = rep(miss, lengths(pm[miss])), adjust_pseudohaploid = adjph, verbose = TRUE)
+    a <- if (tg2) rdr(xi$panel, inds = unname(unlist(pm[miss])), pops = rep(miss, lengths(pm[miss])), adjust_pseudohaploid = TRUE, verbose = TRUE, qps_both = TRUE)
+         else rdr(xi$panel, inds = unname(unlist(pm[miss])), pops = rep(miss, lengths(pm[miss])), adjust_pseudohaploid = adjph, verbose = TRUE)
+    if (tg2) { o <- a$raw; if (!isTRUE(adjph)) { a$raw <- list(afs = a$afs, counts = a$counts); a$afs <- o$afs; a$counts <- o$counts } }   # a = istenen ayar, a$raw = obur ayar
     if (is.null(snp) || nrow(snp) != nrow(a$afs)) { snp <- a$snpfile; if (ck) put(snp, sf) }
-    for (p in miss) { got[[p]] <- list(afs = unname(a$afs[, p]), counts = as.integer(a$counts[, p])); if (ck) put(got[[p]], ff[[p]]) }
+    for (p in miss) { got[[p]] <- list(afs = unname(a$afs[, p]), counts = as.integer(a$counts[, p])); if (ck) put(got[[p]], ff[[p]])
+      if (tg2 && ck) put(list(afs = unname(a$raw$afs[, p]), counts = as.integer(a$raw$counts[, p])), file.path(cache_dir, paste0("afs_", key(p, !isTRUE(adjph)), ".rds"))) }
+    if (tg2) say("frequency cache (TGENO): one read stored both ploidy settings for ", length(miss), " population(s)")
     rm(a); invisible(gc())
   }
   if (is.null(snp)) { snp <- rtab(paste0(xi$panel, if (pl) ".bim" else ".snp"), if (pl) c("CHR", "SNP", "cm", "POS", "A1", "A2") else c("SNP", "CHR", "cm", "POS", "A1", "A2")); if (ck) put(snp, sf) }
@@ -1393,7 +1737,8 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   # v6.4 (madde 5): panelde "0" alleli olan satirlar; ek setlerin hizalanmis allel yuvalari seyrek tabloya (xs_zero_fix)
   z0 <- which(snp$A1 %in% c("0", ".") | snp$A2 %in% c("0", ".")); zt <- list(); zc <- list()
   for (s in xi$sets) {
-    kb <- rtab(paste0(s$prefix, ".bim"), c("CHR", "SNP", "cm", "POS", "A1", "A2"))
+    sp <- is.null(s$type) || identical(s$type, "plink")   # v6.6 (K3): EIGENSTRAT / TGENO ek set (arka plan: %||% yok -- R < 4.4)
+    kb <- if (sp) rtab(paste0(s$prefix, ".bim"), c("CHR", "SNP", "cm", "POS", "A1", "A2")) else rtab(paste0(s$prefix, ".snp"), c("SNP", "CHR", "cm", "POS", "A1", "A2"))
     ix <- if (identical(kb$SNP, snp$SNP)) seq_len(nrow(kb)) else match(kb$SNP, snp$SNP)
     z <- c("0", "."); a1 <- snp$A1[ix]; a2 <- snp$A2[ix]; h <- !is.na(ix)
     nc <- function(x) { x <- toupper(sub("^chr", "", trimws(as.character(x)), ignore.case = TRUE)); x[x == "X"] <- "23"; x[x == "Y"] <- "24"; x[x == "XY"] <- "25"; x[x %in% c("M", "MT")] <- "26"; x }   # v6.4 (madde 8): xs_align ile ayni
@@ -1404,7 +1749,8 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
     flip <- h & !same & cm(kb$A1, a2) & cm(kb$A2, a1); flip[is.na(flip)] <- FALSE
     ok <- same | flip
     say("QPS_XS_READ set ", s$name)   # v6.4 test (saha 1)
-    k <- admixtools::plink_to_afs(s$prefix, inds = unname(unlist(s$map)), pops = rep(names(s$map), lengths(s$map)), adjust_pseudohaploid = adjph, verbose = TRUE)
+    srd <- if (sp) admixtools::plink_to_afs else if (identical(gk(paste0(s$prefix, ".geno")), "text")) admixtools::eigenstrat_to_afs else admixtools::packedancestrymap_to_afs
+    k <- srd(s$prefix, inds = unname(unlist(s$map)), pops = rep(names(s$map), lengths(s$map)), adjust_pseudohaploid = adjph, verbose = TRUE)
     if (nrow(k$afs) != nrow(kb)) stop("extra set ", s$name, ": allele frequency rows do not match its .bim")
     kaf <- k$afs; if (any(flip)) kaf[flip, ] <- 1 - kaf[flip, , drop = FALSE]
     cp <- intersect(colnames(kaf), pops)
@@ -1412,7 +1758,7 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
     zc[[s$name]] <- cp
     if (length(z0)) { w <- which(ok & ix %in% z0)   # v6.4: degerler kb$A1'in (flip'te kb$A2'nin) frekansi -> yuva allelleri
       if (length(w)) zt[[length(zt) + 1L]] <- data.frame(row = ix[w], set = s$name, a1 = ifelse(flip[w], kb$A2[w], kb$A1[w]), a2 = ifelse(flip[w], kb$A1[w], kb$A2[w]), stringsAsFactors = FALSE) }
-    say("extra set ", s$name, ": ", length(cp), " population(s) | SNPs same allele ", sum(same), ", flipped ", sum(flip), ", dropped (allele mismatch) ", sum(h & !ok), if (any(hc)) paste0(", dropped (other chromosome) ", sum(hc)) else "", ", not in panel ", sum(is.na(ix)))
+    say("extra set ", s$name, ": ", length(cp), " population(s) | SNPs same allele ", sum(same), ", flipped ", sum(flip), ", dropped (allele mismatch) ", sum(h & !ok), if (any(hc)) paste0(", dropped (other chromosome) ", sum(hc)) else "", ", not in panel ", sum(is.na(ix)), if (length(s$ploidy) == 2L) paste0(" | ploidy: ", s$ploidy[[1]], " diploid, ", s$ploidy[[2]], " pseudo-haploid") else "")   # v6.6 (C4)
     rm(k, kaf, kb); invisible(gc())
   }
   if (ck) tryCatch({   # kalici onbellek siniri: en eski kullanilanlar silinir (bu kosunun dosyalari korunur)
@@ -1424,6 +1770,7 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   }, error = function(e) NULL)
   zero <- list(tab = if (length(zt)) do.call(rbind, zt) else NULL, cols = zc)
   if (!is.null(zero$tab)) say("allele reconciliation: ", nrow(zero$tab), " extra-set value row(s) on ", length(unique(zero$tab$row)), " panel SNP(s) with an unknown allele")
+  else if (length(xi$sets)) say("allele reconciliation: 0 extra-set value rows (no panel SNP with an unknown allele among the matched extra-set SNPs)")   # v6.6 (S3)
   say("QPS_XS_AF_DONE")   # v6.4 test (saha 1)
   list(afs = afs, counts = cnt, snpfile = snp, zero = zero)
 }
@@ -1479,8 +1826,9 @@ xs_vf4 <- function(A, snp, left, right, blgsize = 0.05, prog = FALSE, zero = NUL
   si <- split(s$keep, s$block); en <- cumsum(rle(s$block)$lengths); st <- c(0, en[-length(en)])
   p1 <- match(pc$pop1, pops); p2 <- match(pc$pop2, pops); p3 <- match(pc$pop3, pops); p4 <- match(pc$pop4, pops)
   A <- A[, pops, drop = FALSE]; numer <- cnt <- matrix(NA, nb, nrow(pc))
+  if (isTRUE(prog) && is.function(zf) && is.null(zero$tab)) cat("allele reconciliation (model): 0 panel SNP(s) with an unknown allele among the extra-set SNPs\n")   # v6.6 (S3)
   if (is.function(zf) && !is.null(zero$tab)) { zr <- zf(A, NULL, snp, zero); A <- zr$afs   # v6.4 (madde 5): birim = bu modelin poplari
-    if (isTRUE(prog) && zr$n[["rows"]] > 0) cat(sprintf("allele reconciliation (model): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]))) }
+    if (isTRUE(prog)) cat(sprintf("allele reconciliation (model): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]))) }
   for (i in seq_len(nb)) { at <- t(A[(st[i] + 1):en[i], , drop = FALSE][si[[i]], , drop = FALSE])
     num <- ns$cpp_aftable_to_dstatnum(at, p1, p2, p3, p4, 0, matrix(0), TRUE, FALSE)
     numer[i, ] <- unname(rowMeans(num$num, na.rm = TRUE)); cnt[i, ] <- c(num$cnt)
@@ -1566,8 +1914,9 @@ xs_build_pool <- function(xi, outdir, pops, maxmiss, blgsize, adjph, auto_only, 
   miss <- fn[!vapply(fn, function(f) exists(f, envir = ns, inherits = FALSE), logical(1))]
   if (length(miss)) stop("admixtools internal function(s) not found: ", paste(miss, collapse = ", "))
   afd <- aft(xi, pops, adjph, cache_dir)
+  if (is.function(zf) && is.null(afd$zero$tab) && length(xi$sets)) cat("allele reconciliation (pool): 0 panel SNP(s) with an unknown allele among the extra-set SNPs\n")   # v6.6 (S3)
   if (is.function(zf) && !is.null(afd$zero$tab)) { zr <- zf(afd$afs, afd$counts, afd$snpfile, afd$zero); afd$afs <- zr$afs; afd$counts <- zr$counts   # v6.4 (madde 5): birim = havuzun poplari
-    if (zr$n[["rows"]] > 0) cat(sprintf("allele reconciliation (pool): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]))) }
+    cat(sprintf("allele reconciliation (pool): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]))) }
   afd$zero <- NULL
   afd <- ns$discard_from_aftable(afd, maxmiss = maxmiss, minmaf = 0, maxmaf = 0.5, minac2 = FALSE, outpop = NULL, auto_only = auto_only,
                                  poly_only = FALSE, transitions = TRUE, transversions = TRUE, keepsnps = NULL)
@@ -2209,7 +2558,7 @@ bt_sel_batch <- function(runs, batches) {
   bt <- stats::setNames(lapply(seq_along(runs), function(i) { r <- runs[[i]]; w <- r$res$weights; if (!is.null(w)) { w <- as.data.frame(w); w$target <- lab[i]; r$res$weights <- w }
     list(target = lab[i], model = NULL, left = r$left, res = r$res, p = r$meta$p, dof = r$meta$dof, chisq = r$meta$chisq, feasible = r$meta$feasible, rcond = r$rcond %||% character(0), snp = r$snp) }), unname(lab))
   list(batch = bt, right = as.character(a$right), left = as.character(a$left), kind = "sel", sets = NULL, rcond = character(0), log = character(0), vfam = NULL,
-       labelmap = lm, meta = list(mode = a$meta$mode, maxmiss = a$meta$maxmiss, time = format(Sys.time(), "%Y-%m-%d %H:%M:%S"), n = length(runs), keys = names(runs)))
+       labelmap = lm, meta = list(mode = a$meta$mode, maxmiss = a$meta$maxmiss, pool_note = a$meta$pool_note, xs_note = a$meta$xs_note, kin_note = a$meta$kin_note, time = format(Sys.time(), "%Y-%m-%d %H:%M:%S"), n = length(runs), keys = names(runs)))
 }
 bt_color <- function(w, j, n) {
   h <- (210 + (j - 1) * 360 / max(n, 1)) %% 360; v <- pmin(pmax(suppressWarnings(as.numeric(w)), 0), 1); v[is.na(v)] <- 0
@@ -2347,11 +2696,11 @@ parse_progress <- function(txt, total = NULL) {
   sfrac <- if (allsnps_true)
     c("f2 onbellegi kontrol ediliyor" = 0.02, "extract_f2 calisiyor" = 0.03,
       "f2 okunuyor (onceden hesaplanmis)" = 0.04, "qpadm calisiyor" = 0.05,
-      "Sanal etiketler uygulaniyor" = 0.01)
+      "Sanal etiketler uygulaniyor" = 0.01, "kinship check" = 0.01)
   else
     c("f2 onbellegi kontrol ediliyor" = 0.05, "extract_f2 calisiyor" = 0.08,
       "f2 okunuyor (onceden hesaplanmis)" = 0.50, "qpadm calisiyor" = 0.60,
-      "Sanal etiketler uygulaniyor" = 0.03)
+      "Sanal etiketler uygulaniyor" = 0.03, "kinship check" = 0.02)
   hits <- unlist(regmatches(txt, gregexpr("block\\s+[0-9]+\\s+out of", txt)))
   nums <- suppressWarnings(as.numeric(gsub("\\D", "", hits))); nums <- nums[is.finite(nums)]
   if (length(nums)) { cur <- max(nums); tot <- max(713, cur)
@@ -2371,7 +2720,7 @@ parse_progress <- function(txt, total = NULL) {
     fr <- if (length(tmark)) tfrac_base + tspan * base else base
     sk <- c("f2 onbellegi kontrol ediliyor" = "stg_f2_check", "extract_f2 calisiyor" = "stg_extract",   # v6.1 ADIM 3
             "f2 okunuyor (onceden hesaplanmis)" = "stg_f2_read", "qpadm calisiyor" = "stg_qpadm",
-            "sanal frekans tablosu kuruluyor" = "stg_xs_af")   # v6.4 test
+            "sanal frekans tablosu kuruluyor" = "stg_xs_af", "kinship check" = "stg_kin")   # v6.4 test; v6.7 (D2)
     sk <- sk[vapply(names(sk), function(k) grepl(k, stage, fixed = TRUE), logical(1))]
     sm <- if (length(sk)) tr(sk[[1]]) else stage; if (!length(sm) || !nzchar(sm)) sm <- stage
     return(list(frac = min(0.98, fr), msg = paste0(tinfo, sm), rcond = rc))
@@ -2405,6 +2754,9 @@ write_qpadm_excel <- function(runs, file, labelmap) {
                 scs(sc$Used_SNPs), scs(sc$Used_SNPs_min), scs(sc$Used_SNPs_max), if (is.na(sc$SNP_basis)) "NA" else sc$SNP_basis, scs(sc$Target_SNPs),
                 meta$time, if (length(rcl)) sprintf("rcond / matrix warnings (%d)", length(rcl)) else "none"), stringsAsFactors = FALSE)
     metadf <- rbind(metadf, data.frame(Field = "admixtools", Value = paste0(qps_adx_str(), qps_adx_note()), stringsAsFactors = FALSE))   # v6.4 (madde 3)
+    if (nzchar(meta$xs_note %||% "")) metadf <- rbind(metadf, data.frame(Field = "Extra sets", Value = meta$xs_note, stringsAsFactors = FALSE))   # v6.6 (C4)
+    if (nzchar(meta$pool_note %||% "")) metadf <- rbind(metadf, data.frame(Field = "f2 pool note", Value = meta$pool_note, stringsAsFactors = FALSE))   # v6.6 (S2)
+    if (nzchar(meta$kin_note %||% "")) metadf <- rbind(metadf, data.frame(Field = "Kinship check", Value = sub("^kinship check: ", "", meta$kin_note), stringsAsFactors = FALSE))   # v6.7 (D2)
     pm <- meta$pdm   # v6.3 test: on tanimli model notu
     if (!is.null(pm)) metadf <- rbind(metadf, data.frame(Field = c("Predefined model", "Model notes", "Reference"),
       Value = c(paste0(pm$model, if (nzchar(pm$file %||% "")) paste0(" (", pm$file, ")") else "", if (isTRUE(pm$edited)) " [edited]" else ""),
@@ -2679,6 +3031,127 @@ geno_is_tgeno <- function(prefix) {
   h <- tryCatch(readBin(fs$files[["geno"]], "raw", 5L), error = function(e) raw(0))
   length(h) == 5L && identical(rawToChar(h), "TGENO")
 }
+# v6.6 (K1-K2): TGENO OKUYUCUSU. AADR v66 .geno dosyalari TGENO (EIGENSOFT; 48 bayt baslik "TGENO nind nsnp ihash shash",
+# ardindan birey basina ceil(nsnp/4) baytlik satir; SNP basina 2 bit, ilk SNP en yuksek bitlerde; deger = .snp 5. sutun
+# allelinin kopya sayisi, 3 = eksik). admixtools 2f6957a bu bicimi paketli GENO sanip hatasiz ama yanlis okur (Ders 82).
+# qps_tg_install() admixtools ad alaninda format_info ve packedancestrymap_to_afs'i TGENO'yu taniyan sarmalayicilarla
+# degistirir; TGENO olmayan dosyada ozgun islevler aynen cagrilir. Boylece extract_f2, qpadm(prefix), qp3pop / qpdstat /
+# fst / qpf4ratio (genotip oneki), qps_geno_pass ve frekans onbellegi TGENO paneli okur. Kendi kendine yeter (arka plan
+# surecine arguman olarak gonderilir; ortam globalenv). Olcum M12 (2026-11-26): frekanslar, ploidi, f2 ve qpAdm PLINK ile
+# BIREBIR. admixtools TGENO'yu kendisi okuyorsa (f396912+, cpp_packedancestrymap_header) hicbir sey degistirilmez.
+qps_tg_install <- function() {
+  if (!requireNamespace("admixtools", quietly = TRUE)) return(invisible("no admixtools"))
+  ns <- asNamespace("admixtools")
+  if (exists("cpp_packedancestrymap_header", envir = ns, inherits = FALSE)) return(invisible("native"))
+  if (!exists("format_info", envir = ns, inherits = FALSE) || !exists("packedancestrymap_to_afs", envir = ns, inherits = FALSE)) return(invisible("no reader"))
+  if (isTRUE(attr(get("packedancestrymap_to_afs", envir = ns), "qps_tg"))) return(invisible("installed"))
+  E <- new.env(parent = ns)
+  E$ns <- ns; E$orig_fi <- get("format_info", envir = ns); E$orig_pa <- get("packedancestrymap_to_afs", envir = ns)
+  local(envir = E, {
+    b <- 0:255; C <- lapply(1:4, function(k) as.integer((b %/% 4^(4 - k)) %% 4))
+    GP <- Reduce(`+`, lapply(1:4, function(k) ifelse(C[[k]] < 3, C[[k]], 0) * 256^(k - 1)))
+    HP <- Reduce(`+`, lapply(1:4, function(k) (C[[k]] < 3) * 256^(k - 1)))
+    CODE <- rbind(C[[1]], C[[2]], C[[3]], C[[4]])   # 4 x 256: baytin 4 kodu (SNP sirasiyla)
+    RC <- new.env()                                  # satir onbellegi (blok blok okuyan islevler icin)
+    is_tg <- function(f) { h <- tryCatch(readBin(f, "raw", 5L), error = function(e) raw(0)); length(h) == 5L && identical(rawToChar(h), "TGENO") }
+    head_rl <- function(f, nsnp, nind) { sz <- file.size(f); rl <- ceiling(nsnp / 4); if (rl < 48 && sz == 48 + 48 * nind) rl <- 48
+      if (!isTRUE(sz == 48 + nind * rl)) stop("TGENO file size does not match its .snp/.ind line counts: ", f); rl }
+    unpack <- function(v) { r <- matrix(0, 4, length(v)); for (k in 1:4) { r[k, ] <- v %% 256; v <- v %/% 256 }; as.vector(r) }
+    rd_rows <- function(con, rows, rl, b0, nb) { buf <- raw(length(rows) * nb)
+      for (j in seq_along(rows)) { seek(con, 48 + (rows[j] - 1) * rl + b0); buf[(j - 1) * nb + seq_len(nb)] <- readBin(con, "raw", nb) }; buf }
+    # rows icin [first, last) SNP araliginin 0..3 kodlari: matris (last - first) x length(rows); 3 = eksik
+    codes <- function(f, rows, nsnp, nind, first, last) {
+      rl <- head_rl(f, nsnp, nind); b0 <- first %/% 4; b1 <- (last - 1) %/% 4; nb <- b1 - b0 + 1; key <- paste(f, file.size(f), as.numeric(file.mtime(f)))
+      raw_rows <- if (identical(RC$key, key) && identical(RC$rows, rows)) RC$buf[seq(b0 * 1 + 1, length.out = nb), , drop = FALSE] else NULL
+      if (is.null(raw_rows)) {
+        if (as.numeric(length(rows)) * rl <= 1.5e9 && nb < rl) { con <- file(f, "rb"); on.exit(close(con)); full <- rd_rows(con, rows, rl, 0, rl); dim(full) <- c(rl, length(rows))
+          RC$key <- key; RC$rows <- rows; RC$buf <- full; raw_rows <- full[seq(b0 + 1, length.out = nb), , drop = FALSE]
+        } else { con <- file(f, "rb"); on.exit(close(con)); raw_rows <- rd_rows(con, rows, rl, b0, nb); dim(raw_rows) <- c(nb, length(rows)) } }
+      x <- as.integer(raw_rows) + 1L; m <- CODE[, x, drop = FALSE]; dim(m) <- c(4 * nb, length(rows))
+      m[(first - 4 * b0) + seq_len(last - first), , drop = FALSE] }
+    tg_read <- function(genofile, nsnp, nind, indvec, first, last, transpose = FALSE, verbose = TRUE) {
+      rows <- which(indvec != 0); g <- codes(genofile, rows, nsnp, nind, first, last); storage.mode(g) <- "double"; g[g == 3] <- NA_real_
+      if (transpose) t(g) else g }
+    tg_ploidy <- function(genofile, nsnp, nind, indvec, ntest = 1000L) {
+      pl <- rep(1, nind); rows <- which(indvec != -1); nt <- min(as.integer(ntest), nsnp); if (!length(rows) || nt < 1) return(pl)
+      g <- codes(genofile, rows, nsnp, nind, 0, nt); pl[rows] <- ifelse(colSums(g == 1L) > 0, 2, 1); pl }
+    # indvec: pop sirasi 0'dan (-1 = kullanilmaz); [first, last) SNP. Dondurur: afs / counts (SNP x pop). raw = TRUE ile
+    # ploidi 2 kabul edilmis ikinci tablo (allsnps=TRUE yolu; adjust_pseudohaploid = FALSE ile ayni).
+    tg_to_afs <- function(genofile, nsnp, nind, indvec, first, last, ploidy, transpose = FALSE, verbose = TRUE, raw = FALSE) {
+      rl <- head_rl(genofile, nsnp, nind); np <- max(c(-1, indvec)) + 1; n <- last - first; b0 <- first %/% 4; nb <- (last - 1) %/% 4 - b0 + 1; off <- first - 4 * b0
+      A <- C1 <- matrix(NA_real_, n, np); A0 <- C0 <- if (raw) matrix(NA_real_, n, np) else NULL
+      con <- file(genofile, "rb"); on.exit(close(con)); mm <- max(1, min(127, floor(8e6 / nb)))
+      for (p in seq_len(np)) { rows <- which(indvec == p - 1); S2 <- H2 <- S1 <- H1 <- numeric(4 * nb)
+        for (s0 in seq(1, max(1, length(rows)), by = mm)) { ix <- rows[s0:min(length(rows), s0 + mm - 1)]; ix <- ix[!is.na(ix)]; if (!length(ix)) next
+          x <- as.integer(rd_rows(con, ix, rl, b0, nb)) + 1L; dim(x) <- c(nb, length(ix)); W <- cbind(as.numeric(ploidy[ix] == 2), as.numeric(ploidy[ix] != 2))
+          g <- GP[x]; dim(g) <- dim(x); sg <- g %*% W; h <- HP[x]; dim(h) <- dim(x); sh <- h %*% W
+          S2 <- S2 + unpack(sg[, 1]); S1 <- S1 + unpack(sg[, 2]); H2 <- H2 + unpack(sh[, 1]); H1 <- H1 + unpack(sh[, 2]) }
+        k <- off + seq_len(n); o <- 2 * H2[k] + H1[k]; A[, p] <- ifelse(o > 0, (S2[k] + S1[k] / 2) / o, NA_real_); C1[, p] <- o
+        if (raw) { o0 <- 2 * (H2[k] + H1[k]); A0[, p] <- ifelse(o0 > 0, (S2[k] + S1[k]) / o0, NA_real_); C0[, p] <- o0 } }
+      out <- list(afs = A, counts = C1); if (raw) out$raw <- list(afs = A0, counts = C0)
+      if (transpose) { out$afs <- t(out$afs); out$counts <- t(out$counts) }
+      out }
+  })
+  fi <- function(pref, format = NULL) { l <- orig_fi(pref, format)
+    if (identical(l$format, "packedancestrymap") && is_tg(paste0(pref, ".geno"))) { l$cpp_geno_ploidy <- tg_ploidy; l$cpp_geno_to_afs <- tg_to_afs; l$cpp_read_geno <- tg_read; l$qps_tgeno <- TRUE }
+    l }
+  pa <- function(pref, inds = NULL, pops = NULL, adjust_pseudohaploid = TRUE, first = 1, last = NULL, verbose = TRUE, qps_both = FALSE) {
+    pref <- normalizePath(pref, mustWork = FALSE)
+    if (!is_tg(paste0(pref, ".geno"))) return(orig_pa(pref, inds = inds, pops = pops, adjust_pseudohaploid = adjust_pseudohaploid, first = first, last = last, verbose = verbose))
+    if (verbose) ns$alert_info("Reading allele frequencies from TGENO files (qpAdm Studio reader)...\n")
+    rt2 <- if (exists("read_table2", envir = asNamespace("readr"), inherits = FALSE)) get("read_table2", envir = asNamespace("readr")) else readr::read_table
+    nam <- c("SNP", "CHR", "cm", "POS", "A1", "A2")
+    indfile <- rt2(paste0(pref, ".ind"), col_names = FALSE, col_types = "ccc", progress = FALSE)
+    snpfile <- rt2(paste0(pref, ".snp"), col_names = nam, col_types = "ccddcc", progress = FALSE)
+    nindall <- nrow(indfile); nsnpall <- as.numeric(nrow(snpfile)); first <- max(1, first); last <- if (is.null(last)) nsnpall else min(last, nsnpall)
+    ip <- ns$match_samples(indfile$X1, indfile$X3, inds, pops); indvec <- ip$indvec - 1; upops <- ip$upops
+    if (verbose) { ns$alert_info(paste0(basename(pref), ".geno has ", nindall, " samples and ", nsnpall, " SNPs\n")); ns$alert_info(paste0("Calculating allele frequencies from ", sum(indvec != -1), " samples in ", length(upops), " populations\n")) }
+    ntest <- if (is.numeric(adjust_pseudohaploid)) adjust_pseudohaploid else 1000
+    ploidy <- if (adjust_pseudohaploid) tg_ploidy(paste0(pref, ".geno"), nsnpall, nindall, indvec, ntest) else rep(2, nindall)
+    afdat <- tg_to_afs(paste0(pref, ".geno"), nsnpall, nindall, indvec, first = first - 1, last = last, ploidy = ploidy, transpose = FALSE, verbose = verbose, raw = isTRUE(qps_both))
+    if (verbose) ns$alert_success(paste0(nrow(afdat$afs), " SNPs read in total\n"))
+    colnames(afdat$afs) <- colnames(afdat$counts) <- upops; rownames(afdat$afs) <- rownames(afdat$counts) <- snpfile$SNP[first:last]
+    if (!is.null(afdat$raw)) { colnames(afdat$raw$afs) <- colnames(afdat$raw$counts) <- upops; rownames(afdat$raw$afs) <- rownames(afdat$raw$counts) <- snpfile$SNP[first:last] }
+    afdat$snpfile <- snpfile; afdat }
+  environment(fi) <- E; environment(pa) <- E; attr(pa, "qps_tg") <- TRUE
+  for (nm in c("format_info", "packedancestrymap_to_afs")) { f <- if (nm == "format_info") fi else pa
+    utils::assignInNamespace(nm, f, ns = "admixtools")
+    pe <- if ("package:admixtools" %in% search()) as.environment("package:admixtools") else NULL
+    if (!is.null(pe) && exists(nm, envir = pe, inherits = FALSE)) { unlockBinding(nm, pe); assign(nm, f, envir = pe); lockBinding(nm, pe) } }
+  invisible("installed")
+}
+
+# v6.6 (K4): EIGENSOFT kimlik ozeti (hashit: h = h*23 + bayt; hasharr: H = (H*17) XOR hashit(id); uint32). TGENO basligindaki
+# ind_hash .ind 1. sutundan, snp_hash .snp 1. sutundan; etiket sutunu girmez (harici etiket ve sanal etiket bozmaz).
+qps_tg_hash <- function(x) {
+  x <- as.character(x); if (!length(x)) return("0"); n <- nchar(x, type = "bytes"); r <- as.integer(charToRaw(paste(x, collapse = ""))); st <- cumsum(c(0, n[-length(n)]))
+  h <- numeric(length(x)); for (j in seq_len(max(n))) { a <- which(n >= j); h[a] <- (h[a] * 23 + r[st[a] + j]) %% 4294967296 }
+  X <- function(p, q) bitwXor(p %/% 65536, q %/% 65536) * 65536 + bitwXor(p %% 65536, q %% 65536); v <- 0; for (t in h) v <- X((v * 17) %% 4294967296, t)
+  if (v >= 65536) sprintf("%x%04x", as.integer(v %/% 65536), as.integer(v %% 65536)) else sprintf("%x", as.integer(v))
+}
+# TGENO seti denetimi: baslik, satir sayilari, boyut, kimlik ozeti. why = ceviri anahtari (gerekce), en = dosya/konsol metni.
+qps_tg_check <- function(prefix) {
+  g <- paste0(prefix, ".geno"); h <- readBin(g, "raw", 48L); p <- strsplit(trimws(rawToChar(h[h != as.raw(0)])), " +")[[1]]
+  if (length(p) < 5 || !identical(p[1], "TGENO")) return(list(ok = FALSE, why = "tg_r_head", en = "header"))
+  nind <- as.numeric(p[2]); nsnp <- as.numeric(p[3])
+  rd1 <- function(f) { d <- suppressWarnings(readr::read_table(f, col_names = FALSE, col_types = readr::cols(.default = readr::col_character()), progress = FALSE)); as.character(d[[1]]) }
+  ind <- rd1(paste0(prefix, ".ind")); snp <- rd1(paste0(prefix, ".snp"))
+  if (length(ind) != nind || length(snp) != nsnp) return(list(ok = FALSE, why = "tg_r_count", en = sprintf("header %s x %s, files %s x %s", nind, nsnp, length(ind), length(snp))))
+  rl <- ceiling(nsnp / 4); sz <- file.size(g)
+  if (!isTRUE(sz == 48 + nind * rl) && !isTRUE(rl < 48 && sz == 48 + 48 * nind)) return(list(ok = FALSE, why = "tg_r_size", en = sprintf("file size %s, expected %s", format(sz, scientific = FALSE), format(48 + nind * rl, scientific = FALSE))))
+  hi <- qps_tg_hash(ind); hs <- qps_tg_hash(snp)
+  if (!identical(hi, tolower(p[4])) || !identical(hs, tolower(p[5]))) return(list(ok = FALSE, why = "tg_r_hash", en = sprintf("identity hash: header %s/%s, files %s/%s", p[4], p[5], hi, hs)))
+  list(ok = TRUE, nind = nind, nsnp = nsnp, ihash = hi, shash = hs)
+}
+qps_tg_check_cached <- function(prefix, cf) {
+  fs <- paste0(prefix, c(".geno", ".ind", ".snp")); sig <- paste(normalizePath(prefix, mustWork = FALSE), paste(file.size(fs), as.numeric(file.mtime(fs)), collapse = "|"))
+  db <- if (file.exists(cf)) tryCatch(readRDS(cf), error = function(e) list()) else list(); if (!is.list(db)) db <- list()
+  if (!is.null(db[[sig]])) return(db[[sig]])
+  r <- tryCatch(qps_tg_check(prefix), error = function(e) list(ok = FALSE, why = "tg_r_head", en = conditionMessage(e)))
+  db[[sig]] <- r; if (length(db) > 50) db <- utils::tail(db, 50); tryCatch(saveRDS(db, cf), error = function(e) NULL); r
+}
+setHook(packageEvent("admixtools", "onLoad"), function(...) try(qps_tg_install(), silent = TRUE))   # ana oturum
+if ("admixtools" %in% loadedNamespaces()) try(qps_tg_install(), silent = TRUE)
 
 # Buyuk genotip dosyalari ASLA KOPYALANMAZ.
 # Sira: hard link -> sembolik link -> (izin verilmisse) kopya -> hata.
@@ -2897,7 +3370,7 @@ label_fix_unique <- function(bad, taken) {
   stats::setNames(out, bad)
 }
 
-QPS_VERSION <- "qpAdm Studio v6.5"
+QPS_VERSION <- "qpAdm Studio v6.7"
 # v6.4 (madde 3): kurulu admixtools'un surumu ve commit'i (remotes::install_github RemoteSha yazar). Sonuclar 2f6957a ile
 # dogrulandi (olcumler M0-M4); baska commit'te ciktilara tek satir not.
 QPS_ADX_REF <- "2f6957a"
@@ -2939,13 +3412,46 @@ QPS_LIFE <- new.env(); QPS_LIFE$n <- 0L; QPS_LIFE$gen <- 0L; QPS_LIFE$test <- FA
 QPS_PROCS <- new.env(); QPS_PROCS$l <- list()
 qps_alive <- function(p) isTRUE(tryCatch(p$is_alive(), error = function(e) FALSE))
 qps_reg <- function(p, kind = "job") { if (inherits(p, "process")) QPS_PROCS$l <- c(Filter(function(x) qps_alive(x$p), QPS_PROCS$l), list(list(p = p, kind = kind))); p }
-qps_r_bg <- function(...) qps_reg(callr::r_bg(...))   # programin butun arka plan islerini baslatan tek yer
+qps_r_bg <- function(func, args = list(), ...) {   # programin butun arka plan islerini baslatan tek yer
+  f <- func; environment(f) <- globalenv(); tgi <- qps_tg_install; environment(tgi) <- globalenv()   # v6.6: TGENO okuyucusu (callr gibi ortam globalenv)
+  qps_reg(callr::r_bg(function(.qps_f, .qps_a, .qps_i) { setHook(packageEvent("admixtools", "onLoad"), function(...) try(.qps_i(), silent = TRUE))
+    if ("admixtools" %in% loadedNamespaces()) try(.qps_i(), silent = TRUE); do.call(.qps_f, .qps_a) }, args = list(.qps_f = f, .qps_a = args, .qps_i = tgi), ...))
+}
 qps_children <- function(kind = c("job", "all")) { kind <- match.arg(kind)
   lapply(Filter(function(x) (kind == "all" || identical(x$kind, "job")) && qps_alive(x$p), QPS_PROCS$l), function(x) x$p) }
 qps_kill_tree <- function(p) { if (inherits(tryCatch(p$kill_tree(), error = function(e) e), "error")) try(p$kill(), silent = TRUE); invisible() }
 qps_stop_all <- function() { for (p in qps_children("all")) qps_kill_tree(p); qps_port_unlink()
   QPS_LIFE$stopped <- TRUE; if (isTRUE(QPS_LIFE$test)) return(invisible(FALSE)); try(shiny::stopApp(), silent = TRUE); invisible(TRUE) }
 qps_autostop <- function() identical(Sys.getenv("QPS_LAUNCHER"), "bat")
+# v6.7 (S4): oturum devri. Is alanlari (rv): qpAdm, FST, rotasyon, panel, f-istatistikleri, qpGraph.
+QPS_ADOPT <- new.env(); QPS_ADOPT$st <- NULL
+qps_job_fields <- c("proc", "fst_proc", "rot_proc", "panel_proc", "qg_proc", "fs_proc")
+qps_has_job <- function(l) any(vapply(qps_job_fields, function(f) { x <- l[[f]]; if (identical(f, "fs_proc")) length(Filter(Negate(is.null), if (is.list(x)) x else list())) > 0L else !is.null(x) }, TRUE))
+# Bitmis surecin yerine sonucunu tasiyan kucuk nesne (gozlemcilerin kullandigi yontemlerle); diske yazilabilir.
+qps_done_proc <- function(p) { r <- tryCatch(list(ok = TRUE, v = p$get_result()), error = function(e) list(ok = FALSE, e = conditionMessage(e))); rm(p)
+  e <- new.env(); e$is_alive <- function() FALSE; e$get_result <- function() if (isTRUE(r$ok)) r$v else stop(r$e, call. = FALSE)
+  e$kill <- function(...) invisible(FALSE); e$kill_tree <- function(...) invisible(FALSE); e$get_exit_status <- function() 0L; e$qps_done <- TRUE; e }
+qps_job_dir <- function() file.path(getwd(), "f2cache", "jobs")
+# Pencere kapaliyken biten is: surec nesneleri sonuc nesnesine, gecici klasordeki gunluk / sonuc yollari jobs klasorune.
+qps_orphan_save <- function(st, dir = qps_job_dir()) {
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE); unlink(list.files(dir, full.names = TRUE), recursive = TRUE)
+  td <- normalizePath(tempdir(), winslash = "/", mustWork = FALSE)
+  mv <- function(x) { if (!(is.character(x) && length(x) == 1L && !is.na(x) && nzchar(x))) return(x); nx <- normalizePath(x, winslash = "/", mustWork = FALSE)
+    if (!startsWith(nx, td) || !file.exists(x)) return(x); to <- file.path(dir, basename(x))
+    if (dir.exists(x)) { dir.create(to, showWarnings = FALSE); file.copy(list.files(x, full.names = TRUE, all.files = TRUE, no.. = TRUE), to, recursive = TRUE, overwrite = TRUE) } else file.copy(x, to, overwrite = TRUE)
+    to }
+  fixl <- function(l) { for (nm in names(l)) { x <- l[[nm]]; if (is.list(x) && !is.data.frame(x) && length(x) && all(vapply(x, function(z) is.null(z) || (is.character(z) && length(z) == 1L), TRUE))) l[[nm]] <- lapply(x, mv) else if (!is.null(x)) l[[nm]] <- mv(x) }; l }
+  for (f in qps_job_fields) { x <- st$rv[[f]]; if (is.null(x)) next
+    st$rv[[f]] <- if (identical(f, "fs_proc") && is.list(x) && !is.environment(x)) lapply(x, function(p) if (is.null(p)) NULL else qps_done_proc(p)) else qps_done_proc(x) }
+  st$rv <- fixl(st$rv); st$env <- lapply(st$env, fixl); st$saved <- format(Sys.time(), "%Y-%m-%d %H:%M:%S")
+  saveRDS(st, file.path(dir, "orphan.rds")); invisible(TRUE) }
+qps_orphan_load <- function(dir = qps_job_dir()) { f <- file.path(dir, "orphan.rds"); if (!file.exists(f)) return(NULL)
+  st <- tryCatch(readRDS(f), error = function(e) NULL); g <- paste0(f, ".restored"); unlink(g); try(file.rename(f, g), silent = TRUE); if (!is.null(st)) st$from_disk <- TRUE; st }
+# Son oturum kapandiktan QPS_GRACE sn sonra: is suruyorsa 10 sn'de bir yeniden bakilir; bitince devralinacak durum varsa diske.
+qps_autostop_check <- function(g) { if (QPS_LIFE$n > 0L || !identical(QPS_LIFE$gen, g)) return(invisible(FALSE))
+  if (length(qps_children("job"))) { later::later(function() qps_autostop_check(g), 10); return(invisible(FALSE)) }
+  st <- QPS_ADOPT$st; if (!is.null(st)) { QPS_ADOPT$st <- NULL; tryCatch(qps_orphan_save(st), error = function(e) message("qpAdm Studio: the finished task could not be saved: ", conditionMessage(e))) }
+  qps_stop_all() }
 qps_adx_note <- function(a = QPS_ADX) if (isTRUE(a$ok)) "" else sprintf("  [note: qpAdm Studio results were validated with admixtools commit %s]", QPS_ADX_REF)
 # ---------------------------------------------------------------------------
 # v6.3 test ADIM 1: ON TANIMLI MODEL DOSYASI (.qpadm) -- saf yardimcilar (shiny gerekmez)
@@ -3766,6 +4272,9 @@ build_raw_report <- function(batch, right, left, meta, labelmap, rcond_lines, co
   else { add(""); add("left  = c(", paste0('"', left, '"', collapse = ", "), ")") }
   add(""); add("right = c(", paste0('"', right, '"', collapse = ", "), ")")
   add(""); add("allsnps = ", meta$mode %||% "?", "   |   maxmiss = ", meta$maxmiss %||% "?")
+  if (nzchar(meta$pool_note %||% "")) add(meta$pool_note)   # v6.6 (S2)
+  if (nzchar(meta$xs_note %||% "")) add("extra sets: ", meta$xs_note)   # v6.6 (C4)
+  if (nzchar(meta$kin_note %||% "")) add(meta$kin_note)   # v6.7 (D2)
   add("")
   if (!is.null(vfam) && nrow(vfam)) {
     add("## 1b. VIRTUAL LABELS (original file not modified)"); add("")
@@ -4745,7 +5254,13 @@ add_tr("pdm_copy", "Panoya kopyala", "Copy to clipboard", "复制到剪贴板", 
 add_tr("pdm_loaded", "%s: %d model eklendi, %d zaten vardı.", "%s: %d model(s) added, %d already present.", "%s：已添加 %d 个模型，%d 个已存在。", "%s: %d मॉडल जोड़े गए, %d पहले से थे।", "%s: %d modelo(s) añadido(s), %d ya existían.", "%s : %d modèle(s) ajouté(s), %d déjà présent(s).", "%s: أُضيف %d من النماذج، و%d موجودة سابقًا.", "%s: %dটি মডেল যোগ হয়েছে, %dটি আগেই ছিল।", "%s: %d modelo(s) adicionado(s), %d já existiam.", "%s: добавлено моделей: %d, уже было: %d.", "%s: %d ماڈل شامل کیے گئے، %d پہلے سے موجود تھے۔", "%s: %d Modell(e) hinzugefügt, %d bereits vorhanden.", "%s：%d 個のモデルを追加、%d 個は既存。", "%s: 모델 %d개 추가, %d개는 이미 있음.", "%s: %d model ditambahkan, %d sudah ada.")
 add_tr("pdm_need_geno", "Modeller listeye eklendi; çalıştırmak için önce Veri sekmesinden genotip setini seçin.", "Models added to the list; to run them, first choose the genotype set in the Data tab.", "模型已加入列表；要运行，请先在 “数据”标签页选择基因型数据集。", "मॉडल सूची में जोड़ दिए गए; चलाने के लिए पहले डेटा टैब में जीनोटाइप सेट चुनें।", "Modelos añadidos a la lista; para ejecutarlos, elija primero el conjunto de genotipos en la pestaña Datos.", "Modèles ajoutés à la liste ; pour les exécuter, choisissez d'abord le jeu de génotypes dans l'onglet Données.", "أُضيفت النماذج إلى القائمة؛ لتشغيلها اختر أولًا مجموعة الأنماط الجينية في تبويب البيانات.", "মডেলগুলি তালিকায় যোগ হয়েছে; চালাতে আগে ডেটা ট্যাবে জিনোটাইপ সেট বাছুন।", "Modelos adicionados à lista; para executá-los, escolha primeiro o conjunto de genótipos na aba Dados.", "Модели добавлены в список; чтобы запустить их, сначала выберите набор генотипов на вкладке «Данные».", "ماڈل فہرست میں شامل ہو گئے؛ چلانے کے لیے پہلے ڈیٹا ٹیب میں جینو ٹائپ سیٹ منتخب کریں۔", "Modelle zur Liste hinzugefügt; zum Ausführen zuerst im Tab Daten das Genotyp-Set wählen.", "モデルをリストに追加しました。実行するには、まず 「データ」タブで遺伝型セットを選んでください。", "모델이 목록에 추가되었습니다. 실행하려면 먼저 데이터 탭에서 유전형 세트를 선택하세요.", "Model ditambahkan ke daftar; untuk menjalankannya, pilih dulu set genotipe di tab Data.")
 add_tr("pdm_skip_type", "%s atlandı: ön tanımlı model dosyası değil.", "%s skipped: not a predefined model file.", "已跳过 %s：不是预定义模型文件。", "%s छोड़ी गई: यह पूर्वनिर्धारित मॉडल फ़ाइल नहीं है।", "%s omitido: no es un archivo de modelos predefinidos.", "%s ignoré : ce n'est pas un fichier de modèles prédéfinis.", "تم تخطي %s: ليس ملف نماذج محددة مسبقًا.", "%s বাদ দেওয়া হলো: এটি পূর্বনির্ধারিত মডেল ফাইল নয়।", "%s ignorado: não é um arquivo de modelos predefinidos.", "%s пропущен: это не файл предустановленных моделей.", "%s چھوڑ دی گئی: یہ پہلے سے طے شدہ ماڈل فائل نہیں۔", "%s übersprungen: keine Datei mit vordefinierten Modellen.", "%s をスキップ：定義済みモデルファイルではありません。", "%s 건너뜀: 사전 정의 모델 파일이 아닙니다.", "%s dilewati: bukan berkas model bawaan.")
-add_tr("geno_tgeno", "%s: TGENO biçiminde bir EIGENSTRAT seti. admixtools bu biçimi okumuyor; seçilirse sonuçlar yanlış olur. Seti Adna Merge Studio ile PLINK'e çevirip PLINK setini seçin.", "%s: this is an EIGENSTRAT set in TGENO format. admixtools does not read this format; results would be wrong. Convert the set to PLINK with Adna Merge Studio and choose the PLINK set.", "%s：这是 TGENO 格式的 EIGENSTRAT 数据集。admixtools 不读取此格式，结果将是错误的。请用 Adna Merge Studio 将其转换为 PLINK，然后选择 PLINK 数据集。", "%s: यह TGENO प्रारूप का EIGENSTRAT सेट है। admixtools यह प्रारूप नहीं पढ़ता; परिणाम गलत होंगे। Adna Merge Studio से सेट को PLINK में बदलें और PLINK सेट चुनें।", "%s: es un conjunto EIGENSTRAT en formato TGENO. admixtools no lee este formato; los resultados serían erróneos. Convierta el conjunto a PLINK con Adna Merge Studio y elija el conjunto PLINK.", "%s : il s'agit d'un jeu EIGENSTRAT au format TGENO. admixtools ne lit pas ce format ; les résultats seraient faux. Convertissez le jeu en PLINK avec Adna Merge Studio et choisissez le jeu PLINK.", "%s: هذه مجموعة EIGENSTRAT بتنسيق TGENO. لا يقرأ admixtools هذا التنسيق؛ ستكون النتائج خاطئة. حوّل المجموعة إلى PLINK باستخدام Adna Merge Studio واختر مجموعة PLINK.", "%s: এটি TGENO ফরম্যাটের একটি EIGENSTRAT সেট। admixtools এই ফরম্যাট পড়ে না; ফলাফল ভুল হবে। Adna Merge Studio দিয়ে সেটটি PLINK-এ রূপান্তর করুন এবং PLINK সেটটি বেছে নিন।", "%s: é um conjunto EIGENSTRAT no formato TGENO. O admixtools não lê este formato; os resultados seriam errados. Converta o conjunto para PLINK com o Adna Merge Studio e escolha o conjunto PLINK.", "%s: это набор EIGENSTRAT в формате TGENO. admixtools не читает этот формат; результаты будут неверными. Преобразуйте набор в PLINK в Adna Merge Studio и выберите набор PLINK.", "%s: یہ TGENO فارمیٹ میں ایک EIGENSTRAT سیٹ ہے۔ admixtools یہ فارمیٹ نہیں پڑھتا؛ نتائج غلط ہوں گے۔ Adna Merge Studio سے سیٹ کو PLINK میں تبدیل کریں اور PLINK سیٹ منتخب کریں۔", "%s: Dies ist ein EIGENSTRAT-Satz im TGENO-Format. admixtools liest dieses Format nicht; die Ergebnisse wären falsch. Konvertieren Sie den Satz mit Adna Merge Studio nach PLINK und wählen Sie den PLINK-Satz.", "%s: TGENO 形式の EIGENSTRAT セットです。admixtools はこの形式を読み込めないため、結果が誤ったものになります。Adna Merge Studio でセットを PLINK に変換し、PLINK セットを選択してください。", "%s: TGENO 형식의 EIGENSTRAT 세트입니다. admixtools는 이 형식을 읽지 못하므로 결과가 잘못됩니다. Adna Merge Studio로 세트를 PLINK로 변환한 뒤 PLINK 세트를 선택하세요.", "%s: ini adalah set EIGENSTRAT berformat TGENO. admixtools tidak membaca format ini; hasilnya akan salah. Ubah set ke PLINK dengan Adna Merge Studio lalu pilih set PLINK.")   # v6.3 test2
+add_tr("tg_checking", "%s: TGENO seti doğrulanıyor (birey ve SNP kimlik özeti)…", "%s: verifying the TGENO set (individual and SNP identity hashes)…", "%s：正在验证 TGENO 数据集（个体与 SNP 标识哈希）…", "%s: TGENO सेट की जाँच हो रही है (व्यक्ति और SNP पहचान हैश)…", "%s: verificando el conjunto TGENO (hashes de identidad de individuos y SNP)…", "%s : vérification du jeu TGENO (empreintes d'identité des individus et des SNP)…", "%s: جارٍ التحقق من مجموعة TGENO (بصمات هوية الأفراد وSNP)…", "%s: TGENO সেট যাচাই করা হচ্ছে (ব্যক্তি ও SNP পরিচয় হ্যাশ)…", "%s: verificando o conjunto TGENO (hashes de identidade de indivíduos e SNPs)…", "%s: проверка набора TGENO (хеши идентификаторов особей и SNP)…", "%s: TGENO سیٹ کی جانچ ہو رہی ہے (افراد اور SNP شناختی ہیش)…", "%s: TGENO-Set wird geprüft (Identitäts-Hashes von Individuen und SNPs)…", "%s: TGENO セットを検証中（個体と SNP の識別ハッシュ）…", "%s: TGENO 세트 확인 중(개체 및 SNP 식별 해시)…", "%s: memverifikasi set TGENO (hash identitas individu dan SNP)…")
+add_tr("tg_ok", "%s: TGENO biçiminde bir EIGENSTRAT seti (AADR v66). Program kendi TGENO okuyucusuyla okur; kimlik özetleri .ind/.snp ile uyuşuyor.", "%s: EIGENSTRAT set in TGENO format (AADR v66). It is read with qpAdm Studio's own TGENO reader; the identity hashes match .ind/.snp.", "%s：TGENO 格式的 EIGENSTRAT 数据集（AADR v66）。程序使用自带的 TGENO 读取器读取；标识哈希与 .ind/.snp 一致。", "%s: TGENO प्रारूप में EIGENSTRAT सेट (AADR v66)। प्रोग्राम इसे अपने TGENO रीडर से पढ़ता है; पहचान हैश .ind/.snp से मेल खाते हैं।", "%s: conjunto EIGENSTRAT en formato TGENO (AADR v66). Se lee con el lector TGENO propio de qpAdm Studio; los hashes de identidad coinciden con .ind/.snp.", "%s : jeu EIGENSTRAT au format TGENO (AADR v66). Il est lu avec le lecteur TGENO de qpAdm Studio ; les empreintes d'identité correspondent à .ind/.snp.", "%s: مجموعة EIGENSTRAT بصيغة TGENO (AADR v66). يقرؤها البرنامج بقارئ TGENO الخاص به؛ بصمات الهوية تطابق ‎.ind/.snp.", "%s: TGENO ফরম্যাটে EIGENSTRAT সেট (AADR v66)। প্রোগ্রাম নিজস্ব TGENO রিডার দিয়ে পড়ে; পরিচয় হ্যাশ .ind/.snp-এর সঙ্গে মেলে।", "%s: conjunto EIGENSTRAT em formato TGENO (AADR v66). É lido pelo leitor TGENO do próprio qpAdm Studio; os hashes de identidade conferem com .ind/.snp.", "%s: набор EIGENSTRAT в формате TGENO (AADR v66). Читается собственным TGENO-ридером qpAdm Studio; хеши идентификаторов совпадают с .ind/.snp.", "%s: TGENO فارمیٹ میں EIGENSTRAT سیٹ (AADR v66)۔ پروگرام اسے اپنے TGENO ریڈر سے پڑھتا ہے؛ شناختی ہیش ‎.ind/.snp سے ملتے ہیں۔", "%s: EIGENSTRAT-Set im TGENO-Format (AADR v66). Es wird mit dem eigenen TGENO-Leser von qpAdm Studio gelesen; die Identitäts-Hashes stimmen mit .ind/.snp überein.", "%s: TGENO 形式の EIGENSTRAT セット（AADR v66）。qpAdm Studio 独自の TGENO リーダーで読み込みます。識別ハッシュは .ind/.snp と一致します。", "%s: TGENO 형식의 EIGENSTRAT 세트(AADR v66). qpAdm Studio 자체 TGENO 리더로 읽습니다. 식별 해시가 .ind/.snp와 일치합니다.", "%s: set EIGENSTRAT berformat TGENO (AADR v66). Dibaca dengan pembaca TGENO milik qpAdm Studio; hash identitas cocok dengan .ind/.snp.")
+add_tr("tg_bad", "%s: TGENO seti doğrulanamadı: %s. Set seçilmedi; .geno, .snp ve .ind dosyalarının aynı sürümden olduğunu denetleyin.", "%s: the TGENO set could not be verified: %s. The set was not selected; check that the .geno, .snp and .ind files come from the same release.", "%s：无法验证 TGENO 数据集：%s。未选择该数据集；请检查 .geno、.snp 和 .ind 文件是否来自同一版本。", "%s: TGENO सेट सत्यापित नहीं हो सका: %s। सेट नहीं चुना गया; जाँचें कि .geno, .snp और .ind फ़ाइलें एक ही रिलीज़ की हैं।", "%s: no se pudo verificar el conjunto TGENO: %s. No se seleccionó el conjunto; compruebe que los archivos .geno, .snp e .ind son de la misma versión.", "%s : le jeu TGENO n'a pas pu être vérifié : %s. Le jeu n'a pas été sélectionné ; vérifiez que les fichiers .geno, .snp et .ind proviennent de la même version.", "%s: تعذّر التحقق من مجموعة TGENO: %s. لم يتم اختيار المجموعة؛ تحقّق من أن ملفات ‎.geno و‎.snp و‎.ind من الإصدار نفسه.", "%s: TGENO সেট যাচাই করা যায়নি: %s। সেটটি নির্বাচন করা হয়নি; .geno, .snp ও .ind ফাইল একই রিলিজের কিনা দেখুন।", "%s: não foi possível verificar o conjunto TGENO: %s. O conjunto não foi selecionado; verifique se os arquivos .geno, .snp e .ind são da mesma versão.", "%s: не удалось проверить набор TGENO: %s. Набор не выбран; проверьте, что файлы .geno, .snp и .ind из одного выпуска.", "%s: TGENO سیٹ کی تصدیق نہیں ہو سکی: %s۔ سیٹ منتخب نہیں ہوا؛ دیکھیں کہ ‎.geno، ‎.snp اور ‎.ind فائلیں ایک ہی ریلیز کی ہیں۔", "%s: Das TGENO-Set konnte nicht geprüft werden: %s. Das Set wurde nicht ausgewählt; prüfen Sie, ob .geno, .snp und .ind aus derselben Version stammen.", "%s: TGENO セットを検証できませんでした：%s。セットは選択されていません。.geno、.snp、.ind が同じリリースのものか確認してください。", "%s: TGENO 세트를 확인할 수 없습니다: %s. 세트가 선택되지 않았습니다. .geno, .snp, .ind 파일이 같은 릴리스인지 확인하세요.", "%s: set TGENO tidak dapat diverifikasi: %s. Set tidak dipilih; periksa apakah berkas .geno, .snp, dan .ind berasal dari rilis yang sama.")
+add_tr("tg_r_head", "başlık okunamadı", "the header could not be read", "无法读取文件头", "हेडर पढ़ा नहीं जा सका", "no se pudo leer el encabezado", "l'en-tête n'a pas pu être lu", "تعذّرت قراءة الترويسة", "হেডার পড়া যায়নি", "não foi possível ler o cabeçalho", "не удалось прочитать заголовок", "ہیڈر پڑھا نہیں جا سکا", "der Kopf konnte nicht gelesen werden", "ヘッダーを読み取れません", "헤더를 읽을 수 없습니다", "header tidak dapat dibaca")
+add_tr("tg_r_count", "başlıktaki birey/SNP sayısı .ind/.snp satır sayısıyla uyuşmuyor", "the individual/SNP counts in the header do not match the .ind/.snp line counts", "文件头中的个体/SNP 数与 .ind/.snp 行数不符", "हेडर में व्यक्ति/SNP संख्या .ind/.snp की पंक्ति संख्या से मेल नहीं खाती", "el número de individuos/SNP del encabezado no coincide con las líneas de .ind/.snp", "le nombre d'individus/SNP de l'en-tête ne correspond pas aux lignes de .ind/.snp", "عدد الأفراد/SNP في الترويسة لا يطابق عدد أسطر ‎.ind/.snp", "হেডারের ব্যক্তি/SNP সংখ্যা .ind/.snp-এর সারি সংখ্যার সঙ্গে মেলে না", "o número de indivíduos/SNPs do cabeçalho não corresponde às linhas de .ind/.snp", "число особей/SNP в заголовке не совпадает с числом строк .ind/.snp", "ہیڈر میں افراد/SNP کی تعداد ‎.ind/.snp کی سطروں سے نہیں ملتی", "die Individuen-/SNP-Zahl im Kopf passt nicht zu den Zeilen von .ind/.snp", "ヘッダーの個体数/SNP 数が .ind/.snp の行数と一致しません", "헤더의 개체/SNP 수가 .ind/.snp 줄 수와 맞지 않습니다", "jumlah individu/SNP di header tidak sesuai dengan jumlah baris .ind/.snp")
+add_tr("tg_r_size", "dosya boyutu birey ve SNP sayısıyla uyuşmuyor", "the file size does not match the individual and SNP counts", "文件大小与个体数和 SNP 数不符", "फ़ाइल का आकार व्यक्ति और SNP संख्या से मेल नहीं खाता", "el tamaño del archivo no coincide con el número de individuos y SNP", "la taille du fichier ne correspond pas au nombre d'individus et de SNP", "حجم الملف لا يطابق عدد الأفراد وSNP", "ফাইলের আকার ব্যক্তি ও SNP সংখ্যার সঙ্গে মেলে না", "o tamanho do arquivo não corresponde ao número de indivíduos e SNPs", "размер файла не соответствует числу особей и SNP", "فائل کا سائز افراد اور SNP کی تعداد سے نہیں ملتا", "die Dateigröße passt nicht zur Zahl der Individuen und SNPs", "ファイルサイズが個体数と SNP 数に一致しません", "파일 크기가 개체 및 SNP 수와 맞지 않습니다", "ukuran berkas tidak sesuai dengan jumlah individu dan SNP")
+add_tr("tg_r_hash", "kimlik özeti .ind/.snp ile uyuşmuyor (dosyalar başka sürümden ya da sıra değişmiş)", "the identity hash does not match .ind/.snp (files from another release, or the order changed)", "标识哈希与 .ind/.snp 不符（文件来自其他版本或顺序已改变）", "पहचान हैश .ind/.snp से मेल नहीं खाता (फ़ाइलें किसी अन्य रिलीज़ की हैं या क्रम बदला है)", "el hash de identidad no coincide con .ind/.snp (archivos de otra versión o el orden cambió)", "l'empreinte d'identité ne correspond pas à .ind/.snp (fichiers d'une autre version ou ordre modifié)", "بصمة الهوية لا تطابق ‎.ind/.snp (ملفات من إصدار آخر أو تغيّر الترتيب)", "পরিচয় হ্যাশ .ind/.snp-এর সঙ্গে মেলে না (অন্য রিলিজের ফাইল বা ক্রম বদলেছে)", "o hash de identidade não confere com .ind/.snp (arquivos de outra versão ou a ordem mudou)", "хеш идентификаторов не совпадает с .ind/.snp (файлы из другого выпуска или изменён порядок)", "شناختی ہیش ‎.ind/.snp سے نہیں ملتا (فائلیں کسی اور ریلیز کی ہیں یا ترتیب بدلی ہے)", "der Identitäts-Hash passt nicht zu .ind/.snp (Dateien aus einer anderen Version oder Reihenfolge geändert)", "識別ハッシュが .ind/.snp と一致しません（別リリースのファイルか順序が変更されています）", "식별 해시가 .ind/.snp와 맞지 않습니다(다른 릴리스의 파일이거나 순서가 바뀜)", "hash identitas tidak cocok dengan .ind/.snp (berkas dari rilis lain atau urutan berubah)")
 add_tr("ext_skip_pdm", "%s atlandı: bu bir ön tanımlı model dosyası, etiket dosyası değil.", "%s skipped: this is a predefined model file, not a label file.", "已跳过 %s：这是预定义模型文件，不是标签文件。", "%s छोड़ी गई: यह पूर्वनिर्धारित मॉडल फ़ाइल है, लेबल फ़ाइल नहीं।", "%s omitido: es un archivo de modelos predefinidos, no un archivo de etiquetas.", "%s ignoré : c'est un fichier de modèles prédéfinis, pas un fichier d'étiquettes.", "تم تخطي %s: هذا ملف نماذج محددة مسبقًا وليس ملف تسميات.", "%s বাদ দেওয়া হলো: এটি পূর্বনির্ধারিত মডেল ফাইল, লেবেল ফাইল নয়।", "%s ignorado: é um arquivo de modelos predefinidos, não um arquivo de rótulos.", "%s пропущен: это файл предустановленных моделей, а не файл меток.", "%s چھوڑ دی گئی: یہ پہلے سے طے شدہ ماڈل فائل ہے، لیبل فائل نہیں۔", "%s übersprungen: Dies ist eine Datei mit vordefinierten Modellen, keine Label-Datei.", "%s をスキップ：ラベルファイルではなく定義済みモデルファイルです。", "%s 건너뜀: 라벨 파일이 아니라 사전 정의 모델 파일입니다.", "%s dilewati: ini berkas model bawaan, bukan berkas label.")   # v6.3 test2
 add_tr("pdm_read_fail", "%s okunamadı: %s", "%s could not be read: %s", "无法读取 %s：%s", "%s पढ़ी नहीं जा सकी: %s", "No se pudo leer %s: %s", "Impossible de lire %s : %s", "تعذرت قراءة %s: %s", "%s পড়া যায়নি: %s", "Não foi possível ler %s: %s", "Не удалось прочитать %s: %s", "%s پڑھی نہیں جا سکی: %s", "%s konnte nicht gelesen werden: %s", "%s を読み込めません：%s", "%s을(를) 읽을 수 없습니다: %s", "%s tidak dapat dibaca: %s")
 add_tr("pdm_err_empty", "dosya boş", "the file is empty", "文件为空", "फ़ाइल खाली है", "el archivo está vacío", "le fichier est vide", "الملف فارغ", "ফাইল খালি", "o arquivo está vazio", "файл пуст", "فائل خالی ہے", "die Datei ist leer", "ファイルが空です", "파일이 비어 있습니다", "berkas kosong")
@@ -4847,9 +5362,9 @@ add_tr("pdm_sum_xlsx", "Özeti Excel'e aktar", "Export the summary to Excel", "�
 # v6.4 test (adim 1): ek setler
 add_tr("stg_xs_af", "Sanal frekans tablosu kuruluyor (panel + ek setler)", "Building the virtual frequency table (panel + extra sets)", "正在构建虚拟频率表（面板 + 附加数据集）", "वर्चुअल आवृत्ति तालिका बन रही है (पैनल + अतिरिक्त सेट)", "Construyendo la tabla de frecuencias virtual (panel + conjuntos adicionales)", "Construction de la table de fréquences virtuelle (panel + jeux supplémentaires)", "جارٍ بناء جدول الترددات الافتراضي (اللوحة + المجموعات الإضافية)", "ভার্চুয়াল ফ্রিকোয়েন্সি টেবিল তৈরি হচ্ছে (প্যানেল + অতিরিক্ত সেট)", "Construindo a tabela de frequências virtual (painel + conjuntos extras)", "Строится виртуальная таблица частот (панель + доп. наборы)", "ورچوئل فریکوئنسی جدول بن رہی ہے (پینل + اضافی سیٹ)", "Virtuelle Frequenztabelle wird erstellt (Panel + Zusatzsets)", "仮想頻度表を作成中（パネル + 追加セット）", "가상 빈도 표 생성 중 (패널 + 추가 세트)", "Membangun tabel frekuensi virtual (panel + set tambahan)")
 add_tr("xs_title", "Ek setler (kit / makale seti)", "Extra sets (kit / paper set)", "附加数据集（试剂盒 / 论文数据集）", "अतिरिक्त सेट (किट / शोध-पत्र सेट)", "Conjuntos adicionales (kit / conjunto de artículo)", "Jeux supplémentaires (kit / jeu d'article)", "مجموعات إضافية (عُدّة / مجموعة ورقة بحثية)", "অতিরিক্ত সেট (কিট / গবেষণাপত্র সেট)", "Conjuntos extras (kit / conjunto de artigo)", "Дополнительные наборы (кит / набор из статьи)", "اضافی سیٹ (کٹ / مقالہ سیٹ)", "Zusatzsets (Kit / Studienset)", "追加セット（キット / 論文セット）", "추가 세트 (키트 / 논문 세트)", "Set tambahan (kit / set makalah)")
-add_tr("xs_hint", "Panel uyumlu PLINK setleri (Adna Merge Studio'nun birleştirmesiz çıktısı, makale setleri) ve ham kitler (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) diske birleştirilmeden modele girer. Her kit panele ayrı hizalanır ve program klasöründeki kit_setleri'ne saklanır. Etiketler seçicilerde ◇ set adıyla görünür.", "Panel-compatible PLINK sets (Adna Merge Studio's no-merge output, paper sets) and raw kits (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) enter the model without being merged on disk. Each kit is aligned to the panel on its own and kept in kit_setleri in the program folder. Labels appear in the selectors with ◇ and the set name.", "与面板兼容的 PLINK 数据集（Adna Merge Studio 的免合并输出、论文数据集）和原始试剂盒文件（MyHeritage、AncestryDNA、23andMe、FTDNA：.txt/.csv/.zip/.gz）无需在磁盘上合并即可进入模型。每个试剂盒单独对齐到面板，并保存在程序文件夹的 kit_setleri 中。标签在选择框中以 ◇ 和数据集名称显示。", "पैनल-संगत PLINK सेट (Adna Merge Studio का बिना-मर्ज आउटपुट, शोध-पत्र सेट) और कच्चे किट (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) डिस्क पर मर्ज किए बिना मॉडल में आते हैं। हर किट अलग से पैनल से संरेखित होकर प्रोग्राम फ़ोल्डर के kit_setleri में रखा जाता है। लेबल चयनकर्ताओं में ◇ और सेट नाम के साथ दिखते हैं।", "Los conjuntos PLINK compatibles con el panel (salida sin fusión de Adna Merge Studio, conjuntos de artículos) y los kits brutos (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) entran en el modelo sin fusionarse en disco. Cada kit se alinea al panel por separado y se guarda en kit_setleri dentro de la carpeta del programa. Las etiquetas aparecen con ◇ y el nombre del conjunto.", "Les jeux PLINK compatibles avec le panel (sortie sans fusion d'Adna Merge Studio, jeux d'articles) et les kits bruts (MyHeritage, AncestryDNA, 23andMe, FTDNA : .txt/.csv/.zip/.gz) entrent dans le modèle sans fusion sur le disque. Chaque kit est aligné séparément sur le panel et conservé dans kit_setleri, dans le dossier du programme. Les étiquettes apparaissent avec ◇ et le nom du jeu.", "تدخل مجموعات PLINK المتوافقة مع اللوحة (مخرجات Adna Merge Studio دون دمج، مجموعات الأوراق) والعُدد الخام (MyHeritage وAncestryDNA و23andMe وFTDNA: ‎.txt/.csv/.zip/.gz) إلى النموذج دون دمج على القرص. تُحاذى كل عُدّة مع اللوحة على حدة وتُحفظ في kit_setleri داخل مجلد البرنامج. تظهر التسميات مع ◇ واسم المجموعة.", "প্যানেল-সামঞ্জস্যপূর্ণ PLINK সেট (Adna Merge Studio-র মার্জ-ছাড়া আউটপুট, গবেষণাপত্র সেট) ও কাঁচা কিট (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) ডিস্কে মার্জ না করেই মডেলে যায়। প্রতিটি কিট আলাদাভাবে প্যানেলে সারিবদ্ধ হয়ে প্রোগ্রাম ফোল্ডারের kit_setleri-তে রাখা হয়। লেবেল ◇ ও সেটের নামসহ দেখা যায়।", "Conjuntos PLINK compatíveis com o painel (saída sem fusão do Adna Merge Studio, conjuntos de artigos) e kits brutos (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) entram no modelo sem fusão em disco. Cada kit é alinhado ao painel separadamente e guardado em kit_setleri na pasta do programa. Os rótulos aparecem com ◇ e o nome do conjunto.", "Совместимые с панелью наборы PLINK (вывод Adna Merge Studio без слияния, наборы из статей) и сырые киты (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) входят в модель без слияния на диске. Каждый кит выравнивается по панели отдельно и хранится в kit_setleri в папке программы. Метки показываются с ◇ и именем набора.", "پینل سے مطابق PLINK سیٹ (Adna Merge Studio کا بغیر انضمام آؤٹ پٹ، مقالہ سیٹ) اور خام کٹس (MyHeritage، AncestryDNA، 23andMe، FTDNA: ‎.txt/.csv/.zip/.gz) ڈسک پر ضم کیے بغیر ماڈل میں آتے ہیں۔ ہر کٹ الگ سے پینل کے مطابق کی جاتی ہے اور پروگرام فولڈر کے kit_setleri میں رکھی جاتی ہے۔ لیبل ◇ اور سیٹ کے نام کے ساتھ دکھتے ہیں۔", "Panelkompatible PLINK-Sets (Ausgabe ohne Zusammenführung von Adna Merge Studio, Studiensets) und Rohkits (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) gehen ohne Zusammenführen auf der Festplatte ins Modell ein. Jedes Kit wird einzeln am Panel ausgerichtet und in kit_setleri im Programmordner gespeichert. Labels erscheinen mit ◇ und dem Setnamen.", "パネル互換の PLINK セット（Adna Merge Studio の非結合出力、論文セット）と生キット（MyHeritage、AncestryDNA、23andMe、FTDNA: .txt/.csv/.zip/.gz）はディスク上で結合せずにモデルに入ります。各キットは個別にパネルへ揃えられ、プログラムフォルダの kit_setleri に保存されます。ラベルは ◇ とセット名付きで表示されます。", "패널 호환 PLINK 세트(Adna Merge Studio의 비병합 출력, 논문 세트)와 원시 키트(MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz)는 디스크에서 병합하지 않고 모델에 들어갑니다. 각 키트는 패널에 따로 맞춰져 프로그램 폴더의 kit_setleri에 저장됩니다. 레이블은 ◇와 세트 이름과 함께 표시됩니다.", "Set PLINK yang kompatibel dengan panel (keluaran tanpa penggabungan Adna Merge Studio, set makalah) dan kit mentah (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz) masuk ke model tanpa digabung di disk. Setiap kit diselaraskan ke panel secara terpisah dan disimpan di kit_setleri dalam folder program. Label tampil dengan ◇ dan nama set.")
+add_tr("xs_hint", "Panel uyumlu PLINK / EIGENSTRAT / TGENO setleri (Adna Merge Studio'nun birleştirmesiz çıktısı, makale setleri) ve ham kitler (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) diske birleştirilmeden modele girer. Her kit panele ayrı hizalanır ve program klasöründeki kit_setleri'ne saklanır. Etiketler seçicilerde ◇ set adıyla görünür.", "Panel-compatible PLINK / EIGENSTRAT / TGENO sets (Adna Merge Studio's no-merge output, paper sets) and raw kits (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) enter the model without being merged on disk. Each kit is aligned to the panel on its own and kept in kit_setleri in the program folder. Labels appear in the selectors with ◇ and the set name.", "与面板兼容的 PLINK / EIGENSTRAT / TGENO 数据集（Adna Merge Studio 的免合并输出、论文数据集）和原始试剂盒文件（MyHeritage、AncestryDNA、23andMe、FTDNA：.txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz）无需在磁盘上合并即可进入模型。每个试剂盒单独对齐到面板，并保存在程序文件夹的 kit_setleri 中。标签在选择框中以 ◇ 和数据集名称显示。", "पैनल-संगत PLINK / EIGENSTRAT / TGENO सेट (Adna Merge Studio का बिना-मर्ज आउटपुट, शोध-पत्र सेट) और कच्चे किट (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) डिस्क पर मर्ज किए बिना मॉडल में आते हैं। हर किट अलग से पैनल से संरेखित होकर प्रोग्राम फ़ोल्डर के kit_setleri में रखा जाता है। लेबल चयनकर्ताओं में ◇ और सेट नाम के साथ दिखते हैं।", "Los conjuntos PLINK / EIGENSTRAT / TGENO compatibles con el panel (salida sin fusión de Adna Merge Studio, conjuntos de artículos) y los kits brutos (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) entran en el modelo sin fusionarse en disco. Cada kit se alinea al panel por separado y se guarda en kit_setleri dentro de la carpeta del programa. Las etiquetas aparecen con ◇ y el nombre del conjunto.", "Les jeux PLINK / EIGENSTRAT / TGENO compatibles avec le panel (sortie sans fusion d'Adna Merge Studio, jeux d'articles) et les kits bruts (MyHeritage, AncestryDNA, 23andMe, FTDNA : .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) entrent dans le modèle sans fusion sur le disque. Chaque kit est aligné séparément sur le panel et conservé dans kit_setleri, dans le dossier du programme. Les étiquettes apparaissent avec ◇ et le nom du jeu.", "تدخل مجموعات PLINK / EIGENSTRAT / TGENO المتوافقة مع اللوحة (مخرجات Adna Merge Studio دون دمج، مجموعات الأوراق) والعُدد الخام (MyHeritage وAncestryDNA و23andMe وFTDNA: ‎.txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) إلى النموذج دون دمج على القرص. تُحاذى كل عُدّة مع اللوحة على حدة وتُحفظ في kit_setleri داخل مجلد البرنامج. تظهر التسميات مع ◇ واسم المجموعة.", "প্যানেল-সামঞ্জস্যপূর্ণ PLINK / EIGENSTRAT / TGENO সেট (Adna Merge Studio-র মার্জ-ছাড়া আউটপুট, গবেষণাপত্র সেট) ও কাঁচা কিট (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) ডিস্কে মার্জ না করেই মডেলে যায়। প্রতিটি কিট আলাদাভাবে প্যানেলে সারিবদ্ধ হয়ে প্রোগ্রাম ফোল্ডারের kit_setleri-তে রাখা হয়। লেবেল ◇ ও সেটের নামসহ দেখা যায়।", "Conjuntos PLINK / EIGENSTRAT / TGENO compatíveis com o painel (saída sem fusão do Adna Merge Studio, conjuntos de artigos) e kits brutos (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) entram no modelo sem fusão em disco. Cada kit é alinhado ao painel separadamente e guardado em kit_setleri na pasta do programa. Os rótulos aparecem com ◇ e o nome do conjunto.", "Совместимые с панелью наборы PLINK / EIGENSTRAT / TGENO (вывод Adna Merge Studio без слияния, наборы из статей) и сырые киты (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) входят в модель без слияния на диске. Каждый кит выравнивается по панели отдельно и хранится в kit_setleri в папке программы. Метки показываются с ◇ и именем набора.", "پینل سے مطابق PLINK / EIGENSTRAT / TGENO سیٹ (Adna Merge Studio کا بغیر انضمام آؤٹ پٹ، مقالہ سیٹ) اور خام کٹس (MyHeritage، AncestryDNA، 23andMe، FTDNA: ‎.txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) ڈسک پر ضم کیے بغیر ماڈل میں آتے ہیں۔ ہر کٹ الگ سے پینل کے مطابق کی جاتی ہے اور پروگرام فولڈر کے kit_setleri میں رکھی جاتی ہے۔ لیبل ◇ اور سیٹ کے نام کے ساتھ دکھتے ہیں۔", "Panelkompatible PLINK / EIGENSTRAT / TGENO-Sets (Ausgabe ohne Zusammenführung von Adna Merge Studio, Studiensets) und Rohkits (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) gehen ohne Zusammenführen auf der Festplatte ins Modell ein. Jedes Kit wird einzeln am Panel ausgerichtet und in kit_setleri im Programmordner gespeichert. Labels erscheinen mit ◇ und dem Setnamen.", "パネル互換の PLINK / EIGENSTRAT / TGENO セット（Adna Merge Studio の非結合出力、論文セット）と生キット（MyHeritage、AncestryDNA、23andMe、FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz）はディスク上で結合せずにモデルに入ります。各キットは個別にパネルへ揃えられ、プログラムフォルダの kit_setleri に保存されます。ラベルは ◇ とセット名付きで表示されます。", "패널 호환 PLINK / EIGENSTRAT / TGENO 세트(Adna Merge Studio의 비병합 출력, 논문 세트)와 원시 키트(MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz)는 디스크에서 병합하지 않고 모델에 들어갑니다. 각 키트는 패널에 따로 맞춰져 프로그램 폴더의 kit_setleri에 저장됩니다. 레이블은 ◇와 세트 이름과 함께 표시됩니다.", "Set PLINK / EIGENSTRAT / TGENO yang kompatibel dengan panel (keluaran tanpa penggabungan Adna Merge Studio, set makalah) dan kit mentah (MyHeritage, AncestryDNA, 23andMe, FTDNA: .txt/.csv/.zip/.gz; VCF: .vcf/.vcf.gz) masuk ke model tanpa digabung di disk. Setiap kit diselaraskan ke panel secara terpisah dan disimpan di kit_setleri dalam folder program. Label tampil dengan ◇ dan nama set.")
 add_tr("xs_add", "Ek set / ham kit ekle", "Add extra set / raw kit", "添加附加数据集 / 原始试剂盒", "अतिरिक्त सेट / कच्चा किट जोड़ें", "Añadir conjunto adicional / kit bruto", "Ajouter un jeu supplémentaire / kit brut", "إضافة مجموعة إضافية / عُدّة خام", "অতিরিক্ত সেট / কাঁচা কিট যোগ করুন", "Adicionar conjunto extra / kit bruto", "Добавить доп. набор / сырой кит", "اضافی سیٹ / خام کٹ شامل کریں", "Zusatzset / Rohkit hinzufügen", "追加セット / 生キットを追加", "추가 세트 / 원시 키트 추가", "Tambah set tambahan / kit mentah")
-add_tr("xs_pick_cap", "Ek set ya da ham kit seç (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "Choose extra set or raw kit (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "选择附加数据集或原始试剂盒（.bed/.bim/.fam、.txt/.csv/.zip/.gz）", "अतिरिक्त सेट या कच्चा किट चुनें (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "Elegir conjunto adicional o kit bruto (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "Choisir un jeu supplémentaire ou un kit brut (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "اختر مجموعة إضافية أو عُدّة خام (.bed/.bim/.fam، .txt/.csv/.zip/.gz)", "অতিরিক্ত সেট বা কাঁচা কিট বাছুন (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "Escolher conjunto extra ou kit bruto (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "Выбрать доп. набор или сырой кит (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "اضافی سیٹ یا خام کٹ منتخب کریں (.bed/.bim/.fam، .txt/.csv/.zip/.gz)", "Zusatzset oder Rohkit wählen (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "追加セットまたは生キットを選択（.bed/.bim/.fam、.txt/.csv/.zip/.gz）", "추가 세트 또는 원시 키트 선택 (.bed/.bim/.fam, .txt/.csv/.zip/.gz)", "Pilih set tambahan atau kit mentah (.bed/.bim/.fam, .txt/.csv/.zip/.gz)")
+add_tr("xs_pick_cap", "Ek set ya da ham kit seç (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "Choose extra set or raw kit (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "选择附加数据集或原始试剂盒（.bed/.bim/.fam, .geno/.snp/.ind、.txt/.csv/.zip/.gz）", "अतिरिक्त सेट या कच्चा किट चुनें (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "Elegir conjunto adicional o kit bruto (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "Choisir un jeu supplémentaire ou un kit brut (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "اختر مجموعة إضافية أو عُدّة خام (.bed/.bim/.fam, .geno/.snp/.ind، .txt/.csv/.zip/.gz)", "অতিরিক্ত সেট বা কাঁচা কিট বাছুন (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "Escolher conjunto extra ou kit bruto (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "Выбрать доп. набор или сырой кит (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "اضافی سیٹ یا خام کٹ منتخب کریں (.bed/.bim/.fam, .geno/.snp/.ind، .txt/.csv/.zip/.gz)", "Zusatzset oder Rohkit wählen (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "追加セットまたは生キットを選択（.bed/.bim/.fam, .geno/.snp/.ind、.txt/.csv/.zip/.gz）", "추가 세트 또는 원시 키트 선택 (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)", "Pilih set tambahan atau kit mentah (.bed/.bim/.fam, .geno/.snp/.ind, .txt/.csv/.zip/.gz)")
 add_tr("xs_drop", "Ek set ya da ham kit dosyalarını buraya bırakın", "Drop extra set or raw kit files here", "将附加数据集或原始试剂盒文件拖到此处", "अतिरिक्त सेट या कच्चे किट की फ़ाइलें यहाँ छोड़ें", "Suelte aquí archivos de conjunto adicional o kit bruto", "Déposez ici des fichiers de jeu supplémentaire ou de kit brut", "أفلت ملفات المجموعة الإضافية أو العُدّة الخام هنا", "অতিরিক্ত সেট বা কাঁচা কিটের ফাইল এখানে ছাড়ুন", "Solte aqui arquivos de conjunto extra ou kit bruto", "Перетащите сюда файлы доп. набора или сырого кита", "اضافی سیٹ یا خام کٹ کی فائلیں یہاں چھوڑیں", "Zusatzset- oder Rohkit-Dateien hier ablegen", "追加セットまたは生キットのファイルをここにドロップ", "추가 세트 또는 원시 키트 파일을 여기에 놓으세요", "Letakkan berkas set tambahan atau kit mentah di sini")
 add_tr("xs_none", "Ek set yok.", "No extra sets.", "没有附加数据集。", "कोई अतिरिक्त सेट नहीं।", "No hay conjuntos adicionales.", "Aucun jeu supplémentaire.", "لا توجد مجموعات إضافية.", "কোনো অতিরিক্ত সেট নেই।", "Nenhum conjunto extra.", "Доп. наборов нет.", "کوئی اضافی سیٹ نہیں۔", "Keine Zusatzsets.", "追加セットはありません。", "추가 세트가 없습니다.", "Tidak ada set tambahan.")
 add_tr("xs_ind", "birey", "samples", "个样本", "नमूने", "muestras", "échantillons", "عينات", "নমুনা", "amostras", "образцов", "نمونے", "Proben", "サンプル", "샘플", "sampel")
@@ -4863,7 +5378,9 @@ add_tr("xs_st_inpanel", "%s birey panelde de var (%s); iki kopya ayrı etiketler
 add_tr("xs_st_ploidy", "Ploidi (ilk 1000 SNP): %s diploid, %s pseudohaploid.", "Ploidy (first 1000 SNPs): %s diploid, %s pseudohaploid.", "倍性（前 1000 个 SNP）：%s 个二倍体，%s 个假单倍体。", "प्लॉइडी (पहले 1000 SNP): %s डिप्लॉइड, %s स्यूडोहैप्लॉइड।", "Ploidía (primeros 1000 SNP): %s diploides, %s pseudohaploides.", "Ploïdie (1000 premiers SNP) : %s diploïdes, %s pseudohaploïdes.", "الصيغة الصبغية (أول 1000 SNP): %s ثنائية، %s شبه أحادية.", "প্লয়েডি (প্রথম 1000 SNP): %s ডিপ্লয়েড, %s সিউডোহ্যাপ্লয়েড।", "Ploidia (primeiros 1000 SNPs): %s diploides, %s pseudo-haploides.", "Плоидность (первые 1000 SNP): диплоидных %s, псевдогаплоидных %s.", "پلوئیڈی (پہلے 1000 SNP): %s ڈپلوئیڈ، %s سیوڈوہیپلوئیڈ۔", "Ploidie (erste 1000 SNPs): %s diploid, %s pseudohaploid.", "倍数性（最初の 1000 SNP）: 二倍体 %s、擬似一倍体 %s。", "배수성(처음 1000 SNP): 이배체 %s, 유사반수체 %s.", "Ploidi (1000 SNP pertama): %s diploid, %s pseudohaploid.")
 add_tr("xs_st_wait", "Henüz denetlenmedi: önce genotip setini (panel) seçin.", "Not checked yet: choose the genotype set (panel) first.", "尚未检查：请先选择基因型数据集（面板）。", "अभी जाँचा नहीं गया: पहले जीनोटाइप सेट (पैनल) चुनें।", "Aún sin comprobar: primero elija el conjunto de genotipos (panel).", "Pas encore contrôlé : choisissez d'abord le jeu de génotypes (panel).", "لم يُفحص بعد: اختر مجموعة الأنماط الجينية (اللوحة) أولًا.", "এখনও যাচাই হয়নি: আগে জিনোটাইপ সেট (প্যানেল) বাছুন।", "Ainda não verificado: escolha primeiro o conjunto de genótipos (painel).", "Ещё не проверено: сначала выберите набор генотипов (панель).", "ابھی جانچا نہیں گیا: پہلے جینوٹائپ سیٹ (پینل) منتخب کریں۔", "Noch nicht geprüft: zuerst das Genotyp-Set (Panel) wählen.", "未確認: 先に遺伝型セット（パネル）を選んでください。", "아직 확인 안 됨: 먼저 유전형 세트(패널)를 선택하세요.", "Belum diperiksa: pilih set genotipe (panel) terlebih dahulu.")
 add_tr("xs_red_files", "Uyumsuz: PLINK dosyaları (.bed/.bim/.fam) bulunamadı ya da okunamadı.", "Incompatible: PLINK files (.bed/.bim/.fam) not found or unreadable.", "不兼容：未找到或无法读取 PLINK 文件（.bed/.bim/.fam）。", "असंगत: PLINK फ़ाइलें (.bed/.bim/.fam) नहीं मिलीं या पढ़ी नहीं जा सकीं।", "Incompatible: archivos PLINK (.bed/.bim/.fam) no encontrados o ilegibles.", "Incompatible : fichiers PLINK (.bed/.bim/.fam) introuvables ou illisibles.", "غير متوافق: ملفات PLINK (.bed/.bim/.fam) غير موجودة أو غير قابلة للقراءة.", "অসামঞ্জস্যপূর্ণ: PLINK ফাইল (.bed/.bim/.fam) পাওয়া যায়নি বা পড়া যায়নি।", "Incompatível: arquivos PLINK (.bed/.bim/.fam) não encontrados ou ilegíveis.", "Несовместим: файлы PLINK (.bed/.bim/.fam) не найдены или не читаются.", "غیر مطابق: PLINK فائلیں (.bed/.bim/.fam) نہیں ملیں یا پڑھی نہیں جا سکیں۔", "Inkompatibel: PLINK-Dateien (.bed/.bim/.fam) nicht gefunden oder nicht lesbar.", "非互換: PLINK ファイル（.bed/.bim/.fam）が見つからないか読めません。", "호환 안 됨: PLINK 파일(.bed/.bim/.fam)을 찾을 수 없거나 읽을 수 없습니다.", "Tidak kompatibel: berkas PLINK (.bed/.bim/.fam) tidak ditemukan atau tidak terbaca.")
-add_tr("xs_red_eig", "Uyumsuz: EIGENSTRAT seti; ek set yalnız PLINK olabilir (Adna Merge Studio ile PLINK'e çevirin).", "Incompatible: EIGENSTRAT set; an extra set must be PLINK (convert it with Adna Merge Studio).", "不兼容：EIGENSTRAT 数据集；附加数据集只能是 PLINK（请用 Adna Merge Studio 转换）。", "असंगत: EIGENSTRAT सेट; अतिरिक्त सेट केवल PLINK हो सकता है (Adna Merge Studio से बदलें)।", "Incompatible: conjunto EIGENSTRAT; un conjunto adicional debe ser PLINK (conviértalo con Adna Merge Studio).", "Incompatible : jeu EIGENSTRAT ; un jeu supplémentaire doit être au format PLINK (convertissez-le avec Adna Merge Studio).", "غير متوافق: مجموعة EIGENSTRAT؛ يجب أن تكون المجموعة الإضافية بصيغة PLINK (حوّلها باستخدام Adna Merge Studio).", "অসামঞ্জস্যপূর্ণ: EIGENSTRAT সেট; অতিরিক্ত সেট কেবল PLINK হতে পারে (Adna Merge Studio দিয়ে রূপান্তর করুন)।", "Incompatível: conjunto EIGENSTRAT; um conjunto extra deve ser PLINK (converta com o Adna Merge Studio).", "Несовместим: набор EIGENSTRAT; доп. набор должен быть PLINK (преобразуйте в Adna Merge Studio).", "غیر مطابق: EIGENSTRAT سیٹ؛ اضافی سیٹ صرف PLINK ہو سکتا ہے (Adna Merge Studio سے تبدیل کریں)۔", "Inkompatibel: EIGENSTRAT-Set; ein Zusatzset muss PLINK sein (mit Adna Merge Studio umwandeln).", "非互換: EIGENSTRAT セットです。追加セットは PLINK のみ（Adna Merge Studio で変換してください）。", "호환 안 됨: EIGENSTRAT 세트입니다. 추가 세트는 PLINK만 됩니다(Adna Merge Studio로 변환하세요).", "Tidak kompatibel: set EIGENSTRAT; set tambahan harus PLINK (konversi dengan Adna Merge Studio).")
+add_tr("xs_st_posmap", "Konumla eşlenebilir %s SNP: kimliği panelde yok ama kromozom, konum ve allel çifti paneldeki bir SNP'yle aynı; kullanılmıyor (set panelin SNP listesine göre yazılmalı).", "%s SNPs mappable by position: their IDs are not in the panel, but chromosome, position and allele pair match a panel SNP; they are not used (the set should be written against the panel's SNP list).", "%s 个 SNP 可按位置匹配：其 ID 不在面板中，但染色体、位置和等位基因对与面板 SNP 一致；这些 SNP 未被使用（应按面板 SNP 列表写出该数据集）。", "स्थिति से मिलाए जा सकने वाले %s SNP: इनकी ID पैनल में नहीं है, पर क्रोमोसोम, स्थिति और एलील जोड़ा पैनल के SNP से मिलता है; इनका उपयोग नहीं हुआ (सेट को पैनल की SNP सूची के अनुसार लिखा जाना चाहिए)।", "%s SNP asignables por posición: sus ID no están en el panel, pero cromosoma, posición y par de alelos coinciden con un SNP del panel; no se usan (el conjunto debe escribirse según la lista de SNP del panel).", "%s SNP associables par position : leurs ID ne sont pas dans le panel, mais chromosome, position et paire d'allèles correspondent à un SNP du panel ; ils ne sont pas utilisés (le jeu doit être écrit d'après la liste de SNP du panel).", "%s من SNP قابلة للمطابقة بالموضع: معرّفاتها غير موجودة في اللوحة لكن الكروموسوم والموضع وزوج الأليلات تطابق SNP في اللوحة؛ لا تُستخدم (يجب كتابة المجموعة وفق قائمة SNP في اللوحة).", "অবস্থান দিয়ে মেলানো যায় এমন %s SNP: এদের ID প্যানেলে নেই, কিন্তু ক্রোমোজোম, অবস্থান ও অ্যালিল জোড়া প্যানেলের SNP-র সঙ্গে মেলে; এগুলো ব্যবহার হয়নি (সেটটি প্যানেলের SNP তালিকা অনুযায়ী লেখা উচিত)।", "%s SNPs mapeáveis por posição: seus IDs não estão no painel, mas cromossomo, posição e par de alelos coincidem com um SNP do painel; não são usados (o conjunto deve ser escrito conforme a lista de SNPs do painel).", "%s SNP сопоставимы по позиции: их ID нет в панели, но хромосома, позиция и пара аллелей совпадают с SNP панели; они не используются (набор нужно записать по списку SNP панели).", "مقام سے ملائے جا سکنے والے %s SNP: ان کی ID پینل میں نہیں، مگر کروموسوم، مقام اور ایلیل جوڑا پینل کے SNP سے ملتا ہے؛ استعمال نہیں ہوئے (سیٹ پینل کی SNP فہرست کے مطابق لکھا جانا چاہیے)۔", "%s SNPs über die Position zuordenbar: ihre IDs fehlen im Panel, aber Chromosom, Position und Allelpaar stimmen mit einem Panel-SNP überein; sie werden nicht verwendet (das Set sollte nach der SNP-Liste des Panels geschrieben werden).", "位置で対応付け可能な SNP が %s 個: ID はパネルにありませんが、染色体・位置・アレル対がパネルの SNP と一致します。これらは使われません（セットはパネルの SNP リストに合わせて書き出すべきです）。", "위치로 대응 가능한 SNP %s개: ID는 패널에 없지만 염색체, 위치, 대립유전자 쌍이 패널 SNP와 일치합니다. 사용되지 않습니다(세트는 패널의 SNP 목록에 맞춰 작성해야 합니다).", "%s SNP dapat dipetakan lewat posisi: ID-nya tidak ada di panel, tetapi kromosom, posisi, dan pasangan alel cocok dengan SNP panel; tidak digunakan (set sebaiknya ditulis mengikuti daftar SNP panel).")
+add_tr("rk_st_anc_pal", "AncestryDNA palindromik SNP (A/T, C/G): %s çağrı atıldı (iplik SNP başına karışık).", "AncestryDNA palindromic SNPs (A/T, C/G): %s calls dropped (strand is mixed per SNP).", "AncestryDNA 回文 SNP（A/T、C/G）：已丢弃 %s 个检出（链方向逐个 SNP 混杂）。", "AncestryDNA पैलिंड्रोमिक SNP (A/T, C/G): %s कॉल हटाए गए (स्ट्रैंड हर SNP में मिला-जुला है)।", "SNP palindrómicos de AncestryDNA (A/T, C/G): %s llamadas descartadas (la hebra varía por SNP).", "SNP palindromiques AncestryDNA (A/T, C/G) : %s appels écartés (brin mélangé selon le SNP).", "SNP المتناظرة في AncestryDNA ‏(A/T، C/G): أُسقط %s استدعاء (الخيط مختلط حسب SNP).", "AncestryDNA প্যালিনড্রোমিক SNP (A/T, C/G): %s কল বাদ দেওয়া হয়েছে (স্ট্র্যান্ড প্রতি SNP-তে মিশ্র)।", "SNPs palindrômicos do AncestryDNA (A/T, C/G): %s chamadas descartadas (a fita varia por SNP).", "Палиндромные SNP AncestryDNA (A/T, C/G): отброшено %s вызовов (цепь смешана по SNP).", "AncestryDNA پیلنڈرومک SNP ‏(A/T، C/G): %s کال ہٹائی گئیں (اسٹرینڈ ہر SNP میں ملا جلا ہے)۔", "Palindromische SNPs von AncestryDNA (A/T, C/G): %s Aufrufe verworfen (Strang je SNP gemischt).", "AncestryDNA の回文 SNP（A/T、C/G）: %s 件のコールを除外（鎖の向きが SNP ごとに混在）。", "AncestryDNA 회문 SNP(A/T, C/G): 호출 %s개 제외(가닥 방향이 SNP마다 섞여 있음).", "SNP palindromik AncestryDNA (A/T, C/G): %s panggilan dibuang (untai bercampur per SNP).")
+add_tr("xs_red_genosize", "Uyumsuz: .geno boyutu .snp/.ind satır sayısıyla uyuşmuyor.", "Incompatible: .geno size does not match the .snp/.ind line counts.", "不兼容：.geno 大小与 .snp/.ind 行数不符。", "असंगत: .geno का आकार .snp/.ind की पंक्ति संख्या से मेल नहीं खाता।", "Incompatible: el tamaño del .geno no coincide con el número de líneas de .snp/.ind.", "Incompatible : la taille du .geno ne correspond pas au nombre de lignes de .snp/.ind.", "غير متوافق: حجم ‎.geno لا يطابق عدد أسطر ‎.snp/.ind.", "অসামঞ্জস্যপূর্ণ: .geno-এর আকার .snp/.ind-এর সারি সংখ্যার সঙ্গে মেলে না।", "Incompatível: o tamanho do .geno não corresponde ao número de linhas de .snp/.ind.", "Несовместим: размер .geno не соответствует числу строк .snp/.ind.", "غیر مطابق: ‎.geno کا سائز ‎.snp/.ind کی سطروں سے مطابقت نہیں رکھتا۔", "Inkompatibel: Größe der .geno passt nicht zu den Zeilenzahlen von .snp/.ind.", "非互換: .geno のサイズが .snp/.ind の行数と合いません。", "호환 안 됨: .geno 크기가 .snp/.ind 줄 수와 맞지 않습니다.", "Tidak kompatibel: ukuran .geno tidak sesuai jumlah baris .snp/.ind.")
 add_tr("xs_red_bedsize", "Uyumsuz: .bed boyutu .bim/.fam satır sayısıyla uyuşmuyor.", "Incompatible: .bed size does not match the .bim/.fam line counts.", "不兼容：.bed 大小与 .bim/.fam 行数不符。", "असंगत: .bed का आकार .bim/.fam की पंक्ति संख्या से मेल नहीं खाता।", "Incompatible: el tamaño del .bed no coincide con el número de líneas de .bim/.fam.", "Incompatible : la taille du .bed ne correspond pas au nombre de lignes de .bim/.fam.", "غير متوافق: حجم ‎.bed لا يطابق عدد أسطر ‎.bim/.fam.", "অসামঞ্জস্যপূর্ণ: .bed-এর আকার .bim/.fam-এর সারি সংখ্যার সঙ্গে মেলে না।", "Incompatível: o tamanho do .bed não corresponde ao número de linhas de .bim/.fam.", "Несовместим: размер .bed не соответствует числу строк .bim/.fam.", "غیر مطابق: ‎.bed کا سائز ‎.bim/.fam کی سطروں سے مطابقت نہیں رکھتا۔", "Inkompatibel: Größe der .bed passt nicht zu den Zeilenzahlen von .bim/.fam.", "非互換: .bed のサイズが .bim/.fam の行数と合いません。", "호환 안 됨: .bed 크기가 .bim/.fam 줄 수와 맞지 않습니다.", "Tidak kompatibel: ukuran .bed tidak sesuai jumlah baris .bim/.fam.")
 add_tr("xs_red_nocommon", "Uyumsuz: panelle allel uyumlu ortak SNP yok (SNP kimlikleri ya da alleller eşleşmiyor).", "Incompatible: no allele-compatible SNPs shared with the panel (SNP IDs or alleles do not match).", "不兼容：与面板没有等位基因兼容的共同 SNP（SNP 标识或等位基因不匹配）。", "असंगत: पैनल के साथ कोई एलील-संगत साझा SNP नहीं (SNP पहचान या एलील मेल नहीं खाते)।", "Incompatible: ningún SNP compartido con alelos compatibles con el panel (los ID de SNP o los alelos no coinciden).", "Incompatible : aucun SNP commun aux allèles compatibles avec le panel (identifiants SNP ou allèles discordants).", "غير متوافق: لا توجد SNP مشتركة متوافقة الأليلات مع اللوحة (معرّفات SNP أو الأليلات غير متطابقة).", "অসামঞ্জস্যপূর্ণ: প্যানেলের সঙ্গে অ্যালিল-সামঞ্জস্যপূর্ণ কোনো অভিন্ন SNP নেই (SNP পরিচয় বা অ্যালিল মেলে না)।", "Incompatível: nenhum SNP em comum com alelos compatíveis com o painel (IDs de SNP ou alelos não coincidem).", "Несовместим: нет общих с панелью SNP с совместимыми аллелями (не совпадают ID SNP или аллели).", "غیر مطابق: پینل کے ساتھ ایلیل کے لحاظ سے مطابق کوئی مشترک SNP نہیں (SNP شناخت یا ایلیل نہیں ملتے)۔", "Inkompatibel: keine allelkompatiblen gemeinsamen SNPs mit dem Panel (SNP-IDs oder Allele stimmen nicht überein).", "非互換: パネルとアレルが一致する共通 SNP がありません（SNP ID かアレルが一致しません）。", "호환 안 됨: 패널과 대립유전자가 호환되는 공통 SNP가 없습니다(SNP ID 또는 대립유전자 불일치).", "Tidak kompatibel: tidak ada SNP bersama dengan alel yang cocok dengan panel (ID SNP atau alel tidak cocok).")
 add_tr("xs_red_panel", "Uyumsuz: bu set seçili genotip setinin (panel) kendisi.", "Incompatible: this is the selected genotype set (panel) itself.", "不兼容：此数据集就是所选的基因型数据集（面板）本身。", "असंगत: यह स्वयं चुना गया जीनोटाइप सेट (पैनल) है।", "Incompatible: es el propio conjunto de genotipos seleccionado (panel).", "Incompatible : c'est le jeu de génotypes sélectionné (panel) lui-même.", "غير متوافق: هذه هي مجموعة الأنماط الجينية المختارة (اللوحة) نفسها.", "অসামঞ্জস্যপূর্ণ: এটি নির্বাচিত জিনোটাইপ সেট (প্যানেল) নিজেই।", "Incompatível: é o próprio conjunto de genótipos selecionado (painel).", "Несовместим: это сам выбранный набор генотипов (панель).", "غیر مطابق: یہ خود منتخب جینوٹائپ سیٹ (پینل) ہے۔", "Inkompatibel: Dies ist das gewählte Genotyp-Set (Panel) selbst.", "非互換: 選択中の遺伝型セット（パネル）そのものです。", "호환 안 됨: 선택한 유전형 세트(패널) 자체입니다.", "Tidak kompatibel: ini adalah set genotipe (panel) yang dipilih itu sendiri.")
@@ -4872,7 +5389,7 @@ add_tr("xs_red_err", "Uyumsuz: %s", "Incompatible: %s", "不兼容：%s", "अ�
 add_tr("xs_added", "Ek set eklendi: %s", "Extra set added: %s", "已添加附加数据集：%s", "अतिरिक्त सेट जोड़ा गया: %s", "Conjunto adicional añadido: %s", "Jeu supplémentaire ajouté : %s", "أُضيفت مجموعة إضافية: %s", "অতিরিক্ত সেট যোগ হয়েছে: %s", "Conjunto extra adicionado: %s", "Доп. набор добавлен: %s", "اضافی سیٹ شامل ہوا: %s", "Zusatzset hinzugefügt: %s", "追加セットを追加しました: %s", "추가 세트 추가됨: %s", "Set tambahan ditambahkan: %s")
 add_tr("xs_dup", "Bu set zaten ekli: %s", "This set is already added: %s", "此数据集已添加：%s", "यह सेट पहले से जोड़ा गया है: %s", "Este conjunto ya está añadido: %s", "Ce jeu est déjà ajouté : %s", "هذه المجموعة مضافة بالفعل: %s", "এই সেট আগেই যোগ করা আছে: %s", "Este conjunto já foi adicionado: %s", "Этот набор уже добавлен: %s", "یہ سیٹ پہلے سے شامل ہے: %s", "Dieses Set ist bereits hinzugefügt: %s", "このセットは追加済みです: %s", "이 세트는 이미 추가되어 있습니다: %s", "Set ini sudah ditambahkan: %s")
 add_tr("xs_removed", "Ek set kaldırıldı: %s", "Extra set removed: %s", "已移除附加数据集：%s", "अतिरिक्त सेट हटाया गया: %s", "Conjunto adicional quitado: %s", "Jeu supplémentaire retiré : %s", "أُزيلت المجموعة الإضافية: %s", "অতিরিক্ত সেট সরানো হয়েছে: %s", "Conjunto extra removido: %s", "Доп. набор удалён: %s", "اضافی سیٹ ہٹا دیا گیا: %s", "Zusatzset entfernt: %s", "追加セットを削除しました: %s", "추가 세트 제거됨: %s", "Set tambahan dihapus: %s")
-add_tr("xs_drop_bad", "Ek set olarak PLINK dosyası (.bed/.bim/.fam) ya da ham kit (.txt/.csv/.zip/.gz) bırakılabilir: %s", "Only PLINK files (.bed/.bim/.fam) or raw kits (.txt/.csv/.zip/.gz) can be dropped as extra sets: %s", "只能拖放 PLINK 文件（.bed/.bim/.fam）或原始试剂盒（.txt/.csv/.zip/.gz）作为附加数据集：%s", "अतिरिक्त सेट के रूप में केवल PLINK फ़ाइलें (.bed/.bim/.fam) या कच्चे किट (.txt/.csv/.zip/.gz) छोड़े जा सकते हैं: %s", "Solo se pueden soltar archivos PLINK (.bed/.bim/.fam) o kits brutos (.txt/.csv/.zip/.gz) como conjunto adicional: %s", "Seuls des fichiers PLINK (.bed/.bim/.fam) ou des kits bruts (.txt/.csv/.zip/.gz) peuvent être déposés comme jeu supplémentaire : %s", "يمكن إفلات ملفات PLINK ‏(.bed/.bim/.fam) أو العُدد الخام ‏(.txt/.csv/.zip/.gz) فقط كمجموعة إضافية: %s", "অতিরিক্ত সেট হিসেবে কেবল PLINK ফাইল (.bed/.bim/.fam) বা কাঁচা কিট (.txt/.csv/.zip/.gz) ছাড়া যায়: %s", "Só arquivos PLINK (.bed/.bim/.fam) ou kits brutos (.txt/.csv/.zip/.gz) podem ser soltos como conjunto extra: %s", "Как доп. набор можно перетащить только файлы PLINK (.bed/.bim/.fam) или сырые киты (.txt/.csv/.zip/.gz): %s", "اضافی سیٹ کے طور پر صرف PLINK فائلیں (.bed/.bim/.fam) یا خام کٹس (.txt/.csv/.zip/.gz) چھوڑی جا سکتی ہیں: %s", "Als Zusatzset können nur PLINK-Dateien (.bed/.bim/.fam) oder Rohkits (.txt/.csv/.zip/.gz) abgelegt werden: %s", "追加セットとしてドロップできるのは PLINK ファイル（.bed/.bim/.fam）または生キット（.txt/.csv/.zip/.gz）のみです: %s", "추가 세트로는 PLINK 파일(.bed/.bim/.fam) 또는 원시 키트(.txt/.csv/.zip/.gz)만 놓을 수 있습니다: %s", "Hanya berkas PLINK (.bed/.bim/.fam) atau kit mentah (.txt/.csv/.zip/.gz) yang dapat diletakkan sebagai set tambahan: %s")
+add_tr("xs_drop_bad", "Ek set olarak PLINK dosyası (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) ya da ham kit (.txt/.csv/.zip/.gz) bırakılabilir: %s", "Only PLINK files (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) or raw kits (.txt/.csv/.zip/.gz) can be dropped as extra sets: %s", "只能拖放 PLINK 文件（.bed/.bim/.fam）、EIGENSTRAT（.geno/.snp/.ind）或原始试剂盒（.txt/.csv/.zip/.gz）作为附加数据集：%s", "अतिरिक्त सेट के रूप में केवल PLINK फ़ाइलें (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) या कच्चे किट (.txt/.csv/.zip/.gz) छोड़े जा सकते हैं: %s", "Solo se pueden soltar archivos PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) o kits brutos (.txt/.csv/.zip/.gz) como conjunto adicional: %s", "Seuls des fichiers PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) ou des kits bruts (.txt/.csv/.zip/.gz) peuvent être déposés comme jeu supplémentaire : %s", "يمكن إفلات ملفات PLINK ‏(.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) أو العُدد الخام ‏(.txt/.csv/.zip/.gz) فقط كمجموعة إضافية: %s", "অতিরিক্ত সেট হিসেবে কেবল PLINK ফাইল (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) বা কাঁচা কিট (.txt/.csv/.zip/.gz) ছাড়া যায়: %s", "Só arquivos PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) ou kits brutos (.txt/.csv/.zip/.gz) podem ser soltos como conjunto extra: %s", "Как доп. набор можно перетащить только файлы PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) или сырые киты (.txt/.csv/.zip/.gz): %s", "اضافی سیٹ کے طور پر صرف PLINK فائلیں (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) یا خام کٹس (.txt/.csv/.zip/.gz) چھوڑی جا سکتی ہیں: %s", "Als Zusatzset können nur PLINK-Dateien (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) oder Rohkits (.txt/.csv/.zip/.gz) abgelegt werden: %s", "追加セットとしてドロップできるのは PLINK ファイル（.bed/.bim/.fam）、EIGENSTRAT（.geno/.snp/.ind）または生キット（.txt/.csv/.zip/.gz）のみです: %s", "추가 세트로는 PLINK 파일(.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) 또는 원시 키트(.txt/.csv/.zip/.gz)만 놓을 수 있습니다: %s", "Hanya berkas PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) atau kit mentah (.txt/.csv/.zip/.gz) yang dapat diletakkan sebagai set tambahan: %s")
 add_tr("xs_mixed", "Bu popülasyonlarda panel ve ek set bireyleri karışık: %s. Bir popülasyonun bireyleri tek bir setten gelmeli.", "These populations mix panel and extra-set samples: %s. A population's samples must come from a single set.", "这些群体混合了面板和附加数据集的样本：%s。一个群体的样本必须来自同一个数据集。", "इन आबादियों में पैनल और अतिरिक्त सेट के नमूने मिले हुए हैं: %s। एक आबादी के नमूने एक ही सेट से आने चाहिए।", "Estas poblaciones mezclan muestras del panel y de conjuntos adicionales: %s. Las muestras de una población deben venir de un solo conjunto.", "Ces populations mélangent des échantillons du panel et de jeux supplémentaires : %s. Les échantillons d'une population doivent provenir d'un seul jeu.", "تخلط هذه المجموعات السكانية بين عينات اللوحة والمجموعات الإضافية: %s. يجب أن تأتي عينات المجموعة السكانية من مجموعة واحدة.", "এই জনগোষ্ঠীগুলোতে প্যানেল ও অতিরিক্ত সেটের নমুনা মিশে আছে: %s। একটি জনগোষ্ঠীর নমুনা একটি সেট থেকেই আসতে হবে।", "Estas populações misturam amostras do painel e de conjuntos extras: %s. As amostras de uma população devem vir de um único conjunto.", "В этих популяциях смешаны образцы панели и доп. наборов: %s. Образцы одной популяции должны быть из одного набора.", "ان آبادیوں میں پینل اور اضافی سیٹ کے نمونے ملے ہوئے ہیں: %s۔ ایک آبادی کے نمونے ایک ہی سیٹ سے آنے چاہییں۔", "Diese Populationen mischen Panel- und Zusatzset-Proben: %s. Die Proben einer Population müssen aus einem einzigen Set stammen.", "これらの集団ではパネルと追加セットのサンプルが混在しています: %s。1 つの集団のサンプルは 1 つのセットから来る必要があります。", "이 집단들은 패널과 추가 세트 샘플이 섞여 있습니다: %s. 한 집단의 샘플은 하나의 세트에서 와야 합니다.", "Populasi ini mencampur sampel panel dan set tambahan: %s. Sampel satu populasi harus berasal dari satu set.")
 add_tr("xs_nopop", "Bu popülasyonların bireyi bulunamadı: %s", "No samples found for these populations: %s", "未找到这些群体的样本：%s", "इन आबादियों के नमूने नहीं मिले: %s", "No se encontraron muestras de estas poblaciones: %s", "Aucun échantillon trouvé pour ces populations : %s", "لم يُعثر على عينات لهذه المجموعات السكانية: %s", "এই জনগোষ্ঠীগুলোর কোনো নমুনা পাওয়া যায়নি: %s", "Nenhuma amostra encontrada para estas populações: %s", "Не найдены образцы этих популяций: %s", "ان آبادیوں کے نمونے نہیں ملے: %s", "Für diese Populationen wurden keine Proben gefunden: %s", "これらの集団のサンプルが見つかりません: %s", "이 집단들의 샘플을 찾을 수 없습니다: %s", "Tidak ditemukan sampel untuk populasi ini: %s")
 add_tr("xs_not_here", "Ek set etiketi seçili (%s): bu analiz ek setlerle çalışmıyor. Ek set etiketlerini çıkarın ya da birleştirilmiş bir set kullanın.", "Extra-set label selected (%s): this analysis does not work with extra sets. Remove the extra-set labels or use a merged set.", "已选择附加数据集标签（%s）：此分析不支持附加数据集。请移除附加数据集标签或使用合并后的数据集。", "अतिरिक्त सेट का लेबल चुना गया है (%s): यह विश्लेषण अतिरिक्त सेटों के साथ काम नहीं करता। अतिरिक्त सेट लेबल हटाएँ या मर्ज किया हुआ सेट उपयोग करें।", "Etiqueta de conjunto adicional seleccionada (%s): este análisis no funciona con conjuntos adicionales. Quite esas etiquetas o use un conjunto fusionado.", "Étiquette de jeu supplémentaire sélectionnée (%s) : cette analyse ne fonctionne pas avec des jeux supplémentaires. Retirez ces étiquettes ou utilisez un jeu fusionné.", "تسمية مجموعة إضافية مختارة (%s): هذا التحليل لا يعمل مع المجموعات الإضافية. أزل تسميات المجموعات الإضافية أو استخدم مجموعة مدمجة.", "অতিরিক্ত সেটের লেবেল নির্বাচিত (%s): এই বিশ্লেষণ অতিরিক্ত সেটের সঙ্গে চলে না। অতিরিক্ত সেটের লেবেল সরান বা মার্জ করা সেট ব্যবহার করুন।", "Rótulo de conjunto extra selecionado (%s): esta análise não funciona com conjuntos extras. Remova esses rótulos ou use um conjunto fundido.", "Выбрана метка доп. набора (%s): этот анализ не работает с доп. наборами. Уберите метки доп. наборов или используйте объединённый набор.", "اضافی سیٹ کا لیبل منتخب ہے (%s): یہ تجزیہ اضافی سیٹوں کے ساتھ کام نہیں کرتا۔ اضافی سیٹ کے لیبل ہٹائیں یا ضم شدہ سیٹ استعمال کریں۔", "Zusatzset-Label gewählt (%s): Diese Analyse funktioniert nicht mit Zusatzsets. Entfernen Sie die Zusatzset-Labels oder verwenden Sie ein zusammengeführtes Set.", "追加セットのラベルが選択されています（%s）。この解析は追加セットでは動作しません。追加セットのラベルを外すか、結合済みセットを使ってください。", "추가 세트 레이블이 선택됨(%s): 이 분석은 추가 세트로 작동하지 않습니다. 추가 세트 레이블을 빼거나 병합된 세트를 사용하세요.", "Label set tambahan dipilih (%s): analisis ini tidak bekerja dengan set tambahan. Hapus label set tambahan atau gunakan set gabungan.")
@@ -4883,11 +5400,25 @@ add_tr("rk_done", "Kit dönüştürüldü: %s — %s otozomal SNP çağrılı (%
 add_tr("rk_reused", "Bu kit bu panel için daha önce dönüştürülmüş, kayıtlı set kullanıldı: %s", "This kit was already converted for this panel; the saved set is used: %s", "此试剂盒已为该面板转换过，使用已保存的数据集：%s", "यह किट इस पैनल के लिए पहले बदला जा चुका है; सहेजा सेट उपयोग हुआ: %s", "Este kit ya se convirtió para este panel; se usa el conjunto guardado: %s", "Ce kit a déjà été converti pour ce panel ; le jeu enregistré est utilisé : %s", "سبق تحويل هذه العُدّة لهذه اللوحة؛ استُخدمت المجموعة المحفوظة: %s", "এই কিট এই প্যানেলের জন্য আগেই রূপান্তরিত; সংরক্ষিত সেট ব্যবহৃত: %s", "Este kit já foi convertido para este painel; o conjunto salvo é usado: %s", "Этот кит уже преобразован для этой панели; используется сохранённый набор: %s", "یہ کٹ اس پینل کے لیے پہلے تبدیل ہو چکی ہے؛ محفوظ سیٹ استعمال ہوا: %s", "Dieses Kit wurde für dieses Panel bereits umgewandelt; das gespeicherte Set wird verwendet: %s", "このキットはこのパネル用に変換済みです。保存済みセットを使います: %s", "이 키트는 이 패널용으로 이미 변환되었습니다. 저장된 세트를 사용합니다: %s", "Kit ini sudah dikonversi untuk panel ini; set tersimpan dipakai: %s")
 add_tr("rk_red_open", "Kit açılamadı: %s", "Kit could not be opened: %s", "无法打开试剂盒：%s", "किट खुल नहीं सका: %s", "No se pudo abrir el kit: %s", "Impossible d'ouvrir le kit : %s", "تعذّر فتح العُدّة: %s", "কিট খোলা যায়নি: %s", "Não foi possível abrir o kit: %s", "Не удалось открыть кит: %s", "کٹ نہیں کھل سکی: %s", "Kit konnte nicht geöffnet werden: %s", "キットを開けません: %s", "키트를 열 수 없습니다: %s", "Kit tidak dapat dibuka: %s")
 add_tr("rk_red_fmt", "Kit biçimi tanınmadı ya da geçerli satır yok: %s", "Kit format not recognised or no valid lines: %s", "无法识别试剂盒格式或没有有效行：%s", "किट प्रारूप पहचाना नहीं गया या कोई मान्य पंक्ति नहीं: %s", "Formato de kit no reconocido o sin líneas válidas: %s", "Format de kit non reconnu ou aucune ligne valide : %s", "لم يُتعرّف على صيغة العُدّة أو لا توجد أسطر صالحة: %s", "কিটের বিন্যাস চেনা যায়নি বা বৈধ সারি নেই: %s", "Formato de kit não reconhecido ou sem linhas válidas: %s", "Формат кита не распознан или нет корректных строк: %s", "کٹ کی شکل پہچانی نہیں گئی یا کوئی درست سطر نہیں: %s", "Kitformat nicht erkannt oder keine gültigen Zeilen: %s", "キットの形式を認識できないか、有効な行がありません: %s", "키트 형식을 인식할 수 없거나 유효한 줄이 없습니다: %s", "Format kit tidak dikenali atau tidak ada baris valid: %s")
-add_tr("rk_red_vcf", "VCF kit doğrudan dönüştürülmüyor: %s (Adna Merge Studio ile PLINK'e çevirip ek set olarak ekleyin).", "VCF kits are not converted directly: %s (convert to PLINK with Adna Merge Studio and add as an extra set).", "VCF 试剂盒无法直接转换：%s（请用 Adna Merge Studio 转为 PLINK 后作为附加数据集添加）。", "VCF किट सीधे नहीं बदले जाते: %s (Adna Merge Studio से PLINK बनाकर अतिरिक्त सेट के रूप में जोड़ें)।", "Los kits VCF no se convierten directamente: %s (conviértalo a PLINK con Adna Merge Studio y añádalo como conjunto adicional).", "Les kits VCF ne sont pas convertis directement : %s (convertissez-le en PLINK avec Adna Merge Studio puis ajoutez-le comme jeu supplémentaire).", "لا تُحوَّل عُدد VCF مباشرة: %s (حوّلها إلى PLINK باستخدام Adna Merge Studio وأضفها كمجموعة إضافية).", "VCF কিট সরাসরি রূপান্তরিত হয় না: %s (Adna Merge Studio দিয়ে PLINK করে অতিরিক্ত সেট হিসেবে যোগ করুন)।", "Kits VCF não são convertidos diretamente: %s (converta para PLINK com o Adna Merge Studio e adicione como conjunto extra).", "VCF-киты напрямую не преобразуются: %s (преобразуйте в PLINK в Adna Merge Studio и добавьте как доп. набор).", "VCF کٹس براہ راست تبدیل نہیں ہوتیں: %s (Adna Merge Studio سے PLINK بنا کر اضافی سیٹ کے طور پر شامل کریں)۔", "VCF-Kits werden nicht direkt umgewandelt: %s (mit Adna Merge Studio in PLINK umwandeln und als Zusatzset hinzufügen).", "VCF キットは直接変換しません: %s（Adna Merge Studio で PLINK に変換し、追加セットとして追加してください）。", "VCF 키트는 직접 변환하지 않습니다: %s (Adna Merge Studio로 PLINK로 변환해 추가 세트로 넣으세요).", "Kit VCF tidak dikonversi langsung: %s (konversi ke PLINK dengan Adna Merge Studio lalu tambahkan sebagai set tambahan).")
+add_tr("xs_vcf_gp", "İmpute VCF için GP eşiği (0 = kapalı)", "GP threshold for imputed VCF (0 = off)", "插补 VCF 的 GP 阈值（0 = 关闭）", "इम्प्यूटेड VCF के लिए GP सीमा (0 = बंद)", "Umbral GP para VCF imputado (0 = desactivado)", "Seuil GP pour VCF imputé (0 = désactivé)", "عتبة GP لملف VCF المُستكمَل (0 = معطّل)", "ইমপিউটেড VCF-এর GP সীমা (0 = বন্ধ)", "Limiar GP para VCF imputado (0 = desativado)", "Порог GP для импутированного VCF (0 = выкл.)", "امپیوٹڈ VCF کے لیے GP حد (0 = بند)", "GP-Schwelle für imputierte VCF (0 = aus)", "インピュートVCFのGP閾値（0 = オフ）", "임퓨트 VCF의 GP 임계값 (0 = 끔)", "Ambang GP untuk VCF imputasi (0 = nonaktif)")
+add_tr("rk_red_vcf_head", "VCF başlığı okunamadı (#CHROM satırı yok): %s", "VCF header could not be read (no #CHROM line): %s", "无法读取 VCF 头部（缺少 #CHROM 行）：%s", "VCF हेडर पढ़ा नहीं जा सका (#CHROM पंक्ति नहीं): %s", "No se pudo leer la cabecera del VCF (falta la línea #CHROM): %s", "En-tête VCF illisible (ligne #CHROM absente) : %s", "تعذّرت قراءة ترويسة VCF (لا يوجد سطر #CHROM): %s", "VCF হেডার পড়া যায়নি (#CHROM লাইন নেই): %s", "Não foi possível ler o cabeçalho do VCF (sem linha #CHROM): %s", "Не удалось прочитать заголовок VCF (нет строки #CHROM): %s", "VCF ہیڈر نہیں پڑھا جا سکا (#CHROM سطر نہیں): %s", "VCF-Kopf nicht lesbar (keine #CHROM-Zeile): %s", "VCFヘッダーを読めません（#CHROM 行がありません）：%s", "VCF 헤더를 읽을 수 없습니다(#CHROM 줄 없음): %s", "Header VCF tidak terbaca (tidak ada baris #CHROM): %s")
+add_tr("rk_red_vcf_nosample", "VCF'de örnek sütunu yok: %s", "The VCF has no sample column: %s", "VCF 中没有样本列：%s", "VCF में कोई नमूना कॉलम नहीं है: %s", "El VCF no tiene columna de muestra: %s", "Le VCF n'a pas de colonne d'échantillon : %s", "لا يحتوي ملف VCF على عمود عينة: %s", "VCF-এ কোনো নমুনা কলাম নেই: %s", "O VCF não tem coluna de amostra: %s", "В VCF нет столбца образца: %s", "VCF میں کوئی نمونہ کالم نہیں: %s", "Die VCF hat keine Probenspalte: %s", "VCFにサンプル列がありません：%s", "VCF에 샘플 열이 없습니다: %s", "VCF tidak memiliki kolom sampel: %s")
+add_tr("rk_st_vcf", "İmpute VCF (GP eşiği %s): bölünmüş kayıtların sahte REF'i %s konumda düştü; çelişkili %s, eşik altı %s konum eksik.", "Imputed VCF (GP threshold %s): fake REF of split records dropped at %s positions; %s conflicting and %s below-threshold positions set missing.", "插补 VCF（GP 阈值 %s）：在 %s 个位置丢弃了拆分记录的伪 REF；%s 个冲突位置和 %s 个低于阈值的位置设为缺失。", "इम्प्यूटेड VCF (GP सीमा %s): %s स्थानों पर विभाजित रिकॉर्ड का नकली REF हटाया गया; %s विरोधाभासी और %s सीमा से नीचे के स्थान अनुपस्थित किए गए।", "VCF imputado (umbral GP %s): REF falso de registros divididos descartado en %s posiciones; %s posiciones en conflicto y %s bajo el umbral quedan como faltantes.", "VCF imputé (seuil GP %s) : REF factice des enregistrements scindés écarté à %s positions ; %s positions contradictoires et %s sous le seuil mises manquantes.", "VCF مُستكمَل (عتبة GP %s): أُسقط REF الزائف للسجلات المقسومة في %s موضعًا؛ و%s موضعًا متعارضًا و%s دون العتبة جُعلت مفقودة.", "ইমপিউটেড VCF (GP সীমা %s): %s অবস্থানে বিভক্ত রেকর্ডের ভুয়া REF বাদ; %s পরস্পরবিরোধী ও %s সীমার নিচের অবস্থান অনুপস্থিত।", "VCF imputado (limiar GP %s): REF falso de registros divididos descartado em %s posições; %s posições conflitantes e %s abaixo do limiar ficaram ausentes.", "Импутированный VCF (порог GP %s): ложный REF разделённых записей отброшен в %s позициях; %s противоречивых и %s ниже порога позиций помечены как пропуски.", "امپیوٹڈ VCF (GP حد %s): %s مقامات پر تقسیم شدہ ریکارڈز کا جعلی REF ہٹایا گیا؛ %s متضاد اور %s حد سے نیچے مقامات غائب کیے گئے۔", "Imputierte VCF (GP-Schwelle %s): falsches REF geteilter Einträge an %s Positionen verworfen; %s widersprüchliche und %s unter der Schwelle liegende Positionen fehlend gesetzt.", "インピュートVCF（GP閾値 %s）：分割レコードの偽REFを %s 位置で除外、矛盾 %s 位置と閾値未満 %s 位置を欠測に設定。", "임퓨트 VCF(GP 임계값 %s): 분할 레코드의 가짜 REF를 %s개 위치에서 제외, 상충 %s개와 임계값 미만 %s개 위치를 결측 처리.", "VCF imputasi (ambang GP %s): REF palsu dari rekaman terpisah dibuang di %s posisi; %s posisi bertentangan dan %s di bawah ambang dibuat hilang.")
+add_tr("rk_st_vcf_nogp", "VCF'de GP alanı yok: GP eşiği uygulanmadı.", "The VCF has no GP field: the GP threshold was not applied.", "VCF 中没有 GP 字段：未应用 GP 阈值。", "VCF में GP फ़ील्ड नहीं है: GP सीमा लागू नहीं की गई।", "El VCF no tiene campo GP: no se aplicó el umbral GP.", "Le VCF n'a pas de champ GP : seuil GP non appliqué.", "لا يحتوي VCF على حقل GP: لم تُطبَّق عتبة GP.", "VCF-এ GP ক্ষেত্র নেই: GP সীমা প্রয়োগ হয়নি।", "O VCF não tem campo GP: o limiar GP não foi aplicado.", "В VCF нет поля GP: порог GP не применён.", "VCF میں GP فیلڈ نہیں: GP حد لاگو نہیں ہوئی۔", "Die VCF hat kein GP-Feld: GP-Schwelle nicht angewandt.", "VCFにGPフィールドがありません：GP閾値は適用されませんでした。", "VCF에 GP 필드가 없습니다: GP 임계값을 적용하지 않았습니다.", "VCF tidak memiliki bidang GP: ambang GP tidak diterapkan.")
+add_tr("rk_st_vcf_rows", "%s — %s VCF satırı okundu", "%s — %s VCF lines read", "%s — 已读取 %s 行 VCF", "%s — %s VCF पंक्तियाँ पढ़ी गईं", "%s — %s líneas VCF leídas", "%s — %s lignes VCF lues", "%s — قُرئ %s سطرًا من VCF", "%s — %s VCF লাইন পড়া হয়েছে", "%s — %s linhas VCF lidas", "%s — прочитано строк VCF: %s", "%s — %s VCF سطریں پڑھی گئیں", "%s — %s VCF-Zeilen gelesen", "%s — VCF %s 行を読み込み", "%s — VCF %s줄 읽음", "%s — %s baris VCF dibaca")
+add_tr("rk_same_title", "Aynı kişinin kitleri", "Kits of the same person", "同一人的试剂盒", "एक ही व्यक्ति की किटें", "Kits de la misma persona", "Kits de la même personne", "مجموعات الشخص نفسه", "একই ব্যক্তির কিট", "Kits da mesma pessoa", "Наборы одного человека", "ایک ہی شخص کی کٹس", "Kits derselben Person", "同一人物のキット", "같은 사람의 키트", "Kit milik orang yang sama")
+add_tr("rk_same_text", "%s ve %s aynı kişiye ait görünüyor (KING-robust φ = %s, %s ortak SNP, %s çelişen çağrı). Tek birey olarak birleştirilsin mi? Birleştirmede iki kitte farklı olan çağrılar eksik yazılır, birinde eksik olan çağrı ötekinden alınır.", "%s and %s appear to belong to the same person (KING-robust φ = %s, %s shared SNPs, %s discordant calls). Merge them into one individual? When merging, calls that differ between the kits are set missing and a call missing in one kit is taken from the other.", "%s 和 %s 似乎属于同一人（KING-robust φ = %s，%s 个共同 SNP，%s 个不一致的分型）。是否合并为一个个体？合并时，两个试剂盒中不一致的分型设为缺失，一个试剂盒中缺失的分型取自另一个。", "%s और %s एक ही व्यक्ति की लगती हैं (KING-robust φ = %s, %s साझा SNP, %s असंगत कॉल)। क्या इन्हें एक व्यक्ति के रूप में मिलाया जाए? मिलाने पर दोनों किटों में भिन्न कॉल अनुपस्थित लिखी जाती हैं और एक किट में अनुपस्थित कॉल दूसरी से ली जाती है।", "%s y %s parecen pertenecer a la misma persona (KING-robust φ = %s, %s SNP compartidos, %s llamadas discordantes). ¿Fusionarlos en un solo individuo? Al fusionar, las llamadas que difieren entre los kits quedan como faltantes y una llamada que falta en un kit se toma del otro.", "%s et %s semblent appartenir à la même personne (KING-robust φ = %s, %s SNP communs, %s appels discordants). Les fusionner en un seul individu ? Lors de la fusion, les appels qui diffèrent entre les kits sont mis manquants et un appel manquant dans un kit est pris dans l'autre.", "يبدو أن %s و%s يعودان إلى الشخص نفسه (KING-robust φ = %s، %s SNP مشتركة، %s استدعاءات متعارضة). هل تُدمجان في فرد واحد؟ عند الدمج تُجعل الاستدعاءات المختلفة بين المجموعتين مفقودة، ويؤخذ الاستدعاء المفقود في إحداهما من الأخرى.", "%s ও %s একই ব্যক্তির বলে মনে হচ্ছে (KING-robust φ = %s, %s সাধারণ SNP, %s অসঙ্গত কল)। এক ব্যক্তি হিসেবে একত্র করবেন? একত্র করার সময় দুই কিটে ভিন্ন কলগুলো অনুপস্থিত লেখা হয় এবং এক কিটে অনুপস্থিত কল অন্যটি থেকে নেওয়া হয়।", "%s e %s parecem pertencer à mesma pessoa (KING-robust φ = %s, %s SNPs compartilhados, %s chamadas discordantes). Mesclar em um único indivíduo? Na mescla, as chamadas que diferem entre os kits ficam ausentes e uma chamada ausente em um kit é tomada do outro.", "%s и %s, по-видимому, принадлежат одному человеку (KING-robust φ = %s, %s общих SNP, %s расхождений). Объединить их в одну особь? При объединении расходящиеся вызовы становятся пропусками, а пропуск в одном наборе заполняется из другого.", "%s اور %s ایک ہی شخص کی لگتی ہیں (KING-robust φ = %s، %s مشترک SNP، %s متضاد کالز)۔ کیا انہیں ایک فرد کے طور پر ملایا جائے؟ ملاتے وقت دونوں کٹس میں مختلف کالز غائب لکھی جاتی ہیں اور ایک کٹ میں غائب کال دوسری سے لی جاتی ہے۔", "%s und %s scheinen derselben Person zu gehören (KING-robust φ = %s, %s gemeinsame SNPs, %s abweichende Calls). Zu einem Individuum zusammenführen? Beim Zusammenführen werden abweichende Calls fehlend gesetzt, ein in einem Kit fehlender Call wird aus dem anderen übernommen.", "%s と %s は同一人物のものと思われます（KING-robust φ = %s、共通 SNP %s、不一致コール %s）。1 人の個体として統合しますか？統合時、キット間で異なるコールは欠測とし、一方で欠測のコールはもう一方から取ります。", "%s와(과) %s은(는) 같은 사람의 것으로 보입니다(KING-robust φ = %s, 공통 SNP %s개, 불일치 콜 %s개). 한 개체로 병합할까요? 병합 시 두 키트에서 다른 콜은 결측으로, 한쪽에서 결측인 콜은 다른 쪽에서 가져옵니다.", "%s dan %s tampaknya milik orang yang sama (KING-robust φ = %s, %s SNP bersama, %s panggilan berbeda). Gabungkan menjadi satu individu? Saat digabung, panggilan yang berbeda antar kit dibuat hilang dan panggilan yang hilang di satu kit diambil dari kit lain.")
+add_tr("rk_same_yes", "Birleştir", "Merge", "合并", "मिलाएँ", "Fusionar", "Fusionner", "دمج", "একত্র করুন", "Mesclar", "Объединить", "ملائیں", "Zusammenführen", "統合", "병합", "Gabungkan")
+add_tr("rk_same_no", "Ayrı tut", "Keep separate", "保持分开", "अलग रखें", "Mantener separados", "Garder séparés", "إبقاؤهما منفصلين", "আলাদা রাখুন", "Manter separados", "Оставить раздельно", "الگ رکھیں", "Getrennt lassen", "別々のままにする", "따로 유지", "Biarkan terpisah")
+add_tr("rk_merged_done", "Kitler birleştirildi: %s — %s otozomal çağrı (%s çelişen çağrı eksik).", "Kits merged: %s — %s autosomal calls (%s discordant calls set missing).", "试剂盒已合并：%s — %s 个常染色体分型（%s 个不一致分型设为缺失）。", "किटें मिलाई गईं: %s — %s ऑटोसोमल कॉल (%s असंगत कॉल अनुपस्थित)।", "Kits fusionados: %s — %s llamadas autosómicas (%s discordantes como faltantes).", "Kits fusionnés : %s — %s appels autosomiques (%s appels discordants mis manquants).", "دُمجت المجموعات: %s — %s استدعاءً جسميًا (%s استدعاءً متعارضًا جُعل مفقودًا).", "কিট একত্র হয়েছে: %s — %s অটোসোমাল কল (%s অসঙ্গত কল অনুপস্থিত)।", "Kits mesclados: %s — %s chamadas autossômicas (%s discordantes ficaram ausentes).", "Наборы объединены: %s — %s аутосомных вызовов (%s расхождений помечены как пропуски).", "کٹس ملا دی گئیں: %s — %s آٹوسومل کالز (%s متضاد کالز غائب)۔", "Kits zusammengeführt: %s — %s autosomale Calls (%s abweichende Calls fehlend).", "キットを統合しました：%s — 常染色体コール %s（不一致 %s を欠測）。", "키트 병합됨: %s — 상염색체 콜 %s개(불일치 %s개 결측).", "Kit digabung: %s — %s panggilan autosom (%s panggilan berbeda dibuat hilang).")
+add_tr("rk_st_merged", "Birleştirilmiş kit (aynı kişi): %s; φ = %s, %s çelişen çağrı eksik yazıldı.", "Merged kit (same person): %s; φ = %s, %s discordant calls set missing.", "合并的试剂盒（同一人）：%s；φ = %s，%s 个不一致分型设为缺失。", "मिलाई गई किट (एक ही व्यक्ति): %s; φ = %s, %s असंगत कॉल अनुपस्थित लिखी गईं।", "Kit fusionado (misma persona): %s; φ = %s, %s llamadas discordantes quedaron faltantes.", "Kit fusionné (même personne) : %s ; φ = %s, %s appels discordants mis manquants.", "مجموعة مدمجة (الشخص نفسه): %s؛ φ = %s، وجُعل %s استدعاءً متعارضًا مفقودًا.", "একত্রিত কিট (একই ব্যক্তি): %s; φ = %s, %s অসঙ্গত কল অনুপস্থিত লেখা হয়েছে।", "Kit mesclado (mesma pessoa): %s; φ = %s, %s chamadas discordantes ficaram ausentes.", "Объединённый набор (один человек): %s; φ = %s, %s расхождений помечены как пропуски.", "ملائی گئی کٹ (ایک ہی شخص): %s؛ φ = %s، %s متضاد کالز غائب لکھی گئیں۔", "Zusammengeführtes Kit (dieselbe Person): %s; φ = %s, %s abweichende Calls fehlend gesetzt.", "統合キット（同一人物）：%s；φ = %s、不一致コール %s を欠測に設定。", "병합된 키트(같은 사람): %s; φ = %s, 불일치 콜 %s개를 결측 처리.", "Kit gabungan (orang yang sama): %s; φ = %s, %s panggilan berbeda dibuat hilang.")
+add_tr("stg_kin", "Akrabalık denetimi (model bireyleri)", "Kinship check (model individuals)", "亲缘关系检查（模型个体）", "रिश्तेदारी जाँच (मॉडल के व्यक्ति)", "Comprobación de parentesco (individuos del modelo)", "Contrôle de parenté (individus du modèle)", "فحص القرابة (أفراد النموذج)", "আত্মীয়তা যাচাই (মডেলের ব্যক্তি)", "Verificação de parentesco (indivíduos do modelo)", "Проверка родства (особи модели)", "رشتہ داری جانچ (ماڈل کے افراد)", "Verwandtschaftsprüfung (Individuen des Modells)", "血縁チェック（モデルの個体）", "친족 검사(모델 개체)", "Pemeriksaan kekerabatan (individu model)")
+add_tr("kin_warn", "Akrabalık denetimi: modelin farklı poplarında aynı kişi ya da yakın akraba olabilecek bireyler var (koşu sürüyor; ayrıntı konsolda ve RAW'da).", "Kinship check: different populations of the model contain individuals that may be the same person or close relatives (the run continues; details in the console and RAW).", "亲缘关系检查：模型的不同群体中存在可能为同一人或近亲的个体（运行继续；详情见控制台和 RAW）。", "रिश्तेदारी जाँच: मॉडल की अलग-अलग आबादियों में ऐसे व्यक्ति हैं जो एक ही व्यक्ति या निकट संबंधी हो सकते हैं (रन जारी है; विवरण कंसोल और RAW में)।", "Comprobación de parentesco: distintas poblaciones del modelo contienen individuos que pueden ser la misma persona o parientes cercanos (la ejecución continúa; detalles en la consola y en RAW).", "Contrôle de parenté : des populations différentes du modèle contiennent des individus qui peuvent être la même personne ou des proches parents (l'exécution continue ; détails dans la console et le RAW).", "فحص القرابة: تحتوي مجموعات مختلفة في النموذج على أفراد قد يكونون الشخص نفسه أو أقارب من الدرجة القريبة (التشغيل مستمر؛ التفاصيل في وحدة التحكم وفي RAW).", "আত্মীয়তা যাচাই: মডেলের ভিন্ন জনগোষ্ঠীতে এমন ব্যক্তি আছেন যাঁরা একই ব্যক্তি বা নিকট আত্মীয় হতে পারেন (রান চলছে; বিস্তারিত কনসোল ও RAW-এ)।", "Verificação de parentesco: populações diferentes do modelo contêm indivíduos que podem ser a mesma pessoa ou parentes próximos (a execução continua; detalhes no console e no RAW).", "Проверка родства: в разных популяциях модели есть особи, которые могут быть одним человеком или близкими родственниками (расчёт продолжается; подробности в консоли и RAW).", "رشتہ داری جانچ: ماڈل کی مختلف آبادیوں میں ایسے افراد ہیں جو ایک ہی شخص یا قریبی رشتہ دار ہو سکتے ہیں (رن جاری ہے؛ تفصیل کنسول اور RAW میں)۔", "Verwandtschaftsprüfung: verschiedene Populationen des Modells enthalten Individuen, die dieselbe Person oder nahe Verwandte sein können (der Lauf geht weiter; Einzelheiten in Konsole und RAW).", "血縁チェック：モデルの異なる集団に、同一人物または近親の可能性がある個体があります（実行は続行；詳細はコンソールと RAW）。", "친족 검사: 모델의 서로 다른 집단에 같은 사람이거나 가까운 친척일 수 있는 개체가 있습니다(실행은 계속됨; 자세한 내용은 콘솔과 RAW).", "Pemeriksaan kekerabatan: populasi berbeda dalam model berisi individu yang mungkin orang yang sama atau kerabat dekat (proses tetap berjalan; rincian di konsol dan RAW).")
+add_tr("s4_resumed", "Sayfa kapandığında süren iş devralındı: oturum durumu geri yüklendi, iş kaldığı yerden izleniyor.", "The task that was running when the page closed has been taken over: the session state was restored and the task is followed from where it was.", "页面关闭时正在运行的任务已被接管：会话状态已恢复，任务从中断处继续跟踪。", "पेज बंद होते समय चल रहा कार्य फिर से ले लिया गया: सत्र की स्थिति बहाल हुई, कार्य वहीं से देखा जा रहा है।", "Se retomó la tarea que estaba en curso al cerrarse la página: se restauró el estado de la sesión y la tarea se sigue desde donde estaba.", "La tâche en cours à la fermeture de la page a été reprise : l'état de la session a été restauré et la tâche est suivie là où elle en était.", "تم استلام المهمة التي كانت قيد التشغيل عند إغلاق الصفحة: استُعيدت حالة الجلسة وتُتابَع المهمة من حيث توقفت.", "পৃষ্ঠা বন্ধ হওয়ার সময় চলমান কাজটি আবার নেওয়া হয়েছে: সেশনের অবস্থা ফিরিয়ে আনা হয়েছে, কাজটি যেখানে ছিল সেখান থেকে অনুসরণ করা হচ্ছে।", "A tarefa que estava em andamento quando a página fechou foi retomada: o estado da sessão foi restaurado e a tarefa é acompanhada de onde estava.", "Задача, выполнявшаяся при закрытии страницы, подхвачена: состояние сеанса восстановлено, задача отслеживается с того же места.", "صفحہ بند ہوتے وقت جاری کام دوبارہ لے لیا گیا: سیشن کی حالت بحال ہوئی اور کام وہیں سے دیکھا جا رہا ہے۔", "Die beim Schließen der Seite laufende Aufgabe wurde übernommen: der Sitzungszustand ist wiederhergestellt, die Aufgabe wird an derselben Stelle weiterverfolgt.", "ページを閉じたときに実行中だったタスクを引き継ぎました：セッションの状態を復元し、タスクを中断した所から追跡しています。", "페이지가 닫힐 때 실행 중이던 작업을 이어받았습니다: 세션 상태를 복원했고 작업을 이어서 추적합니다.", "Tugas yang berjalan saat halaman ditutup telah diambil alih: status sesi dipulihkan dan tugas dipantau dari posisi terakhir.")
+add_tr("s4_restored", "Program penceresi kapalıyken biten işin sonuçları geri yüklendi.", "The results of the task that finished while the program window was closed have been restored.", "程序窗口关闭期间完成的任务结果已恢复。", "प्रोग्राम विंडो बंद रहते पूरे हुए कार्य के परिणाम बहाल कर दिए गए।", "Se restauraron los resultados de la tarea que terminó mientras la ventana del programa estaba cerrada.", "Les résultats de la tâche terminée pendant que la fenêtre du programme était fermée ont été restaurés.", "استُعيدت نتائج المهمة التي انتهت أثناء إغلاق نافذة البرنامج.", "প্রোগ্রামের উইন্ডো বন্ধ থাকার সময় শেষ হওয়া কাজের ফলাফল ফিরিয়ে আনা হয়েছে।", "Os resultados da tarefa concluída enquanto a janela do programa estava fechada foram restaurados.", "Результаты задачи, завершившейся при закрытом окне программы, восстановлены.", "پروگرام کی ونڈو بند رہتے ہوئے مکمل ہونے والے کام کے نتائج بحال کر دیے گئے۔", "Die Ergebnisse der Aufgabe, die bei geschlossenem Programmfenster fertig wurde, wurden wiederhergestellt.", "プログラムのウィンドウを閉じている間に終了したタスクの結果を復元しました。", "프로그램 창이 닫혀 있는 동안 끝난 작업의 결과를 복원했습니다.", "Hasil tugas yang selesai saat jendela program tertutup telah dipulihkan.")
 add_tr("rk_red_build", "Kitin konumları panelle uyuşmuyor: %s (rsID'si panelde olan satırların %s'i aynı konumda); build farklı olabilir, Adna Merge Studio ile b37'ye çevirin.", "Kit positions do not match the panel: %s (%s of lines with a panel rsID at the same position); the build may differ, convert to b37 with Adna Merge Studio.", "试剂盒位置与面板不符：%s（含面板 rsID 的行中 %s 位置相同）；构建版本可能不同，请用 Adna Merge Studio 转为 b37。", "किट की स्थितियाँ पैनल से मेल नहीं खातीं: %s (पैनल rsID वाली पंक्तियों में %s समान स्थिति पर); बिल्ड अलग हो सकता है, Adna Merge Studio से b37 बनाएँ।", "Las posiciones del kit no coinciden con el panel: %s (%s de las líneas con rsID del panel en la misma posición); el build puede diferir, conviértalo a b37 con Adna Merge Studio.", "Les positions du kit ne correspondent pas au panel : %s (%s des lignes avec un rsID du panel à la même position) ; le build peut différer, convertissez-le en b37 avec Adna Merge Studio.", "مواضع العُدّة لا تطابق اللوحة: %s (%s من الأسطر ذات rsID اللوحة في الموضع نفسه)؛ قد يختلف الإصدار، حوّلها إلى b37 باستخدام Adna Merge Studio.", "কিটের অবস্থান প্যানেলের সঙ্গে মেলে না: %s (প্যানেল rsID-যুক্ত সারির %s একই অবস্থানে); বিল্ড ভিন্ন হতে পারে, Adna Merge Studio দিয়ে b37 করুন।", "As posições do kit não coincidem com o painel: %s (%s das linhas com rsID do painel na mesma posição); o build pode diferir, converta para b37 com o Adna Merge Studio.", "Позиции кита не совпадают с панелью: %s (%s строк с rsID панели на той же позиции); сборка может отличаться, преобразуйте в b37 в Adna Merge Studio.", "کٹ کی جگہیں پینل سے نہیں ملتیں: %s (پینل rsID والی سطروں کا %s ایک ہی جگہ پر)؛ بلڈ مختلف ہو سکتا ہے، Adna Merge Studio سے b37 میں بدلیں۔", "Kitpositionen passen nicht zum Panel: %s (%s der Zeilen mit Panel-rsID an gleicher Position); der Build kann abweichen, mit Adna Merge Studio in b37 umwandeln.", "キットの位置がパネルと一致しません: %s（パネル rsID を持つ行の %s が同じ位置）。ビルドが異なる可能性があります。Adna Merge Studio で b37 に変換してください。", "키트 위치가 패널과 맞지 않습니다: %s (패널 rsID가 있는 줄의 %s가 같은 위치). 빌드가 다를 수 있으니 Adna Merge Studio로 b37로 변환하세요.", "Posisi kit tidak cocok dengan panel: %s (%s baris dengan rsID panel di posisi sama); build mungkin berbeda, konversi ke b37 dengan Adna Merge Studio.")
 add_tr("rk_red_b38", "Kit başlığı build 38 diyor: %s (panel b37); Adna Merge Studio ile b37'ye çevirin.", "Kit header says build 38: %s (panel is b37); convert to b37 with Adna Merge Studio.", "试剂盒头部为 build 38：%s（面板为 b37）；请用 Adna Merge Studio 转为 b37。", "किट हेडर build 38 बताता है: %s (पैनल b37); Adna Merge Studio से b37 बनाएँ।", "La cabecera del kit indica build 38: %s (el panel es b37); conviértalo a b37 con Adna Merge Studio.", "L'en-tête du kit indique build 38 : %s (le panel est b37) ; convertissez-le en b37 avec Adna Merge Studio.", "ترويسة العُدّة تذكر build 38: %s (اللوحة b37)؛ حوّلها إلى b37 باستخدام Adna Merge Studio.", "কিটের শিরোনাম build 38 বলছে: %s (প্যানেল b37); Adna Merge Studio দিয়ে b37 করুন।", "O cabeçalho do kit indica build 38: %s (o painel é b37); converta para b37 com o Adna Merge Studio.", "Заголовок кита указывает build 38: %s (панель b37); преобразуйте в b37 в Adna Merge Studio.", "کٹ کے ہیڈر میں build 38 ہے: %s (پینل b37)؛ Adna Merge Studio سے b37 میں بدلیں۔", "Kit-Kopf nennt Build 38: %s (Panel ist b37); mit Adna Merge Studio in b37 umwandeln.", "キットのヘッダーは build 38 です: %s（パネルは b37）。Adna Merge Studio で b37 に変換してください。", "키트 헤더가 build 38입니다: %s (패널 b37). Adna Merge Studio로 b37로 변환하세요.", "Header kit menyebut build 38: %s (panel b37); konversi ke b37 dengan Adna Merge Studio.")
 add_tr("rk_red_nocall", "Kitin panelle allel uyumlu hiçbir otozomal çağrısı yok: %s", "The kit has no allele-compatible autosomal calls with the panel: %s", "该试剂盒没有与面板等位基因兼容的常染色体分型：%s", "किट में पैनल के साथ एलील-संगत कोई ऑटोसोमल कॉल नहीं: %s", "El kit no tiene genotipos autosómicos con alelos compatibles con el panel: %s", "Le kit n'a aucun génotype autosomique aux allèles compatibles avec le panel : %s", "لا تحتوي العُدّة على أنماط جينية جسمية متوافقة الأليلات مع اللوحة: %s", "কিটে প্যানেলের সঙ্গে অ্যালিল-সামঞ্জস্যপূর্ণ কোনো অটোসোমাল কল নেই: %s", "O kit não tem genótipos autossômicos com alelos compatíveis com o painel: %s", "У кита нет аутосомных генотипов с совместимыми с панелью аллелями: %s", "کٹ میں پینل کے ساتھ ایلیل کے لحاظ سے مطابق کوئی آٹوسومل کال نہیں: %s", "Das Kit hat keine allelkompatiblen autosomalen Genotypen zum Panel: %s", "キットにはパネルとアレルが一致する常染色体の遺伝型がありません: %s", "키트에 패널과 대립유전자가 호환되는 상염색체 유전형이 없습니다: %s", "Kit tidak memiliki panggilan autosomal yang alelnya cocok dengan panel: %s")
-add_tr("rk_red_panel_eig", "Ham kit dönüşümü yalnız PLINK panelle çalışır (seçili genotip seti EIGENSTRAT).", "Raw kit conversion works only with a PLINK panel (the selected genotype set is EIGENSTRAT).", "原始试剂盒转换仅适用于 PLINK 面板（所选基因型数据集为 EIGENSTRAT）。", "कच्चे किट का रूपांतरण केवल PLINK पैनल के साथ होता है (चुना गया जीनोटाइप सेट EIGENSTRAT है)।", "La conversión de kits brutos solo funciona con un panel PLINK (el conjunto de genotipos seleccionado es EIGENSTRAT).", "La conversion de kits bruts ne fonctionne qu'avec un panel PLINK (le jeu de génotypes sélectionné est EIGENSTRAT).", "يعمل تحويل العُدد الخام مع لوحة PLINK فقط (مجموعة الأنماط الجينية المختارة EIGENSTRAT).", "কাঁচা কিট রূপান্তর কেবল PLINK প্যানেলে চলে (নির্বাচিত জিনোটাইপ সেট EIGENSTRAT)।", "A conversão de kits brutos só funciona com painel PLINK (o conjunto de genótipos selecionado é EIGENSTRAT).", "Преобразование сырых китов работает только с панелью PLINK (выбранный набор генотипов — EIGENSTRAT).", "خام کٹ کی تبدیلی صرف PLINK پینل کے ساتھ ہوتی ہے (منتخب جینوٹائپ سیٹ EIGENSTRAT ہے)۔", "Die Rohkit-Umwandlung funktioniert nur mit einem PLINK-Panel (das gewählte Genotyp-Set ist EIGENSTRAT).", "生キットの変換は PLINK パネルでのみ動作します（選択中の遺伝型セットは EIGENSTRAT です）。", "원시 키트 변환은 PLINK 패널에서만 됩니다(선택한 유전형 세트는 EIGENSTRAT).", "Konversi kit mentah hanya bekerja dengan panel PLINK (set genotipe terpilih EIGENSTRAT).")
 add_tr("rk_red_err", "Kit dönüştürülemedi: %s (%s)", "Kit could not be converted: %s (%s)", "试剂盒无法转换：%s（%s）", "किट बदला नहीं जा सका: %s (%s)", "No se pudo convertir el kit: %s (%s)", "Le kit n'a pas pu être converti : %s (%s)", "تعذّر تحويل العُدّة: %s (%s)", "কিট রূপান্তর করা যায়নি: %s (%s)", "Não foi possível converter o kit: %s (%s)", "Не удалось преобразовать кит: %s (%s)", "کٹ تبدیل نہیں ہو سکی: %s (%s)", "Kit konnte nicht umgewandelt werden: %s (%s)", "キットを変換できません: %s（%s）", "키트를 변환할 수 없습니다: %s (%s)", "Kit tidak dapat dikonversi: %s (%s)")
 add_tr("rk_dup_panel", "Bu kit panelde de var olabilir: %s ↔ %s (aynı çekirdek kimlik).", "This kit may also be in the panel: %s ↔ %s (same core ID).", "此试剂盒可能也在面板中：%s ↔ %s（相同核心 ID）。", "यह किट पैनल में भी हो सकता है: %s ↔ %s (समान मूल ID)।", "Este kit puede estar también en el panel: %s ↔ %s (mismo ID base).", "Ce kit est peut-être aussi dans le panel : %s ↔ %s (même identifiant de base).", "قد تكون هذه العُدّة موجودة أيضًا في اللوحة: %s ↔ %s (المعرّف الأساسي نفسه).", "এই কিট প্যানেলেও থাকতে পারে: %s ↔ %s (একই মূল ID)।", "Este kit pode estar também no painel: %s ↔ %s (mesmo ID base).", "Этот кит, возможно, есть и в панели: %s ↔ %s (тот же базовый ID).", "یہ کٹ پینل میں بھی ہو سکتی ہے: %s ↔ %s (ایک ہی بنیادی ID)۔", "Dieses Kit ist möglicherweise auch im Panel: %s ↔ %s (gleiche Kern-ID).", "このキットはパネルにもある可能性があります: %s ↔ %s（同じ中核 ID）。", "이 키트는 패널에도 있을 수 있습니다: %s ↔ %s (같은 핵심 ID).", "Kit ini mungkin juga ada di panel: %s ↔ %s (ID inti sama).")
 add_tr("xs_kit_line", "Kit: %s (%s); %s otozomal SNP çağrılı, allel uyumsuz %s.", "Kit: %s (%s); %s autosomal SNPs called, %s with incompatible alleles.", "试剂盒：%s（%s）；%s 个常染色体 SNP 有分型，%s 个等位基因不兼容。", "किट: %s (%s); %s ऑटोसोमल SNP कॉल, %s एलील-असंगत।", "Kit: %s (%s); %s SNP autosómicos con genotipo, %s con alelos incompatibles.", "Kit : %s (%s) ; %s SNP autosomiques génotypés, %s aux allèles incompatibles.", "عُدّة: %s (%s)؛ %s SNP جسمية ذات نمط جيني، %s بأليلات غير متوافقة.", "কিট: %s (%s); %s অটোসোমাল SNP কল, %s অ্যালিল-অসামঞ্জস্যপূর্ণ।", "Kit: %s (%s); %s SNPs autossômicos com genótipo, %s com alelos incompatíveis.", "Кит: %s (%s); генотипировано аутосомных SNP: %s, с несовместимыми аллелями: %s.", "کٹ: %s (%s)؛ %s آٹوسومل SNP کال، %s ایلیل غیر مطابق۔", "Kit: %s (%s); %s autosomale SNPs mit Genotyp, %s mit inkompatiblen Allelen.", "キット: %s（%s）。常染色体 SNP %s 個に遺伝型、アレル不一致 %s 個。", "키트: %s (%s); 상염색체 SNP %s개 유전형, 대립유전자 불일치 %s개.", "Kit: %s (%s); %s SNP autosomal terpanggil, %s dengan alel tidak cocok.")
@@ -5176,7 +5707,7 @@ build_ui <- function(lang = "tr") {
   # NOT: page_navbar tam bir SAYFA uretir; uiOutput icine gomulemez.
   # Sayfa-ici esdegeri navset_bar kullaniliyor (ayni nav_panel API'si).
   navset_bar(
-    title = tags$span(tags$strong("qpAdm Studio v6.5"),
+    title = tags$span(tags$strong("qpAdm Studio v6.7"),
                       tags$small(" by mozy70", class = "ms-1", style = "opacity:.65;font-weight:400;")),
     id = "main_nav", fillable = FALSE,
     header = tagList(if (is_rtl(lang)) tags$style(HTML("body{direction:rtl;} .navbar{direction:rtl;}")) else NULL,
@@ -5211,6 +5742,7 @@ build_ui <- function(lang = "tr") {
           actionButton("xs_win", tr("xs_add"), class = "btn-outline-primary w-100 mb-1", icon = icon("folder-plus")),
           div(class = "d-none", sfb("xs_sf", tr("xs_add"), tr("xs_add"), TRUE), fileInput("xs_kit_drop", NULL, multiple = TRUE)),
           div(class = "qps-drop mb-2", `data-kind` = "xset", icon("file-import"), " ", tr("xs_drop")),
+          numericInput("xs_vcf_gp", tr("xs_vcf_gp"), value = RK_VCF_GP, min = 0, max = 1, step = 0.01, width = "100%"),   # v6.7 (C3)
           uiOutput("xs_cards"),
           tags$hr(),
           div(class = "small text-muted", "maxmiss (f2)"), verbatimTextOutput("maxmiss_show", TRUE),
@@ -5823,7 +6355,7 @@ build_ui <- function(lang = "tr") {
             tags$li(tr("help_c1")), tags$li(tr("help_c2")), tags$li(tr("help_c3")),
             tags$li(tr("help_c4")), tags$li(tr("help_c5"))),
           tags$hr(), h6(tr("paste_formats")), tags$pre(PASTE_EX), tags$hr(), p(tr("sel_hint")),
-          tags$hr(), p(class = "text-muted small", "qpAdm Studio v6.5 • admixtools2 GUI • by mozy70")))
+          tags$hr(), p(class = "text-muted small", "qpAdm Studio v6.7 • admixtools2 GUI • by mozy70")))
     ),
 
     nav_spacer(),
@@ -5859,7 +6391,7 @@ qps_drop_assets <- tags$head(tags$style(HTML("
   $(document).on('dragleave','.qps-drop',function(){$(this).removeClass('qps-drop-on');});
   $(document).on('dragover drop',function(e){if(!$(e.target).closest('.qps-drop').length)e.preventDefault();});
   $(document).on('drop','.qps-drop',function(e){e.preventDefault();$(this).removeClass('qps-drop-on');var dt=e.originalEvent.dataTransfer;if(!dt||!dt.files||!dt.files.length)return;
-    var kd=$(this).attr('data-kind');if(kd==='geno'||kd==='xset'){var n=[],s=[],m=[],pp=[],dk=new DataTransfer(),gk=0;for(var i=0;i<dt.files.length;i++){var f=dt.files[i];if(kd==='xset'&&!/\\.(bed|bim|fam)$/i.test(f.name)){dk.items.add(f);gk++;continue;}n.push(f.name);s.push(f.size);m.push(f.lastModified);pp.push(f.path||'');}if(n.length)Shiny.setInputValue(kd==='geno'?'geno_drop':'xs_drop',{name:n,size:s,lm:m,p:pp,t:Date.now()},{priority:'event'});if(gk){var kn=[];for(var j=0;j<dk.files.length;j++)kn.push(dk.files[j].name);Shiny.setInputValue('xs_kit_busy',{n:kn,t:Date.now()},{priority:'event'});var ki=document.getElementById('xs_kit_drop');if(ki){ki.files=dk.files;$(ki).trigger('change');}}}
+    var kd=$(this).attr('data-kind');if(kd==='geno'||kd==='xset'){var n=[],s=[],m=[],pp=[],dk=new DataTransfer(),gk=0;for(var i=0;i<dt.files.length;i++){var f=dt.files[i];if(kd==='xset'&&!/\\.(bed|bim|fam|geno|snp|ind)$/i.test(f.name)){dk.items.add(f);gk++;continue;}n.push(f.name);s.push(f.size);m.push(f.lastModified);pp.push(f.path||'');}if(n.length)Shiny.setInputValue(kd==='geno'?'geno_drop':'xs_drop',{name:n,size:s,lm:m,p:pp,t:Date.now()},{priority:'event'});if(gk){var kn=[];for(var j=0;j<dk.files.length;j++)kn.push(dk.files[j].name);Shiny.setInputValue('xs_kit_busy',{n:kn,t:Date.now()},{priority:'event'});var ki=document.getElementById('xs_kit_drop');if(ki){ki.files=dk.files;$(ki).trigger('change');}}}
     else{var inp=document.getElementById($(this).attr('data-kind')==='pdm'?'pdm_drop':'ext_drop');if(!inp)return;inp.files=dt.files;$(inp).trigger('change');}});
   $(document).on('keydown','#pdm_tbl td input',function(e){if(e.keyCode===13){e.preventDefault();this.blur();}});
 ")))
@@ -5975,7 +6507,7 @@ server <- function(input, output, session) {
   observeEvent(session$clientData$url_port, { p <- suppressWarnings(as.integer(session$clientData$url_port))
     if (isTRUE(p > 0) && !isTRUE(QPS_LIFE$test)) try(writeLines(sprintf("%d\t%d\t%s", p, Sys.getpid(), QPS_VERSION), qps_port_path()), silent = TRUE) }, once = TRUE, ignoreInit = FALSE)
   session$onSessionEnded(function() { QPS_LIFE$n <- QPS_LIFE$n - 1L; g <- QPS_LIFE$gen
-    if (qps_autostop() && !isTRUE(QPS_LIFE$test)) later::later(function() if (QPS_LIFE$n <= 0L && identical(QPS_LIFE$gen, g)) qps_stop_all(), QPS_GRACE) })
+    if (qps_autostop() && !isTRUE(QPS_LIFE$test)) later::later(function() qps_autostop_check(g), QPS_GRACE) })   # v6.7 (S4): is surerken ertelenir
   qps_quit_now <- function() { session$sendCustomMessage("qps_closed", list(title = QPS_VERSION, head = tr("qps_closed_head"), text = tr(if (qps_autostop()) "qps_closed_text" else "qps_closed_text_r")))
     later::later(qps_stop_all, 1) }   # ileti tarayiciya ulassin diye 1 sn sonra
   observeEvent(input$qps_quit, {
@@ -6150,7 +6682,7 @@ server <- function(input, output, session) {
   shinyFileChoose(input, "geno", roots = volumes, session = session)
   shinyFileChoose(input, "extfam", roots = volumes, session = session)
   shinyFileChoose(input, "pdm_sf", roots = volumes, session = session, filetypes = c("qpadm", "txt", "tsv", "csv"))   # v6.3 test
-  shinyFileChoose(input, "xs_sf", roots = volumes, session = session, filetypes = c("bed", "bim", "fam", "txt", "csv", "tsv", "zip", "gz"))   # v6.4 test
+  shinyFileChoose(input, "xs_sf", roots = volumes, session = session, filetypes = c("bed", "bim", "fam", "geno", "snp", "ind", "txt", "csv", "tsv", "zip", "gz"))   # v6.4 test
   shinyFileChoose(input, "qg_file", roots = volumes, session = session)
   shinyDirChoose(input, "png_dir", roots = volumes, session = session)
   shinyDirChoose(input, "rot_dir", roots = volumes, session = session)
@@ -7362,7 +7894,7 @@ server <- function(input, output, session) {
     lm <- vfam_apply_labels(rv$base_labelmap, rv$vfam)
     same_comp <- function(m) { mc <- unlist(m$comp); if (!length(mc) || !identical(m$orig, pfx)) return(FALSE)
       cc <- pool_comp(lm, m$pops); !is.null(cc) && all(m$pops %in% names(mc)) && identical(unname(mc[m$pops]), unname(cc[m$pops])) }
-    ps <- Filter(function(m) same_comp(m) || (identical(m$prefix, pfx) && identical(m$vfam %||% "", vk0)), pool_scan(CACHE_BASE))
+    ps <- Filter(function(m) (same_comp(m) || (identical(m$prefix, pfx) && identical(m$vfam %||% "", vk0))) && pool_sig_ok(m, pfx, pfx), pool_scan(CACHE_BASE))   # v6.6 (S1)
     if (!length(ps)) return(invisible(NULL))
     tm <- vapply(ps, function(z) { t <- suppressWarnings(as.numeric(as.POSIXct(z$built %||% "", format = "%Y-%m-%dT%H:%M:%S"))); if (is.finite(t)) t else 0 }, numeric(1))
     m <- ps[[which.max(tm)]]
@@ -7382,10 +7914,14 @@ server <- function(input, output, session) {
   # yok; baska bir dosyanin etiketleri harici etiket dosyasi olarak eklenir (sanal kural -> kosuya girer).
   set_geno <- function(path, remember = TRUE) {
     pfx <- geno_prefix(path)
-    if (geno_is_tgeno(pfx)) {   # v6.3 test2 (S5)
-      showNotification(sprintf(tr("geno_tgeno"), basename(pfx)), type = "error", duration = NULL)
-      console_add(sprintf("[ERROR] %s: EIGENSTRAT set in TGENO format; admixtools does not read it. Convert it to PLINK (Adna Merge Studio).", basename(pfx)))
-      return(invisible(NULL)) }
+    if (geno_is_tgeno(pfx)) {   # v6.6 (K1, K4): TGENO kendi okuyucumuzla; once baslik, boyut ve kimlik ozeti (dosya imzasiyla onbellekte)
+      chk <- withProgress(message = sprintf(tr("tg_checking"), basename(pfx)), value = 0.3, qps_tg_check_cached(pfx, file.path(CACHE_BASE, "tgeno_check.rds")))
+      if (!isTRUE(chk$ok)) {
+        showNotification(sprintf(tr("tg_bad"), basename(pfx), tr(chk$why %||% "tg_r_head")), type = "error", duration = NULL)
+        console_add(sprintf("[ERROR] %s: TGENO set could not be verified (%s); not selected.", basename(pfx), chk$en %||% ""))
+        return(invisible(NULL)) }
+      showNotification(sprintf(tr("tg_ok"), basename(pfx)), type = "message", duration = 10)
+      console_add(sprintf("[INFO] %s: TGENO set, %s individuals x %s SNPs; identity hashes match .ind/.snp (%s / %s); read with qpAdm Studio's TGENO reader.", basename(pfx), chk$nind, chk$nsnp, chk$ihash, chk$shash)) }
     rv$prefix <- pfx; rv$snp_total <- count_snps_file(rv$prefix)
     fs <- geno_fileset(rv$prefix); own <- if (!is.null(fs)) unname(fs$labfile) else NULL
     if (is.null(own)) for (e in c("fam", "ind")) { cand <- paste0(rv$prefix, ".", e); if (file.exists(cand)) { own <- cand; break } }
@@ -7533,8 +8069,33 @@ server <- function(input, output, session) {
     for (p in new) { x <- Filter(function(o) identical(o$prefix, normalizePath(p, mustWork = FALSE)), out); if (!length(x)) next; x <- x[[1]]
       showNotification(paste0(sprintf(tr("xs_added"), x$name), " — ", xs_why_text(x$why[1])),
                        type = if (identical(x$status, "red")) "error" else if (identical(x$status, "yellow")) "warning" else "message", duration = 10) }
+    tryCatch(rk_same_check(new), error = function(e) console_add(sprintf("[ERROR] same-person check: %s", conditionMessage(e))))   # v6.7 (D1)
     invisible(out)
   }
+  # v6.7 (D1): yeni eklenen tek bireylik ham kit, yuklu oteki kitlerle (ayni panel) KING-robust phi; esik ustundeyse onay.
+  rk_keep <- new.env(parent = emptyenv()); rk_keep$pairs <- character(0); rk_keep$cur <- NULL
+  rk_same_check <- function(newp) {
+    ks <- rk_kits_of(isolate(rv$xsets)); if (nrow(ks) < 2L) return(invisible(FALSE))
+    np <- normalizePath(newp, mustWork = FALSE); cand <- ks[ks$prefix %in% np, , drop = FALSE]
+    for (i in seq_len(nrow(cand))) { a <- cand[i, ]; ca <- rk_kit_codes(a$prefix); if (is.null(ca)) next
+      for (j in which(ks$prefix != a$prefix)) { b <- ks[j, ]; pk <- paste(sort(c(a$prefix, b$prefix)), collapse = "|"); if (pk %in% rk_keep$pairs) next
+        cb <- rk_kit_codes(b$prefix, length(ca)); if (is.null(cb)) next
+        kg <- rk_king(ca, cb); if (!isTRUE(kg$n >= 2000) || !isTRUE(kg$phi >= RK_SAME_PHI)) next
+        rk_keep$cur <- list(a = b, b = a, kg = kg, pk = pk)
+        console_add(sprintf("[%s] same person? %s and %s: KING-robust phi = %.3f on %s shared autosomal SNPs, %s discordant calls", format(Sys.time(), "%H:%M:%S"), b$name, a$name, kg$phi, fs_fmt_n(kg$n), fs_fmt_n(kg$disc)))
+        showModal(modalDialog(title = tr("rk_same_title"), sprintf(tr("rk_same_text"), b$name, a$name, sprintf("%.3f", kg$phi), fs_fmt_n(kg$n), fs_fmt_n(kg$disc)), easyClose = FALSE,
+          footer = tagList(actionButton("rk_same_no", tr("rk_same_no")), actionButton("rk_same_yes", tr("rk_same_yes"), class = "btn-primary"))))
+        return(invisible(TRUE)) } }
+    invisible(FALSE) }
+  observeEvent(input$rk_same_no, { cu <- rk_keep$cur; removeModal(); rk_keep$cur <- NULL
+    if (!is.null(cu)) { rk_keep$pairs <- c(rk_keep$pairs, cu$pk); console_add(sprintf("[%s] kept separate: %s, %s", format(Sys.time(), "%H:%M:%S"), cu$a$name, cu$b$name)) } })
+  observeEvent(input$rk_same_yes, safe_run({ cu <- rk_keep$cur; removeModal(); rk_keep$cur <- NULL; if (is.null(cu)) return()
+    dir <- dirname(cu$a$prefix); key <- rk_merge_key(cu$a$key, cu$b$key); pre <- rk_index(dir)[[key]]
+    if (is.null(pre)) { nm <- rk_name(paste0(cu$a$name, "+", cu$b$name, ".txt"), dir); r <- rk_merge_write(cu$a$prefix, cu$b$prefix, dir, nm, key, cu$kg); pre <- r$prefix }
+    m <- rk_kit_codes(pre); xs <- isolate(rv$xsets); rv$xsets <- xs[setdiff(names(xs), c(cu$a$name, cu$b$name))]
+    console_add(sprintf("[%s] kits merged (same person): %s + %s -> %s (%s autosomal calls; %s discordant calls set missing)", format(Sys.time(), "%H:%M:%S"), cu$a$name, cu$b$name, pre, fs_fmt_n(sum(m != 1L)), fs_fmt_n(cu$kg$disc)))
+    showNotification(sprintf(tr("rk_merged_done"), basename(pre), fs_fmt_n(sum(m != 1L)), fs_fmt_n(cu$kg$disc)), type = "message", duration = 10)
+    xs_add(pre) }, tr("op_file_pick")))
   # v6.4 test (adim 3): ham kitler -> panele hizali tek bireylik setler (program klasorunde kit_setleri/<panel>_<md5>/).
   # Doner: basarili setlerin onekleri (ek set olarak eklenecek). Uyumsuz kit tek basina duser, gerekce tek satir (karar 2(2)).
   KIT_BASE <- file.path(getwd(), "kit_setleri")
@@ -7545,24 +8106,28 @@ server <- function(input, output, session) {
     withProgress(message = tr("rk_converting"), value = 0.02, detail = tr("rk_st_panel"), {   # saha 1: cubuk panel hazirligindan once
       pan <- tryCatch(xs_panel(), error = function(e) NULL)
       if (is.null(pan)) { showNotification(tr("xs_no_panel"), type = "error", duration = NULL); return(character(0)) }
-      if (!identical(pan$type, "plink")) { showNotification(tr("rk_red_panel_eig"), type = "error", duration = NULL); return(character(0)) }
+      # v6.6 (K3): EIGENSTRAT / TGENO panel de olur (kit .bim'i panelin .snp'sinden yazilir)
       if (!identical(xs_env$key_pk, xs_env$pk)) { xs_env$key <- rk_key(pan$snp$CHR, pan$snp$POS)
         ch <- suppressWarnings(as.numeric(rk_chr(pan$snp$CHR))); xs_env$auto <- !is.na(ch) & ch >= 1 & ch <= 22; xs_env$key_pk <- xs_env$pk }
       pan$key <- xs_env$key; pan$auto <- xs_env$auto
       dir <- file.path(KIT_BASE, paste0(xs_safe_name(basename(pan$prefix)), "_", substr(pan$md5, 1, 8))); old <- rk_index(dir); taken <- character(0)
+      gp <- suppressWarnings(as.numeric(isolate(input$xs_vcf_gp) %||% RK_VCF_GP)); if (length(gp) != 1L || !is.finite(gp) || gp < 0 || gp > 1) gp <- RK_VCF_GP   # v6.7 (C3)
       for (i in seq_along(paths)) { b <- (i - 1) / n
         setProgress(0.05 + 0.9 * b, detail = sprintf(tr("rk_st_read"), names[i])); md <- unname(tools::md5sum(paths[i]))
+        if (!is.na(md) && isTRUE(rk_is_vcf(paths[i]))) md <- rk_vcf_key(md, gp)   # v6.7 (C3)
         if (!is.na(md) && !is.null(old[[md]])) { out <- c(out, old[[md]]); showNotification(sprintf(tr("rk_reused"), names[i]), type = "message", duration = 6); next }
         nm <- rk_name(names[i], dir, taken); taken <- c(taken, nm)
         st_f <- c(read = 0.05, align = 0.45, write = 0.85)
         pcb <- function(st) setProgress(0.05 + 0.9 * (b + st_f[[st]] / n), detail = sprintf(tr(paste0("rk_st_", st)), names[i]))
-        r <- tryCatch(rk_convert(paths[i], pan, dir, nm, names[i], md, prog = pcb), error = function(e) list(ok = FALSE, key = "rk_red_err", args = list(names[i], conditionMessage(e))))
+        tk <- function(nr) setProgress(detail = sprintf(tr("rk_st_vcf_rows"), names[i], fs_fmt_n(nr)))   # v6.7 (C3)
+        r <- tryCatch(rk_convert(paths[i], pan, dir, nm, names[i], sub("\\|gp.*$", "", md), prog = pcb, gp_min = gp, tick = tk), error = function(e) list(ok = FALSE, key = "rk_red_err", args = list(names[i], conditionMessage(e))))
         if (isTRUE(r$ok)) { out <- c(out, r$prefix); if (!is.na(md)) old[[md]] <- r$prefix
           fa <- unname(FIRMA_ADI[r$fmt]); if (is.na(fa)) fa <- r$fmt
           showNotification(sprintf(tr("rk_done"), names[i], fs_fmt_n(r$called), fa), type = "message", duration = 10)
-          console_add(sprintf("[%s] raw kit converted: %s -> %s (%s, build %s; %s rows, %s autosomal SNPs matched, %s called, %s dropped for alleles)", format(Sys.time(), "%H:%M:%S"),
-                              names[i], r$prefix, fa, r$build, r$rows, r$matched, r$called, r$bad))
-          dp <- rk_dups(r$iid, pan$ids); if (length(dp)) showNotification(sprintf(tr("rk_dup_panel"), r$iid, paste(utils::head(dp, 3), collapse = ", ")), type = "warning", duration = 15)
+          console_add(sprintf("[%s] raw kit converted: %s -> %s (%s, build %s; %s rows, %s autosomal SNPs matched, %s called, %s dropped for alleles%s)", format(Sys.time(), "%H:%M:%S"),
+                              names[i], r$prefix, fa, r$build, r$rows, r$matched, r$called, r$bad, paste0(if (isTRUE(r$pal > 0)) sprintf("; %d AncestryDNA palindromic calls dropped", r$pal) else "",
+                              if (!is.null(r$vcf)) sprintf("; VCF: %d sample(s), GP %s, fake REF dropped at %s positions, %s conflicting, %s below GP", as.integer(r$vcf$samples), r$vcf$gp, fs_fmt_n(r$vcf$fake), fs_fmt_n(r$vcf$conflict), fs_fmt_n(r$vcf$below)) else "")))   # v6.7 (C3)
+          for (ii in r$iid) { dp <- rk_dups(ii, pan$ids); if (length(dp)) showNotification(sprintf(tr("rk_dup_panel"), ii, paste(utils::head(dp, 3), collapse = ", ")), type = "warning", duration = 15) }   # v6.7: cok ornekli VCF
         } else showNotification(do.call(sprintf, c(list(tr(r$key)), lapply(r$args, as.character))), type = "error", duration = NULL) }
       setProgress(1)
     })
@@ -7588,7 +8153,7 @@ server <- function(input, output, session) {
   observeEvent(input$xs_drop, safe_run({
     x <- input$xs_drop; nm <- as.character(unlist(x$name)); sz <- as.numeric(unlist(x$size)); lm <- as.numeric(unlist(x$lm)); pp <- as.character(unlist(x$p %||% list()))
     if (!length(nm)) return()
-    ok <- tolower(tools::file_ext(nm)) %in% c("bed", "bim", "fam")
+    ok <- tolower(tools::file_ext(nm)) %in% c("bed", "bim", "fam", "geno", "snp", "ind")   # v6.6 (K3)
     if (!any(ok)) { showNotification(sprintf(tr("xs_drop_bad"), paste(nm, collapse = ", ")), type = "error", duration = 8); return() }
     roots <- unique(c(geno_drop_roots(rv$defx), rv$defx$dirs$xset %||% character(0), dirname(unname(vapply(rv$xsets %||% list(), function(z) z$prefix, "")))))
     roots <- roots[!is.na(roots) & nzchar(roots) & dir.exists(roots)]
@@ -7654,12 +8219,13 @@ server <- function(input, output, session) {
     dd <- intersect(unlist(pm, use.names = FALSE), pan$ids[duplicated(pan$ids)])   # inceleme 6: plink_to_afs(inds) ayni IID'li butun satirlari alir
     if (length(dd)) { showNotification(sprintf(tr("xs_pan_dupiid"), paste(utils::head(dd, 3), collapse = ", ")), type = "error", duration = NULL); return(FALSE) }
     us <- names(xm)
-    bs <- lapply(us, function(n) { x <- sets[[n]]; list(name = x$name, prefix = x$prefix, sig = x$sig, map = lapply(xm[[n]], function(ids) unname(x$raw[ids]))) })
+    bs <- lapply(us, function(n) { x <- sets[[n]]; list(name = x$name, prefix = x$prefix, sig = x$sig, type = x$type %||% "plink", ploidy = x$ploidy, vcf_gp = if (identical(x$kit$format_code, "vcf")) (x$kit$vcf_gp %||% "?") else NULL, merged = identical(x$kit$format_code, "merged"), map = lapply(xm[[n]], function(ids) unname(x$raw[ids]))) })   # v6.6: type, ploidy
     lmk <- m[pops]; for (n in us) for (p in names(xm[[n]])) lmk[[p]] <- c(lmk[[p]], paste0("\u0002xset:", sets[[n]]$sig))
     list(bg = list(panel = pan$prefix, panel_type = pan$type, panel_sig = pan$sig, pmap = pm, sets = bs),
          vsuf = xs_vsuf(vapply(us, function(n) sets[[n]]$sig, ""), unlist(lapply(xm, names), use.names = FALSE), lmk),   # v6.4 (madde 2)
          lm = m[intersect(pops, names(m))], lm_key = lmk, xpops = unlist(lapply(xm, names), use.names = FALSE), used = us)
   }
+  xs_note <- function(xc) if (is.null(xc) || isFALSE(xc)) "" else paste(vapply(xc$bg$sets, function(s) { pl <- s$ploidy; sprintf("%s (%s; %s diploid, %s pseudo-haploid)", s$name, if (!is.null(s$vcf_gp)) paste0("VCF, GP >= ", s$vcf_gp) else if (isTRUE(s$merged)) "merged kits" else toupper(s$type %||% "plink"), if (is.null(pl)) "?" else pl[["dip"]], if (is.null(pl)) "?" else pl[["hap"]]) }, ""), collapse = "; ")   # v6.6 (C4)
   xs_console <- function(xc) c(vapply(xc$bg$sets, function(s) sprintf("  extra  : %s (%s) -> %s", s$name, s$prefix, paste(names(s$map), collapse = ", ")), ""),
                                "  f2     : virtual merge (panel + extra sets; no files merged on disk)")
   xs_bg_funs <- function() { fl <- list(aft = xs_bg_aftable, pool = xs_build_pool, f4 = xs_vf4, qtrue = xs_qpadm_true, zfix = xs_zero_fix)   # v6.4: zfix
@@ -7937,6 +8503,7 @@ server <- function(input, output, session) {
     k1$jobs <- jobs; k1$seen <- rep(FALSE, length(jobs)); k1$nm <- rep(NA_character_, length(jobs)); k1$bid <- NULL
     k1$opened <- FALSE; k1$closed <- FALSE; k1$resdir <- resdir; k1$kind <- kind; k1$sets <- sets
     k1$pst <- NULL; k1$ptgt <- list(); k1$tcache <- tcache; k1$tsv <- NULL; k1$tdone <- FALSE   # v6.3 (S6)
+    k1$kin <- NULL   # v6.7 (D2)
     rv$k1_n <- list(done = 0L, total = length(jobs), running = TRUE)
   }
   k1_read_log <- function() if (!is.null(rv$logf) && file.exists(rv$logf)) tryCatch(readLines(rv$logf, warn = FALSE), error = function(e) character(0)) else character(0)
@@ -7969,7 +8536,7 @@ server <- function(input, output, session) {
       lm <- pend$lm %||% c(rv$labelmap %||% list(), pend$split$map); labs_b <- unique(c(vapply(k1$jobs, function(j) j$t, character(1)), unlist(lapply(k1$jobs, function(j) j$left)), pend$left, pend$right))   # v6.3 test2 (S2): + butun islerin Left'leri
       rv$batches[[k1$bid]] <- list(batch = list(), right = pend$right, left = pend$left, kind = k1$kind, sets = k1$sets, rcond = character(0), log = character(0),
         vfam = pend$vfam %||% rv$vfam, labelmap = lm[intersect(labs_b, names(lm))], ext = pend$ext,
-        meta = list(mode = md, maxmiss = pend$maxmiss, prefix = pend$prefix, time = format(now, "%Y-%m-%d %H:%M:%S"), n = length(k1$jobs), pdm = pend$pdm))
+        meta = list(mode = md, maxmiss = pend$maxmiss, prefix = pend$prefix, time = format(now, "%Y-%m-%d %H:%M:%S"), n = length(k1$jobs), pdm = pend$pdm, pool_note = isolate(rv$pool_note) %||% "", xs_note = isolate(rv$xs_note) %||% "", kin_note = isolate(rv$kin_note) %||% ""))
     }
     bid <- k1$bid; k1$seen[k] <- TRUE
     if (inherits(r, "error")) {
@@ -7986,7 +8553,7 @@ server <- function(input, output, session) {
       idx <- max(c(0L, vapply(rv$runs, function(z) as.integer(z$meta$no %||% 0L), 1L))) + 1L   # v6.3 test
       nm <- if (is.null(jb$model)) sprintf("%02d_%s_%s", idx, t, if (md == "TRUE") "T" else "F") else sprintf("%02d_%s_%s_%s", idx, t, jb$model, if (md == "TRUE") "T" else "F")
       rv$runs[[nm]] <- list(res = r, right = pend$right, left = jb$left, rcond = rc_t, batch = bid, snp = si, meta = list(
-        no = idx, target = t, model = jb$model, mode = md,
+        no = idx, target = t, model = jb$model, mode = md, pool_note = isolate(rv$pool_note) %||% "", xs_note = isolate(rv$xs_note) %||% "", kin_note = isolate(rv$kin_note) %||% "",   # v6.6 (S2, C4); v6.7 (D2)
         p = s$p, feasible = s$feasible, chisq = s$chisq, dof = s$dof, maxmiss = pend$maxmiss,
         time = format(now, "%H:%M:%S"), stamp = format(now, "%Y%m%d_%H%M%S"), pdm = pend$pdm))
       k1$nm[k] <- nm
@@ -8099,6 +8666,8 @@ server <- function(input, output, session) {
     cx <- pool_ctx(run_vfam)
     if (!is.null(xc)) { vkey <- paste0(vkey, xc$vsuf); cx$lm <- xc$lm_key; rlm <- xc$lm }
     fr <- resolve_f2(CACHE_BASE, pfx, ppops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, vkey, active_panel(), cx$orig, cx$lm)
+    rv$pool_note <- fr$note %||% ""; if (nzchar(rv$pool_note)) console_add(rv$pool_note)   # v6.6 (S2)
+    rv$xs_note <- xs_note(xc)   # v6.6 (C4)
     f2dir <- fr$dir; need <- isTRUE(fr$need) && !pool_ok(f2dir)
     if (need && !identical(mode, "allsnps_true") && !pops_disk_ok(ppops)) return()
     if (identical(fr$src, "superset") && isTRUE(fr$wider)) { if (is.null(ov$pdm)) showNotification(tr("panel_super_note"), type = "message", duration = 10) else ov$pdm$super <- TRUE }   # v6.3 test: kuyrukta not sonuca yazilir
@@ -8115,7 +8684,7 @@ server <- function(input, output, session) {
     k1_init(jobs, kind = if (seqm) "seq" else "batch", sets = if (seqm) stats::setNames(sets, vapply(jobs, function(j) j$key, character(1))) else NULL,
             resdir = resdir, tcache = tcache)
     if (!is.null(ov) && !isTRUE(ov$nav %||% TRUE)) k1$opened <- TRUE   # v6.3 test: kuyrukta yalniz ilk is Sonuclar'a gecer
-    rv$logf <- logf; rv$done <- FALSE; rv$progress <- 0; rv$progmsg <- tr("msg_starting"); rv$rcond <- character(0)
+    rv$logf <- logf; rv$done <- FALSE; rv$progress <- 0; rv$progmsg <- tr("msg_starting"); rv$rcond <- character(0); rv$kin_note <- ""   # v6.7 (D2)
     rv$pending <- list(targets = targets, left = left, right = right, mode = mode, maxmiss = pa$maxmiss, prefix = pfx, vfam = run_vfam,
                        f2dir = if (identical(mode, "allsnps_true")) NULL else f2dir, tsnp_keys = tkeys, tsnp_need = tneed, ext = ext_snapshot(),
                        split = if (is.null(sp)) NULL else list(n = nrow(sp), from = unique(sp$OriginalLabel), map = stats::setNames(as.list(sp$SampleID), sp$VirtualLabel)),
@@ -8138,9 +8707,10 @@ server <- function(input, output, session) {
     # REAKTIF BAGLAMDA (burada) duz veriye cevrilip argüman olarak gonderilir.
     msgs <- list(f2_head = tr("err_extract_f2_head"), f2_maxmiss = tr("err_extract_f2_maxmiss"), f2_log = tr("err_extract_f2_log"), f2_precomp = tr("err_f2_precomp"))
     rv$proc <- qps_r_bg(
-      func = function(mode, prefix, f2dir, need, pops, jobs, right, maxmiss, blgsize, adjph, auto_only, msgs, tsnp_need, resdir, pool_pops = pops, xinfo = NULL, xfun = NULL, xcache = NULL, gp = NULL) {
+      func = function(mode, prefix, f2dir, need, pops, jobs, right, maxmiss, blgsize, adjph, auto_only, msgs, tsnp_need, resdir, pool_pops = pops, xinfo = NULL, xfun = NULL, xcache = NULL, gp = NULL, kin = NULL) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
         cat(sprintf("QPS_MODE %s\n", if (identical(mode, "allsnps_true")) "TRUE" else "FALSE"))
+        if (!is.null(kin)) tryCatch(kin$fun(prefix, pops, xinfo, kin), error = function(e) cat(sprintf("QPS_KIN_ERR %s\n", conditionMessage(e))))   # v6.7 (D2)
         f2 <- NULL
         if (!identical(mode, "allsnps_true")) {
           cat("QPS_STAGE f2 onbellegi kontrol ediliyor\n")
@@ -8224,7 +8794,8 @@ server <- function(input, output, session) {
       args = list(mode = mode, prefix = pfx, f2dir = f2dir, need = need, pops = pops, jobs = jobs, right = right,
                   maxmiss = pa$maxmiss, blgsize = pa$blgsize, adjph = pa$adjph, auto_only = pa$auto_only, msgs = msgs, tsnp_need = tneed, resdir = resdir, pool_pops = ppops,
                   xinfo = if (is.null(xc)) NULL else xc$bg, xfun = if (is.null(xc)) NULL else xs_bg_funs(), xcache = XS_CACHE_DIR,
-                  gp = if (identical(mode, "allsnps_true") && is.null(xc)) qps_gp_funs() else NULL),   # v6.5 ADIM 1
+                  gp = if (identical(mode, "allsnps_true") && is.null(xc)) qps_gp_funs() else NULL,   # v6.5 ADIM 1
+                  kin = if (isTRUE(getOption("qps.kin", TRUE))) { kf <- qps_kin_bg; environment(kf) <- globalenv(); list(fun = kf, cache = file.path(CACHE_BASE, "kin_cache.rds"), nsnp = QPS_KIN_SNP, maxind = QPS_KIN_MAXIND, psig = tryCatch(qps_panel_sig(pool_psig_src(pfx, cx$orig)), error = function(e) "")) } else NULL),   # v6.7 (D2)
       stdout = logf, stderr = "2>&1")
     # Havuz yan dosyasi: v5.5 ust-kume aramasi bu dosyaya bakacak.
     if (need) rv$pool_pending <- list(dir = f2dir, prefix = pfx, pops = ppops, maxmiss = pa$maxmiss, vfam = vkey,
@@ -8832,6 +9403,8 @@ server <- function(input, output, session) {
       rcx <- unique(c(txt[grepl("^QPS_RCOND ", txt)], pr$rcond))
       if (length(rcx)) rv$rcond <- unique(c(rv$rcond, rcx))
       if (length(txt)) rv$bg_log <- utils::tail(log_view(txt), 4000)   # v6.0 (D1/D2)
+      if (is.null(k1$kin) && length(txt)) { kp <- tryCatch(qps_kin_parse(txt), error = function(e) NULL)   # v6.7 (D2): uyari ilk sonuctan once
+        if (!is.null(kp)) { k1$kin <- kp; rv$kin_note <- kp$line; console_add(kp$line); if (length(kp$pairs)) showNotification(paste(tr("kin_warn"), kp$line), type = "warning", duration = NULL) } }
       tryCatch(k1_poll(txt), error = function(e) console_add(sprintf("[ERROR] partial results: %s", conditionMessage(e))))   # v6.2 (K1)
       if (!p$is_alive()) {
         out <- tryCatch(p$get_result(), error = function(e) {
@@ -9296,6 +9869,7 @@ server <- function(input, output, session) {
     xc <- xs_ctx(pops, ic$vfam); if (isFALSE(xc)) return()   # v6.4 test (adim 1)
     if (!is.null(xc)) { rvk <- paste0(rvk, xc$vsuf); cx$lm <- xc$lm_key }
     fr <- resolve_f2(CACHE_BASE, pfx, pops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, rvk, active_panel(), cx$orig, cx$lm)
+    if (!is.null(fr$note)) console_add(fr$note)   # v6.6 (S2)
     f2dir <- fr$dir; need <- isTRUE(fr$need) && !pool_ok(f2dir)
     if (need && !allsnps && !pops_disk_ok(pops)) return()
     if (identical(fr$src, "superset") && isTRUE(fr$wider)) showNotification(tr("panel_super_note"), type = "message", duration = 10)
@@ -9457,6 +10031,18 @@ server <- function(input, output, session) {
   })
   # --- Rotasyon sonuclari: TEK tablo + iki dugme (ayni anda yalniz biri) ---
   rot_view <- reactiveVal(NULL)   # "valid" | "failed" | NULL(=otomatik)
+  # v6.7 (S4): oturum biterken is suruyorsa ya da sonucu alinmadiysa durum saklanir; acilan ilk yeni oturum devralir.
+  qps_adopt_envs <- function() list(k1 = k1, rk = rk, pdm_ac = pdm_ac, eta_st = eta_st, k9 = k9)
+  qps_adopt_snapshot <- function() { l <- reactiveValuesToList(rv); if (!qps_has_job(l)) return(NULL)
+    list(v = QPS_VERSION, t = format(Sys.time(), "%Y-%m-%d %H:%M:%S"), rv = l, env = lapply(qps_adopt_envs(), function(e) as.list(e, all.names = TRUE)), rot_view = rot_view()) }
+  session$onSessionEnded(function() { st <- tryCatch(isolate(qps_adopt_snapshot()), error = function(e) NULL); if (!is.null(st)) QPS_ADOPT$st <- st })
+  qps_adopted <- FALSE
+  observe({ if (!isTRUE(def_boot()) || qps_adopted) return(); qps_adopted <<- TRUE
+    st <- QPS_ADOPT$st; if (is.null(st)) st <- qps_orphan_load(); if (is.null(st) || !identical(st$v, QPS_VERSION)) return(); QPS_ADOPT$st <- NULL
+    isolate({ for (nm in names(st$rv)) rv[[nm]] <- st$rv[[nm]]; en <- qps_adopt_envs(); for (k in intersect(names(st$env), names(en))) list2env(st$env[[k]], envir = en[[k]])
+      if (!is.null(st$rot_view)) rot_view(st$rot_view) })
+    dk <- isTRUE(st$from_disk); console_add(sprintf("[%s] %s (session closed at %s%s)", format(Sys.time(), "%H:%M:%S"), if (dk) "restored the results of a task that finished while the program window was closed" else "took over the task that was running when the page closed", st$t, if (dk) sprintf("; saved %s", st$saved %||% "?") else ""))
+    showNotification(tr(if (dk) "s4_restored" else "s4_resumed"), type = "message", duration = 15) })
 
   rot_view_eff <- reactive({
     nv <- nrow(rot_valid()); nf <- nrow(rot_failed())
@@ -9562,7 +10148,7 @@ server <- function(input, output, session) {
     # Panel kutusu gercegi yansitsin: kullanici Panel sekmesine gectiginde
     # kurulan havuzun popülasyonlarini gorsun.
     if (set_panel) { updateSelectizeInput(session, "panel_pops", choices = rv$labels, selected = pops, server = TRUE); pop_done(union(pop_done(), "panel_pops")) }
-    if (pool_ok(dir)) {
+    if (pool_ok(dir) && pool_sig_ok(pool_read_meta(dir) %||% list(dir = dir), pfx, cx$orig)) {   # v6.6 (S1; yan dosyasiz havuz da)
       pool_write_meta(dir, pfx, pops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, vk, cx$orig, cmp)
       if (set_panel) rv$panel <- pool_read_meta(dir)
       rv$panel_done <- TRUE; rv$panel_prog <- 1
@@ -9692,6 +10278,7 @@ server <- function(input, output, session) {
     pa <- panel_args()
     cx <- pool_ctx(ic$vfam)
     r <- resolve_f2(CACHE_BASE, pfx, pops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, run_vkey(ic), pl, cx$orig, cx$lm)
+    if (!is.null(r$note)) console_add(r$note)   # v6.6 (S2)
     if (isTRUE(r$need)) {
       pl_ok <- !is.null(pl) && pool_ok(pl$dir %||% "")
       miss <- if (pl_ok) setdiff(pops, pl$pops) else pops
