@@ -1,5 +1,5 @@
 # ============================================================================
-# qpAdm Studio v6.7 by mozy70  -- tek dosya (RStudio icin)
+# qpAdm Studio v6.8 by mozy70  -- tek dosya (RStudio icin)
 # v6.6 (2026-11-27; oneriler claude/qpAdm_Studio_v6.6_oneriler.md; ilerleme claude/qpAdm_Studio_v6.6_ilerleme.md):
 #   v6.6 ADIM 1 (yama_v66_1.py): TGENO paneli (AADR v66 .geno). qps_tg_install: admixtools'un format_info ve
 #   packedancestrymap_to_afs islevleri TGENO'yu taniyan sarmalayicilarla degisir (TGENO olmayan dosyada ozgun islev);
@@ -32,6 +32,48 @@
 #   devralir, gozlemciler isi kaldigi yerden izler. .bat'li otomatik kapanma is surerken ertelenir; is bitince bagli oturum
 #   yoksa durum + sonuc + gunlukler f2cache/jobs/orphan.rds'e yazilir, program kapanir; sonraki acilista geri yuklenir.
 #   v6.7 ADIM 5 (yama_v67_5.py): surum adi v6.7.
+# v6.8 (2026-12-06; kararlar claude/qpAdm_Studio_v6.8_kararlari.md; ilerleme claude/qpAdm_Studio_v6.8_ilerleme.md):
+#   v6.8 ADIM 1 (yama_v68_1.py): K1 sanal etiket kurallari aktif setteki (panel + ek setler) kimliklerle kesistirilir;
+#   etkinlestirme satirinda sette olmayan kimlik sayisi. K2 akrabalik denetiminde pop ici ayni kisi kumeleri (genotipe
+#   gore) "within-population copies" satiri. K10 akrabalik denetimi Model'de anahtarla (varsayilan kapali; rotasyon dahil;
+#   kapaliyken "kinship check: off"; options(qps.kin) kalkti). K14 panel degisirken yeni panelle kullanilamayacak ek setler
+#   icin onay. K15 rotasyonda model basina SNP Used, qpGraph'ta havuzun SNP sayisi. K16 "Programi kapat"ta biriken
+#   kosular kaydedilsin mi sorusu; kaydedilenler sonraki acilista geri gelir. K3 toplu ham kitte sabit ilerleme kutusu
+#   (kompakt / simge / tam liste), kit basina bildirim yerine ozet; uzun bildirimlere CSS siniri. K7 .anno okuyucusu v66
+#   (Individual ID; panelin SNP setine gore SNP sutunu; dis tirnak soyma, UTF-8).
+#   v6.8 ADIM 2 (yama_v68_2.py): K18 TGENO okuyucusu (.ind/.snp oturum ici onbellek; paketli toplamlar 127 bireye kadar
+#   birikir; ardisik kayitlar tek okumada). K12 birey onbellegi: ek setli modelde PLINK / paketli GENO panelin taranmasi
+#   birey satirlarini (TGENO bicimi, f2cache/afs_cache/ind_*.bin) yazar; etiket frekanslari satirlardan (iki ploidi ayari)
+#   kurulur; butun bireyleri onbellekte olan etiket icin panel taranmaz. K11 taramaya etkin harici etiket dosyalarinin ve
+#   sanal etiketlerin onbellekte olmayan bireyleri eklenir; uyari: etkinlestirme bildirimi, Target altinda canli satir,
+#   ilerleme cubugunda "panel taraniyor - kalan ~X".
+#   v6.8 ADIM 3 (yama_v68_3.py, _4.py): K8 ek set = panel esdegerligi -- f2, f3 (iki kip), f4/D, f4-orani / f4-farki,
+#   qpGraph, FST ve Panel ek set etiketiyle calisir (havuz kipi sanal havuz; genotip kipi sanal genotip seti: admixtools
+#   format_info / plink_to_afs sarmalayicilari panel + ek set genotiplerini birlestirilmis bir set gibi okur); karisik pop
+#   sayim agirlikli; etiket araclari panel + ek set haritasiyla; kapi kalkti. K9 ek set etiketi duzenleme. K4 ek kit secici,
+#   kit basina havuz, canli bilgi satiri, Ek setler kartinda kompakt tablo.
+#   v6.8 ADIM 4 (yama_v68_5.py): K6 ornek bilgi penceresi (birey / etiket; .anno panel klasorunden, klasordeki zip'lerin
+#   icinden ya da harici etiket olarak; .janno Poseidon; ham kitte _kit.txt; tarih gosterimi: Full Date metni, dogrudan 14C
+#   kalin, uyusmazlik notlari notr, IntCal20 kalibrasyonu programla gelen intcal20.14c ile); "i" ad gecen her yerde (tek
+#   belge dinleyicisi). K17 Esri altliklari + adlar/sinirlar katmani. K19 harita: kumeleme, orumcek acilimi, kisi basina tek
+#   nokta, ASSESSMENT renkleri, tablo <-> harita. K5 kapsam: acilir listede SNP sayisi, esik + cikarma anahtari, istisnalar,
+#   sonuc karti / RAW / Excel, "Kapsama gore suz" (kalici sanal etiket), .anno'suz panelde ilk gecis (arka plan, onbellek).
+#   v6.8 ADIM 5 (yama_v68_6.py): surum adi v6.8; programin yaninda intcal20.14c (IntCal20 egrisi).
+#   v6.8 saha duzeltmeleri (claude/qpAdm_Studio_v6.8_saha_bulgulari.md): yama_v68_7.py S1 kapsam sayilari tam ve birimli
+#   ("1.817.634 SNP"), sonek _min<tam sayi>. yama_v68_8.py S2-S6: bilgi penceresi bagimsiz pencere (#qps-k6m; Shiny onay
+#   penceresinin yerine gecmez, ustunde acilir); harita ve tablo pencereyle birlikte gelir (harita tarayicida Leaflet 1.9.4 +
+#   markercluster 1.5.3 ile; kutuphane programin icinde gomulu, yedek cdnjs -> jsDelivr, sirayla ve denetimle; altlik Esri ->
+#   CARTO; leaflet R paketi kalkti); "i" korumalari (liste yeni cizildi / arama suruyor / onceki istek bekliyor) uyari
+#   metniyle; coklu secim kutusunda secimden sonra liste kapanir, arama metni secili kalir; "program mesgul" gostergesi;
+#   sanal etiket onay penceresi yanitsiz kapanirsa degisiklik uygulanmaz (harici etiket anahtari geri doner); yapistirmada
+#   tanimli ama uygulanmamis sanal etiketler ayrica yazilir. yama_v68_9.py S8: acilista / panel degisiminde kayitli ek set
+#   listesinden baska panele hizali kitler yuklenmez (_kit.txt panel_bim_md5 <-> panel SNP dosyasi md5; panel SNP tablosu
+#   okunmaz); varsayilanlarda kalir, kendi paneli secilince gelir. yama_v68_10.py S7: kutu guncellemeleri (sanal etiket
+#   onayi, sekmeye girince secenek yukleme, ekleme) tarayicida kutunun o anki icerigine uygulanir; sunucu mesgulken
+#   eklenen ad ve yeniden adlandirilan etiket silinmez. yama_v68_11.py S9: ust gosterge hareketli uc nokta + gecen sure +
+#   o an calisan is ve neyi bekledigi (set acilisi adim adim; bitince bildirim + Konsol'da adim sureleri). yama_v68_12.py
+#   S10: "Kapsama gore suz" tablosunda suzgeci gecenler ustte (yesil), kalanlar altta (kirmizi, soluk), grup basliklari sayili;
+#   S11: harita altligi secim kutusu acik zemin + koyu yazi.
 # v6.5 (2026-11-15; kararlar claude/qpAdm_Studio_v6.5_kararlari.md; olcum C:\qpAdm\Qpadm studio\olcum_v65):
 #   v6.5 ADIM 1 (yama_v65_1.py): allsnps=TRUE ek setsiz toplu / sirali / on tanimli kosuda TEK GENOTIP GECISI
 #   (qps_geno_pass: 2f6957a f4blockdat_from_geno dongusunun kopyasi; olcumde 3 modelde weights / popdrop / rankdrop /
@@ -383,7 +425,7 @@
 #   "digest","callr","ggplot2","ggpubr","patchwork","scales","ragg"))
 # Calistirma: "qpAdm Studio BASLAT.bat" (cift tik) ya da RStudio'da Session > Set Working Directory > Choose
 #   Directory (program klasoru), sonra
-#   app <- source("qpAdm Studio v6.7.R", encoding = "UTF-8")$value
+#   app <- source("qpAdm Studio v6.8.R", encoding = "UTF-8")$value
 #   shiny::runApp(app)   # tarayicida; port 7654, doluysa 7655-7699 (dosyanin sonundaki options; v6.4)
 # ASLA: runApp("dosya_yolu.R")  -- bkz. DEVIR NOTU Ders 6.
 # ============================================================================
@@ -548,6 +590,7 @@ GENO_EXTS <- c("bed", "bim", "fam", "geno", "snp", "ind")
 PICK_SPEC <- list(geno = list(cap = "choose_geno", sfb = "geno", ext = GENO_EXTS),
                   ext  = list(cap = "ext_add_files", sfb = "extfam", ext = c("fam", "ind", "txt", "anno")),
                   pdm  = list(cap = "pdm_pick_cap", sfb = "pdm_sf", ext = c("qpadm", "txt", "tsv", "csv")),   # v6.3 test
+                  anno = list(cap = "info_pick_anno", sfb = "", ext = c("anno", "txt", "tsv")),   # v6.8 (K6): bilgi penceresi .anno secimi (yedek pencere yok)
                   xset = list(cap = "xs_pick_cap", sfb = "xs_sf", ext = c("bed", "bim", "fam", "geno", "snp", "ind", "txt", "csv", "tsv", "zip", "gz", "vcf", "bgz")))   # v6.7 (C3): VCF   # v6.6 (K3): EIGENSTRAT/TGENO ek set   # v6.4 test: ek setler + ham kitler
 pick_filters <- function(ext, all_lab = "All files") {
   pat <- paste0("*.", ext, collapse = ";")
@@ -632,7 +675,11 @@ hist_push <- function(h, d, n = 10) {
 defs_extra <- function(d) list(dirs = as.list(d$dirs %||% list()), def_geno = d$def_geno %||% "", def_labs = d$def_labs %||% "",
                                def_rset = d$def_rset %||% "", def_lset = d$def_lset %||% "",
                                geno_hist = as.character(d$geno_hist %||% character(0)),
-                               xsets = as.character(d$xsets %||% character(0)))   # v6.4 test: ek setlerin onekleri
+                               xsets = as.character(d$xsets %||% character(0)),   # v6.4 test: ek setlerin onekleri
+                               def_kin = isTRUE(d$def_kin),   # v6.8 (K10): akrabalik denetimi anahtari (kaydedilmemisse kapali)
+                               xs_ren = { r <- d$xs_ren; if (is.null(r) || !length(r)) stats::setNames(character(0), character(0)) else stats::setNames(as.character(r), names(r)) },   # v6.8 (K9): ek set etiket eslemi
+                               anno_pick = as.character(d$anno_pick %||% ""), map_base = as.character(d$map_base %||% "dg"), map_ref = isTRUE(d$map_ref),   # v6.8 (K6, K17)
+                               def_cov_min = suppressWarnings(as.numeric(d$def_cov_min %||% 0)), def_cov_drop = isTRUE(d$def_cov_drop), cov_exc = as.character(d$cov_exc %||% character(0)))   # v6.8 (K5)
 def_name <- function(sets, nm) if (length(nm) == 1 && !is.na(nm) && nm %in% names(sets)) nm else names(sets)[1]
 # Surukle-birak (set): tarayici disk yolunu vermez -> ad + boyut hatirlanan klasorlerde aranir. Kokler: son set
 # klasoru, varsayilan setin klasoru, onceki setlerin klasorleri ve UST klasorleri. Her kokun kendisi ve BIR alt
@@ -1291,6 +1338,12 @@ rk_index <- function(dir) { f <- list.files(dir, "_kit\\.txt$", full.names = TRU
 # (.AG / .SG kopyasi gibi). Ortak SNP < 2000 -> degerlendirilmez. Sonuc gunluge QPS_KIN_* satirlari; ayni bireyler ve
 # setler icin sonuc onbellekte. Kendi kendine yeter (arka planda): %||% yok, uygulama islevi cagirmaz.
 QPS_KIN_SNP <- 20000L
+# v6.8 (K11, K12): birey onbellegi dosya adi (arka plandaki xs_bg_aftable ile ayni kural) ve tarama suresi olcumu (2M, 06.12.2026:
+# model 426 birey 65,7 sn, ek birey basina ~45 ms -> sabit ~47 sn + 45 ms / birey; panelin SNP sayisiyla orantili)
+k12_ind_prefix <- function(panel_sig, adx) paste0("ind_", digest::digest(list(v = 1L, sig = panel_sig, adx = adx), algo = "xxhash64"), "_")
+k12_ind_file <- function(dir, pfx, id) if (!length(id)) character(0) else file.path(dir, paste0(pfx, vapply(as.character(id), function(z) digest::digest(z, algo = "xxhash64"), ""), ".bin"))
+K11_C1_2M <- 0.045
+K11_C0_2M <- 47
 QPS_KIN_MAXIND <- 300L
 qps_kin_bg <- function(prefix, pops, xinfo, kin) {
   t0 <- Sys.time(); nsel <- if (is.null(kin$nsnp)) 20000L else kin$nsnp; maxind <- if (is.null(kin$maxind)) 300L else kin$maxind
@@ -1325,8 +1378,8 @@ qps_kin_bg <- function(prefix, pops, xinfo, kin) {
     for (k in seq_along(who)) { keep <- logical(length(who[[k]]$q)); for (j in seq_along(keep)) { p <- who[[k]]$pop[j]; c0 <- if (is.null(seen[[p]])) 0L else seen[[p]]; if (c0 < per) { keep[j] <- TRUE; seen[[p]] <- c0 + 1L } }
       who[[k]]$q <- who[[k]]$q[keep]; who[[k]]$id <- who[[k]]$id[keep]; who[[k]]$pop <- who[[k]]$pop[keep] } }
   ids <- unlist(lapply(who, function(w) w$id)); pop <- unlist(lapply(who, function(w) w$pop)); n <- length(ids)
-  if (n < 2L || length(unique(pop)) < 2L) { cat(sprintf("QPS_KIN_DONE %d\t0\t0\t%d\t0\n", n, S)); return(invisible(NULL)) }
-  key <- tryCatch(digest::digest(list(kin$psig, lapply(xinfo$sets, function(s) s$sig), sort(paste(pop, ids)), S), algo = "xxhash64"), error = function(e) "")
+  if (n < 2L) { cat(sprintf("QPS_KIN_DONE %d\t0\t0\t%d\t0\n", n, S)); return(invisible(NULL)) }   # v6.8 (K2): tek popta da pop ici kopyalar
+  key <- tryCatch(digest::digest(list("v6.8 K2", kin$psig, lapply(xinfo$sets, function(s) s$sig), sort(paste(pop, ids)), S), algo = "xxhash64"), error = function(e) "")
   cf <- kin$cache; cc <- if (!is.null(cf) && file.exists(cf)) tryCatch(readRDS(cf), error = function(e) list()) else list()
   if (nzchar(key) && !is.null(cc[[key]])) { cat(cc[[key]], sep = "\n"); cat("QPS_KIN_CACHED\n"); return(invisible(NULL)) }
   cat(sprintf("QPS_STAGE kinship check: reading %d SNPs for %d individuals\n", S, n))
@@ -1342,11 +1395,19 @@ qps_kin_bg <- function(prefix, pops, xinfo, kin) {
   dip <- rowSums(H) > 0
   set.seed(20261127); X <- ((Gz == 2) | ((Gz == 1) & (matrix(stats::runif(length(Gz)), nrow(Gz)) < 0.5))) * Of
   MM <- tcrossprod(X, Of - X); MM <- MM + t(MM); pp <- colSums(Gz) / pmax(1, 2 * colSums(Of)); e <- 2 * pp * (1 - pp); E <- tcrossprod(sweep(Of, 2, e, "*"), Of); ratio <- MM / E
-  out <- character(0); np <- 0L
-  for (i in seq_len(n - 1L)) for (j in (i + 1L):n) { if (pop[i] == pop[j] || NB[i, j] < 2000) next; np <- np + 1L; rel <- ""; st <- NA_real_
+  out <- character(0); np <- 0L; same <- matrix(FALSE, n, n)
+  for (i in seq_len(n - 1L)) for (j in (i + 1L):n) { if (NB[i, j] < 2000) next
+    if (pop[i] == pop[j]) { sm <- if (dip[i] && dip[j] && is.finite(phi[i, j])) phi[i, j] >= 0.354 else is.finite(ratio[i, j]) && ratio[i, j] < 0.625; if (isTRUE(sm)) same[i, j] <- same[j, i] <- TRUE; next }   # v6.8 (K2)
+    np <- np + 1L; rel <- ""; st <- NA_real_
     if (dip[i] && dip[j] && is.finite(phi[i, j])) { st <- phi[i, j]; rel <- if (st >= 0.354) "same individual" else if (st >= 0.177) "first-degree relatives" else if (st >= 0.0884) "second-degree relatives" else ""; mt <- "phi" }
     else if (is.finite(ratio[i, j])) { st <- ratio[i, j]; rel <- if (st < 0.625) "same individual" else ""; mt <- "mismatch ratio" }
     if (nzchar(rel)) out <- c(out, sprintf("QPS_KIN_PAIR %s\t%s\t%s\t%s\t%s\t%s\t%.3f\t%d", ids[i], pop[i], ids[j], pop[j], rel, mt, st, as.integer(NB[i, j]))) }
+  # v6.8 (K2): pop ici ayni kisi kumeleri (genotipe gore, birlesim-bul); ad, kimliklerin ilk "_" / "." oncesi koku
+  for (p in unique(pop)) { ix <- which(pop == p); if (length(ix) < 2L || !any(same[ix, ix])) next
+    gr <- seq_along(ix); for (a in seq_along(ix)) for (b in seq_along(ix)) if (same[ix[a], ix[b]] && gr[a] != gr[b]) gr[gr == gr[b]] <- gr[a]
+    cl <- split(ids[ix], gr); cl <- cl[lengths(cl) > 1L]; cl <- cl[order(-lengths(cl))]
+    nm <- vapply(cl, function(v) { r <- unique(sub("[._].*$", "", v)); paste(utils::head(r, 3), collapse = "/") }, "")
+    out <- c(out, sprintf("QPS_KIN_WITHIN %s\t%d\t%d\t%s", p, length(ix), length(unique(gr)), paste(sprintf("%s x%d", nm, lengths(cl)), collapse = ", "))) }
   out <- c(out, sprintf("QPS_KIN_DONE %d\t%d\t%d\t%d\t%.1f%s", n, np, sum(startsWith(out, "QPS_KIN_PAIR")), S, as.numeric(difftime(Sys.time(), t0, units = "secs")), if (capn) "\tcapped" else ""))
   cat(out, sep = "\n")
   if (nzchar(key) && !is.null(cf)) { cc[[key]] <- out; if (length(cc) > 200L) cc <- cc[(length(cc) - 199L):length(cc)]; tryCatch(saveRDS(cc, cf), error = function(e) NULL) }
@@ -1360,7 +1421,9 @@ qps_kin_parse <- function(txt) { pr <- grep("^QPS_KIN_PAIR ", txt, value = TRUE)
   ps <- lapply(strsplit(sub("^QPS_KIN_PAIR ", "", pr), "\t", fixed = TRUE), function(z) list(i = z[1], pi = z[2], j = z[3], pj = z[4], rel = z[5], mt = z[6], st = as.numeric(z[7]), n = as.integer(z[8])))
   ln <- if (length(ps)) paste0("kinship check: ", paste(vapply(ps, function(p) sprintf("%s (%s) and %s (%s): %s (%s %.3f, %s SNPs)", p$i, p$pi, p$j, p$pj, p$rel, p$mt, p$st, format(p$n, big.mark = ",")), ""), collapse = "; "))
         else sprintf("kinship check: no same-individual or close-relative pairs among %s individuals of different populations (%s SNPs%s)", d[1], format(as.numeric(d[4]), big.mark = ","), if (length(d) >= 6 && identical(d[6], "capped")) "; individuals capped per population" else "")
-  list(done = TRUE, pairs = ps, line = ln) }
+  wi <- grep("^QPS_KIN_WITHIN ", txt, value = TRUE)   # v6.8 (K2): ikinci satir (konsol, RAW, Excel "Within-population copies")
+  wl <- if (length(wi)) paste0("within-population copies: ", paste(vapply(strsplit(sub("^QPS_KIN_WITHIN ", "", wi), "\t", fixed = TRUE), function(z) sprintf("%s %s IDs = %s individuals (%s)", z[1], z[2], z[3], z[4]), ""), collapse = "; ")) else character(0)
+  list(done = TRUE, pairs = ps, line = paste(c(ln, wl), collapse = "\n"), main = ln, within = wl) }
 RK_SAME_PHI <- 0.354
 rk_kit_codes <- function(prefix, nsnp = NULL) { f <- paste0(prefix, ".bed"); n <- file.size(f) - 3; if (!is.null(nsnp) && !isTRUE(n == nsnp)) return(NULL)
   as.integer(readBin(f, "raw", n + 3))[-(1:3)] %% 4L }
@@ -1624,6 +1687,9 @@ xs_vsuf <- function(sigs, xpops, lmk) { xk <- sort(vapply(as.character(xpops), f
   paste0("#x:", digest::digest(list(sort(as.character(sigs)), unname(xk)), algo = "xxhash64")) }
 xs_vsuf_of <- function(v) { v <- v %||% ""; if (grepl("#x:", v, fixed = TRUE)) sub("^.*?(#x:.*)$", "\\1", v, perl = TRUE) else "" }
 xs_stamp <- function(prefix) { f <- paste0(prefix, c(".bed", ".bim", ".fam")); if (!all(file.exists(f)) && all(file.exists(paste0(prefix, c(".geno", ".snp", ".ind"))))) f <- paste0(prefix, c(".geno", ".snp", ".ind")); paste(file.size(f), as.numeric(file.mtime(f)), collapse = "|") }
+# v6.8 (K9): ek set etiket esleminin anahtari: ham kitte ham dosya md5'i (birlesik kitte birlesik kitin kimligi), dis sette set
+# imzasi; ardindan "|" + .fam kimligi. Ayni kit baska panele donusturulse de ad gecer.
+xs_kid <- function(x) { k <- if (is.null(x$kit)) "" else as.character(x$kit$raw_md5 %||% ""); if (length(k) == 1L && nzchar(k)) paste0("kit:", k) else paste0("set:", x$sig %||% "") }
 xs_check_set <- function(prefix, pan, others = list(), name = NULL) {
   prefix <- normalizePath(prefix, mustWork = FALSE); nm <- xs_safe_name(name %||% basename(prefix))
   x <- list(name = nm, prefix = prefix, status = "red", why = list(), n_ind = 0L, n_snp = 0L, al = NULL, ploidy = NULL,
@@ -1718,7 +1784,61 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
     if (is.list(e) && length(e$afs) == nrow(snp) && length(e$counts) == nrow(snp)) { got[[p]] <- e; try(Sys.setFileTime(ff[[p]], Sys.time()), silent = TRUE) } }
   miss <- setdiff(names(pm), names(got))
   say("virtual merge: ", length(pm), " panel population(s) -- from frequency cache ", length(got), ", reading now ", length(miss))
-  if (length(miss)) {
+  # v6.8 (K12): BIREY ONBELLEGI (yalniz SNP-major panel: PLINK, paketli GENO). Birey basina bir satir, SNP basina 2 bit
+  # (TGENO satiri; deger = .bim/.snp 5. sutun allelinin kopya sayisi, 3 = eksik) cache_dir/ind_<panel>_<kimlik>.bin.
+  # Etiket frekansi satirlardan (tg_to_afs'in aritmetigi; ploidi ilk 1000 SNP'den) iki ploidi ayarinda; ikisi de etiket
+  # onbellegine yazilir. Bireylerin hepsi onbellekteyse panel taranmaz; biri eksikse panel bir kez taranir (50.000 SNP'lik
+  # dilimler) ve okunan butun bireylerin satirlari yazilir. K11: tarama yapilirken xi$ind_extra (etkin harici etiket
+  # dosyalari ve sanal etiketlerdeki panel bireyleri) icinden onbellekte olmayanlar da okunur (etiket frekanslari kurulmaz).
+  # Hata olursa eski yol (plink_to_afs). Kabul: plink_to_afs (TRUE / FALSE) ile birebir (M7).
+  icok <- FALSE; ikeep <- character(0)
+  if (length(miss) && ck && !tgp && (pl || identical(gk(paste0(xi$panel, ".geno")), "packed"))) {
+    rdp <- get0(if (pl) "cpp_read_plink" else "cpp_read_packedancestrymap", envir = asNamespace("admixtools"), inherits = FALSE)
+    if (is.function(rdp)) icok <- isTRUE(tryCatch({
+      gf <- paste0(xi$panel, if (pl) ".bed" else ".geno")
+      it <- readr::read_table(paste0(xi$panel, if (pl) ".fam" else ".ind"), col_names = FALSE, col_types = readr::cols(.default = readr::col_character()), progress = FALSE)
+      ids <- as.character(it[[if (pl) 2L else 1L]]); nind <- length(ids); rm(it)
+      if (is.null(snp)) { snp <- rtab(paste0(xi$panel, if (pl) ".bim" else ".snp"), if (pl) c("CHR", "SNP", "cm", "POS", "A1", "A2") else c("SNP", "CHR", "cm", "POS", "A1", "A2")); put(snp, sf) }
+      nsnp <- nrow(snp); rl <- ceiling(nsnp / 4)
+      ipx <- paste0("ind_", digest::digest(list(v = 1L, sig = xi$panel_sig, adx = adx), algo = "xxhash64"), "_")
+      idf <- function(id) if (!length(id)) character(0) else file.path(cache_dir, paste0(ipx, vapply(id, function(z) digest::digest(z, algo = "xxhash64"), ""), ".bin"))
+      need <- unique(as.character(unlist(pm[miss], use.names = FALSE))); if (!all(need %in% ids)) stop("model individuals not found in the panel")
+      if (anyDuplicated(ids[ids %in% need])) stop("duplicate sample IDs in the panel")
+      have <- need[file.exists(idf(need))]
+      xtra <- setdiff(unique(as.character(xi$ind_extra)), need); xtra <- xtra[xtra %in% ids & !duplicated(xtra)]
+      scan <- if (length(have) < length(need)) c(setdiff(need, have), xtra[!file.exists(idf(xtra))]) else character(0)
+      R <- list()
+      if (length(scan)) {
+        say("QPS_XS_READ panel"); say(basename(xi$panel), " has ", nind, " samples and ", nsnp, " SNPs")
+        say("individual cache: reading ", length(scan), " individual(s) from the panel (", sum(scan %in% need), " for this model, ", sum(!(scan %in% need)), " from external label files / virtual labels)")
+        qi <- sort(match(scan, ids)); iv <- integer(nind); iv[qi] <- 1L; M <- matrix(as.raw(0), rl, length(qi)); CH <- 50000L; ts <- Sys.time()
+        for (s0 in seq(0L, nsnp - 1L, by = CH)) { e0 <- min(nsnp, s0 + CH); G <- rdp(gf, nsnp, nind, iv, s0, e0, FALSE, FALSE)
+          if (!is.matrix(G) || nrow(G) != e0 - s0 || ncol(G) != length(qi)) stop("unexpected genotype block from the panel reader")
+          G[is.na(G)] <- 3; storage.mode(G) <- "integer"; n0 <- nrow(G); if (n0 %% 4L) G <- rbind(G, matrix(3L, 4L - n0 %% 4L, ncol(G)))
+          q <- seq(1L, nrow(G), by = 4L); M[s0 %/% 4L + seq_along(q), ] <- as.raw(G[q, , drop = FALSE] * 64L + G[q + 1L, , drop = FALSE] * 16L + G[q + 2L, , drop = FALSE] * 4L + G[q + 3L, , drop = FALSE])
+          el <- as.numeric(difftime(Sys.time(), ts, units = "secs")); say(sprintf("QPS_XS_SCAN %d %d %.0f", e0, nsnp, el / e0 * (nsnp - e0))); say(e0 %/% 1000, "k SNPs read") }
+        rm(G)
+        for (j in seq_along(qi)) { f <- idf(ids[qi[j]]); tmp <- paste0(f, ".tmp"); con <- file(tmp, "wb"); writeBin(M[, j], con); close(con); file.rename(tmp, f); if (ids[qi[j]] %in% need) R[[ids[qi[j]]]] <- M[, j] }
+        rm(M); say(sprintf("QPS_XS_SCAN_DONE %d %.1f", length(scan), as.numeric(difftime(Sys.time(), ts, units = "secs")))) }
+      for (id in setdiff(need, names(R))) { f <- idf(id); con <- file(f, "rb"); R[[id]] <- readBin(con, "raw", rl); close(con)
+        if (length(R[[id]]) != rl) stop("individual cache entry has the wrong size"); try(Sys.setFileTime(f, Sys.time()), silent = TRUE) }
+      ikeep <- idf(unique(c(need, scan)))
+      b <- 0:255; C4 <- lapply(1:4, function(k) as.integer((b %/% 4^(4 - k)) %% 4)); CM <- rbind(C4[[1]], C4[[2]], C4[[3]], C4[[4]])
+      GP <- Reduce(`+`, lapply(1:4, function(k) ifelse(C4[[k]] < 3, C4[[k]], 0) * 256^(k - 1))); HP <- Reduce(`+`, lapply(1:4, function(k) (C4[[k]] < 3) * 256^(k - 1)))
+      unp <- function(v) { r <- matrix(0, 4, length(v)); for (k in 1:4) { r[k, ] <- v %% 256; v <- v %/% 256 }; as.vector(r) }
+      nt <- min(1000L, nsnp); nb0 <- ceiling(nt / 4); plo <- function(x) if (any(as.vector(CM[, as.integer(x[seq_len(nb0)]) + 1L, drop = FALSE])[seq_len(nt)] == 1L)) 2 else 1
+      mm <- max(1L, min(127L, floor(8e6 / rl)))
+      for (p in miss) { X <- R[as.character(pm[[p]])]; pv <- vapply(X, plo, 0); S2 <- H2 <- S1 <- H1 <- numeric(4 * rl)
+        for (s1 in seq(1L, length(X), by = mm)) { ix <- s1:min(length(X), s1 + mm - 1L); x <- as.integer(unlist(X[ix], use.names = FALSE)) + 1L; dim(x) <- c(rl, length(ix))
+          W <- cbind(as.numeric(pv[ix] == 2), as.numeric(pv[ix] != 2)); g <- GP[x]; dim(g) <- dim(x); sg <- g %*% W; rm(g); h <- HP[x]; dim(h) <- dim(x); sh <- h %*% W; rm(h, x)
+          S2 <- S2 + unp(sg[, 1]); S1 <- S1 + unp(sg[, 2]); H2 <- H2 + unp(sh[, 1]); H1 <- H1 + unp(sh[, 2]) }
+        k <- seq_len(nsnp); o <- 2 * H2[k] + H1[k]; o0 <- 2 * (H2[k] + H1[k])
+        ea <- list(afs = ifelse(o > 0, (S2[k] + S1[k] / 2) / o, NA_real_), counts = as.integer(o)); er <- list(afs = ifelse(o0 > 0, (S2[k] + S1[k]) / o0, NA_real_), counts = as.integer(o0))
+        got[[p]] <- if (isTRUE(adjph)) ea else er; put(ea, file.path(cache_dir, paste0("afs_", key(p, TRUE), ".rds"))); put(er, file.path(cache_dir, paste0("afs_", key(p, FALSE), ".rds"))) }
+      rm(R); say("frequency cache: ", length(miss), " label(s) built from the individual cache, ", length(scan), " individual(s) read from the panel", if (!length(scan)) " (panel not scanned)" else "", "; both ploidy settings stored")
+      TRUE }, error = function(e) { say("individual cache: not used (", conditionMessage(e), "); reading the panel"); FALSE }))
+  }
+  if (length(miss) && !icok) {
     say("QPS_XS_READ panel")   # v6.4 test (saha 1): ilerleme isareti
     a <- if (tg2) rdr(xi$panel, inds = unname(unlist(pm[miss])), pops = rep(miss, lengths(pm[miss])), adjust_pseudohaploid = TRUE, verbose = TRUE, qps_both = TRUE)
          else rdr(xi$panel, inds = unname(unlist(pm[miss])), pops = rep(miss, lengths(pm[miss])), adjust_pseudohaploid = adjph, verbose = TRUE)
@@ -1731,8 +1851,11 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   }
   if (is.null(snp)) { snp <- rtab(paste0(xi$panel, if (pl) ".bim" else ".snp"), if (pl) c("CHR", "SNP", "cm", "POS", "A1", "A2") else c("SNP", "CHR", "cm", "POS", "A1", "A2")); if (ck) put(snp, sf) }
   N <- nrow(snp)
-  afs <- matrix(NA_real_, N, length(pops), dimnames = list(snp$SNP, pops)); cnt <- if (counts) matrix(0, N, length(pops), dimnames = list(snp$SNP, pops)) else NULL
-  for (p in names(got)) { afs[, p] <- got[[p]]$afs; if (counts) cnt[, p] <- as.numeric(got[[p]]$counts) }
+  xsn <- unlist(lapply(xi$sets, function(s) names(s$map)), use.names = FALSE); mixp <- unique(c(intersect(names(pm), xsn), xsn[duplicated(xsn)]))   # v6.8 (K8): karisik poplar
+  kc_on <- counts || length(mixp) > 0L
+  afs <- matrix(NA_real_, N, length(pops), dimnames = list(snp$SNP, pops)); cnt <- if (kc_on) matrix(0, N, length(pops), dimnames = list(snp$SNP, pops)) else NULL
+  for (p in names(got)) { afs[, p] <- got[[p]]$afs; if (kc_on) cnt[, p] <- as.numeric(got[[p]]$counts) }
+  filled <- names(got)
   got <- NULL; invisible(gc())
   # v6.4 (madde 5): panelde "0" alleli olan satirlar; ek setlerin hizalanmis allel yuvalari seyrek tabloya (xs_zero_fix)
   z0 <- which(snp$A1 %in% c("0", ".") | snp$A2 %in% c("0", ".")); zt <- list(); zc <- list()
@@ -1754,7 +1877,11 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
     if (nrow(k$afs) != nrow(kb)) stop("extra set ", s$name, ": allele frequency rows do not match its .bim")
     kaf <- k$afs; if (any(flip)) kaf[flip, ] <- 1 - kaf[flip, , drop = FALSE]
     cp <- intersect(colnames(kaf), pops)
-    afs[ix[ok], cp] <- kaf[ok, cp, drop = FALSE]; if (counts) cnt[ix[ok], cp] <- k$counts[ok, cp, drop = FALSE]
+    # v6.8 (K8): ayni etikette panel (ya da baska set) bireyleri de varsa frekans sayim agirlikli birlesir (birlesik setteki frekans)
+    for (cc in cp) { r <- ix[ok]; ka <- kaf[ok, cc]; kc <- as.numeric(k$counts[ok, cc])
+      if (kc_on && cc %in% filled) { oa <- afs[r, cc]; oc <- cnt[r, cc]; tc <- oc + kc; afs[r, cc] <- ifelse(tc > 0, (ifelse(oc > 0, oa * oc, 0) + ifelse(kc > 0, ka * kc, 0)) / tc, NA_real_); cnt[r, cc] <- tc }
+      else { afs[r, cc] <- ka; if (kc_on) cnt[r, cc] <- kc } }
+    filled <- union(filled, cp)
     zc[[s$name]] <- cp
     if (length(z0)) { w <- which(ok & ix %in% z0)   # v6.4: degerler kb$A1'in (flip'te kb$A2'nin) frekansi -> yuva allelleri
       if (length(w)) zt[[length(zt) + 1L]] <- data.frame(row = ix[w], set = s$name, a1 = ifelse(flip[w], kb$A2[w], kb$A1[w]), a2 = ifelse(flip[w], kb$A1[w], kb$A2[w]), stringsAsFactors = FALSE) }
@@ -1762,8 +1889,8 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
     rm(k, kaf, kb); invisible(gc())
   }
   if (ck) tryCatch({   # kalici onbellek siniri: en eski kullanilanlar silinir (bu kosunun dosyalari korunur)
-    fl <- list.files(cache_dir, "^(afs|snp)_.*\\.rds$", full.names = TRUE); inf <- file.info(fl); tot <- sum(inf$size, na.rm = TRUE)
-    if (tot > cache_max) { o <- order(inf$mtime); keep <- normalizePath(c(unname(ff), sf), mustWork = FALSE)
+    fl <- list.files(cache_dir, "^((afs|snp)_.*\\.rds|ind_.*\\.bin)$", full.names = TRUE); inf <- file.info(fl); tot <- sum(inf$size, na.rm = TRUE)   # v6.8 (K12): birey onbellegi de sinira dahil
+    if (tot > cache_max) { o <- order(inf$mtime); keep <- normalizePath(c(unname(ff), sf, ikeep), mustWork = FALSE)
       for (i in o) { if (tot <= 0.75 * cache_max) break; f <- fl[i]; if (normalizePath(f, mustWork = FALSE) %in% keep) next
         if (isTRUE(file.remove(f))) tot <- tot - inf$size[i] }
       say("frequency cache: trimmed to ", round(tot / 1e9, 2), " GB") }
@@ -1772,7 +1899,92 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   if (!is.null(zero$tab)) say("allele reconciliation: ", nrow(zero$tab), " extra-set value row(s) on ", length(unique(zero$tab$row)), " panel SNP(s) with an unknown allele")
   else if (length(xi$sets)) say("allele reconciliation: 0 extra-set value rows (no panel SNP with an unknown allele among the matched extra-set SNPs)")   # v6.6 (S3)
   say("QPS_XS_AF_DONE")   # v6.4 test (saha 1)
-  list(afs = afs, counts = cnt, snpfile = snp, zero = zero)
+  list(afs = afs, counts = if (counts) cnt else NULL, snpfile = snp, zero = zero)
+}
+# v6.8 (K8): SANAL GENOTIP SETI. Ek set etiketi iceren genotip kipli analizler (karisim f3, f4/D, f4-orani / f4-farki, qpGraph,
+# FST) icin gecici klasorde PLINK gorunumlu bir onek kurulur: v.bim = panelin SNP tablosu, v.fam = analizdeki poplarin panel
+# bireyleri (panel sirasiyla) + ek set bireyleri, v.bed yalniz baslik. admixtools'un format_info ve plink_to_afs islevleri bu
+# onek icin sarmalanir: genotipler panelden (panelin kendi okuyucusuyla) ve ek setlerden (panel SNP'lerine hizalanmis; ters
+# allelde 2 - g; uyumsuzda eksik) okunur, ploidi birlesik genotiplerin ilk ntest SNP'sinden, frekanslar admixtools'un
+# formuluyle (diploid g, pseudo-haploid g / 2). Sonuc diskte birlestirilmis setle (plink --bmerge) ayni girdidir; analizler
+# admixtools'un kendi kodunu kullanir. Kendi kendine yeter (arka plan): %||% yok, uygulama islevi cagirmaz.
+qps_vgeno_bg <- function(vg) {
+  xi <- vg$xi; ns <- asNamespace("admixtools")
+  rt <- function(f, nam) { fn <- if (exists("read_table2", envir = asNamespace("readr"), inherits = FALSE)) get("read_table2", envir = asNamespace("readr")) else readr::read_table; suppressWarnings(fn(f, col_names = nam, col_types = "ccddcc", progress = FALSE)) }
+  rid <- function(p, plk) { x <- readr::read_table(paste0(p, if (plk) ".fam" else ".ind"), col_names = FALSE, col_types = readr::cols(.default = readr::col_character()), progress = FALSE); as.character(x[[if (plk) 2L else 1L]]) }
+  ppl <- is.null(xi$panel_type) || identical(xi$panel_type, "plink"); P <- normalizePath(xi$panel, mustWork = FALSE)
+  snp <- if (ppl) rt(paste0(P, ".bim"), c("CHR", "SNP", "cm", "POS", "A1", "A2")) else rt(paste0(P, ".snp"), c("SNP", "CHR", "cm", "POS", "A1", "A2"))
+  N <- nrow(snp); pid <- rid(P, ppl); nP <- length(pid)
+  pv <- as.character(unlist(xi$pmap, use.names = FALSE)); pp <- rep(names(xi$pmap), lengths(xi$pmap)); pr <- match(pv, pid)
+  if (anyNA(pr)) stop("virtual genotype set: panel individuals not found: ", paste(utils::head(pv[is.na(pr)], 3), collapse = ", "))
+  o <- order(pr); pv <- pv[o]; pp <- pp[o]; pr <- pr[o]
+  z <- c("0", "."); XR <- NULL; xv <- character(0); xp <- character(0); nal <- rep(NA_character_, N)
+  for (s in xi$sets) { sp <- is.null(s$type) || identical(s$type, "plink")
+    kb <- if (sp) rt(paste0(s$prefix, ".bim"), c("CHR", "SNP", "cm", "POS", "A1", "A2")) else rt(paste0(s$prefix, ".snp"), c("SNP", "CHR", "cm", "POS", "A1", "A2"))
+    ix <- if (identical(kb$SNP, snp$SNP)) seq_len(nrow(kb)) else match(kb$SNP, snp$SNP)
+    a1 <- snp$A1[ix]; a2 <- snp$A2[ix]; h <- !is.na(ix)
+    nc <- function(x) { x <- toupper(sub("^chr", "", trimws(as.character(x)), ignore.case = TRUE)); x[x == "X"] <- "23"; x[x == "Y"] <- "24"; x[x == "XY"] <- "25"; x[x %in% c("M", "MT")] <- "26"; x }
+    hc <- h & nc(kb$CHR) != nc(snp$CHR[ix]); hc[is.na(hc)] <- FALSE; h <- h & !hc
+    cm <- function(x, y) x == y | x %in% z | y %in% z
+    cf <- (!(kb$A1 %in% z) & kb$A1 == a2 & a1 != kb$A1) | (!(kb$A2 %in% z) & kb$A2 == a1 & a2 != kb$A2)
+    same <- h & cm(kb$A1, a1) & cm(kb$A2, a2) & !cf; same[is.na(same)] <- FALSE
+    flip <- h & !same & cm(kb$A1, a2) & cm(kb$A2, a1); flip[is.na(flip)] <- FALSE
+    # panelde bilinmeyen allel ("0"): ilk ek setin getirdigi allel kalir; baska allel getiren sonraki setin degeri eksik
+    nw <- ifelse(same & a1 %in% z & !(kb$A1 %in% z), kb$A1, ifelse(flip & a1 %in% z & !(kb$A2 %in% z), kb$A2, NA_character_)); w <- which(!is.na(nw))
+    if (length(w)) { r0 <- ix[w]; cx <- !is.na(nal[r0]) & nal[r0] != nw[w]; same[w[cx]] <- FALSE; flip[w[cx]] <- FALSE; nal[r0[!cx & is.na(nal[r0])]] <- nw[w[!cx & is.na(nal[r0])]] }
+    ids <- as.character(unlist(s$map, use.names = FALSE)); pops <- rep(names(s$map), lengths(s$map)); sid <- rid(s$prefix, sp); sr <- match(ids, sid)
+    if (anyNA(sr)) stop("virtual genotype set: individuals not found in extra set ", s$name)
+    ls <- ns$format_info(s$prefix); iv <- integer(length(sid)); iv[sr] <- 1L
+    G <- ls$cpp_read_geno(paste0(normalizePath(s$prefix, mustWork = FALSE), ls$genoend), nrow(kb), length(sid), iv, 0, nrow(kb), FALSE, FALSE)
+    G <- G[, match(sr, sort(sr)), drop = FALSE]
+    M <- matrix(as.raw(3L), N, length(ids)); Gi <- G; Gi[is.na(Gi)] <- 3
+    if (any(same)) M[ix[same], ] <- as.raw(Gi[same, , drop = FALSE])
+    if (any(flip)) { Gf <- 2 - G[flip, , drop = FALSE]; Gf[is.na(Gf)] <- 3; M[ix[flip], ] <- as.raw(Gf) }
+    rm(G, Gi); XR <- if (is.null(XR)) M else cbind(XR, M); xv <- c(xv, ids); xp <- c(xp, pops) }
+  nX <- length(xv); nV <- length(pv) + nX
+  D <- tempfile("qps_vg_"); dir.create(D, recursive = TRUE); V <- file.path(normalizePath(D, mustWork = FALSE), "v")
+  readr::write_tsv(data.frame(snp$CHR, snp$SNP, snp$cm, snp$POS, snp$A1, snp$A2), paste0(V, ".bim"), col_names = FALSE, progress = FALSE)
+  writeLines(paste(c(pp, xp), c(pv, xv), 0, 0, 0, -9), paste0(V, ".fam"))
+  con <- file(paste0(V, ".bed"), "wb"); writeBin(as.raw(c(0x6c, 0x1b, 0x01)), con); close(con)
+  l0 <- ns$format_info(P); rd0 <- l0$cpp_read_geno; g0 <- paste0(P, l0$genoend); pl0 <- l0$cpp_geno_ploidy
+  vread <- function(genofile, nsnp, nind, indvec, first, last, transpose = FALSE, verbose = TRUE) {
+    sel <- which(indvec != 0); sp <- sel[sel <= length(pv)]; sx <- sel[sel > length(pv)] - length(pv); n <- last - first
+    out <- matrix(NA_real_, n, length(sel))
+    if (length(sp)) { iv0 <- integer(nP); iv0[pr[sp]] <- 1L; G <- rd0(g0, N, nP, iv0, first, last, FALSE, FALSE); out[, seq_along(sp)] <- G }
+    if (length(sx)) { x <- as.integer(XR[first + seq_len(n), sx, drop = FALSE]); x[x == 3L] <- NA_integer_; out[, length(sp) + seq_along(sx)] <- x }
+    if (transpose) t(out) else out }
+  vploidy <- function(genofile, nsnp, nind, indvec, ntest = 1000L) {
+    pl <- rep(1, nind); inc <- which(indvec != -1); nt <- min(as.integer(ntest), N); if (!length(inc) || nt < 1) return(pl)
+    ip <- inc[inc <= length(pv)]; ixx <- inc[inc > length(pv)] - length(pv)
+    if (length(ip)) { iv0 <- rep(-1L, nP); iv0[pr[ip]] <- 0L; q <- pl0(g0, N, nP, iv0, nt); pl[ip] <- q[pr[ip]] }
+    if (length(ixx)) pl[length(pv) + ixx] <- ifelse(colSums(matrix(as.integer(XR[seq_len(nt), ixx, drop = FALSE]), nt) == 1L) > 0, 2, 1)
+    pl }
+  fi0 <- get("format_info", envir = ns); pa0 <- get("plink_to_afs", envir = ns)
+  fi <- function(pref, format = NULL) { if (identical(normalizePath(pref, mustWork = FALSE), V)) { l <- fi0(pref, "plink"); l$cpp_read_geno <- vread; l$cpp_geno_ploidy <- vploidy; l$qps_vgeno <- TRUE; return(l) }; fi0(pref, format) }
+  pa <- function(pref, inds = NULL, pops = NULL, adjust_pseudohaploid = TRUE, first = 1, last = NULL, verbose = TRUE) {
+    if (!identical(normalizePath(pref, mustWork = FALSE), V)) return(pa0(pref, inds = inds, pops = pops, adjust_pseudohaploid = adjust_pseudohaploid, first = first, last = last, verbose = verbose))
+    if (verbose) ns$alert_info("Reading allele frequencies from the virtual merge (panel + extra sets)...\n")
+    ip <- ns$match_samples(c(pv, xv), c(pp, xp), inds, pops); indvec <- ip$indvec - 1; upops <- ip$upops
+    first <- max(1, first); last <- if (is.null(last)) N else min(last, N)
+    ntest <- if (is.numeric(adjust_pseudohaploid)) adjust_pseudohaploid else 1000
+    ploidy <- if (!isFALSE(adjust_pseudohaploid)) vploidy(paste0(V, ".bed"), N, nV, indvec, ntest) else rep(2, nV)
+    sel <- which(indvec >= 0); np <- length(upops); A <- C1 <- matrix(NA_real_, last - first + 1, np)
+    W2 <- W1 <- matrix(0, length(sel), np); W2[cbind(seq_along(sel), indvec[sel] + 1)] <- as.numeric(ploidy[sel] == 2); W1[cbind(seq_along(sel), indvec[sel] + 1)] <- as.numeric(ploidy[sel] != 2)
+    ivs <- integer(nV); ivs[sel] <- 1L; CH <- 100000L
+    for (s0 in seq(first - 1, last - 1, by = CH)) { e0 <- min(last, s0 + CH); G <- vread(NULL, N, nV, ivs, s0, e0, FALSE, FALSE); O <- !is.na(G); G[!O] <- 0
+      num <- G %*% W2 + (G %*% W1) / 2; den <- O %*% (2 * W2 + W1); r <- (s0 - first + 1) + seq_len(e0 - s0)
+      A[r, ] <- ifelse(den > 0, num / den, NA_real_); C1[r, ] <- den
+      if (verbose) cat(paste0(e0 %/% 1000, "k SNPs read...\r")) }
+    colnames(A) <- colnames(C1) <- upops; rownames(A) <- rownames(C1) <- snp$SNP[first:last]
+    sf <- tibble::as_tibble(snp[first:last, c("SNP", "CHR", "cm", "POS", "A1", "A2")])
+    list(afs = A, counts = C1, snpfile = sf) }
+  environment(fi) <- environment(); environment(pa) <- environment()
+  for (nm in c("format_info", "plink_to_afs")) { f <- if (nm == "format_info") fi else pa
+    utils::assignInNamespace(nm, f, ns = "admixtools")
+    pe <- if ("package:admixtools" %in% search()) as.environment("package:admixtools") else NULL
+    if (!is.null(pe) && exists(nm, envir = pe, inherits = FALSE)) { unlockBinding(nm, pe); assign(nm, f, envir = pe); lockBinding(nm, pe) } }
+  cat(sprintf("virtual merge (genotype mode): %d panel individual(s) + %d extra-set individual(s), %d SNPs (no files merged on disk)\n", length(pv), nX, N))
+  V
 }
 # v6.4 (madde 5): "0" alleli -- (c) uzlasma kurali. Birim = verilen afs'in sutunlari (havuz ya da model). Kendi kendine
 # yeter (arka plan): yalniz base. tab: row (panel satiri), set, a1/a2 (degerin yuvasi: deger = a1'in frekansi).
@@ -2558,7 +2770,7 @@ bt_sel_batch <- function(runs, batches) {
   bt <- stats::setNames(lapply(seq_along(runs), function(i) { r <- runs[[i]]; w <- r$res$weights; if (!is.null(w)) { w <- as.data.frame(w); w$target <- lab[i]; r$res$weights <- w }
     list(target = lab[i], model = NULL, left = r$left, res = r$res, p = r$meta$p, dof = r$meta$dof, chisq = r$meta$chisq, feasible = r$meta$feasible, rcond = r$rcond %||% character(0), snp = r$snp) }), unname(lab))
   list(batch = bt, right = as.character(a$right), left = as.character(a$left), kind = "sel", sets = NULL, rcond = character(0), log = character(0), vfam = NULL,
-       labelmap = lm, meta = list(mode = a$meta$mode, maxmiss = a$meta$maxmiss, pool_note = a$meta$pool_note, xs_note = a$meta$xs_note, kin_note = a$meta$kin_note, time = format(Sys.time(), "%Y-%m-%d %H:%M:%S"), n = length(runs), keys = names(runs)))
+       labelmap = lm, meta = list(mode = a$meta$mode, maxmiss = a$meta$maxmiss, pool_note = a$meta$pool_note, xs_note = a$meta$xs_note, kin_note = a$meta$kin_note, k5_note = a$meta$k5_note, time = format(Sys.time(), "%Y-%m-%d %H:%M:%S"), n = length(runs), keys = names(runs)))
 }
 bt_color <- function(w, j, n) {
   h <- (210 + (j - 1) * 360 / max(n, 1)) %% 360; v <- pmin(pmax(suppressWarnings(as.numeric(w)), 0), 1); v[is.na(v)] <- 0
@@ -2610,6 +2822,9 @@ save_png <- function(plot, file, w, h) {
 parse_progress <- function(txt, total = NULL) {
   if (!length(txt)) return(list(frac = 0, msg = tr("prog_starting"), rcond = character(0)))
   rc <- collect_rcond(txt); txt0 <- txt
+  kpl <- grep("^QPS_KPOOL [0-9]", txt0)   # v6.8 (K4): kit basina havuzlar kuruluyor -- "kit 12/47 - ad - kalan ~X"
+  if (length(kpl) && !any(grepl("^QPS_KPOOLS_DONE", txt0))) { z <- strsplit(txt0[kpl[length(kpl)]], " ", fixed = TRUE)[[1]]; i <- suppressWarnings(as.integer(z[2])); n <- suppressWarnings(as.integer(z[3])); et <- suppressWarnings(as.numeric(z[4]))
+    return(list(frac = 0.02 + 0.5 * (max(1L, i) - 1) / max(1L, n), msg = sprintf(tr("k4_prog"), i, n, paste(z[-(1:4)], collapse = " "), if (isTRUE(et >= 0)) fmt_dur(et) else "?"), rcond = rc)) }
 
   # Hedef bilgisi (toplu kosuda kacinci target)
   tinfo <- ""; tfrac_base <- 0; tspan <- 1
@@ -2666,6 +2881,8 @@ parse_progress <- function(txt, total = NULL) {
       isp <- identical(wh, "panel")
       fr <- if (isp) 0.02 + 0.68 * f else 0.70 + 0.08 * f
       det <- if (isTRUE(cur > 0) && isTRUE(tot > 0)) sprintf(tr("prog_snps_read"), format(cur, big.mark = ",", scientific = FALSE), format(tot, big.mark = ",", scientific = FALSE)) else ""
+      sc <- grep("^QPS_XS_SCAN [0-9]", seg, value = TRUE)   # v6.8 (K11 c): birey onbellegi taramasi -- kalan sure
+      if (isp && length(sc)) { z <- suppressWarnings(as.numeric(strsplit(sc[length(sc)], " ")[[1]][2:4])); if (all(is.finite(z)) && z[2] > 0) { f <- min(1, z[1] / z[2]); fr <- 0.02 + 0.68 * f; det <- sprintf(tr("k11_scan_left"), fmt_dur(z[3])) } }
       what <- if (isp) tr("prog_xs_panel") else sprintf(tr("prog_xs_set"), sub("^set ", "", wh))
       return(list(frac = min(0.78, fr), msg = paste0(tr("stg_xs_af"), " \u2014 ", what, if (nzchar(det)) paste0(" \u2014 ", det) else ""), rcond = rc))
     }
@@ -2756,7 +2973,10 @@ write_qpadm_excel <- function(runs, file, labelmap) {
     metadf <- rbind(metadf, data.frame(Field = "admixtools", Value = paste0(qps_adx_str(), qps_adx_note()), stringsAsFactors = FALSE))   # v6.4 (madde 3)
     if (nzchar(meta$xs_note %||% "")) metadf <- rbind(metadf, data.frame(Field = "Extra sets", Value = meta$xs_note, stringsAsFactors = FALSE))   # v6.6 (C4)
     if (nzchar(meta$pool_note %||% "")) metadf <- rbind(metadf, data.frame(Field = "f2 pool note", Value = meta$pool_note, stringsAsFactors = FALSE))   # v6.6 (S2)
-    if (nzchar(meta$kin_note %||% "")) metadf <- rbind(metadf, data.frame(Field = "Kinship check", Value = sub("^kinship check: ", "", meta$kin_note), stringsAsFactors = FALSE))   # v6.7 (D2)
+    if (nzchar(meta$kin_note %||% "")) { kl <- strsplit(meta$kin_note, "\n", fixed = TRUE)[[1]]   # v6.7 (D2); v6.8 (K2, K10)
+      metadf <- rbind(metadf, data.frame(Field = ifelse(startsWith(kl, "within-population copies: "), "Within-population copies", "Kinship check"), Value = sub("^(kinship check|within-population copies): ", "", kl), stringsAsFactors = FALSE)) }
+    if (nzchar(meta$k5_note %||% "")) { kl <- strsplit(meta$k5_note, "\n", fixed = TRUE)[[1]]   # v6.8 (K5): esik, cikarilanlar, istisnalar, esik alti hedefler
+      metadf <- rbind(metadf, data.frame(Field = c("Coverage threshold", rep("Coverage", length(kl) - 1L)), Value = trimws(sub("^coverage threshold ", "", kl)), stringsAsFactors = FALSE)) }
     pm <- meta$pdm   # v6.3 test: on tanimli model notu
     if (!is.null(pm)) metadf <- rbind(metadf, data.frame(Field = c("Predefined model", "Model notes", "Reference"),
       Value = c(paste0(pm$model, if (nzchar(pm$file %||% "")) paste0(" (", pm$file, ")") else "", if (isTRUE(pm$edited)) " [edited]" else ""),
@@ -2923,22 +3143,26 @@ write_fst_excel <- function(df, file, params = NULL) {
 }
 
 # Rotasyon: geçerli + başarısız modelleri Excel'e (iki sayfa)
-write_rot_excel <- function(valid, failed, file) {
+write_rot_excel <- function(valid, failed, file, info = NULL) {   # v6.8 (K10, K15): info -> "Parameters" sayfasi
   wb <- openxlsx::createWorkbook()
   hdr <- openxlsx::createStyle(textDecoration = "bold", fgFill = "#E9ECEF", border = "TopBottom")
   openxlsx::addWorksheet(wb, "Valid_models")
   openxlsx::writeData(wb, "Valid_models", if (nrow(valid)) valid else data.frame(Info = "no valid model"), headerStyle = hdr)
   openxlsx::addWorksheet(wb, "Failed")
   openxlsx::writeData(wb, "Failed", if (nrow(failed)) failed else data.frame(Info = "no record"), headerStyle = hdr)
+  info <- info[!is.na(info) & nzchar(info)]
+  if (length(info)) { openxlsx::addWorksheet(wb, "Parameters"); openxlsx::writeData(wb, "Parameters", data.frame(Parameter = names(info), Value = unname(info), stringsAsFactors = FALSE), headerStyle = hdr); openxlsx::setColWidths(wb, "Parameters", cols = 1:2, widths = "auto") }
   openxlsx::saveWorkbook(wb, file, overwrite = TRUE)
 }
 
 # Rotasyon: geçerli + başarısız tek CSV (durum sütunlu)
-write_rot_csv <- function(valid, failed, file) {
+write_rot_csv <- function(valid, failed, file, info = NULL) {
   a <- if (nrow(valid)) cbind(status = "valid", valid) else NULL
-  bcols <- intersect(names(failed), c("model_index", "sources", "p_full", "proportions", "se_values", "p_min_nested", "fail_reason"))
+  bcols <- intersect(names(failed), c("model_index", "sources", "p_full", "proportions", "se_values", "p_min_nested", "snp_used", "fail_reason"))   # v6.8 (K15)
   b <- if (nrow(failed)) cbind(status = "failed", failed[, bcols, drop = FALSE]) else NULL
   out <- if (!is.null(a) && !is.null(b)) dplyr_bind(a, b) else if (!is.null(a)) a else if (!is.null(b)) b else data.frame(Info = "no record")
+  sb <- if (length(info) && "SNP basis" %in% names(info)) unname(info[["SNP basis"]]) else NA_character_
+  if ("snp_used" %in% names(out) && !is.na(sb) && nzchar(sb)) out$snp_basis <- sb   # v6.8 (K15)
   utils::write.csv(out, file, row.names = FALSE, fileEncoding = "UTF-8")
 }
 # rbind ile hizalama (farklı sütunları NA ile birleştirir)
@@ -3053,12 +3277,17 @@ qps_tg_install <- function() {
     HP <- Reduce(`+`, lapply(1:4, function(k) (C[[k]] < 3) * 256^(k - 1)))
     CODE <- rbind(C[[1]], C[[2]], C[[3]], C[[4]])   # 4 x 256: baytin 4 kodu (SNP sirasiyla)
     RC <- new.env()                                  # satir onbellegi (blok blok okuyan islevler icin)
+    SC <- new.env()                                  # v6.8 (K18): .ind / .snp ayristirmasi (oturum ici; dosya imzasiyla)
     is_tg <- function(f) { h <- tryCatch(readBin(f, "raw", 5L), error = function(e) raw(0)); length(h) == 5L && identical(rawToChar(h), "TGENO") }
     head_rl <- function(f, nsnp, nind) { sz <- file.size(f); rl <- ceiling(nsnp / 4); if (rl < 48 && sz == 48 + 48 * nind) rl <- 48
       if (!isTRUE(sz == 48 + nind * rl)) stop("TGENO file size does not match its .snp/.ind line counts: ", f); rl }
     unpack <- function(v) { r <- matrix(0, 4, length(v)); for (k in 1:4) { r[k, ] <- v %% 256; v <- v %/% 256 }; as.vector(r) }
-    rd_rows <- function(con, rows, rl, b0, nb) { buf <- raw(length(rows) * nb)
-      for (j in seq_along(rows)) { seek(con, 48 + (rows[j] - 1) * rl + b0); buf[(j - 1) * nb + seq_len(nb)] <- readBin(con, "raw", nb) }; buf }
+    # v6.8 (K18): kayitlar listeye okunup birlestirilir; tam satir okumada ardisik bireyler tek readBin ile
+    rd_rows <- function(con, rows, rl, b0, nb) { if (!length(rows)) return(raw(0))
+      if (b0 == 0 && nb == rl) { r <- split(rows, cumsum(c(1, diff(rows) != 1))); L <- vector("list", length(r))
+        for (i in seq_along(r)) { q <- r[[i]]; seek(con, 48 + (q[1] - 1) * rl); L[[i]] <- readBin(con, "raw", length(q) * rl) }
+      } else { L <- vector("list", length(rows)); for (j in seq_along(rows)) { seek(con, 48 + (rows[j] - 1) * rl + b0); L[[j]] <- readBin(con, "raw", nb) } }
+      unlist(L, use.names = FALSE) }
     # rows icin [first, last) SNP araliginin 0..3 kodlari: matris (last - first) x length(rows); 3 = eksik
     codes <- function(f, rows, nsnp, nind, first, last) {
       rl <- head_rl(f, nsnp, nind); b0 <- first %/% 4; b1 <- (last - 1) %/% 4; nb <- b1 - b0 + 1; key <- paste(f, file.size(f), as.numeric(file.mtime(f)))
@@ -3081,11 +3310,13 @@ qps_tg_install <- function() {
       rl <- head_rl(genofile, nsnp, nind); np <- max(c(-1, indvec)) + 1; n <- last - first; b0 <- first %/% 4; nb <- (last - 1) %/% 4 - b0 + 1; off <- first - 4 * b0
       A <- C1 <- matrix(NA_real_, n, np); A0 <- C0 <- if (raw) matrix(NA_real_, n, np) else NULL
       con <- file(genofile, "rb"); on.exit(close(con)); mm <- max(1, min(127, floor(8e6 / nb)))
-      for (p in seq_len(np)) { rows <- which(indvec == p - 1); S2 <- H2 <- S1 <- H1 <- numeric(4 * nb)
+      for (p in seq_len(np)) { rows <- which(indvec == p - 1); S2 <- H2 <- S1 <- H1 <- numeric(4 * nb); ag <- ah <- matrix(0, nb, 2); an <- 0L   # v6.8 (K18)
         for (s0 in seq(1, max(1, length(rows)), by = mm)) { ix <- rows[s0:min(length(rows), s0 + mm - 1)]; ix <- ix[!is.na(ix)]; if (!length(ix)) next
+          # paketli toplamlar 127 bireye kadar birikir (bayt basina en cok 2 x 127 = 254 < 256), sonra acilir
+          if (an + length(ix) > 127L) { S2 <- S2 + unpack(ag[, 1]); S1 <- S1 + unpack(ag[, 2]); H2 <- H2 + unpack(ah[, 1]); H1 <- H1 + unpack(ah[, 2]); ag[] <- 0; ah[] <- 0; an <- 0L }
           x <- as.integer(rd_rows(con, ix, rl, b0, nb)) + 1L; dim(x) <- c(nb, length(ix)); W <- cbind(as.numeric(ploidy[ix] == 2), as.numeric(ploidy[ix] != 2))
-          g <- GP[x]; dim(g) <- dim(x); sg <- g %*% W; h <- HP[x]; dim(h) <- dim(x); sh <- h %*% W
-          S2 <- S2 + unpack(sg[, 1]); S1 <- S1 + unpack(sg[, 2]); H2 <- H2 + unpack(sh[, 1]); H1 <- H1 + unpack(sh[, 2]) }
+          g <- GP[x]; dim(g) <- dim(x); ag <- ag + g %*% W; rm(g); h <- HP[x]; dim(h) <- dim(x); ah <- ah + h %*% W; rm(h, x); an <- an + length(ix) }
+        if (an > 0L) { S2 <- S2 + unpack(ag[, 1]); S1 <- S1 + unpack(ag[, 2]); H2 <- H2 + unpack(ah[, 1]); H1 <- H1 + unpack(ah[, 2]) }
         k <- off + seq_len(n); o <- 2 * H2[k] + H1[k]; A[, p] <- ifelse(o > 0, (S2[k] + S1[k] / 2) / o, NA_real_); C1[, p] <- o
         if (raw) { o0 <- 2 * (H2[k] + H1[k]); A0[, p] <- ifelse(o0 > 0, (S2[k] + S1[k]) / o0, NA_real_); C0[, p] <- o0 } }
       out <- list(afs = A, counts = C1); if (raw) out$raw <- list(afs = A0, counts = C0)
@@ -3099,10 +3330,12 @@ qps_tg_install <- function() {
     pref <- normalizePath(pref, mustWork = FALSE)
     if (!is_tg(paste0(pref, ".geno"))) return(orig_pa(pref, inds = inds, pops = pops, adjust_pseudohaploid = adjust_pseudohaploid, first = first, last = last, verbose = verbose))
     if (verbose) ns$alert_info("Reading allele frequencies from TGENO files (qpAdm Studio reader)...\n")
-    rt2 <- if (exists("read_table2", envir = asNamespace("readr"), inherits = FALSE)) get("read_table2", envir = asNamespace("readr")) else readr::read_table
-    nam <- c("SNP", "CHR", "cm", "POS", "A1", "A2")
-    indfile <- rt2(paste0(pref, ".ind"), col_names = FALSE, col_types = "ccc", progress = FALSE)
-    snpfile <- rt2(paste0(pref, ".snp"), col_names = nam, col_types = "ccddcc", progress = FALSE)
+    fs2 <- paste0(pref, c(".ind", ".snp")); sk <- paste(pref, paste(file.size(fs2), as.numeric(file.mtime(fs2)), collapse = "|"))   # v6.8 (K18)
+    if (identical(SC$key, sk)) { indfile <- SC$ind; snpfile <- SC$snp } else {
+      rt2 <- if (exists("read_table2", envir = asNamespace("readr"), inherits = FALSE)) get("read_table2", envir = asNamespace("readr")) else readr::read_table
+      nam <- c("SNP", "CHR", "cm", "POS", "A1", "A2")
+      indfile <- rt2(fs2[1], col_names = FALSE, col_types = "ccc", progress = FALSE)
+      snpfile <- rt2(fs2[2], col_names = nam, col_types = "ccddcc", progress = FALSE); SC$key <- sk; SC$ind <- indfile; SC$snp <- snpfile }
     nindall <- nrow(indfile); nsnpall <- as.numeric(nrow(snpfile)); first <- max(1, first); last <- if (is.null(last)) nsnpall else min(last, nsnpall)
     ip <- ns$match_samples(indfile$X1, indfile$X3, inds, pops); indvec <- ip$indvec - 1; upops <- ip$upops
     if (verbose) { ns$alert_info(paste0(basename(pref), ".geno has ", nindall, " samples and ", nsnpall, " SNPs\n")); ns$alert_info(paste0("Calculating allele frequencies from ", sum(indvec != -1), " samples in ", length(upops), " populations\n")) }
@@ -3121,13 +3354,33 @@ qps_tg_install <- function() {
   invisible("installed")
 }
 
+# v6.8 saha S9: uzun islerde ust gostergeye "ne calisiyor / neyi bekliyor". Ileti sunucu mesgulken de hemen gider (girdi
+# mesajlari gibi flush sonunu beklemez). Sayilar dile gore binlik ayiricli. Zincir acikken (set acilisi) adimlar zamanlariyla
+# kaydedilir; zincir sunucuda Konsol'a Ingilizce ozet ve bildirim yazar. key = NULL: yalniz baslik (head).
+QPS_STEPS <- new.env(); QPS_STEPS$log <- NULL
+qps_step_args <- function(a, lang) lapply(a, function(x) if (is.numeric(x) && length(x) == 1L) qps_fmt_int(x, tr("k5_big", lang)) else as.character(x)[1])
+qps_step <- function(key, ..., head = NULL) {
+  a <- list(...); if (!is.null(QPS_STEPS$log) && !is.null(key)) QPS_STEPS$log[[length(QPS_STEPS$log) + 1L]] <- list(k = key, a = a, t = Sys.time())
+  s <- tryCatch(shiny::getDefaultReactiveDomain(), error = function(e) NULL); if (is.null(s)) return(invisible(NULL))
+  m <- list(); if (!is.null(head)) m$h <- head
+  if (!is.null(key)) { m$k <- key; m$t <- tryCatch(do.call(sprintf, c(list(tr(key)), qps_step_args(a, cur_lang()))), error = function(e) tr(key)) }
+  try(s$sendCustomMessage("qps_busy_step", m), silent = TRUE); invisible(NULL) }
+qps_step_f <- function(what) { s <- tryCatch(shiny::getDefaultReactiveDomain(), error = function(e) NULL); if (!is.null(s) && length(what) == 1L && nzchar(what)) try(s$sendCustomMessage("qps_busy_step", list(f = what)), silent = TRUE); invisible(NULL) }
+qps_mb <- function(f) { z <- suppressWarnings(file.size(f)); if (length(z) != 1L || !is.finite(z)) 0 else max(1, round(z / 1048576)) }
+
 # v6.6 (K4): EIGENSOFT kimlik ozeti (hashit: h = h*23 + bayt; hasharr: H = (H*17) XOR hashit(id); uint32). TGENO basligindaki
 # ind_hash .ind 1. sutundan, snp_hash .snp 1. sutundan; etiket sutunu girmez (harici etiket ve sanal etiket bozmaz).
-qps_tg_hash <- function(x) {
-  x <- as.character(x); if (!length(x)) return("0"); n <- nchar(x, type = "bytes"); r <- as.integer(charToRaw(paste(x, collapse = ""))); st <- cumsum(c(0, n[-length(n)]))
-  h <- numeric(length(x)); for (j in seq_len(max(n))) { a <- which(n >= j); h[a] <- (h[a] * 23 + r[st[a] + j]) %% 4294967296 }
-  X <- function(p, q) bitwXor(p %/% 65536, q %/% 65536) * 65536 + bitwXor(p %% 65536, q %% 65536); v <- 0; for (t in h) v <- X((v * 17) %% 4294967296, t)
-  if (v >= 65536) sprintf("%x%04x", as.integer(v %/% 65536), as.integer(v %% 65536)) else sprintf("%x", as.integer(v))
+# v6.8 saha S9: H iki 16 bitlik tamsayi yarimla (17 * yarim tamsayi sinirinda kalir; tasma ust yarima) -- sonuc ayni, 2M
+# .snp'de ~%30 hizli; prog(i, n) her 250.000 kimlikte (ust gostergede ilerleme).
+qps_tg_hash <- function(x, prog = NULL) {
+  x <- as.character(x); N <- length(x); if (!N) return("0"); vh <- 0L; vl <- 0L
+  for (c0 in seq(1L, N, by = 250000L)) { c1 <- min(N, c0 + 249999L); y <- x[c0:c1]   # 250.000'lik dilimler: ilerleme bastan esit adimla
+    n <- nchar(y, type = "bytes"); r <- as.integer(charToRaw(paste(y, collapse = ""))); st <- cumsum(c(0, n[-length(n)]))
+    h <- numeric(length(y)); for (j in seq_len(max(n))) { a <- which(n >= j); h[a] <- (h[a] * 23 + r[st[a] + j]) %% 4294967296 }
+    th <- as.integer(h %/% 65536); tl <- as.integer(h %% 65536)
+    for (i in seq_along(h)) { m <- 17L * vl; vh <- bitwXor((17L * vh + m %/% 65536L) %% 65536L, th[i]); vl <- bitwXor(m %% 65536L, tl[i]) }
+    if (is.function(prog)) prog(c1, N) }
+  if (vh > 0L) sprintf("%x%04x", vh, vl) else sprintf("%x", vl)
 }
 # TGENO seti denetimi: baslik, satir sayilari, boyut, kimlik ozeti. why = ceviri anahtari (gerekce), en = dosya/konsol metni.
 qps_tg_check <- function(prefix) {
@@ -3135,18 +3388,19 @@ qps_tg_check <- function(prefix) {
   if (length(p) < 5 || !identical(p[1], "TGENO")) return(list(ok = FALSE, why = "tg_r_head", en = "header"))
   nind <- as.numeric(p[2]); nsnp <- as.numeric(p[3])
   rd1 <- function(f) { d <- suppressWarnings(readr::read_table(f, col_names = FALSE, col_types = readr::cols(.default = readr::col_character()), progress = FALSE)); as.character(d[[1]]) }
-  ind <- rd1(paste0(prefix, ".ind")); snp <- rd1(paste0(prefix, ".snp"))
+  qps_step("bs_tg_ind", nind); ind <- rd1(paste0(prefix, ".ind"))   # v6.8 S9: ust gostergede adimlar
+  qps_step("bs_tg_snp", nsnp, qps_mb(paste0(prefix, ".snp"))); snp <- rd1(paste0(prefix, ".snp"))
   if (length(ind) != nind || length(snp) != nsnp) return(list(ok = FALSE, why = "tg_r_count", en = sprintf("header %s x %s, files %s x %s", nind, nsnp, length(ind), length(snp))))
   rl <- ceiling(nsnp / 4); sz <- file.size(g)
   if (!isTRUE(sz == 48 + nind * rl) && !isTRUE(rl < 48 && sz == 48 + 48 * nind)) return(list(ok = FALSE, why = "tg_r_size", en = sprintf("file size %s, expected %s", format(sz, scientific = FALSE), format(48 + nind * rl, scientific = FALSE))))
-  hi <- qps_tg_hash(ind); hs <- qps_tg_hash(snp)
+  qps_step("bs_tg_hash", 0, length(snp)); hi <- qps_tg_hash(ind); hs <- qps_tg_hash(snp, prog = function(i, n) qps_step("bs_tg_hash", i, n))
   if (!identical(hi, tolower(p[4])) || !identical(hs, tolower(p[5]))) return(list(ok = FALSE, why = "tg_r_hash", en = sprintf("identity hash: header %s/%s, files %s/%s", p[4], p[5], hi, hs)))
   list(ok = TRUE, nind = nind, nsnp = nsnp, ihash = hi, shash = hs)
 }
 qps_tg_check_cached <- function(prefix, cf) {
   fs <- paste0(prefix, c(".geno", ".ind", ".snp")); sig <- paste(normalizePath(prefix, mustWork = FALSE), paste(file.size(fs), as.numeric(file.mtime(fs)), collapse = "|"))
   db <- if (file.exists(cf)) tryCatch(readRDS(cf), error = function(e) list()) else list(); if (!is.list(db)) db <- list()
-  if (!is.null(db[[sig]])) return(db[[sig]])
+  if (!is.null(db[[sig]])) { qps_step("bs_tg_cache"); return(db[[sig]]) }
   r <- tryCatch(qps_tg_check(prefix), error = function(e) list(ok = FALSE, why = "tg_r_head", en = conditionMessage(e)))
   db[[sig]] <- r; if (length(db) > 50) db <- utils::tail(db, 50); tryCatch(saveRDS(db, cf), error = function(e) NULL); r
 }
@@ -3232,14 +3486,17 @@ build_vfam_prefix <- function(prefix, vfam, base_dir, allow_copy = FALSE) {
 }
 
 # Sanal etiketler uygulandiktan sonraki etiket listesi (dosya okumadan, bellekte)
-vfam_apply_labels <- function(labelmap, vfam) {
+# v6.8 (K1): known = aktif setteki kimlikler (varsayilan: labelmap'in kimlikleri). Sette olmayan kural kimligi eklenmez;
+# butun kimlikleri sette olmayan sanal etiket listeye girmez.
+vfam_apply_labels <- function(labelmap, vfam, known = NULL) {
   if (is.null(vfam) || !nrow(vfam)) return(labelmap)
+  if (is.null(known)) known <- unlist(labelmap, use.names = FALSE)
   m <- labelmap
   # once bireyleri eski gruplarindan cikar
   m <- lapply(m, function(ids) setdiff(ids, vfam$SampleID))
   m <- m[lengths(m) > 0]
   # sonra sanal gruplara ekle
-  for (g in unique(vfam$VirtualLabel)) m[[g]] <- unique(c(m[[g]], vfam$SampleID[vfam$VirtualLabel == g]))
+  for (g in unique(vfam$VirtualLabel)) { ids <- vfam$SampleID[vfam$VirtualLabel == g & vfam$SampleID %in% known]; if (length(ids)) m[[g]] <- unique(c(m[[g]], ids)) }
   m
 }
 
@@ -3370,7 +3627,7 @@ label_fix_unique <- function(bad, taken) {
   stats::setNames(out, bad)
 }
 
-QPS_VERSION <- "qpAdm Studio v6.7"
+QPS_VERSION <- "qpAdm Studio v6.8"
 # v6.4 (madde 3): kurulu admixtools'un surumu ve commit'i (remotes::install_github RemoteSha yazar). Sonuclar 2f6957a ile
 # dogrulandi (olcumler M0-M4); baska commit'te ciktilara tek satir not.
 QPS_ADX_REF <- "2f6957a"
@@ -3432,6 +3689,7 @@ qps_done_proc <- function(p) { r <- tryCatch(list(ok = TRUE, v = p$get_result())
   e <- new.env(); e$is_alive <- function() FALSE; e$get_result <- function() if (isTRUE(r$ok)) r$v else stop(r$e, call. = FALSE)
   e$kill <- function(...) invisible(FALSE); e$kill_tree <- function(...) invisible(FALSE); e$get_exit_status <- function() 0L; e$qps_done <- TRUE; e }
 qps_job_dir <- function() file.path(getwd(), "f2cache", "jobs")
+K16_FILE <- file.path(getwd(), "f2cache", "biriken_kosular.rds")   # v6.8 (K16): "Programi kapat"ta kaydedilen biriken kosular
 # Pencere kapaliyken biten is: surec nesneleri sonuc nesnesine, gecici klasordeki gunluk / sonuc yollari jobs klasorune.
 qps_orphan_save <- function(st, dir = qps_job_dir()) {
   dir.create(dir, recursive = TRUE, showWarnings = FALSE); unlink(list.files(dir, full.names = TRUE), recursive = TRUE)
@@ -3612,13 +3870,28 @@ pdm_merge <- function(a, b) {
   list(coll = a, added = added, skipped = skipped)
 }
 
-# AADR .anno: Genetic ID, Master ID, otozomal SNP sayisi. Sutun adlari surume gore degisir.
-pdm_anno_read <- function(path) {
-  df <- tryCatch(utils::read.delim(path, header = TRUE, stringsAsFactors = FALSE, quote = "", check.names = FALSE, comment.char = "", colClasses = "character", na.strings = character(0)), error = function(e) NULL)
+# v6.8 (K7, K6): AADR .anno ortak okuyucusu -- sutunlar oldugu gibi; dis cift tirnak soyulur ("" -> "); UTF-8 isaretli.
+anno_read_raw <- function(path) {
+  df <- tryCatch(utils::read.delim(path, header = TRUE, stringsAsFactors = FALSE, quote = "", check.names = FALSE, comment.char = "", colClasses = "character", na.strings = character(0), encoding = "UTF-8"), error = function(e) NULL)
   if (is.null(df) || !nrow(df)) return(NULL)
+  uq <- function(x) { x <- trimws(x); h <- !is.na(x) & nchar(x) >= 2L & startsWith(x, "\"") & endsWith(x, "\""); if (any(h)) x[h] <- gsub("\"\"", "\"", substr(x[h], 2L, nchar(x[h]) - 1L), fixed = TRUE); x }
+  names(df) <- uq(names(df)); for (j in seq_along(df)) df[[j]] <- uq(df[[j]])
+  df }
+# v6.8 (K7): SNP sutunu panelin SNP setine gore. Adaylar "SNPs hit on autosomal targets (... <set> snpset)" (Compatibility
+# setleri haric); nsnp (panelin SNP sayisi) verilmisse en buyuk degeri nsnp'yi asmayan ve ona en yakin sutun (HO paneli -> HO,
+# 1240k -> 1240k, 2M -> 2M); verilmemisse ilk aday (eski davranis).
+anno_snp_col <- function(df, nsnp = NA_real_) {
+  nm <- names(df); c1 <- grep("SNPs? hit on autosomal targets", nm, ignore.case = TRUE); c1 <- c1[!grepl("Compatibility", nm[c1], ignore.case = TRUE)]
+  if (!length(c1)) { for (p in c("autosomal SNPs", "SNPs hit", "^SNPs")) { i <- grep(p, nm, ignore.case = TRUE); if (length(i)) return(i[1]) }; return(NA_integer_) }
+  if (length(c1) == 1L || !isTRUE(is.finite(nsnp))) return(c1[1])
+  mx <- vapply(c1, function(j) { v <- suppressWarnings(as.numeric(gsub("[^0-9.]", "", df[[j]]))); if (any(is.finite(v))) max(v, na.rm = TRUE) else NA_real_ }, 0)
+  ok <- is.finite(mx) & mx <= nsnp * 1.001; if (!any(ok)) return(c1[1]); c1[ok][which.max(mx[ok])] }
+# AADR .anno: Genetic ID, kisi kimligi (v62 Master ID; v66 Individual ID), otozomal SNP sayisi. Sutun adlari surume gore degisir.
+pdm_anno_read <- function(path, nsnp = NA_real_) {
+  df <- anno_read_raw(path); if (is.null(df)) return(NULL)
   nm <- names(df); f <- function(pats) { for (p in pats) { i <- grep(p, nm, ignore.case = TRUE); if (length(i)) return(i[1]) }; NA_integer_ }
-  id <- f(c("^Genetic ?ID", "^Instance ?ID", "^Version ?ID", "Genetic ?ID")); ms <- f(c("^Master ?ID", "Master ?ID"))
-  sn <- f(c("SNPs? hit on autosomal targets", "autosomal SNPs", "SNPs hit", "^SNPs"))
+  id <- f(c("^Genetic ?ID", "^Instance ?ID", "^Version ?ID", "Genetic ?ID")); ms <- f(c("^Master ?ID", "Master ?ID", "^Individual ?ID"))   # v6.8 (K7)
+  sn <- anno_snp_col(df, nsnp)
   if (is.na(id) || is.na(ms)) return(NULL)
   snp <- if (is.na(sn)) rep(NA_real_, nrow(df)) else suppressWarnings(as.numeric(gsub("[^0-9.]", "", df[[sn]])))
   data.frame(id = trimws(df[[id]]), master = trimws(df[[ms]]), snps = snp, stringsAsFactors = FALSE)
@@ -3630,6 +3903,1034 @@ pdm_find_anno <- function(prefix, extra = character(0)) {
   cand <- unique(c(c1, c2, extra[grepl("\\.anno$", extra, ignore.case = TRUE)]))
   cand[file.exists(cand)]
 }
+# --------------------------------------------------------------------------
+# v6.8 (K6, K5, K17, K19): ORNEK BILGI PENCERESI -- ortak islevler (tarih, kalibrasyon, .anno / .janno bulma, kapsam)
+# --------------------------------------------------------------------------
+# Tarih gosterimi (K6 madde 1-9): Full Date metni oldugu gibi (eksik lab kodu yerine "-"); dogrudan 14C kalin + "14C";
+# Date mean BP Full Date araliginin 5 yildan fazla disindaysa notr not; dogrudan 14C'de (tek CRA, hata > 0) IntCal20 ile
+# kalibrasyon bilgisi; iki ek not yalniz hesapla dogrulaninca (cag etiketi ters okunursa / sayilar cal BP okunursa).
+# Egri: programin klasorundeki intcal20.14c (Reimer ve ark. 2020); yoksa kalibrasyon satiri yazilmaz.
+QPS_PM <- "\u00b1"
+qps_bp_txt <- function(b) { y <- 1950 - round(b); if (y > 0) sprintf("%d calCE", y) else sprintf("%d calBCE", 1 - y) }
+qps_bp_range <- function(old_bp, young_bp) { a <- 1950 - round(old_bp); b <- 1950 - round(young_bp)
+  if (a <= 0 && b <= 0) sprintf("%d-%d calBCE", 1 - a, 1 - b) else if (a > 0 && b > 0) sprintf("%d-%d calCE", a, b) else paste0(qps_bp_txt(old_bp), " - ", qps_bp_txt(young_bp)) }
+QPS_CURVE <- new.env()
+qps_curve <- function() { if (!is.null(QPS_CURVE$c)) return(QPS_CURVE$c); f <- file.path(getwd(), "intcal20.14c"); if (!file.exists(f)) return(NULL)
+  x <- tryCatch(utils::read.csv(f, comment.char = "#", header = FALSE, encoding = "UTF-8")[, 1:3], error = function(e) NULL); if (is.null(x) || !nrow(x)) return(NULL)
+  x <- x[order(x[[1]]), ]; t <- seq(min(x[[1]]), max(x[[1]])); QPS_CURVE$c <- list(t = t, mu = stats::approx(x[[1]], x[[2]], t)$y, sg = stats::approx(x[[1]], x[[3]], t)$y); QPS_CURVE$c }
+qps_cal <- function(cra, err, p = 0.954) { cv <- qps_curve(); if (is.null(cv) || !isTRUE(is.finite(cra)) || !isTRUE(err > 0)) return(NULL)
+  s2 <- err^2 + cv$sg^2; w <- exp(-(cra - cv$mu)^2 / (2 * s2)) / sqrt(s2); if (!isTRUE(sum(w) > 0)) return(NULL); w <- w / sum(w)
+  o <- order(-w); k <- which(cumsum(w[o]) >= p)[1]; sel <- cv$t[o[seq_len(k)]]; list(lo = min(sel), hi = max(sel), mean = sum(cv$t * w)) }
+qps_date_parse <- function(full) {
+  out <- list(lo = NA_real_, hi = NA_real_, cra = NA_real_, err = NA_real_, lab = NA_character_, era = NULL, nums = NULL, combined = FALSE)
+  if (is.null(full) || !length(full) || is.na(full) || !nzchar(full)) return(out)
+  s <- gsub("\\+/-|\\+-", QPS_PM, full); out$combined <- grepl("R_Combine|union", s, ignore.case = TRUE) || length(gregexpr("BP", s, fixed = TRUE)[[1]]) > 1L
+  m <- regmatches(s, regexec(paste0("\\((\\d+)\\s*", QPS_PM, "\\s*(\\d+)\\s*BP\\s*(?:,\\s*([^)]*))?\\)"), s, perl = TRUE))[[1]]
+  if (length(m)) { out$cra <- as.numeric(m[2]); out$err <- as.numeric(m[3]); out$lab <- if (length(m) >= 4 && !is.na(m[4]) && nzchar(trimws(m[4]))) trimws(m[4]) else NA_character_ }
+  r <- regmatches(s, regexec("(\\d+)\\s*(cal)?\\s*(BCE|CE|BC|AD)?\\s*[-\u2013]\\s*(\\d+)\\s*(cal)?\\s*(BCE|CE|BC|AD)", s, perl = TRUE))[[1]]
+  if (length(r)) { e2 <- r[7]; e1 <- if (nzchar(r[4])) r[4] else e2; bp <- function(y, e) if (e %in% c("BCE", "BC")) 1950 + y else 1950 - y
+    a <- bp(as.numeric(r[2]), e1); b <- bp(as.numeric(r[5]), e2); out$lo <- min(a, b); out$hi <- max(a, b); out$era <- c(e1, e2); out$nums <- as.numeric(c(r[2], r[5])) }
+  out }
+# Doner: list(txt, direct, tag, notes, method). Notlar notr (K6 ilke: "uyusmuyor"; hata / yanlis nitelemesi yok).
+qps_date_info <- function(full, mean, method) {
+  d <- qps_date_parse(full); dm <- suppressWarnings(as.numeric(mean)); mt <- as.character(method %||% ""); if (is.na(mt)) mt <- ""
+  direct <- grepl("^\\s*Direct", mt, ignore.case = TRUE) && !grepl("fauna|associated", mt, ignore.case = TRUE)
+  tag <- if (direct) "14C" else if (grepl("^\\s*Context", mt, ignore.case = TRUE)) "ctx" else if (grepl("Tether", mt, ignore.case = TRUE)) "tether" else if (grepl("Modern|present", paste(mt, full), ignore.case = TRUE)) "modern" else ""
+  txt <- as.character(full %||% ""); if (is.na(txt)) txt <- ""
+  if (isTRUE(is.finite(d$cra)) && is.na(d$lab) && !d$combined) txt <- sub("BP\\s*\\)", "BP, -)", txt)
+  notes <- character(0); caltxt <- NULL
+  if (isTRUE(is.finite(dm)) && isTRUE(is.finite(d$lo)) && (dm < d$lo - 5 || dm > d$hi + 5)) {
+    notes <- c(notes, "mismatch")
+    if (!is.null(d$era)) { rv_ <- function(y, e) if (e %in% c("BCE", "BC")) 1950 - y else 1950 + y; a <- rv_(d$nums[1], d$era[1]); b <- rv_(d$nums[2], d$era[2])
+      if (dm >= min(a, b) - 5 && dm <= max(a, b) + 5) notes <- c(notes, "era_rev") }
+    if (direct && !d$combined && isTRUE(is.finite(d$cra)) && isTRUE(d$err > 0)) { cl <- qps_cal(d$cra, d$err)
+      if (!is.null(cl)) { caltxt <- sprintf("%s, %.0f BP", qps_bp_range(cl$hi, cl$lo), cl$mean); notes <- c(notes, "cal")
+        if (!is.null(d$nums) && abs(max(d$nums) - cl$hi) <= 5 && abs(min(d$nums) - cl$lo) <= 5) notes <- c(notes, "calbp") } } }
+  list(txt = txt, direct = direct, tag = tag, notes = notes, cal = caltxt, method = mt, mean = dm) }
+# ASSESSMENT gruplari (harf duyarsiz): *PASS yesil, *QUESTIONABLE sari, *CRITICAL kirmizi; yoksa gri.
+qps_ass_grp <- function(a) { a <- toupper(as.character(a %||% "")); a[is.na(a)] <- ""; ifelse(grepl("CRITICAL|FAIL", a), "c", ifelse(grepl("QUESTIONABLE", a), "q", ifelse(grepl("PASS", a), "p", ""))) }
+QPS_ASS_COL <- c(p = "#2e9d4f", q = "#d39e00", c = "#c0392b", n = "#8a8a8a")
+# .anno adaylari: <onek>.anno, ayni klasordeki butun .anno'lar, ayni klasordeki .zip'lerin icindeki *.anno, ek yollar.
+# Secim panel kimlikleriyle en cok eslesen (K5 tanima kurali: panelin SNP setine denk dusen dosya). Ayristirma onbellekte
+# (f2cache/anno_cache: yol + boyut + tarih + uye adiyla).
+QPS_ZIPLS <- new.env()   # zip dizinleri (yol + boyut + zaman)
+qps_anno_cands <- function(prefix, extra = character(0)) { if (is.null(prefix) || !nzchar(prefix)) return(list()); d <- dirname(prefix); out <- list()
+  fs <- unique(c(paste0(prefix, ".anno"), list.files(d, "\\.anno$", full.names = TRUE, ignore.case = TRUE), extra[grepl("\\.anno$", extra, ignore.case = TRUE)])); fs <- fs[file.exists(fs)]
+  for (f in fs) out[[length(out) + 1L]] <- list(file = normalizePath(f, mustWork = FALSE), member = "")
+  for (z in list.files(d, "\\.zip$", full.names = TRUE, ignore.case = TRUE)) { zk <- paste(z, file.size(z), as.numeric(file.mtime(z))); m <- QPS_ZIPLS[[zk]]
+    if (is.null(m)) { m <- tryCatch(utils::unzip(z, list = TRUE)$Name, error = function(e) character(0)); m <- m[grepl("\\.anno$", m, ignore.case = TRUE)]; assign(zk, m, envir = QPS_ZIPLS) }
+    for (mm in m) out[[length(out) + 1L]] <- list(file = normalizePath(z, mustWork = FALSE), member = mm) }
+  out }
+qps_anno_load <- function(cand, cache_dir, on_miss = NULL) { key <- digest::digest(list(cand$file, cand$member, file.size(cand$file), as.numeric(file.mtime(cand$file))), algo = "xxhash64")
+  cf <- file.path(cache_dir, paste0("anno_", key, ".rds")); if (file.exists(cf)) { x <- tryCatch(readRDS(cf), error = function(e) NULL); if (!is.null(x)) return(x) }
+  if (is.function(on_miss)) on_miss(cand)   # ilk okuma (buyuk .anno birkac saniye)
+  df <- if (nzchar(cand$member)) { con <- unz(cand$file, cand$member); on.exit(try(close(con), silent = TRUE), add = TRUE); tmp <- tempfile(fileext = ".anno"); writeLines(readLines(con, warn = FALSE, encoding = "UTF-8"), tmp, useBytes = TRUE); anno_read_raw(tmp) } else anno_read_raw(cand$file)
+  if (is.null(df)) return(NULL); dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE); tryCatch(saveRDS(df, cf), error = function(e) NULL); df }
+# .anno sutun eslemesi (v62 / v66 adlari; oruntuyle)
+qps_anno_cols <- function(nm) { f <- function(pats) { for (p in pats) { i <- grep(p, nm, ignore.case = TRUE); if (length(i)) return(i[1]) }; NA_integer_ }
+  list(id = f(c("^Genetic ?ID", "^Instance ?ID", "^Version ?ID")), person = f(c("^Master ?ID", "^Individual ?ID")), method = f(c("^Method for Determining Date", "Method for Determining Date")),
+       mean = f(c("^Date mean in BP")), sd = f(c("^Date standard deviation")), full = f(c("^Full Date")), group = f(c("^Group ID")), loc = f(c("^Locality")), pol = f(c("^Political Entity")),
+       lat = f(c("^Lat")), lon = f(c("^Long")), dtype = f(c("^Data type")), libt = f(c("^Library type")), ass = f(c("^ASSESSMENT$", "^ASSESSMENT\\b")), assw = f(c("^ASSESSMENT WARNINGS")),
+       sex = f(c("^Molecular Sex")), yh = f(c("^Y haplogroup  ?in terminal|^Y haplogroup in terminal", "^Y haplogroup")), yi = f(c("ISOGG")), mt = f(c("^mtDNA haplogroup")),
+       dam = f(c("^Damage rate")), ang = f(c("^ANGSD")), hcx = f(c("^hapConX")), pub = f(c("^Publication abbreviation", "^Publication")), doi = f(c("^doi"))) }
+# .janno (Poseidon): <onek>.janno ya da ayni klasordeki POSEIDON.yml'nin jannoFile alani
+qps_janno_path <- function(prefix) { if (is.null(prefix) || !nzchar(prefix)) return(NULL); f <- paste0(prefix, ".janno"); if (file.exists(f)) return(f)
+  y <- file.path(dirname(prefix), "POSEIDON.yml"); if (!file.exists(y)) return(NULL); l <- tryCatch(readLines(y, warn = FALSE, encoding = "UTF-8"), error = function(e) character(0))
+  j <- grep("^jannoFile:", l, value = TRUE); if (!length(j)) return(NULL); f <- file.path(dirname(prefix), trimws(sub("^jannoFile:", "", j[1]))); if (file.exists(f)) f else NULL }
+qps_janno_read <- function(path) { df <- tryCatch(utils::read.delim(path, header = TRUE, stringsAsFactors = FALSE, quote = "", check.names = FALSE, comment.char = "", colClasses = "character", na.strings = character(0), encoding = "UTF-8"), error = function(e) NULL)
+  if (is.null(df) || !nrow(df) || !("Poseidon_ID" %in% names(df))) return(NULL); for (j in seq_along(df)) { x <- trimws(df[[j]]); x[x %in% c("n/a", "NA")] <- ""; df[[j]] <- x }; df }
+# v6.8 (K5): ARKA PLAN -- birey basina cagrili otozomal SNP sayisi (ilk gecis; panel ya da ek set). Kendi kendine yeter.
+# admixtools okuyucusu (format_info; TGENO qps_r_bg kancasiyla). PLINK / paketli GENO SNP-oncelikli: SNP dilimleri, butun
+# bireyler birlikte (dosya bir kez okunur). TGENO birey-oncelikli: birey dilimleri. panel_snp verilirse (ek set) yalniz panelde
+# CHR:POS'u olan SNP'ler sayilir. want: yalniz bu kimlikler (ornegin .anno'yla eslesmeyenler). Ilerleme: "QPS_COV k n kalan_sn".
+qps_cov_bg <- function(prefix, out, panel_snp = NULL, want = NULL) {
+  suppressPackageStartupMessages(library(admixtools)); ax <- asNamespace("admixtools"); l <- ax$format_info(prefix)
+  rd <- function(f, nam) { x <- utils::read.table(f, header = FALSE, colClasses = "character", comment.char = "", quote = "", fill = TRUE); k <- seq_len(min(ncol(x), length(nam))); names(x)[k] <- nam[k]; x }
+  snp <- rd(paste0(prefix, l$snpend), l$snpnam); ind <- rd(paste0(prefix, l$indend), l$indnam); nsnp <- nrow(snp); nind <- nrow(ind)
+  chr <- sub("^chr", "", snp$CHR, ignore.case = TRUE); ch <- suppressWarnings(as.numeric(chr)); au <- !is.na(ch) & ch >= 1 & ch <= 22
+  if (!is.null(panel_snp) && file.exists(panel_snp)) { ps <- rd(panel_snp, if (grepl("\\.bim$", panel_snp, ignore.case = TRUE)) c("CHR", "SNP", "cm", "POS", "A1", "A2") else c("SNP", "CHR", "cm", "POS", "A1", "A2"))
+    au <- au & paste(chr, as.numeric(snp$POS)) %in% paste(sub("^chr", "", ps$CHR, ignore.case = TRUE), as.numeric(ps$POS)) }
+  gf <- paste0(normalizePath(prefix, mustWork = FALSE), l$genoend); ids <- as.character(ind$ind); wi <- if (is.null(want)) seq_len(nind) else which(ids %in% want); cnt <- numeric(nind)
+  tg <- identical(tryCatch(rawToChar(readBin(gf, "raw", 5L)), error = function(e) ""), "TGENO"); t0 <- Sys.time()
+  prog <- function(k, nb) if (k %% 25L == 0L || k == nb) { el <- as.numeric(difftime(Sys.time(), t0, units = "secs")); cat(sprintf("QPS_COV %d %d %.0f\n", k, nb, el / k * (nb - k))) }
+  if (length(wi) && any(au)) {
+    if (tg) { IB <- max(1L, floor(1.25e7 / nsnp)); grp <- split(wi, ceiling(seq_along(wi) / IB))
+      for (k in seq_along(grp)) { iv <- integer(nind); iv[grp[[k]]] <- 1L; G <- l$cpp_read_geno(gf, nsnp, nind, iv, 0, nsnp, FALSE, FALSE); cnt[grp[[k]]] <- colSums(!is.na(G[au, , drop = FALSE])); rm(G); prog(k, length(grp)) }
+    } else { iv <- integer(nind); iv[wi] <- 1L; SB <- max(100L, floor(1.25e7 / length(wi))); st <- seq(0L, nsnp - 1L, by = SB)
+      for (k in seq_along(st)) { s0 <- st[k]; e0 <- min(nsnp, s0 + SB); a <- au[(s0 + 1L):e0]
+        if (any(a)) { G <- l$cpp_read_geno(gf, nsnp, nind, iv, s0, e0, FALSE, FALSE); cnt[wi] <- cnt[wi] + colSums(!is.na(G[a, , drop = FALSE])); rm(G) }; prog(k, length(st)) } } }
+  r <- stats::setNames(cnt[wi], ids[wi]); tmp <- paste0(out, ".tmp"); saveRDS(r, tmp); file.rename(tmp, out); cat(sprintf("QPS_COV_DONE %d %.0f\n", length(r), as.numeric(difftime(Sys.time(), t0, units = "secs")))); invisible(length(r)) }
+# v6.8 (K17): harita altliklari -- Esri ArcGIS Online karolari; atif metinleri Esri'nin istedigi gibi. mz: karolarin en yuksek
+# yakinlastirma duzeyi (Canvas / Hillshade / NatGeo 16; Topo ve Imagery 19; ustu buyutulerek gosterilir).
+QPS_BASEMAPS <- data.frame(key = c("dg", "lg", "hs", "topo", "natgeo", "img"), svc = c("Canvas/World_Dark_Gray_Base", "Canvas/World_Light_Gray_Base", "Elevation/World_Hillshade_Dark", "World_Topo_Map", "NatGeo_World_Map", "World_Imagery"),
+  att = c("\u00a9 Esri", "\u00a9 Esri", "\u00a9 Esri", "\u00a9 Esri", "\u00a9 Esri, National Geographic", "\u00a9 Esri, Maxar"), mz = c(16, 16, 16, 19, 16, 19), stringsAsFactors = FALSE)
+QPS_REFMAP <- list(svc = "Canvas/World_Dark_Gray_Reference", att = "\u00a9 Esri", mz = 16)
+qps_esri <- function(svc) sprintf("https://server.arcgisonline.com/ArcGIS/rest/services/%s/MapServer/tile/{z}/{y}/{x}", svc)
+# v6.8 saha duzeltmesi S3: harita tarayicida Leaflet ile cizilir; R'dan yalniz veri gider (JSON). d: kisi basina satir (key, lat,
+# lon, col, n, label, popup, faded, hl, person). Altlik Esri (K17); Esri ilk saniyelerde hic karo vermezse tarayici CARTO'ya
+# gecer (fb). Vurgulu kisi kume katmaninin disinda, en ustte; kume simgeleri notr gri; tek konumda sabit bolgesel yakinlik.
+qps_k6_mapjson <- function(d, bm_names, ref_name, base = "dg", ref_on = FALSE) {
+  b <- data.frame(key = QPS_BASEMAPS$key, name = unname(unlist(bm_names[QPS_BASEMAPS$key])), url = qps_esri(QPS_BASEMAPS$svc), att = QPS_BASEMAPS$att, mz = QPS_BASEMAPS$mz, stringsAsFactors = FALSE)
+  base <- if (isTRUE(base %in% QPS_BASEMAPS$key)) base else "dg"
+  fb <- list(url = sprintf("https://{s}.basemaps.cartocdn.com/%s/{z}/{x}/{y}{r}.png", if (identical(base, "lg")) "light_all" else "dark_all"), att = "\u00a9 OpenStreetMap contributors \u00a9 CARTO", sub = "abcd")
+  pts <- if (is.null(d) || !nrow(d)) list() else data.frame(key = d$key, lat = d$lat, lon = d$lon, col = d$col, n = d$n, label = d$label, popup = d$popup, fd = d$faded, hl = d$hl, person = d$person, stringsAsFactors = FALSE)
+  as.character(jsonlite::toJSON(list(bm = b, base = base, ref = list(name = ref_name, url = qps_esri(QPS_REFMAP$svc), att = QPS_REFMAP$att, mz = QPS_REFMAP$mz), refOn = isTRUE(ref_on), fb = fb, pts = pts), auto_unbox = TRUE, dataframe = "rows", digits = NA, na = "null")) }
+# v6.8 saha duzeltmesi S3: harita kutuphanesi PROGRAMIN ICINDE (R paketi ya da internet gerekmez). Leaflet 1.9.4 ve
+# Leaflet.markercluster 1.5.3, npm paketlerinin dist dosyalari birebir (leaflet.css'te yalniz satir sonu CR'leri yok).
+# Acilista gecici klasore yazilir, Shiny "qps_lf/" yoluyla sunar. Tarayici sirayla dener: bu kopya -> cdnjs -> jsDelivr
+# (her biri ancak oncekinde Leaflet + kumeleme calismazsa; CDN'lerde SRI butunluk karmasi). Lisanslar:
+#   BSD 2-Clause License
+#
+#   Copyright (c) 2010-2023, Volodymyr Agafonkin
+#   Copyright (c) 2010-2011, CloudMade
+#   All rights reserved.
+#
+#   Redistribution and use in source and binary forms, with or without
+#   modification, are permitted provided that the following conditions are met:
+#
+#   1. Redistributions of source code must retain the above copyright notice, this
+#      list of conditions and the following disclaimer.
+#
+#   2. Redistributions in binary form must reproduce the above copyright notice,
+#      this list of conditions and the following disclaimer in the documentation
+#      and/or other materials provided with the distribution.
+#
+#   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+#   AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+#   IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+#   DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+#   FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+#   DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+#   SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+#   CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+#   OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+#   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#
+#   Copyright 2012 David Leaver
+#
+#   Permission is hereby granted, free of charge, to any person obtaining
+#   a copy of this software and associated documentation files (the
+#   "Software"), to deal in the Software without restriction, including
+#   without limitation the rights to use, copy, modify, merge, publish,
+#   distribute, sublicense, and/or sell copies of the Software, and to
+#   permit persons to whom the Software is furnished to do so, subject to
+#   the following conditions:
+#
+#   The above copyright notice and this permission notice shall be
+#   included in all copies or substantial portions of the Software.
+#
+#   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+#   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+#   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+#   NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+#   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+#   OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+#   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+QPS_LF_LIB <- list(
+  "leaflet.js" = paste0(c(
+    "/* @preserve
+ * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
+ * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
+ */
+!function(t,e){\"object\"==typeof exports&&\"undefined\"!=typeof module?e(exports):\"function\"==typeof define&&define.amd?define([\"exports\"],e):e((t=\"undefined\"!=typeof globalThis?globalThis:t||self).leaflet={})}(this,function(t){\"use strict\";function l(t){for(var e,i,n=1,o=arguments.length;n<o;n++)for(e in i=arguments[n])t[e]=i[e];return t}var R=Object.create||function(t){return N.prototype=t,new N};function N(){}function a(t,e){var i,n=Array.prototype.slice;return t.bind?t.bind.apply(t,n.call(arguments,1)):(i=n.call(arguments,2),function(){return t.apply(e,i.length?i.concat(n.call(arguments)):arguments)})}var D=0;function h(t){return\"_leaflet_id\"in t||(t._leaflet_id=++D),t._leaflet_id}function j(t,e,i){var n,o,s=function(){n=!1,o&&(r.apply(i,o),o=!1)},r=function(){n?o=arguments:(t.apply(i,arguments),setTimeout(s,e),n=!0)};return r}function H(t,e,i){var n=e[1],e=e[0],o=n-e;return t===n&&i?t:((t-e)%o+o)%o+e}function u(){return!1}function i(t,e){return!1===e?t:(e=Math.pow(10,void 0===e?6:e),Math.round(t*e)/e)}function W(t){return t.trim?t.trim():t.replace(/^\\s+|\\s+$/g,\"\")}function F(t){return W(t).split(/\\s+/)}function c(t,e){for(var i in Object.prototype.hasOwnProperty.call(t,\"options\")||(t.options=t.options?R(t.options):{}),e)t.options[i]=e[i];return t.options}function U(t,e,i){var n,o=[];for(n in t)o.push(encodeURIComponent(i?n.toUpperCase():n)+\"=\"+encodeURIComponent(t[n]));return(e&&-1!==e.indexOf(\"?\")?\"&\":\"?\")+o.join(\"&\")}var V=/\\{ *([\\w_ -]+) *\\}/g;function q(t,i){return t.replace(V,function(t,e){e=i[e];if(void 0===e)throw new Error(\"No value provided for variable \"+t);return e=\"function\"==typeof e?e(i):e})}var d=Array.isArray||function(t){return\"[object Array]\"===Object.prototype.toString.call(t)};function G(t,e){for(var i=0;i<t.length;i++)if(t[i]===e)return i;return-1}var K=\"data:image/gif;base64,R0lGODlhAQABAAD/A",
+    "CwAAAAAAQABAAACADs=\";function Y(t){return window[\"webkit\"+t]||window[\"moz\"+t]||window[\"ms\"+t]}var X=0;function J(t){var e=+new Date,i=Math.max(0,16-(e-X));return X=e+i,window.setTimeout(t,i)}var $=window.requestAnimationFrame||Y(\"RequestAnimationFrame\")||J,Q=window.cancelAnimationFrame||Y(\"CancelAnimationFrame\")||Y(\"CancelRequestAnimationFrame\")||function(t){window.clearTimeout(t)};function x(t,e,i){if(!i||$!==J)return $.call(window,a(t,e));t.call(e)}function r(t){t&&Q.call(window,t)}var tt={__proto__:null,extend:l,create:R,bind:a,get lastId(){return D},stamp:h,throttle:j,wrapNum:H,falseFn:u,formatNum:i,trim:W,splitWords:F,setOptions:c,getParamString:U,template:q,isArray:d,indexOf:G,emptyImageUrl:K,requestFn:$,cancelFn:Q,requestAnimFrame:x,cancelAnimFrame:r};function et(){}et.extend=function(t){function e(){c(this),this.initialize&&this.initialize.apply(this,arguments),this.callInitHooks()}var i,n=e.__super__=this.prototype,o=R(n);for(i in(o.constructor=e).prototype=o,this)Object.prototype.hasOwnProperty.call(this,i)&&\"prototype\"!==i&&\"__super__\"!==i&&(e[i]=this[i]);if(t.statics&&l(e,t.statics),t.includes){var s=t.includes;if(\"undefined\"!=typeof L&&L&&L.Mixin){s=d(s)?s:[s];for(var r=0;r<s.length;r++)s[r]===L.Mixin.Events&&console.warn(\"Deprecated include of L.Mixin.Events: this property will be removed in future releases, please inherit from L.Evented instead.\",(new Error).stack)}l.apply(null,[o].concat(t.includes))}return l(o,t),delete o.statics,delete o.includes,o.options&&(o.options=n.options?R(n.options):{},l(o.options,t.options)),o._initHooks=[],o.callInitHooks=function(){if(!this._initHooksCalled){n.callInitHooks&&n.callInitHooks.call(this),this._initHooksCalled=!0;for(var t=0,e=o._initHooks.length;t<e;t++)o._initHooks[t].call(this)}},e},et.include=function(t){var e=this.prototype.options;return l(this.prototype,t),t.options&&(this.prototype.options=e,this.mergeOptions(t.options)),this},et.mergeOptions=function(t){return l(this.prototype.options,t),this},et.ad",
+    "dInitHook=function(t){var e=Array.prototype.slice.call(arguments,1),i=\"function\"==typeof t?t:function(){this[t].apply(this,e)};return this.prototype._initHooks=this.prototype._initHooks||[],this.prototype._initHooks.push(i),this};var e={on:function(t,e,i){if(\"object\"==typeof t)for(var n in t)this._on(n,t[n],e);else for(var o=0,s=(t=F(t)).length;o<s;o++)this._on(t[o],e,i);return this},off:function(t,e,i){if(arguments.length)if(\"object\"==typeof t)for(var n in t)this._off(n,t[n],e);else{t=F(t);for(var o=1===arguments.length,s=0,r=t.length;s<r;s++)o?this._off(t[s]):this._off(t[s],e,i)}else delete this._events;return this},_on:function(t,e,i,n){\"function\"!=typeof e?console.warn(\"wrong listener type: \"+typeof e):!1===this._listens(t,e,i)&&(e={fn:e,ctx:i=i===this?void 0:i},n&&(e.once=!0),this._events=this._events||{},this._events[t]=this._events[t]||[],this._events[t].push(e))},_off:function(t,e,i){var n,o,s;if(this._events&&(n=this._events[t]))if(1===arguments.length){if(this._firingCount)for(o=0,s=n.length;o<s;o++)n[o].fn=u;delete this._events[t]}else\"function\"!=typeof e?console.warn(\"wrong listener type: \"+typeof e):!1!==(e=this._listens(t,e,i))&&(i=n[e],this._firingCount&&(i.fn=u,this._events[t]=n=n.slice()),n.splice(e,1))},fire:function(t,e,i){if(this.listens(t,i)){var n=l({},e,{type:t,target:this,sourceTarget:e&&e.sourceTarget||this});if(this._events){var o=this._events[t];if(o){this._firingCount=this._firingCount+1||1;for(var s=0,r=o.length;s<r;s++){var a=o[s],h=a.fn;a.once&&this.off(t,h,a.ctx),h.call(a.ctx||this,n)}this._firingCount--}}i&&this._propagateEvent(n)}return this},listens:function(t,e,i,n){\"string\"!=typeof t&&console.warn('\"string\" type argument expected');var o=e,s=(\"function\"!=typeof e&&(n=!!e,i=o=void 0),this._events&&this._events[t]);if(s&&s.length&&!1!==this._listens(t,o,i))return!0;if(n)for(var r in this._eventParents)if(this._eventParents[r].listens(t,e,i,n))return!0;return!1},_listens:function(t,e,i){if(this._events){var n=this._events[t]||[];if(",
+    "!e)return!!n.length;i===this&&(i=void 0);for(var o=0,s=n.length;o<s;o++)if(n[o].fn===e&&n[o].ctx===i)return o}return!1},once:function(t,e,i){if(\"object\"==typeof t)for(var n in t)this._on(n,t[n],e,!0);else for(var o=0,s=(t=F(t)).length;o<s;o++)this._on(t[o],e,i,!0);return this},addEventParent:function(t){return this._eventParents=this._eventParents||{},this._eventParents[h(t)]=t,this},removeEventParent:function(t){return this._eventParents&&delete this._eventParents[h(t)],this},_propagateEvent:function(t){for(var e in this._eventParents)this._eventParents[e].fire(t.type,l({layer:t.target,propagatedFrom:t.target},t),!0)}},it=(e.addEventListener=e.on,e.removeEventListener=e.clearAllEventListeners=e.off,e.addOneTimeEventListener=e.once,e.fireEvent=e.fire,e.hasEventListeners=e.listens,et.extend(e));function p(t,e,i){this.x=i?Math.round(t):t,this.y=i?Math.round(e):e}var nt=Math.trunc||function(t){return 0<t?Math.floor(t):Math.ceil(t)};function m(t,e,i){return t instanceof p?t:d(t)?new p(t[0],t[1]):null==t?t:\"object\"==typeof t&&\"x\"in t&&\"y\"in t?new p(t.x,t.y):new p(t,e,i)}function f(t,e){if(t)for(var i=e?[t,e]:t,n=0,o=i.length;n<o;n++)this.extend(i[n])}function _(t,e){return!t||t instanceof f?t:new f(t,e)}function s(t,e){if(t)for(var i=e?[t,e]:t,n=0,o=i.length;n<o;n++)this.extend(i[n])}function g(t,e){return t instanceof s?t:new s(t,e)}function v(t,e,i){if(isNaN(t)||isNaN(e))throw new Error(\"Invalid LatLng object: (\"+t+\", \"+e+\")\");this.lat=+t,this.lng=+e,void 0!==i&&(this.alt=+i)}function w(t,e,i){return t instanceof v?t:d(t)&&\"object\"!=typeof t[0]?3===t.length?new v(t[0],t[1],t[2]):2===t.length?new v(t[0],t[1]):null:null==t?t:\"object\"==typeof t&&\"lat\"in t?new v(t.lat,\"lng\"in t?t.lng:t.lon,t.alt):void 0===e?null:new v(t,e,i)}p.prototype={clone:function(){return new p(this.x,this.y)},add:function(t){return this.clone()._add(m(t))},_add:function(t){return this.x+=t.x,this.y+=t.y,this},subtract:function(t){return this.clone()._subtract(m(t))},_subtract:function(t){return this",
+    ".x-=t.x,this.y-=t.y,this},divideBy:function(t){return this.clone()._divideBy(t)},_divideBy:function(t){return this.x/=t,this.y/=t,this},multiplyBy:function(t){return this.clone()._multiplyBy(t)},_multiplyBy:function(t){return this.x*=t,this.y*=t,this},scaleBy:function(t){return new p(this.x*t.x,this.y*t.y)},unscaleBy:function(t){return new p(this.x/t.x,this.y/t.y)},round:function(){return this.clone()._round()},_round:function(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this},floor:function(){return this.clone()._floor()},_floor:function(){return this.x=Math.floor(this.x),this.y=Math.floor(this.y),this},ceil:function(){return this.clone()._ceil()},_ceil:function(){return this.x=Math.ceil(this.x),this.y=Math.ceil(this.y),this},trunc:function(){return this.clone()._trunc()},_trunc:function(){return this.x=nt(this.x),this.y=nt(this.y),this},distanceTo:function(t){var e=(t=m(t)).x-this.x,t=t.y-this.y;return Math.sqrt(e*e+t*t)},equals:function(t){return(t=m(t)).x===this.x&&t.y===this.y},contains:function(t){return t=m(t),Math.abs(t.x)<=Math.abs(this.x)&&Math.abs(t.y)<=Math.abs(this.y)},toString:function(){return\"Point(\"+i(this.x)+\", \"+i(this.y)+\")\"}},f.prototype={extend:function(t){var e,i;if(t){if(t instanceof p||\"number\"==typeof t[0]||\"x\"in t)e=i=m(t);else if(e=(t=_(t)).min,i=t.max,!e||!i)return this;this.min||this.max?(this.min.x=Math.min(e.x,this.min.x),this.max.x=Math.max(i.x,this.max.x),this.min.y=Math.min(e.y,this.min.y),this.max.y=Math.max(i.y,this.max.y)):(this.min=e.clone(),this.max=i.clone())}return this},getCenter:function(t){return m((this.min.x+this.max.x)/2,(this.min.y+this.max.y)/2,t)},getBottomLeft:function(){return m(this.min.x,this.max.y)},getTopRight:function(){return m(this.max.x,this.min.y)},getTopLeft:function(){return this.min},getBottomRight:function(){return this.max},getSize:function(){return this.max.subtract(this.min)},contains:function(t){var e,i;return(t=(\"number\"==typeof t[0]||t instanceof p?m:_)(t))instanceof f?(e=t.min,i",
+    "=t.max):e=i=t,e.x>=this.min.x&&i.x<=this.max.x&&e.y>=this.min.y&&i.y<=this.max.y},intersects:function(t){t=_(t);var e=this.min,i=this.max,n=t.min,t=t.max,o=t.x>=e.x&&n.x<=i.x,t=t.y>=e.y&&n.y<=i.y;return o&&t},overlaps:function(t){t=_(t);var e=this.min,i=this.max,n=t.min,t=t.max,o=t.x>e.x&&n.x<i.x,t=t.y>e.y&&n.y<i.y;return o&&t},isValid:function(){return!(!this.min||!this.max)},pad:function(t){var e=this.min,i=this.max,n=Math.abs(e.x-i.x)*t,t=Math.abs(e.y-i.y)*t;return _(m(e.x-n,e.y-t),m(i.x+n,i.y+t))},equals:function(t){return!!t&&(t=_(t),this.min.equals(t.getTopLeft())&&this.max.equals(t.getBottomRight()))}},s.prototype={extend:function(t){var e,i,n=this._southWest,o=this._northEast;if(t instanceof v)i=e=t;else{if(!(t instanceof s))return t?this.extend(w(t)||g(t)):this;if(e=t._southWest,i=t._northEast,!e||!i)return this}return n||o?(n.lat=Math.min(e.lat,n.lat),n.lng=Math.min(e.lng,n.lng),o.lat=Math.max(i.lat,o.lat),o.lng=Math.max(i.lng,o.lng)):(this._southWest=new v(e.lat,e.lng),this._northEast=new v(i.lat,i.lng)),this},pad:function(t){var e=this._southWest,i=this._northEast,n=Math.abs(e.lat-i.lat)*t,t=Math.abs(e.lng-i.lng)*t;return new s(new v(e.lat-n,e.lng-t),new v(i.lat+n,i.lng+t))},getCenter:function(){return new v((this._southWest.lat+this._northEast.lat)/2,(this._southWest.lng+this._northEast.lng)/2)},getSouthWest:function(){return this._southWest},getNorthEast:function(){return this._northEast},getNorthWest:function(){return new v(this.getNorth(),this.getWest())},getSouthEast:function(){return new v(this.getSouth(),this.getEast())},getWest:function(){return this._southWest.lng},getSouth:function(){return this._southWest.lat},getEast:function(){return this._northEast.lng},getNorth:function(){return this._northEast.lat},contains:function(t){t=(\"number\"==typeof t[0]||t instanceof v||\"lat\"in t?w:g)(t);var e,i,n=this._southWest,o=this._northEast;return t instanceof s?(e=t.getSouthWest(),i=t.getNorthEast()):e=i=t,e.lat>=n.lat&&i.lat<=o.lat&&e.lng>=n.lng&&i.lng<=o.",
+    "lng},intersects:function(t){t=g(t);var e=this._southWest,i=this._northEast,n=t.getSouthWest(),t=t.getNorthEast(),o=t.lat>=e.lat&&n.lat<=i.lat,t=t.lng>=e.lng&&n.lng<=i.lng;return o&&t},overlaps:function(t){t=g(t);var e=this._southWest,i=this._northEast,n=t.getSouthWest(),t=t.getNorthEast(),o=t.lat>e.lat&&n.lat<i.lat,t=t.lng>e.lng&&n.lng<i.lng;return o&&t},toBBoxString:function(){return[this.getWest(),this.getSouth(),this.getEast(),this.getNorth()].join(\",\")},equals:function(t,e){return!!t&&(t=g(t),this._southWest.equals(t.getSouthWest(),e)&&this._northEast.equals(t.getNorthEast(),e))},isValid:function(){return!(!this._southWest||!this._northEast)}};var ot={latLngToPoint:function(t,e){t=this.projection.project(t),e=this.scale(e);return this.transformation._transform(t,e)},pointToLatLng:function(t,e){e=this.scale(e),t=this.transformation.untransform(t,e);return this.projection.unproject(t)},project:function(t){return this.projection.project(t)},unproject:function(t){return this.projection.unproject(t)},scale:function(t){return 256*Math.pow(2,t)},zoom:function(t){return Math.log(t/256)/Math.LN2},getProjectedBounds:function(t){var e;return this.infinite?null:(e=this.projection.bounds,t=this.scale(t),new f(this.transformation.transform(e.min,t),this.transformation.transform(e.max,t)))},infinite:!(v.prototype={equals:function(t,e){return!!t&&(t=w(t),Math.max(Math.abs(this.lat-t.lat),Math.abs(this.lng-t.lng))<=(void 0===e?1e-9:e))},toString:function(t){return\"LatLng(\"+i(this.lat,t)+\", \"+i(this.lng,t)+\")\"},distanceTo:function(t){return st.distance(this,w(t))},wrap:function(){return st.wrapLatLng(this)},toBounds:function(t){var t=180*t/40075017,e=t/Math.cos(Math.PI/180*this.lat);return g([this.lat-t,this.lng-e],[this.lat+t,this.lng+e])},clone:function(){return new v(this.lat,this.lng,this.alt)}}),wrapLatLng:function(t){var e=this.wrapLng?H(t.lng,this.wrapLng,!0):t.lng;return new v(this.wrapLat?H(t.lat,this.wrapLat,!0):t.lat,e,t.alt)},wrapLatLngBounds:function(t){var e=t.getCe",
+    "nter(),i=this.wrapLatLng(e),n=e.lat-i.lat,e=e.lng-i.lng;return 0==n&&0==e?t:(i=t.getSouthWest(),t=t.getNorthEast(),new s(new v(i.lat-n,i.lng-e),new v(t.lat-n,t.lng-e)))}},st=l({},ot,{wrapLng:[-180,180],R:6371e3,distance:function(t,e){var i=Math.PI/180,n=t.lat*i,o=e.lat*i,s=Math.sin((e.lat-t.lat)*i/2),e=Math.sin((e.lng-t.lng)*i/2),t=s*s+Math.cos(n)*Math.cos(o)*e*e,i=2*Math.atan2(Math.sqrt(t),Math.sqrt(1-t));return this.R*i}}),rt=6378137,rt={R:rt,MAX_LATITUDE:85.0511287798,project:function(t){var e=Math.PI/180,i=this.MAX_LATITUDE,i=Math.max(Math.min(i,t.lat),-i),i=Math.sin(i*e);return new p(this.R*t.lng*e,this.R*Math.log((1+i)/(1-i))/2)},unproject:function(t){var e=180/Math.PI;return new v((2*Math.atan(Math.exp(t.y/this.R))-Math.PI/2)*e,t.x*e/this.R)},bounds:new f([-(rt=rt*Math.PI),-rt],[rt,rt])};function at(t,e,i,n){d(t)?(this._a=t[0],this._b=t[1],this._c=t[2],this._d=t[3]):(this._a=t,this._b=e,this._c=i,this._d=n)}function ht(t,e,i,n){return new at(t,e,i,n)}at.prototype={transform:function(t,e){return this._transform(t.clone(),e)},_transform:function(t,e){return t.x=(e=e||1)*(this._a*t.x+this._b),t.y=e*(this._c*t.y+this._d),t},untransform:function(t,e){return new p((t.x/(e=e||1)-this._b)/this._a,(t.y/e-this._d)/this._c)}};var lt=l({},st,{code:\"EPSG:3857\",projection:rt,transformation:ht(lt=.5/(Math.PI*rt.R),.5,-lt,.5)}),ut=l({},lt,{code:\"EPSG:900913\"});function ct(t){return document.createElementNS(\"http://www.w3.org/2000/svg\",t)}function dt(t,e){for(var i,n,o,s,r=\"\",a=0,h=t.length;a<h;a++){for(i=0,n=(o=t[a]).length;i<n;i++)r+=(i?\"L\":\"M\")+(s=o[i]).x+\" \"+s.y;r+=e?b.svg?\"z\":\"x\":\"\"}return r||\"M0 0\"}var _t=document.documentElement.style,pt=\"ActiveXObject\"in window,mt=pt&&!document.addEventListener,n=\"msLaunchUri\"in navigator&&!(\"documentMode\"in document),ft=y(\"webkit\"),gt=y(\"android\"),vt=y(\"android 2\")||y(\"android 3\"),yt=parseInt(/WebKit\\/([0-9]+)|$/.exec(navigator.userAgent)[1],10),yt=gt&&y(\"Google\")&&yt<537&&!(\"AudioNode\"in window),xt=!!window.opera,wt=!n&&y(\"chrome\"),",
+    "bt=y(\"gecko\")&&!ft&&!xt&&!pt,Pt=!wt&&y(\"safari\"),Lt=y(\"phantom\"),o=\"OTransition\"in _t,Tt=0===navigator.platform.indexOf(\"Win\"),Mt=pt&&\"transition\"in _t,zt=\"WebKitCSSMatrix\"in window&&\"m11\"in new window.WebKitCSSMatrix&&!vt,_t=\"MozPerspective\"in _t,Ct=!window.L_DISABLE_3D&&(Mt||zt||_t)&&!o&&!Lt,Zt=\"undefined\"!=typeof orientation||y(\"mobile\"),St=Zt&&ft,Et=Zt&&zt,kt=!window.PointerEvent&&window.MSPointerEvent,Ot=!(!window.PointerEvent&&!kt),At=\"ontouchstart\"in window||!!window.TouchEvent,Bt=!window.L_NO_TOUCH&&(At||Ot),It=Zt&&xt,Rt=Zt&&bt,Nt=1<(window.devicePixelRatio||window.screen.deviceXDPI/window.screen.logicalXDPI),Dt=function(){var t=!1;try{var e=Object.defineProperty({},\"passive\",{get:function(){t=!0}});window.addEventListener(\"testPassiveEventSupport\",u,e),window.removeEventListener(\"testPassiveEventSupport\",u,e)}catch(t){}return t}(),jt=!!document.createElement(\"canvas\").getContext,Ht=!(!document.createElementNS||!ct(\"svg\").createSVGRect),Wt=!!Ht&&((Wt=document.createElement(\"div\")).innerHTML=\"<svg/>\",\"http://www.w3.org/2000/svg\"===(Wt.firstChild&&Wt.firstChild.namespaceURI));function y(t){return 0<=navigator.userAgent.toLowerCase().indexOf(t)}var b={ie:pt,ielt9:mt,edge:n,webkit:ft,android:gt,android23:vt,androidStock:yt,opera:xt,chrome:wt,gecko:bt,safari:Pt,phantom:Lt,opera12:o,win:Tt,ie3d:Mt,webkit3d:zt,gecko3d:_t,any3d:Ct,mobile:Zt,mobileWebkit:St,mobileWebkit3d:Et,msPointer:kt,pointer:Ot,touch:Bt,touchNative:At,mobileOpera:It,mobileGecko:Rt,retina:Nt,passiveEvents:Dt,canvas:jt,svg:Ht,vml:!Ht&&function(){try{var t=document.createElement(\"div\"),e=(t.innerHTML='<v:shape adj=\"1\"/>',t.firstChild);return e.style.behavior=\"url(#default#VML)\",e&&\"object\"==typeof e.adj}catch(t){return!1}}(),inlineSvg:Wt,mac:0===navigator.platform.indexOf(\"Mac\"),linux:0===navigator.platform.indexOf(\"Linux\")},Ft=b.msPointer?\"MSPointerDown\":\"pointerdown\",Ut=b.msPointer?\"MSPointerMove\":\"pointermove\",Vt=b.msPointer?\"MSPointerUp\":\"pointerup\",qt=b.msPointer?\"MSPointerCancel\":\"pointercance",
+    "l\",Gt={touchstart:Ft,touchmove:Ut,touchend:Vt,touchcancel:qt},Kt={touchstart:function(t,e){e.MSPOINTER_TYPE_TOUCH&&e.pointerType===e.MSPOINTER_TYPE_TOUCH&&O(e);ee(t,e)},touchmove:ee,touchend:ee,touchcancel:ee},Yt={},Xt=!1;function Jt(t,e,i){return\"touchstart\"!==e||Xt||(document.addEventListener(Ft,$t,!0),document.addEventListener(Ut,Qt,!0),document.addEventListener(Vt,te,!0),document.addEventListener(qt,te,!0),Xt=!0),Kt[e]?(i=Kt[e].bind(this,i),t.addEventListener(Gt[e],i,!1),i):(console.warn(\"wrong event specified:\",e),u)}function $t(t){Yt[t.pointerId]=t}function Qt(t){Yt[t.pointerId]&&(Yt[t.pointerId]=t)}function te(t){delete Yt[t.pointerId]}function ee(t,e){if(e.pointerType!==(e.MSPOINTER_TYPE_MOUSE||\"mouse\")){for(var i in e.touches=[],Yt)e.touches.push(Yt[i]);e.changedTouches=[e],t(e)}}var ie=200;function ne(t,i){t.addEventListener(\"dblclick\",i);var n,o=0;function e(t){var e;1!==t.detail?n=t.detail:\"mouse\"===t.pointerType||t.sourceCapabilities&&!t.sourceCapabilities.firesTouchEvents||((e=Ne(t)).some(function(t){return t instanceof HTMLLabelElement&&t.attributes.for})&&!e.some(function(t){return t instanceof HTMLInputElement||t instanceof HTMLSelectElement})||((e=Date.now())-o<=ie?2===++n&&i(function(t){var e,i,n={};for(i in t)e=t[i],n[i]=e&&e.bind?e.bind(t):e;return(t=n).type=\"dblclick\",n.detail=2,n.isTrusted=!1,n._simulated=!0,n}(t)):n=1,o=e))}return t.addEventListener(\"click\",e),{dblclick:i,simDblclick:e}}var oe,se,re,ae,he,le,ue=we([\"transform\",\"webkitTransform\",\"OTransform\",\"MozTransform\",\"msTransform\"]),ce=we([\"webkitTransition\",\"transition\",\"OTransition\",\"MozTransition\",\"msTransition\"]),de=\"webkitTransition\"===ce||\"OTransition\"===ce?ce+\"End\":\"transitionend\";function _e(t){return\"string\"==typeof t?document.getElementById(t):t}function pe(t,e){var i=t.style[e]||t.currentStyle&&t.currentStyle[e];return\"auto\"===(i=i&&\"auto\"!==i||!document.defaultView?i:(t=document.defaultView.getComputedStyle(t,null))?t[e]:null)?null:i}function P(t,e,i){t=document.createElement",
+    "(t);return t.className=e||\"\",i&&i.appendChild(t),t}function T(t){var e=t.parentNode;e&&e.removeChild(t)}function me(t){for(;t.firstChild;)t.removeChild(t.firstChild)}function fe(t){var e=t.parentNode;e&&e.lastChild!==t&&e.appendChild(t)}function ge(t){var e=t.parentNode;e&&e.firstChild!==t&&e.insertBefore(t,e.firstChild)}function ve(t,e){return void 0!==t.classList?t.classList.contains(e):0<(t=xe(t)).length&&new RegExp(\"(^|\\\\s)\"+e+\"(\\\\s|$)\").test(t)}function M(t,e){var i;if(void 0!==t.classList)for(var n=F(e),o=0,s=n.length;o<s;o++)t.classList.add(n[o]);else ve(t,e)||ye(t,((i=xe(t))?i+\" \":\"\")+e)}function z(t,e){void 0!==t.classList?t.classList.remove(e):ye(t,W((\" \"+xe(t)+\" \").replace(\" \"+e+\" \",\" \")))}function ye(t,e){void 0===t.className.baseVal?t.className=e:t.className.baseVal=e}function xe(t){return void 0===(t=t.correspondingElement?t.correspondingElement:t).className.baseVal?t.className:t.className.baseVal}function C(t,e){if(\"opacity\"in t.style)t.style.opacity=e;else if(\"filter\"in t.style){var i=!1,n=\"DXImageTransform.Microsoft.Alpha\";try{i=t.filters.item(n)}catch(t){if(1===e)return}e=Math.round(100*e),i?(i.Enabled=100!==e,i.Opacity=e):t.style.filter+=\" progid:\"+n+\"(opacity=\"+e+\")\"}}function we(t){for(var e=document.documentElement.style,i=0;i<t.length;i++)if(t[i]in e)return t[i];return!1}function be(t,e,i){e=e||new p(0,0);t.style[ue]=(b.ie3d?\"translate(\"+e.x+\"px,\"+e.y+\"px)\":\"translate3d(\"+e.x+\"px,\"+e.y+\"px,0)\")+(i?\" scale(\"+i+\")\":\"\")}function Z(t,e){t._leaflet_pos=e,b.any3d?be(t,e):(t.style.left=e.x+\"px\",t.style.top=e.y+\"px\")}function Pe(t){return t._leaflet_pos||new p(0,0)}function Le(){S(window,\"dragstart\",O)}function Te(){k(window,\"dragstart\",O)}function Me(t){for(;-1===t.tabIndex;)t=t.parentNode;t.style&&(ze(),le=(he=t).style.outlineStyle,t.style.outlineStyle=\"none\",S(window,\"keydown\",ze))}function ze(){he&&(he.style.outlineStyle=le,le=he=void 0,k(window,\"keydown\",ze))}function Ce(t){for(;!((t=t.parentNode).offsetWidth&&t.offsetHeight||t===document.body);)",
+    ";return t}function Ze(t){var e=t.getBoundingClientRect();return{x:e.width/t.offsetWidth||1,y:e.height/t.offsetHeight||1,boundingClientRect:e}}ae=\"onselectstart\"in document?(re=function(){S(window,\"selectstart\",O)},function(){k(window,\"selectstart\",O)}):(se=we([\"userSelect\",\"WebkitUserSelect\",\"OUserSelect\",\"MozUserSelect\",\"msUserSelect\"]),re=function(){var t;se&&(t=document.documentElement.style,oe=t[se],t[se]=\"none\")},function(){se&&(document.documentElement.style[se]=oe,oe=void 0)});pt={__proto__:null,TRANSFORM:ue,TRANSITION:ce,TRANSITION_END:de,get:_e,getStyle:pe,create:P,remove:T,empty:me,toFront:fe,toBack:ge,hasClass:ve,addClass:M,removeClass:z,setClass:ye,getClass:xe,setOpacity:C,testProp:we,setTransform:be,setPosition:Z,getPosition:Pe,get disableTextSelection(){return re},get enableTextSelection(){return ae},disableImageDrag:Le,enableImageDrag:Te,preventOutline:Me,restoreOutline:ze,getSizedParentNode:Ce,getScale:Ze};function S(t,e,i,n){if(e&&\"object\"==typeof e)for(var o in e)ke(t,o,e[o],i);else for(var s=0,r=(e=F(e)).length;s<r;s++)ke(t,e[s],i,n);return this}var E=\"_leaflet_events\";function k(t,e,i,n){if(1===arguments.length)Se(t),delete t[E];else if(e&&\"object\"==typeof e)for(var o in e)Oe(t,o,e[o],i);else if(e=F(e),2===arguments.length)Se(t,function(t){return-1!==G(e,t)});else for(var s=0,r=e.length;s<r;s++)Oe(t,e[s],i,n);return this}function Se(t,e){for(var i in t[E]){var n=i.split(/\\d/)[0];e&&!e(n)||Oe(t,n,null,null,i)}}var Ee={mouseenter:\"mouseover\",mouseleave:\"mouseout\",wheel:!(\"onwheel\"in window)&&\"mousewheel\"};function ke(e,t,i,n){var o,s,r=t+h(i)+(n?\"_\"+h(n):\"\");e[E]&&e[E][r]||(s=o=function(t){return i.call(n||e,t||window.event)},!b.touchNative&&b.pointer&&0===t.indexOf(\"touch\")?o=Jt(e,t,o):b.touch&&\"dblclick\"===t?o=ne(e,o):\"addEventListener\"in e?\"touchstart\"===t||\"touchmove\"===t||\"wheel\"===t||\"mousewheel\"===t?e.addEventListener(Ee[t]||t,o,!!b.passiveEvents&&{passive:!1}):\"mouseenter\"===t||\"mouseleave\"===t?e.addEventListener(Ee[t],o=function(t){t=t||wi",
+    "ndow.event,We(e,t)&&s(t)},!1):e.addEventListener(t,s,!1):e.attachEvent(\"on\"+t,o),e[E]=e[E]||{},e[E][r]=o)}function Oe(t,e,i,n,o){o=o||e+h(i)+(n?\"_\"+h(n):\"\");var s,r,i=t[E]&&t[E][o];i&&(!b.touchNative&&b.pointer&&0===e.indexOf(\"touch\")?(n=t,r=i,Gt[s=e]?n.removeEventListener(Gt[s],r,!1):console.warn(\"wrong event specified:\",s)):b.touch&&\"dblclick\"===e?(n=i,(r=t).removeEventListener(\"dblclick\",n.dblclick),r.removeEventListener(\"click\",n.simDblclick)):\"removeEventListener\"in t?t.removeEventListener(Ee[e]||e,i,!1):t.detachEvent(\"on\"+e,i),t[E][o]=null)}function Ae(t){return t.stopPropagation?t.stopPropagation():t.originalEvent?t.originalEvent._stopped=!0:t.cancelBubble=!0,this}function Be(t){return ke(t,\"wheel\",Ae),this}function Ie(t){return S(t,\"mousedown touchstart dblclick contextmenu\",Ae),t._leaflet_disable_click=!0,this}function O(t){return t.preventDefault?t.preventDefault():t.returnValue=!1,this}function Re(t){return O(t),Ae(t),this}function Ne(t){if(t.composedPath)return t.composedPath();for(var e=[],i=t.target;i;)e.push(i),i=i.parentNode;return e}function De(t,e){var i,n;return e?(n=(i=Ze(e)).boundingClientRect,new p((t.clientX-n.left)/i.x-e.clientLeft,(t.clientY-n.top)/i.y-e.clientTop)):new p(t.clientX,t.clientY)}var je=b.linux&&b.chrome?window.devicePixelRatio:b.mac?3*window.devicePixelRatio:0<window.devicePixelRatio?2*window.devicePixelRatio:1;function He(t){return b.edge?t.wheelDeltaY/2:t.deltaY&&0===t.deltaMode?-t.deltaY/je:t.deltaY&&1===t.deltaMode?20*-t.deltaY:t.deltaY&&2===t.deltaMode?60*-t.deltaY:t.deltaX||t.deltaZ?0:t.wheelDelta?(t.wheelDeltaY||t.wheelDelta)/2:t.detail&&Math.abs(t.detail)<32765?20*-t.detail:t.detail?t.detail/-32765*60:0}function We(t,e){var i=e.relatedTarget;if(!i)return!0;try{for(;i&&i!==t;)i=i.parentNode}catch(t){return!1}return i!==t}var mt={__proto__:null,on:S,off:k,stopPropagation:Ae,disableScrollPropagation:Be,disableClickPropagation:Ie,preventDefault:O,stop:Re,getPropagationPath:Ne,getMousePosition:De,getWheelDelta:He,isExternalT",
+    "arget:We,addListener:S,removeListener:k},Fe=it.extend({run:function(t,e,i,n){this.stop(),this._el=t,this._inProgress=!0,this._duration=i||.25,this._easeOutPower=1/Math.max(n||.5,.2),this._startPos=Pe(t),this._offset=e.subtract(this._startPos),this._startTime=+new Date,this.fire(\"start\"),this._animate()},stop:function(){this._inProgress&&(this._step(!0),this._complete())},_animate:function(){this._animId=x(this._animate,this),this._step()},_step:function(t){var e=+new Date-this._startTime,i=1e3*this._duration;e<i?this._runFrame(this._easeOut(e/i),t):(this._runFrame(1),this._complete())},_runFrame:function(t,e){t=this._startPos.add(this._offset.multiplyBy(t));e&&t._round(),Z(this._el,t),this.fire(\"step\")},_complete:function(){r(this._animId),this._inProgress=!1,this.fire(\"end\")},_easeOut:function(t){return 1-Math.pow(1-t,this._easeOutPower)}}),A=it.extend({options:{crs:lt,center:void 0,zoom:void 0,minZoom:void 0,maxZoom:void 0,layers:[],maxBounds:void 0,renderer:void 0,zoomAnimation:!0,zoomAnimationThreshold:4,fadeAnimation:!0,markerZoomAnimation:!0,transform3DLimit:8388608,zoomSnap:1,zoomDelta:1,trackResize:!0},initialize:function(t,e){e=c(this,e),this._handlers=[],this._layers={},this._zoomBoundLayers={},this._sizeChanged=!0,this._initContainer(t),this._initLayout(),this._onResize=a(this._onResize,this),this._initEvents(),e.maxBounds&&this.setMaxBounds(e.maxBounds),void 0!==e.zoom&&(this._zoom=this._limitZoom(e.zoom)),e.center&&void 0!==e.zoom&&this.setView(w(e.center),e.zoom,{reset:!0}),this.callInitHooks(),this._zoomAnimated=ce&&b.any3d&&!b.mobileOpera&&this.options.zoomAnimation,this._zoomAnimated&&(this._createAnimProxy(),S(this._proxy,de,this._catchTransitionEnd,this)),this._addLayers(this.options.layers)},setView:function(t,e,i){if((e=void 0===e?this._zoom:this._limitZoom(e),t=this._limitCenter(w(t),e,this.options.maxBounds),i=i||{},this._stop(),this._loaded&&!i.reset&&!0!==i)&&(void 0!==i.animate&&(i.zoom=l({animate:i.animate},i.zoom),i.pan=l({animate:i.anima",
+    "te,duration:i.duration},i.pan)),this._zoom!==e?this._tryAnimatedZoom&&this._tryAnimatedZoom(t,e,i.zoom):this._tryAnimatedPan(t,i.pan)))return clearTimeout(this._sizeTimer),this;return this._resetView(t,e,i.pan&&i.pan.noMoveStart),this},setZoom:function(t,e){return this._loaded?this.setView(this.getCenter(),t,{zoom:e}):(this._zoom=t,this)},zoomIn:function(t,e){return t=t||(b.any3d?this.options.zoomDelta:1),this.setZoom(this._zoom+t,e)},zoomOut:function(t,e){return t=t||(b.any3d?this.options.zoomDelta:1),this.setZoom(this._zoom-t,e)},setZoomAround:function(t,e,i){var n=this.getZoomScale(e),o=this.getSize().divideBy(2),t=(t instanceof p?t:this.latLngToContainerPoint(t)).subtract(o).multiplyBy(1-1/n),n=this.containerPointToLatLng(o.add(t));return this.setView(n,e,{zoom:i})},_getBoundsCenterZoom:function(t,e){e=e||{},t=t.getBounds?t.getBounds():g(t);var i=m(e.paddingTopLeft||e.padding||[0,0]),n=m(e.paddingBottomRight||e.padding||[0,0]),o=this.getBoundsZoom(t,!1,i.add(n));return(o=\"number\"==typeof e.maxZoom?Math.min(e.maxZoom,o):o)===1/0?{center:t.getCenter(),zoom:o}:(e=n.subtract(i).divideBy(2),n=this.project(t.getSouthWest(),o),i=this.project(t.getNorthEast(),o),{center:this.unproject(n.add(i).divideBy(2).add(e),o),zoom:o})},fitBounds:function(t,e){if((t=g(t)).isValid())return t=this._getBoundsCenterZoom(t,e),this.setView(t.center,t.zoom,e);throw new Error(\"Bounds are not valid.\")},fitWorld:function(t){return this.fitBounds([[-90,-180],[90,180]],t)},panTo:function(t,e){return this.setView(t,this._zoom,{pan:e})},panBy:function(t,e){var i;return e=e||{},(t=m(t).round()).x||t.y?(!0===e.animate||this.getSize().contains(t)?(this._panAnim||(this._panAnim=new Fe,this._panAnim.on({step:this._onPanTransitionStep,end:this._onPanTransitionEnd},this)),e.noMoveStart||this.fire(\"movestart\"),!1!==e.animate?(M(this._mapPane,\"leaflet-pan-anim\"),i=this._getMapPanePos().subtract(t).round(),this._panAnim.run(this._mapPane,i,e.duration||.25,e.easeLinearity)):(this._rawPanBy(t),this.fire(\"mo",
+    "ve\").fire(\"moveend\"))):this._resetView(this.unproject(this.project(this.getCenter()).add(t)),this.getZoom()),this):this.fire(\"moveend\")},flyTo:function(n,o,t){if(!1===(t=t||{}).animate||!b.any3d)return this.setView(n,o,t);this._stop();var s=this.project(this.getCenter()),r=this.project(n),e=this.getSize(),a=this._zoom,h=(n=w(n),o=void 0===o?a:o,Math.max(e.x,e.y)),i=h*this.getZoomScale(a,o),l=r.distanceTo(s)||1,u=1.42,c=u*u;function d(t){t=(i*i-h*h+(t?-1:1)*c*c*l*l)/(2*(t?i:h)*c*l),t=Math.sqrt(t*t+1)-t;return t<1e-9?-18:Math.log(t)}function _(t){return(Math.exp(t)-Math.exp(-t))/2}function p(t){return(Math.exp(t)+Math.exp(-t))/2}var m=d(0);function f(t){return h*(p(m)*(_(t=m+u*t)/p(t))-_(m))/c}var g=Date.now(),v=(d(1)-m)/u,y=t.duration?1e3*t.duration:1e3*v*.8;return this._moveStart(!0,t.noMoveStart),function t(){var e=(Date.now()-g)/y,i=(1-Math.pow(1-e,1.5))*v;e<=1?(this._flyToFrame=x(t,this),this._move(this.unproject(s.add(r.subtract(s).multiplyBy(f(i)/l)),a),this.getScaleZoom(h/(e=i,h*(p(m)/p(m+u*e))),a),{flyTo:!0})):this._move(n,o)._moveEnd(!0)}.call(this),this},flyToBounds:function(t,e){t=this._getBoundsCenterZoom(t,e);return this.flyTo(t.center,t.zoom,e)},setMaxBounds:function(t){return t=g(t),this.listens(\"moveend\",this._panInsideMaxBounds)&&this.off(\"moveend\",this._panInsideMaxBounds),t.isValid()?(this.options.maxBounds=t,this._loaded&&this._panInsideMaxBounds(),this.on(\"moveend\",this._panInsideMaxBounds)):(this.options.maxBounds=null,this)},setMinZoom:function(t){var e=this.options.minZoom;return this.options.minZoom=t,this._loaded&&e!==t&&(this.fire(\"zoomlevelschange\"),this.getZoom()<this.options.minZoom)?this.setZoom(t):this},setMaxZoom:function(t){var e=this.options.maxZoom;return this.options.maxZoom=t,this._loaded&&e!==t&&(this.fire(\"zoomlevelschange\"),this.getZoom()>this.options.maxZoom)?this.setZoom(t):this},panInsideBounds:function(t,e){this._enforcingBounds=!0;var i=this.getCenter(),t=this._limitCenter(i,this._zoom,g(t));return i.equals(t)||this.panTo",
+    "(t,e),this._enforcingBounds=!1,this},panInside:function(t,e){var i=m((e=e||{}).paddingTopLeft||e.padding||[0,0]),n=m(e.paddingBottomRight||e.padding||[0,0]),o=this.project(this.getCenter()),t=this.project(t),s=this.getPixelBounds(),i=_([s.min.add(i),s.max.subtract(n)]),s=i.getSize();return i.contains(t)||(this._enforcingBounds=!0,n=t.subtract(i.getCenter()),i=i.extend(t).getSize().subtract(s),o.x+=n.x<0?-i.x:i.x,o.y+=n.y<0?-i.y:i.y,this.panTo(this.unproject(o),e),this._enforcingBounds=!1),this},invalidateSize:function(t){if(!this._loaded)return this;t=l({animate:!1,pan:!0},!0===t?{animate:!0}:t);var e=this.getSize(),i=(this._sizeChanged=!0,this._lastCenter=null,this.getSize()),n=e.divideBy(2).round(),o=i.divideBy(2).round(),n=n.subtract(o);return n.x||n.y?(t.animate&&t.pan?this.panBy(n):(t.pan&&this._rawPanBy(n),this.fire(\"move\"),t.debounceMoveend?(clearTimeout(this._sizeTimer),this._sizeTimer=setTimeout(a(this.fire,this,\"moveend\"),200)):this.fire(\"moveend\")),this.fire(\"resize\",{oldSize:e,newSize:i})):this},stop:function(){return this.setZoom(this._limitZoom(this._zoom)),this.options.zoomSnap||this.fire(\"viewreset\"),this._stop()},locate:function(t){var e,i;return t=this._locateOptions=l({timeout:1e4,watch:!1},t),\"geolocation\"in navigator?(e=a(this._handleGeolocationResponse,this),i=a(this._handleGeolocationError,this),t.watch?this._locationWatchId=navigator.geolocation.watchPosition(e,i,t):navigator.geolocation.getCurrentPosition(e,i,t)):this._handleGeolocationError({code:0,message:\"Geolocation not supported.\"}),this},stopLocate:function(){return navigator.geolocation&&navigator.geolocation.clearWatch&&navigator.geolocation.clearWatch(this._locationWatchId),this._locateOptions&&(this._locateOptions.setView=!1),this},_handleGeolocationError:function(t){var e;this._container._leaflet_id&&(e=t.code,t=t.message||(1===e?\"permission denied\":2===e?\"position unavailable\":\"timeout\"),this._locateOptions.setView&&!this._loaded&&this.fitWorld(),this.fire(\"locationerror\",{code:e",
+    ",message:\"Geolocation error: \"+t+\".\"}))},_handleGeolocationResponse:function(t){if(this._container._leaflet_id){var e,i,n=new v(t.coords.latitude,t.coords.longitude),o=n.toBounds(2*t.coords.accuracy),s=this._locateOptions,r=(s.setView&&(e=this.getBoundsZoom(o),this.setView(n,s.maxZoom?Math.min(e,s.maxZoom):e)),{latlng:n,bounds:o,timestamp:t.timestamp});for(i in t.coords)\"number\"==typeof t.coords[i]&&(r[i]=t.coords[i]);this.fire(\"locationfound\",r)}},addHandler:function(t,e){return e&&(e=this[t]=new e(this),this._handlers.push(e),this.options[t]&&e.enable()),this},remove:function(){if(this._initEvents(!0),this.options.maxBounds&&this.off(\"moveend\",this._panInsideMaxBounds),this._containerId!==this._container._leaflet_id)throw new Error(\"Map container is being reused by another instance\");try{delete this._container._leaflet_id,delete this._containerId}catch(t){this._container._leaflet_id=void 0,this._containerId=void 0}for(var t in void 0!==this._locationWatchId&&this.stopLocate(),this._stop(),T(this._mapPane),this._clearControlPos&&this._clearControlPos(),this._resizeRequest&&(r(this._resizeRequest),this._resizeRequest=null),this._clearHandlers(),this._loaded&&this.fire(\"unload\"),this._layers)this._layers[t].remove();for(t in this._panes)T(this._panes[t]);return this._layers=[],this._panes=[],delete this._mapPane,delete this._renderer,this},createPane:function(t,e){e=P(\"div\",\"leaflet-pane\"+(t?\" leaflet-\"+t.replace(\"Pane\",\"\")+\"-pane\":\"\"),e||this._mapPane);return t&&(this._panes[t]=e),e},getCenter:function(){return this._checkIfLoaded(),this._lastCenter&&!this._moved()?this._lastCenter.clone():this.layerPointToLatLng(this._getCenterLayerPoint())},getZoom:function(){return this._zoom},getBounds:function(){var t=this.getPixelBounds();return new s(this.unproject(t.getBottomLeft()),this.unproject(t.getTopRight()))},getMinZoom:function(){return void 0===this.options.minZoom?this._layersMinZoom||0:this.options.minZoom},getMaxZoom:function(){return void 0===this.options.maxZoo",
+    "m?void 0===this._layersMaxZoom?1/0:this._layersMaxZoom:this.options.maxZoom},getBoundsZoom:function(t,e,i){t=g(t),i=m(i||[0,0]);var n=this.getZoom()||0,o=this.getMinZoom(),s=this.getMaxZoom(),r=t.getNorthWest(),t=t.getSouthEast(),i=this.getSize().subtract(i),t=_(this.project(t,n),this.project(r,n)).getSize(),r=b.any3d?this.options.zoomSnap:1,a=i.x/t.x,i=i.y/t.y,t=e?Math.max(a,i):Math.min(a,i),n=this.getScaleZoom(t,n);return r&&(n=Math.round(n/(r/100))*(r/100),n=e?Math.ceil(n/r)*r:Math.floor(n/r)*r),Math.max(o,Math.min(s,n))},getSize:function(){return this._size&&!this._sizeChanged||(this._size=new p(this._container.clientWidth||0,this._container.clientHeight||0),this._sizeChanged=!1),this._size.clone()},getPixelBounds:function(t,e){t=this._getTopLeftPoint(t,e);return new f(t,t.add(this.getSize()))},getPixelOrigin:function(){return this._checkIfLoaded(),this._pixelOrigin},getPixelWorldBounds:function(t){return this.options.crs.getProjectedBounds(void 0===t?this.getZoom():t)},getPane:function(t){return\"string\"==typeof t?this._panes[t]:t},getPanes:function(){return this._panes},getContainer:function(){return this._container},getZoomScale:function(t,e){var i=this.options.crs;return e=void 0===e?this._zoom:e,i.scale(t)/i.scale(e)},getScaleZoom:function(t,e){var i=this.options.crs,t=(e=void 0===e?this._zoom:e,i.zoom(t*i.scale(e)));return isNaN(t)?1/0:t},project:function(t,e){return e=void 0===e?this._zoom:e,this.options.crs.latLngToPoint(w(t),e)},unproject:function(t,e){return e=void 0===e?this._zoom:e,this.options.crs.pointToLatLng(m(t),e)},layerPointToLatLng:function(t){t=m(t).add(this.getPixelOrigin());return this.unproject(t)},latLngToLayerPoint:function(t){return this.project(w(t))._round()._subtract(this.getPixelOrigin())},wrapLatLng:function(t){return this.options.crs.wrapLatLng(w(t))},wrapLatLngBounds:function(t){return this.options.crs.wrapLatLngBounds(g(t))},distance:function(t,e){return this.options.crs.distance(w(t),w(e))},containerPointToLayerPoint:function(t",
+    "){return m(t).subtract(this._getMapPanePos())},layerPointToContainerPoint:function(t){return m(t).add(this._getMapPanePos())},containerPointToLatLng:function(t){t=this.containerPointToLayerPoint(m(t));return this.layerPointToLatLng(t)},latLngToContainerPoint:function(t){return this.layerPointToContainerPoint(this.latLngToLayerPoint(w(t)))},mouseEventToContainerPoint:function(t){return De(t,this._container)},mouseEventToLayerPoint:function(t){return this.containerPointToLayerPoint(this.mouseEventToContainerPoint(t))},mouseEventToLatLng:function(t){return this.layerPointToLatLng(this.mouseEventToLayerPoint(t))},_initContainer:function(t){t=this._container=_e(t);if(!t)throw new Error(\"Map container not found.\");if(t._leaflet_id)throw new Error(\"Map container is already initialized.\");S(t,\"scroll\",this._onScroll,this),this._containerId=h(t)},_initLayout:function(){var t=this._container,e=(this._fadeAnimated=this.options.fadeAnimation&&b.any3d,M(t,\"leaflet-container\"+(b.touch?\" leaflet-touch\":\"\")+(b.retina?\" leaflet-retina\":\"\")+(b.ielt9?\" leaflet-oldie\":\"\")+(b.safari?\" leaflet-safari\":\"\")+(this._fadeAnimated?\" leaflet-fade-anim\":\"\")),pe(t,\"position\"));\"absolute\"!==e&&\"relative\"!==e&&\"fixed\"!==e&&\"sticky\"!==e&&(t.style.position=\"relative\"),this._initPanes(),this._initControlPos&&this._initControlPos()},_initPanes:function(){var t=this._panes={};this._paneRenderers={},this._mapPane=this.createPane(\"mapPane\",this._container),Z(this._mapPane,new p(0,0)),this.createPane(\"tilePane\"),this.createPane(\"overlayPane\"),this.createPane(\"shadowPane\"),this.createPane(\"markerPane\"),this.createPane(\"tooltipPane\"),this.createPane(\"popupPane\"),this.options.markerZoomAnimation||(M(t.markerPane,\"leaflet-zoom-hide\"),M(t.shadowPane,\"leaflet-zoom-hide\"))},_resetView:function(t,e,i){Z(this._mapPane,new p(0,0));var n=!this._loaded,o=(this._loaded=!0,e=this._limitZoom(e),this.fire(\"viewprereset\"),this._zoom!==e);this._moveStart(o,i)._move(t,e)._moveEnd(o),this.fire(\"viewreset\"),n&&this.fire(\"load\"",
+    ")},_moveStart:function(t,e){return t&&this.fire(\"zoomstart\"),e||this.fire(\"movestart\"),this},_move:function(t,e,i,n){void 0===e&&(e=this._zoom);var o=this._zoom!==e;return this._zoom=e,this._lastCenter=t,this._pixelOrigin=this._getNewPixelOrigin(t),n?i&&i.pinch&&this.fire(\"zoom\",i):((o||i&&i.pinch)&&this.fire(\"zoom\",i),this.fire(\"move\",i)),this},_moveEnd:function(t){return t&&this.fire(\"zoomend\"),this.fire(\"moveend\")},_stop:function(){return r(this._flyToFrame),this._panAnim&&this._panAnim.stop(),this},_rawPanBy:function(t){Z(this._mapPane,this._getMapPanePos().subtract(t))},_getZoomSpan:function(){return this.getMaxZoom()-this.getMinZoom()},_panInsideMaxBounds:function(){this._enforcingBounds||this.panInsideBounds(this.options.maxBounds)},_checkIfLoaded:function(){if(!this._loaded)throw new Error(\"Set map center and zoom first.\")},_initEvents:function(t){this._targets={};var e=t?k:S;e((this._targets[h(this._container)]=this)._container,\"click dblclick mousedown mouseup mouseover mouseout mousemove contextmenu keypress keydown keyup\",this._handleDOMEvent,this),this.options.trackResize&&e(window,\"resize\",this._onResize,this),b.any3d&&this.options.transform3DLimit&&(t?this.off:this.on).call(this,\"moveend\",this._onMoveEnd)},_onResize:function(){r(this._resizeRequest),this._resizeRequest=x(function(){this.invalidateSize({debounceMoveend:!0})},this)},_onScroll:function(){this._container.scrollTop=0,this._container.scrollLeft=0},_onMoveEnd:function(){var t=this._getMapPanePos();Math.max(Math.abs(t.x),Math.abs(t.y))>=this.options.transform3DLimit&&this._resetView(this.getCenter(),this.getZoom())},_findEventTargets:function(t,e){for(var i,n=[],o=\"mouseout\"===e||\"mouseover\"===e,s=t.target||t.srcElement,r=!1;s;){if((i=this._targets[h(s)])&&(\"click\"===e||\"preclick\"===e)&&this._draggableMoved(i)){r=!0;break}if(i&&i.listens(e,!0)){if(o&&!We(s,t))break;if(n.push(i),o)break}if(s===this._container)break;s=s.parentNode}return n=n.length||r||o||!this.listens(e,!0)?n:[this]},_isClickD",
+    "isabled:function(t){for(;t&&t!==this._container;){if(t._leaflet_disable_click)return!0;t=t.parentNode}},_handleDOMEvent:function(t){var e,i=t.target||t.srcElement;!this._loaded||i._leaflet_disable_events||\"click\"===t.type&&this._isClickDisabled(i)||(\"mousedown\"===(e=t.type)&&Me(i),this._fireDOMEvent(t,e))},_mouseEvents:[\"click\",\"dblclick\",\"mouseover\",\"mouseout\",\"contextmenu\"],_fireDOMEvent:function(t,e,i){\"click\"===t.type&&((a=l({},t)).type=\"preclick\",this._fireDOMEvent(a,a.type,i));var n=this._findEventTargets(t,e);if(i){for(var o=[],s=0;s<i.length;s++)i[s].listens(e,!0)&&o.push(i[s]);n=o.concat(n)}if(n.length){\"contextmenu\"===e&&O(t);var r,a=n[0],h={originalEvent:t};for(\"keypress\"!==t.type&&\"keydown\"!==t.type&&\"keyup\"!==t.type&&(r=a.getLatLng&&(!a._radius||a._radius<=10),h.containerPoint=r?this.latLngToContainerPoint(a.getLatLng()):this.mouseEventToContainerPoint(t),h.layerPoint=this.containerPointToLayerPoint(h.containerPoint),h.latlng=r?a.getLatLng():this.layerPointToLatLng(h.layerPoint)),s=0;s<n.length;s++)if(n[s].fire(e,h,!0),h.originalEvent._stopped||!1===n[s].options.bubblingMouseEvents&&-1!==G(this._mouseEvents,e))return}},_draggableMoved:function(t){return(t=t.dragging&&t.dragging.enabled()?t:this).dragging&&t.dragging.moved()||this.boxZoom&&this.boxZoom.moved()},_clearHandlers:function(){for(var t=0,e=this._handlers.length;t<e;t++)this._handlers[t].disable()},whenReady:function(t,e){return this._loaded?t.call(e||this,{target:this}):this.on(\"load\",t,e),this},_getMapPanePos:function(){return Pe(this._mapPane)||new p(0,0)},_moved:function(){var t=this._getMapPanePos();return t&&!t.equals([0,0])},_getTopLeftPoint:function(t,e){return(t&&void 0!==e?this._getNewPixelOrigin(t,e):this.getPixelOrigin()).subtract(this._getMapPanePos())},_getNewPixelOrigin:function(t,e){var i=this.getSize()._divideBy(2);return this.project(t,e)._subtract(i)._add(this._getMapPanePos())._round()},_latLngToNewLayerPoint:function(t,e,i){i=this._getNewPixelOrigin(i,e);return this.project",
+    "(t,e)._subtract(i)},_latLngBoundsToNewLayerBounds:function(t,e,i){i=this._getNewPixelOrigin(i,e);return _([this.project(t.getSouthWest(),e)._subtract(i),this.project(t.getNorthWest(),e)._subtract(i),this.project(t.getSouthEast(),e)._subtract(i),this.project(t.getNorthEast(),e)._subtract(i)])},_getCenterLayerPoint:function(){return this.containerPointToLayerPoint(this.getSize()._divideBy(2))},_getCenterOffset:function(t){return this.latLngToLayerPoint(t).subtract(this._getCenterLayerPoint())},_limitCenter:function(t,e,i){var n,o;return!i||(n=this.project(t,e),o=this.getSize().divideBy(2),o=new f(n.subtract(o),n.add(o)),o=this._getBoundsOffset(o,i,e),Math.abs(o.x)<=1&&Math.abs(o.y)<=1)?t:this.unproject(n.add(o),e)},_limitOffset:function(t,e){var i;return e?(i=new f((i=this.getPixelBounds()).min.add(t),i.max.add(t)),t.add(this._getBoundsOffset(i,e))):t},_getBoundsOffset:function(t,e,i){e=_(this.project(e.getNorthEast(),i),this.project(e.getSouthWest(),i)),i=e.min.subtract(t.min),e=e.max.subtract(t.max);return new p(this._rebound(i.x,-e.x),this._rebound(i.y,-e.y))},_rebound:function(t,e){return 0<t+e?Math.round(t-e)/2:Math.max(0,Math.ceil(t))-Math.max(0,Math.floor(e))},_limitZoom:function(t){var e=this.getMinZoom(),i=this.getMaxZoom(),n=b.any3d?this.options.zoomSnap:1;return n&&(t=Math.round(t/n)*n),Math.max(e,Math.min(i,t))},_onPanTransitionStep:function(){this.fire(\"move\")},_onPanTransitionEnd:function(){z(this._mapPane,\"leaflet-pan-anim\"),this.fire(\"moveend\")},_tryAnimatedPan:function(t,e){t=this._getCenterOffset(t)._trunc();return!(!0!==(e&&e.animate)&&!this.getSize().contains(t))&&(this.panBy(t,e),!0)},_createAnimProxy:function(){var t=this._proxy=P(\"div\",\"leaflet-proxy leaflet-zoom-animated\");this._panes.mapPane.appendChild(t),this.on(\"zoomanim\",function(t){var e=ue,i=this._proxy.style[e];be(this._proxy,this.project(t.center,t.zoom),this.getZoomScale(t.zoom,1)),i===this._proxy.style[e]&&this._animatingZoom&&this._onZoomTransitionEnd()},this),this.on(\"load moveend\"",
+    ",this._animMoveEnd,this),this._on(\"unload\",this._destroyAnimProxy,this)},_destroyAnimProxy:function(){T(this._proxy),this.off(\"load moveend\",this._animMoveEnd,this),delete this._proxy},_animMoveEnd:function(){var t=this.getCenter(),e=this.getZoom();be(this._proxy,this.project(t,e),this.getZoomScale(e,1))},_catchTransitionEnd:function(t){this._animatingZoom&&0<=t.propertyName.indexOf(\"transform\")&&this._onZoomTransitionEnd()},_nothingToAnimate:function(){return!this._container.getElementsByClassName(\"leaflet-zoom-animated\").length},_tryAnimatedZoom:function(t,e,i){if(!this._animatingZoom){if(i=i||{},!this._zoomAnimated||!1===i.animate||this._nothingToAnimate()||Math.abs(e-this._zoom)>this.options.zoomAnimationThreshold)return!1;var n=this.getZoomScale(e),n=this._getCenterOffset(t)._divideBy(1-1/n);if(!0!==i.animate&&!this.getSize().contains(n))return!1;x(function(){this._moveStart(!0,i.noMoveStart||!1)._animateZoom(t,e,!0)},this)}return!0},_animateZoom:function(t,e,i,n){this._mapPane&&(i&&(this._animatingZoom=!0,this._animateToCenter=t,this._animateToZoom=e,M(this._mapPane,\"leaflet-zoom-anim\")),this.fire(\"zoomanim\",{center:t,zoom:e,noUpdate:n}),this._tempFireZoomEvent||(this._tempFireZoomEvent=this._zoom!==this._animateToZoom),this._move(this._animateToCenter,this._animateToZoom,void 0,!0),setTimeout(a(this._onZoomTransitionEnd,this),250))},_onZoomTransitionEnd:function(){this._animatingZoom&&(this._mapPane&&z(this._mapPane,\"leaflet-zoom-anim\"),this._animatingZoom=!1,this._move(this._animateToCenter,this._animateToZoom,void 0,!0),this._tempFireZoomEvent&&this.fire(\"zoom\"),delete this._tempFireZoomEvent,this.fire(\"move\"),this._moveEnd(!0))}});function Ue(t){return new B(t)}var B=et.extend({options:{position:\"topright\"},initialize:function(t){c(this,t)},getPosition:function(){return this.options.position},setPosition:function(t){var e=this._map;return e&&e.removeControl(this),this.options.position=t,e&&e.addControl(this),this},getContainer:function(){return this._conta",
+    "iner},addTo:function(t){this.remove(),this._map=t;var e=this._container=this.onAdd(t),i=this.getPosition(),t=t._controlCorners[i];return M(e,\"leaflet-control\"),-1!==i.indexOf(\"bottom\")?t.insertBefore(e,t.firstChild):t.appendChild(e),this._map.on(\"unload\",this.remove,this),this},remove:function(){return this._map&&(T(this._container),this.onRemove&&this.onRemove(this._map),this._map.off(\"unload\",this.remove,this),this._map=null),this},_refocusOnMap:function(t){this._map&&t&&0<t.screenX&&0<t.screenY&&this._map.getContainer().focus()}}),Ve=(A.include({addControl:function(t){return t.addTo(this),this},removeControl:function(t){return t.remove(),this},_initControlPos:function(){var i=this._controlCorners={},n=\"leaflet-\",o=this._controlContainer=P(\"div\",n+\"control-container\",this._container);function t(t,e){i[t+e]=P(\"div\",n+t+\" \"+n+e,o)}t(\"top\",\"left\"),t(\"top\",\"right\"),t(\"bottom\",\"left\"),t(\"bottom\",\"right\")},_clearControlPos:function(){for(var t in this._controlCorners)T(this._controlCorners[t]);T(this._controlContainer),delete this._controlCorners,delete this._controlContainer}}),B.extend({options:{collapsed:!0,position:\"topright\",autoZIndex:!0,hideSingleBase:!1,sortLayers:!1,sortFunction:function(t,e,i,n){return i<n?-1:n<i?1:0}},initialize:function(t,e,i){for(var n in c(this,i),this._layerControlInputs=[],this._layers=[],this._lastZIndex=0,this._handlingClick=!1,this._preventClick=!1,t)this._addLayer(t[n],n);for(n in e)this._addLayer(e[n],n,!0)},onAdd:function(t){this._initLayout(),this._update(),(this._map=t).on(\"zoomend\",this._checkDisabledLayers,this);for(var e=0;e<this._layers.length;e++)this._layers[e].layer.on(\"add remove\",this._onLayerChange,this);return this._container},addTo:function(t){return B.prototype.addTo.call(this,t),this._expandIfNotCollapsed()},onRemove:function(){this._map.off(\"zoomend\",this._checkDisabledLayers,this);for(var t=0;t<this._layers.length;t++)this._layers[t].layer.off(\"add remove\",this._onLayerChange,this)},addBaseLayer:function(t,e){retu",
+    "rn this._addLayer(t,e),this._map?this._update():this},addOverlay:function(t,e){return this._addLayer(t,e,!0),this._map?this._update():this},removeLayer:function(t){t.off(\"add remove\",this._onLayerChange,this);t=this._getLayer(h(t));return t&&this._layers.splice(this._layers.indexOf(t),1),this._map?this._update():this},expand:function(){M(this._container,\"leaflet-control-layers-expanded\"),this._section.style.height=null;var t=this._map.getSize().y-(this._container.offsetTop+50);return t<this._section.clientHeight?(M(this._section,\"leaflet-control-layers-scrollbar\"),this._section.style.height=t+\"px\"):z(this._section,\"leaflet-control-layers-scrollbar\"),this._checkDisabledLayers(),this},collapse:function(){return z(this._container,\"leaflet-control-layers-expanded\"),this},_initLayout:function(){var t=\"leaflet-control-layers\",e=this._container=P(\"div\",t),i=this.options.collapsed,n=(e.setAttribute(\"aria-haspopup\",!0),Ie(e),Be(e),this._section=P(\"section\",t+\"-list\")),o=(i&&(this._map.on(\"click\",this.collapse,this),S(e,{mouseenter:this._expandSafely,mouseleave:this.collapse},this)),this._layersLink=P(\"a\",t+\"-toggle\",e));o.href=\"#\",o.title=\"Layers\",o.setAttribute(\"role\",\"button\"),S(o,{keydown:function(t){13===t.keyCode&&this._expandSafely()},click:function(t){O(t),this._expandSafely()}},this),i||this.expand(),this._baseLayersList=P(\"div\",t+\"-base\",n),this._separator=P(\"div\",t+\"-separator\",n),this._overlaysList=P(\"div\",t+\"-overlays\",n),e.appendChild(n)},_getLayer:function(t){for(var e=0;e<this._layers.length;e++)if(this._layers[e]&&h(this._layers[e].layer)===t)return this._layers[e]},_addLayer:function(t,e,i){this._map&&t.on(\"add remove\",this._onLayerChange,this),this._layers.push({layer:t,name:e,overlay:i}),this.options.sortLayers&&this._layers.sort(a(function(t,e){return this.options.sortFunction(t.layer,e.layer,t.name,e.name)},this)),this.options.autoZIndex&&t.setZIndex&&(this._lastZIndex++,t.setZIndex(this._lastZIndex)),this._expandIfNotCollapsed()},_update:function(){if(t",
+    "his._container){me(this._baseLayersList),me(this._overlaysList),this._layerControlInputs=[];for(var t,e,i,n=0,o=0;o<this._layers.length;o++)i=this._layers[o],this._addItem(i),e=e||i.overlay,t=t||!i.overlay,n+=i.overlay?0:1;this.options.hideSingleBase&&(this._baseLayersList.style.display=(t=t&&1<n)?\"\":\"none\"),this._separator.style.display=e&&t?\"\":\"none\"}return this},_onLayerChange:function(t){this._handlingClick||this._update();var e=this._getLayer(h(t.target)),t=e.overlay?\"add\"===t.type?\"overlayadd\":\"overlayremove\":\"add\"===t.type?\"baselayerchange\":null;t&&this._map.fire(t,e)},_createRadioElement:function(t,e){t='<input type=\"radio\" class=\"leaflet-control-layers-selector\" name=\"'+t+'\"'+(e?' checked=\"checked\"':\"\")+\"/>\",e=document.createElement(\"div\");return e.innerHTML=t,e.firstChild},_addItem:function(t){var e,i=document.createElement(\"label\"),n=this._map.hasLayer(t.layer),n=(t.overlay?((e=document.createElement(\"input\")).type=\"checkbox\",e.className=\"leaflet-control-layers-selector\",e.defaultChecked=n):e=this._createRadioElement(\"leaflet-base-layers_\"+h(this),n),this._layerControlInputs.push(e),e.layerId=h(t.layer),S(e,\"click\",this._onInputClick,this),document.createElement(\"span\")),o=(n.innerHTML=\" \"+t.name,document.createElement(\"span\"));return i.appendChild(o),o.appendChild(e),o.appendChild(n),(t.overlay?this._overlaysList:this._baseLayersList).appendChild(i),this._checkDisabledLayers(),i},_onInputClick:function(){if(!this._preventClick){var t,e,i=this._layerControlInputs,n=[],o=[];this._handlingClick=!0;for(var s=i.length-1;0<=s;s--)t=i[s],e=this._getLayer(t.layerId).layer,t.checked?n.push(e):t.checked||o.push(e);for(s=0;s<o.length;s++)this._map.hasLayer(o[s])&&this._map.removeLayer(o[s]);for(s=0;s<n.length;s++)this._map.hasLayer(n[s])||this._map.addLayer(n[s]);this._handlingClick=!1,this._refocusOnMap()}},_checkDisabledLayers:function(){for(var t,e,i=this._layerControlInputs,n=this._map.getZoom(),o=i.length-1;0<=o;o--)t=i[o],e=this._getLayer(t.layerId).layer,t.d",
+    "isabled=void 0!==e.options.minZoom&&n<e.options.minZoom||void 0!==e.options.maxZoom&&n>e.options.maxZoom},_expandIfNotCollapsed:function(){return this._map&&!this.options.collapsed&&this.expand(),this},_expandSafely:function(){var t=this._section,e=(this._preventClick=!0,S(t,\"click\",O),this.expand(),this);setTimeout(function(){k(t,\"click\",O),e._preventClick=!1})}})),qe=B.extend({options:{position:\"topleft\",zoomInText:'<span aria-hidden=\"true\">+</span>',zoomInTitle:\"Zoom in\",zoomOutText:'<span aria-hidden=\"true\">&#x2212;</span>',zoomOutTitle:\"Zoom out\"},onAdd:function(t){var e=\"leaflet-control-zoom\",i=P(\"div\",e+\" leaflet-bar\"),n=this.options;return this._zoomInButton=this._createButton(n.zoomInText,n.zoomInTitle,e+\"-in\",i,this._zoomIn),this._zoomOutButton=this._createButton(n.zoomOutText,n.zoomOutTitle,e+\"-out\",i,this._zoomOut),this._updateDisabled(),t.on(\"zoomend zoomlevelschange\",this._updateDisabled,this),i},onRemove:function(t){t.off(\"zoomend zoomlevelschange\",this._updateDisabled,this)},disable:function(){return this._disabled=!0,this._updateDisabled(),this},enable:function(){return this._disabled=!1,this._updateDisabled(),this},_zoomIn:function(t){!this._disabled&&this._map._zoom<this._map.getMaxZoom()&&this._map.zoomIn(this._map.options.zoomDelta*(t.shiftKey?3:1))},_zoomOut:function(t){!this._disabled&&this._map._zoom>this._map.getMinZoom()&&this._map.zoomOut(this._map.options.zoomDelta*(t.shiftKey?3:1))},_createButton:function(t,e,i,n,o){i=P(\"a\",i,n);return i.innerHTML=t,i.href=\"#\",i.title=e,i.setAttribute(\"role\",\"button\"),i.setAttribute(\"aria-label\",e),Ie(i),S(i,\"click\",Re),S(i,\"click\",o,this),S(i,\"click\",this._refocusOnMap,this),i},_updateDisabled:function(){var t=this._map,e=\"leaflet-disabled\";z(this._zoomInButton,e),z(this._zoomOutButton,e),this._zoomInButton.setAttribute(\"aria-disabled\",\"false\"),this._zoomOutButton.setAttribute(\"aria-disabled\",\"false\"),!this._disabled&&t._zoom!==t.getMinZoom()||(M(this._zoomOutButton,e),this._zoomOutButton.setAttribute(\"",
+    "aria-disabled\",\"true\")),!this._disabled&&t._zoom!==t.getMaxZoom()||(M(this._zoomInButton,e),this._zoomInButton.setAttribute(\"aria-disabled\",\"true\"))}}),Ge=(A.mergeOptions({zoomControl:!0}),A.addInitHook(function(){this.options.zoomControl&&(this.zoomControl=new qe,this.addControl(this.zoomControl))}),B.extend({options:{position:\"bottomleft\",maxWidth:100,metric:!0,imperial:!0},onAdd:function(t){var e=\"leaflet-control-scale\",i=P(\"div\",e),n=this.options;return this._addScales(n,e+\"-line\",i),t.on(n.updateWhenIdle?\"moveend\":\"move\",this._update,this),t.whenReady(this._update,this),i},onRemove:function(t){t.off(this.options.updateWhenIdle?\"moveend\":\"move\",this._update,this)},_addScales:function(t,e,i){t.metric&&(this._mScale=P(\"div\",e,i)),t.imperial&&(this._iScale=P(\"div\",e,i))},_update:function(){var t=this._map,e=t.getSize().y/2,t=t.distance(t.containerPointToLatLng([0,e]),t.containerPointToLatLng([this.options.maxWidth,e]));this._updateScales(t)},_updateScales:function(t){this.options.metric&&t&&this._updateMetric(t),this.options.imperial&&t&&this._updateImperial(t)},_updateMetric:function(t){var e=this._getRoundNum(t);this._updateScale(this._mScale,e<1e3?e+\" m\":e/1e3+\" km\",e/t)},_updateImperial:function(t){var e,i,t=3.2808399*t;5280<t?(i=this._getRoundNum(e=t/5280),this._updateScale(this._iScale,i+\" mi\",i/e)):(i=this._getRoundNum(t),this._updateScale(this._iScale,i+\" ft\",i/t))},_updateScale:function(t,e,i){t.style.width=Math.round(this.options.maxWidth*i)+\"px\",t.innerHTML=e},_getRoundNum:function(t){var e=Math.pow(10,(Math.floor(t)+\"\").length-1),t=t/e;return e*(t=10<=t?10:5<=t?5:3<=t?3:2<=t?2:1)}})),Ke=B.extend({options:{position:\"bottomright\",prefix:'<a href=\"https://leafletjs.com\" title=\"A JavaScript library for interactive maps\">'+(b.inlineSvg?'<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"8\" viewBox=\"0 0 12 8\" class=\"leaflet-attribution-flag\"><path fill=\"#4C7BE1\" d=\"M0 0h12v4H0z\"/><path fill=\"#FFD500\" d=\"M0 4h12v3H0z\"/><path fill=\"#E",
+    "0BC00\" d=\"M0 7h12v1H0z\"/></svg> ':\"\")+\"Leaflet</a>\"},initialize:function(t){c(this,t),this._attributions={}},onAdd:function(t){for(var e in(t.attributionControl=this)._container=P(\"div\",\"leaflet-control-attribution\"),Ie(this._container),t._layers)t._layers[e].getAttribution&&this.addAttribution(t._layers[e].getAttribution());return this._update(),t.on(\"layeradd\",this._addAttribution,this),this._container},onRemove:function(t){t.off(\"layeradd\",this._addAttribution,this)},_addAttribution:function(t){t.layer.getAttribution&&(this.addAttribution(t.layer.getAttribution()),t.layer.once(\"remove\",function(){this.removeAttribution(t.layer.getAttribution())},this))},setPrefix:function(t){return this.options.prefix=t,this._update(),this},addAttribution:function(t){return t&&(this._attributions[t]||(this._attributions[t]=0),this._attributions[t]++,this._update()),this},removeAttribution:function(t){return t&&this._attributions[t]&&(this._attributions[t]--,this._update()),this},_update:function(){if(this._map){var t,e=[];for(t in this._attributions)this._attributions[t]&&e.push(t);var i=[];this.options.prefix&&i.push(this.options.prefix),e.length&&i.push(e.join(\", \")),this._container.innerHTML=i.join(' <span aria-hidden=\"true\">|</span> ')}}}),n=(A.mergeOptions({attributionControl:!0}),A.addInitHook(function(){this.options.attributionControl&&(new Ke).addTo(this)}),B.Layers=Ve,B.Zoom=qe,B.Scale=Ge,B.Attribution=Ke,Ue.layers=function(t,e,i){return new Ve(t,e,i)},Ue.zoom=function(t){return new qe(t)},Ue.scale=function(t){return new Ge(t)},Ue.attribution=function(t){return new Ke(t)},et.extend({initialize:function(t){this._map=t},enable:function(){return this._enabled||(this._enabled=!0,this.addHooks()),this},disable:function(){return this._enabled&&(this._enabled=!1,this.removeHooks()),this},enabled:function(){return!!this._enabled}})),ft=(n.addTo=function(t,e){return t.addHandler(e,this),this},{Events:e}),Ye=b.touch?\"touchstart mousedown\":\"mousedown\",Xe=it.extend({options:{clickTo",
+    "lerance:3},initialize:function(t,e,i,n){c(this,n),this._element=t,this._dragStartTarget=e||t,this._preventOutline=i},enable:function(){this._enabled||(S(this._dragStartTarget,Ye,this._onDown,this),this._enabled=!0)},disable:function(){this._enabled&&(Xe._dragging===this&&this.finishDrag(!0),k(this._dragStartTarget,Ye,this._onDown,this),this._enabled=!1,this._moved=!1)},_onDown:function(t){var e,i;this._enabled&&(this._moved=!1,ve(this._element,\"leaflet-zoom-anim\")||(t.touches&&1!==t.touches.length?Xe._dragging===this&&this.finishDrag():Xe._dragging||t.shiftKey||1!==t.which&&1!==t.button&&!t.touches||((Xe._dragging=this)._preventOutline&&Me(this._element),Le(),re(),this._moving||(this.fire(\"down\"),i=t.touches?t.touches[0]:t,e=Ce(this._element),this._startPoint=new p(i.clientX,i.clientY),this._startPos=Pe(this._element),this._parentScale=Ze(e),i=\"mousedown\"===t.type,S(document,i?\"mousemove\":\"touchmove\",this._onMove,this),S(document,i?\"mouseup\":\"touchend touchcancel\",this._onUp,this)))))},_onMove:function(t){var e;this._enabled&&(t.touches&&1<t.touches.length?this._moved=!0:!(e=new p((e=t.touches&&1===t.touches.length?t.touches[0]:t).clientX,e.clientY)._subtract(this._startPoint)).x&&!e.y||Math.abs(e.x)+Math.abs(e.y)<this.options.clickTolerance||(e.x/=this._parentScale.x,e.y/=this._parentScale.y,O(t),this._moved||(this.fire(\"dragstart\"),this._moved=!0,M(document.body,\"leaflet-dragging\"),this._lastTarget=t.target||t.srcElement,window.SVGElementInstance&&this._lastTarget instanceof window.SVGElementInstance&&(this._lastTarget=this._lastTarget.correspondingUseElement),M(this._lastTarget,\"leaflet-drag-target\")),this._newPos=this._startPos.add(e),this._moving=!0,this._lastEvent=t,this._updatePosition()))},_updatePosition:function(){var t={originalEvent:this._lastEvent};this.fire(\"predrag\",t),Z(this._element,this._newPos),this.fire(\"drag\",t)},_onUp:function(){this._enabled&&this.finishDrag()},finishDrag:function(t){z(document.body,\"leaflet-dragging\"),this._lastTarget&&(z(thi",
+    "s._lastTarget,\"leaflet-drag-target\"),this._lastTarget=null),k(document,\"mousemove touchmove\",this._onMove,this),k(document,\"mouseup touchend touchcancel\",this._onUp,this),Te(),ae();var e=this._moved&&this._moving;this._moving=!1,Xe._dragging=!1,e&&this.fire(\"dragend\",{noInertia:t,distance:this._newPos.distanceTo(this._startPos)})}});function Je(t,e,i){for(var n,o,s,r,a,h,l,u=[1,4,2,8],c=0,d=t.length;c<d;c++)t[c]._code=si(t[c],e);for(s=0;s<4;s++){for(h=u[s],n=[],c=0,o=(d=t.length)-1;c<d;o=c++)r=t[c],a=t[o],r._code&h?a._code&h||((l=oi(a,r,h,e,i))._code=si(l,e),n.push(l)):(a._code&h&&((l=oi(a,r,h,e,i))._code=si(l,e),n.push(l)),n.push(r));t=n}return t}function $e(t,e){var i,n,o,s,r,a,h;if(!t||0===t.length)throw new Error(\"latlngs not passed\");I(t)||(console.warn(\"latlngs are not flat! Only the first ring will be used\"),t=t[0]);for(var l=w([0,0]),u=g(t),c=(u.getNorthWest().distanceTo(u.getSouthWest())*u.getNorthEast().distanceTo(u.getNorthWest())<1700&&(l=Qe(t)),t.length),d=[],_=0;_<c;_++){var p=w(t[_]);d.push(e.project(w([p.lat-l.lat,p.lng-l.lng])))}for(_=r=a=h=0,i=c-1;_<c;i=_++)n=d[_],o=d[i],s=n.y*o.x-o.y*n.x,a+=(n.x+o.x)*s,h+=(n.y+o.y)*s,r+=3*s;u=0===r?d[0]:[a/r,h/r],u=e.unproject(m(u));return w([u.lat+l.lat,u.lng+l.lng])}function Qe(t){for(var e=0,i=0,n=0,o=0;o<t.length;o++){var s=w(t[o]);e+=s.lat,i+=s.lng,n++}return w([e/n,i/n])}var ti,gt={__proto__:null,clipPolygon:Je,polygonCenter:$e,centroid:Qe};function ei(t,e){if(e&&t.length){var i=t=function(t,e){for(var i=[t[0]],n=1,o=0,s=t.length;n<s;n++)(function(t,e){var i=e.x-t.x,e=e.y-t.y;return i*i+e*e})(t[n],t[o])>e&&(i.push(t[n]),o=n);o<s-1&&i.push(t[s-1]);return i}(t,e=e*e),n=i.length,o=new(typeof Uint8Array!=void 0+\"\"?Uint8Array:Array)(n);o[0]=o[n-1]=1,function t(e,i,n,o,s){var r,a,h,l=0;for(a=o+1;a<=s-1;a++)h=ri(e[a],e[o],e[s],!0),l<h&&(r=a,l=h);n<l&&(i[r]=1,t(e,i,n,o,r),t(e,i,n,r,s))}(i,o,e,0,n-1);var s,r=[];for(s=0;s<n;s++)o[s]&&r.push(i[s]);return r}return t.slice()}function ii(t,e,i){return Math.sqrt(ri(t,e,i,!",
+    "0))}function ni(t,e,i,n,o){var s,r,a,h=n?ti:si(t,i),l=si(e,i);for(ti=l;;){if(!(h|l))return[t,e];if(h&l)return!1;a=si(r=oi(t,e,s=h||l,i,o),i),s===h?(t=r,h=a):(e=r,l=a)}}function oi(t,e,i,n,o){var s,r,a=e.x-t.x,e=e.y-t.y,h=n.min,n=n.max;return 8&i?(s=t.x+a*(n.y-t.y)/e,r=n.y):4&i?(s=t.x+a*(h.y-t.y)/e,r=h.y):2&i?(s=n.x,r=t.y+e*(n.x-t.x)/a):1&i&&(s=h.x,r=t.y+e*(h.x-t.x)/a),new p(s,r,o)}function si(t,e){var i=0;return t.x<e.min.x?i|=1:t.x>e.max.x&&(i|=2),t.y<e.min.y?i|=4:t.y>e.max.y&&(i|=8),i}function ri(t,e,i,n){var o=e.x,e=e.y,s=i.x-o,r=i.y-e,a=s*s+r*r;return 0<a&&(1<(a=((t.x-o)*s+(t.y-e)*r)/a)?(o=i.x,e=i.y):0<a&&(o+=s*a,e+=r*a)),s=t.x-o,r=t.y-e,n?s*s+r*r:new p(o,e)}function I(t){return!d(t[0])||\"object\"!=typeof t[0][0]&&void 0!==t[0][0]}function ai(t){return console.warn(\"Deprecated use of _flat, please use L.LineUtil.isFlat instead.\"),I(t)}function hi(t,e){var i,n,o,s,r,a;if(!t||0===t.length)throw new Error(\"latlngs not passed\");I(t)||(console.warn(\"latlngs are not flat! Only the first ring will be used\"),t=t[0]);for(var h=w([0,0]),l=g(t),u=(l.getNorthWest().distanceTo(l.getSouthWest())*l.getNorthEast().distanceTo(l.getNorthWest())<1700&&(h=Qe(t)),t.length),c=[],d=0;d<u;d++){var _=w(t[d]);c.push(e.project(w([_.lat-h.lat,_.lng-h.lng])))}for(i=d=0;d<u-1;d++)i+=c[d].distanceTo(c[d+1])/2;if(0===i)a=c[0];else for(n=d=0;d<u-1;d++)if(o=c[d],s=c[d+1],i<(n+=r=o.distanceTo(s))){a=[s.x-(r=(n-i)/r)*(s.x-o.x),s.y-r*(s.y-o.y)];break}l=e.unproject(m(a));return w([l.lat+h.lat,l.lng+h.lng])}var vt={__proto__:null,simplify:ei,pointToSegmentDistance:ii,closestPointOnSegment:function(t,e,i){return ri(t,e,i)},clipSegment:ni,_getEdgeIntersection:oi,_getBitCode:si,_sqClosestPointOnSegment:ri,isFlat:I,_flat:ai,polylineCenter:hi},yt={project:function(t){return new p(t.lng,t.lat)},unproject:function(t){return new v(t.y,t.x)},bounds:new f([-180,-90],[180,90])},xt={R:6378137,R_MINOR:6356752.314245179,bounds:new f([-20037508.34279,-15496570.73972],[20037508.34279,18764656.23138]),project:function",
+    "(t){var e=Math.PI/180,i=this.R,n=t.lat*e,o=this.R_MINOR/i,o=Math.sqrt(1-o*o),s=o*Math.sin(n),s=Math.tan(Math.PI/4-n/2)/Math.pow((1-s)/(1+s),o/2),n=-i*Math.log(Math.max(s,1e-10));return new p(t.lng*e*i,n)},unproject:function(t){for(var e,i=180/Math.PI,n=this.R,o=this.R_MINOR/n,s=Math.sqrt(1-o*o),r=Math.exp(-t.y/n),a=Math.PI/2-2*Math.atan(r),h=0,l=.1;h<15&&1e-7<Math.abs(l);h++)e=s*Math.sin(a),e=Math.pow((1-e)/(1+e),s/2),a+=l=Math.PI/2-2*Math.atan(r*e)-a;return new v(a*i,t.x*i/n)}},wt={__proto__:null,LonLat:yt,Mercator:xt,SphericalMercator:rt},Pt=l({},st,{code:\"EPSG:3395\",projection:xt,transformation:ht(bt=.5/(Math.PI*xt.R),.5,-bt,.5)}),li=l({},st,{code:\"EPSG:4326\",projection:yt,transformation:ht(1/180,1,-1/180,.5)}),Lt=l({},ot,{projection:yt,transformation:ht(1,0,-1,0),scale:function(t){return Math.pow(2,t)},zoom:function(t){return Math.log(t)/Math.LN2},distance:function(t,e){var i=e.lng-t.lng,e=e.lat-t.lat;return Math.sqrt(i*i+e*e)},infinite:!0}),o=(ot.Earth=st,ot.EPSG3395=Pt,ot.EPSG3857=lt,ot.EPSG900913=ut,ot.EPSG4326=li,ot.Simple=Lt,it.extend({options:{pane:\"overlayPane\",attribution:null,bubblingMouseEvents:!0},addTo:function(t){return t.addLayer(this),this},remove:function(){return this.removeFrom(this._map||this._mapToAdd)},removeFrom:function(t){return t&&t.removeLayer(this),this},getPane:function(t){return this._map.getPane(t?this.options[t]||t:this.options.pane)},addInteractiveTarget:function(t){return this._map._targets[h(t)]=this},removeInteractiveTarget:function(t){return delete this._map._targets[h(t)],this},getAttribution:function(){return this.options.attribution},_layerAdd:function(t){var e,i=t.target;i.hasLayer(this)&&(this._map=i,this._zoomAnimated=i._zoomAnimated,this.getEvents&&(e=this.getEvents(),i.on(e,this),this.once(\"remove\",function(){i.off(e,this)},this)),this.onAdd(i),this.fire(\"add\"),i.fire(\"layeradd\",{layer:this}))}})),ui=(A.include({addLayer:function(t){var e;if(t._layerAdd)return e=h(t),this._layers[e]||((this._layers[e]=t)._mapToAdd=this",
+    ",t.beforeAdd&&t.beforeAdd(this),this.whenReady(t._layerAdd,t)),this;throw new Error(\"The provided object is not a Layer.\")},removeLayer:function(t){var e=h(t);return this._layers[e]&&(this._loaded&&t.onRemove(this),delete this._layers[e],this._loaded&&(this.fire(\"layerremove\",{layer:t}),t.fire(\"remove\")),t._map=t._mapToAdd=null),this},hasLayer:function(t){return h(t)in this._layers},eachLayer:function(t,e){for(var i in this._layers)t.call(e,this._layers[i]);return this},_addLayers:function(t){for(var e=0,i=(t=t?d(t)?t:[t]:[]).length;e<i;e++)this.addLayer(t[e])},_addZoomLimit:function(t){isNaN(t.options.maxZoom)&&isNaN(t.options.minZoom)||(this._zoomBoundLayers[h(t)]=t,this._updateZoomLevels())},_removeZoomLimit:function(t){t=h(t);this._zoomBoundLayers[t]&&(delete this._zoomBoundLayers[t],this._updateZoomLevels())},_updateZoomLevels:function(){var t,e=1/0,i=-1/0,n=this._getZoomSpan();for(t in this._zoomBoundLayers)var o=this._zoomBoundLayers[t].options,e=void 0===o.minZoom?e:Math.min(e,o.minZoom),i=void 0===o.maxZoom?i:Math.max(i,o.maxZoom);this._layersMaxZoom=i===-1/0?void 0:i,this._layersMinZoom=e===1/0?void 0:e,n!==this._getZoomSpan()&&this.fire(\"zoomlevelschange\"),void 0===this.options.maxZoom&&this._layersMaxZoom&&this.getZoom()>this._layersMaxZoom&&this.setZoom(this._layersMaxZoom),void 0===this.options.minZoom&&this._layersMinZoom&&this.getZoom()<this._layersMinZoom&&this.setZoom(this._layersMinZoom)}}),o.extend({initialize:function(t,e){var i,n;if(c(this,e),this._layers={},t)for(i=0,n=t.length;i<n;i++)this.addLayer(t[i])},addLayer:function(t){var e=this.getLayerId(t);return this._layers[e]=t,this._map&&this._map.addLayer(t),this},removeLayer:function(t){t=t in this._layers?t:this.getLayerId(t);return this._map&&this._layers[t]&&this._map.removeLayer(this._layers[t]),delete this._layers[t],this},hasLayer:function(t){return(\"number\"==typeof t?t:this.getLayerId(t))in this._layers},clearLayers:function(){return this.eachLayer(this.removeLayer,this)},invoke:functi",
+    "on(t){var e,i,n=Array.prototype.slice.call(arguments,1);for(e in this._layers)(i=this._layers[e])[t]&&i[t].apply(i,n);return this},onAdd:function(t){this.eachLayer(t.addLayer,t)},onRemove:function(t){this.eachLayer(t.removeLayer,t)},eachLayer:function(t,e){for(var i in this._layers)t.call(e,this._layers[i]);return this},getLayer:function(t){return this._layers[t]},getLayers:function(){var t=[];return this.eachLayer(t.push,t),t},setZIndex:function(t){return this.invoke(\"setZIndex\",t)},getLayerId:h})),ci=ui.extend({addLayer:function(t){return this.hasLayer(t)?this:(t.addEventParent(this),ui.prototype.addLayer.call(this,t),this.fire(\"layeradd\",{layer:t}))},removeLayer:function(t){return this.hasLayer(t)?((t=t in this._layers?this._layers[t]:t).removeEventParent(this),ui.prototype.removeLayer.call(this,t),this.fire(\"layerremove\",{layer:t})):this},setStyle:function(t){return this.invoke(\"setStyle\",t)},bringToFront:function(){return this.invoke(\"bringToFront\")},bringToBack:function(){return this.invoke(\"bringToBack\")},getBounds:function(){var t,e=new s;for(t in this._layers){var i=this._layers[t];e.extend(i.getBounds?i.getBounds():i.getLatLng())}return e}}),di=et.extend({options:{popupAnchor:[0,0],tooltipAnchor:[0,0],crossOrigin:!1},initialize:function(t){c(this,t)},createIcon:function(t){return this._createIcon(\"icon\",t)},createShadow:function(t){return this._createIcon(\"shadow\",t)},_createIcon:function(t,e){var i=this._getIconUrl(t);if(i)return i=this._createImg(i,e&&\"IMG\"===e.tagName?e:null),this._setIconStyles(i,t),!this.options.crossOrigin&&\"\"!==this.options.crossOrigin||(i.crossOrigin=!0===this.options.crossOrigin?\"\":this.options.crossOrigin),i;if(\"icon\"===t)throw new Error(\"iconUrl not set in Icon options (see the docs).\");return null},_setIconStyles:function(t,e){var i=this.options,n=i[e+\"Size\"],n=m(n=\"number\"==typeof n?[n,n]:n),o=m(\"shadow\"===e&&i.shadowAnchor||i.iconAnchor||n&&n.divideBy(2,!0));t.className=\"leaflet-marker-\"+e+\" \"+(i.className||\"\"),o&&(t.style.ma",
+    "rginLeft=-o.x+\"px\",t.style.marginTop=-o.y+\"px\"),n&&(t.style.width=n.x+\"px\",t.style.height=n.y+\"px\")},_createImg:function(t,e){return(e=e||document.createElement(\"img\")).src=t,e},_getIconUrl:function(t){return b.retina&&this.options[t+\"RetinaUrl\"]||this.options[t+\"Url\"]}});var _i=di.extend({options:{iconUrl:\"marker-icon.png\",iconRetinaUrl:\"marker-icon-2x.png\",shadowUrl:\"marker-shadow.png\",iconSize:[25,41],iconAnchor:[12,41],popupAnchor:[1,-34],tooltipAnchor:[16,-28],shadowSize:[41,41]},_getIconUrl:function(t){return\"string\"!=typeof _i.imagePath&&(_i.imagePath=this._detectIconPath()),(this.options.imagePath||_i.imagePath)+di.prototype._getIconUrl.call(this,t)},_stripUrl:function(t){function e(t,e,i){return(e=e.exec(t))&&e[i]}return(t=e(t,/^url\\((['\"])?(.+)\\1\\)$/,2))&&e(t,/^(.*)marker-icon\\.png$/,1)},_detectIconPath:function(){var t=P(\"div\",\"leaflet-default-icon-path\",document.body),e=pe(t,\"background-image\")||pe(t,\"backgroundImage\");return document.body.removeChild(t),(e=this._stripUrl(e))?e:(t=document.querySelector('link[href$=\"leaflet.css\"]'))?t.href.substring(0,t.href.length-\"leaflet.css\".length-1):\"\"}}),pi=n.extend({initialize:function(t){this._marker=t},addHooks:function(){var t=this._marker._icon;this._draggable||(this._draggable=new Xe(t,t,!0)),this._draggable.on({dragstart:this._onDragStart,predrag:this._onPreDrag,drag:this._onDrag,dragend:this._onDragEnd},this).enable(),M(t,\"leaflet-marker-draggable\")},removeHooks:function(){this._draggable.off({dragstart:this._onDragStart,predrag:this._onPreDrag,drag:this._onDrag,dragend:this._onDragEnd},this).disable(),this._marker._icon&&z(this._marker._icon,\"leaflet-marker-draggable\")},moved:function(){return this._draggable&&this._draggable._moved},_adjustPan:function(t){var e=this._marker,i=e._map,n=this._marker.options.autoPanSpeed,o=this._marker.options.autoPanPadding,s=Pe(e._icon),r=i.getPixelBounds(),a=i.getPixelOrigin(),a=_(r.min._subtract(a).add(o),r.max._subtract(a).subtract(o));a.contains(s)||(o=m((Math.max(a.m",
+    "ax.x,s.x)-a.max.x)/(r.max.x-a.max.x)-(Math.min(a.min.x,s.x)-a.min.x)/(r.min.x-a.min.x),(Math.max(a.max.y,s.y)-a.max.y)/(r.max.y-a.max.y)-(Math.min(a.min.y,s.y)-a.min.y)/(r.min.y-a.min.y)).multiplyBy(n),i.panBy(o,{animate:!1}),this._draggable._newPos._add(o),this._draggable._startPos._add(o),Z(e._icon,this._draggable._newPos),this._onDrag(t),this._panRequest=x(this._adjustPan.bind(this,t)))},_onDragStart:function(){this._oldLatLng=this._marker.getLatLng(),this._marker.closePopup&&this._marker.closePopup(),this._marker.fire(\"movestart\").fire(\"dragstart\")},_onPreDrag:function(t){this._marker.options.autoPan&&(r(this._panRequest),this._panRequest=x(this._adjustPan.bind(this,t)))},_onDrag:function(t){var e=this._marker,i=e._shadow,n=Pe(e._icon),o=e._map.layerPointToLatLng(n);i&&Z(i,n),e._latlng=o,t.latlng=o,t.oldLatLng=this._oldLatLng,e.fire(\"move\",t).fire(\"drag\",t)},_onDragEnd:function(t){r(this._panRequest),delete this._oldLatLng,this._marker.fire(\"moveend\").fire(\"dragend\",t)}}),mi=o.extend({options:{icon:new _i,interactive:!0,keyboard:!0,title:\"\",alt:\"Marker\",zIndexOffset:0,opacity:1,riseOnHover:!1,riseOffset:250,pane:\"markerPane\",shadowPane:\"shadowPane\",bubblingMouseEvents:!1,autoPanOnFocus:!0,draggable:!1,autoPan:!1,autoPanPadding:[50,50],autoPanSpeed:10},initialize:function(t,e){c(this,e),this._latlng=w(t)},onAdd:function(t){this._zoomAnimated=this._zoomAnimated&&t.options.markerZoomAnimation,this._zoomAnimated&&t.on(\"zoomanim\",this._animateZoom,this),this._initIcon(),this.update()},onRemove:function(t){this.dragging&&this.dragging.enabled()&&(this.options.draggable=!0,this.dragging.removeHooks()),delete this.dragging,this._zoomAnimated&&t.off(\"zoomanim\",this._animateZoom,this),this._removeIcon(),this._removeShadow()},getEvents:function(){return{zoom:this.update,viewreset:this.update}},getLatLng:function(){return this._latlng},setLatLng:function(t){var e=this._latlng;return this._latlng=w(t),this.update(),this.fire(\"move\",{oldLatLng:e,latlng:this._latlng})},setZInd",
+    "exOffset:function(t){return this.options.zIndexOffset=t,this.update()},getIcon:function(){return this.options.icon},setIcon:function(t){return this.options.icon=t,this._map&&(this._initIcon(),this.update()),this._popup&&this.bindPopup(this._popup,this._popup.options),this},getElement:function(){return this._icon},update:function(){var t;return this._icon&&this._map&&(t=this._map.latLngToLayerPoint(this._latlng).round(),this._setPos(t)),this},_initIcon:function(){var t=this.options,e=\"leaflet-zoom-\"+(this._zoomAnimated?\"animated\":\"hide\"),i=t.icon.createIcon(this._icon),n=!1,i=(i!==this._icon&&(this._icon&&this._removeIcon(),n=!0,t.title&&(i.title=t.title),\"IMG\"===i.tagName&&(i.alt=t.alt||\"\")),M(i,e),t.keyboard&&(i.tabIndex=\"0\",i.setAttribute(\"role\",\"button\")),this._icon=i,t.riseOnHover&&this.on({mouseover:this._bringToFront,mouseout:this._resetZIndex}),this.options.autoPanOnFocus&&S(i,\"focus\",this._panOnFocus,this),t.icon.createShadow(this._shadow)),o=!1;i!==this._shadow&&(this._removeShadow(),o=!0),i&&(M(i,e),i.alt=\"\"),this._shadow=i,t.opacity<1&&this._updateOpacity(),n&&this.getPane().appendChild(this._icon),this._initInteraction(),i&&o&&this.getPane(t.shadowPane).appendChild(this._shadow)},_removeIcon:function(){this.options.riseOnHover&&this.off({mouseover:this._bringToFront,mouseout:this._resetZIndex}),this.options.autoPanOnFocus&&k(this._icon,\"focus\",this._panOnFocus,this),T(this._icon),this.removeInteractiveTarget(this._icon),this._icon=null},_removeShadow:function(){this._shadow&&T(this._shadow),this._shadow=null},_setPos:function(t){this._icon&&Z(this._icon,t),this._shadow&&Z(this._shadow,t),this._zIndex=t.y+this.options.zIndexOffset,this._resetZIndex()},_updateZIndex:function(t){this._icon&&(this._icon.style.zIndex=this._zIndex+t)},_animateZoom:function(t){t=this._map._latLngToNewLayerPoint(this._latlng,t.zoom,t.center).round();this._setPos(t)},_initInteraction:function(){var t;this.options.interactive&&(M(this._icon,\"leaflet-interactive\"),this.addInteracti",
+    "veTarget(this._icon),pi&&(t=this.options.draggable,this.dragging&&(t=this.dragging.enabled(),this.dragging.disable()),this.dragging=new pi(this),t&&this.dragging.enable()))},setOpacity:function(t){return this.options.opacity=t,this._map&&this._updateOpacity(),this},_updateOpacity:function(){var t=this.options.opacity;this._icon&&C(this._icon,t),this._shadow&&C(this._shadow,t)},_bringToFront:function(){this._updateZIndex(this.options.riseOffset)},_resetZIndex:function(){this._updateZIndex(0)},_panOnFocus:function(){var t,e,i=this._map;i&&(t=(e=this.options.icon.options).iconSize?m(e.iconSize):m(0,0),e=e.iconAnchor?m(e.iconAnchor):m(0,0),i.panInside(this._latlng,{paddingTopLeft:e,paddingBottomRight:t.subtract(e)}))},_getPopupAnchor:function(){return this.options.icon.options.popupAnchor},_getTooltipAnchor:function(){return this.options.icon.options.tooltipAnchor}});var fi=o.extend({options:{stroke:!0,color:\"#3388ff\",weight:3,opacity:1,lineCap:\"round\",lineJoin:\"round\",dashArray:null,dashOffset:null,fill:!1,fillColor:null,fillOpacity:.2,fillRule:\"evenodd\",interactive:!0,bubblingMouseEvents:!0},beforeAdd:function(t){this._renderer=t.getRenderer(this)},onAdd:function(){this._renderer._initPath(this),this._reset(),this._renderer._addPath(this)},onRemove:function(){this._renderer._removePath(this)},redraw:function(){return this._map&&this._renderer._updatePath(this),this},setStyle:function(t){return c(this,t),this._renderer&&(this._renderer._updateStyle(this),this.options.stroke&&t&&Object.prototype.hasOwnProperty.call(t,\"weight\")&&this._updateBounds()),this},bringToFront:function(){return this._renderer&&this._renderer._bringToFront(this),this},bringToBack:function(){return this._renderer&&this._renderer._bringToBack(this),this},getElement:function(){return this._path},_reset:function(){this._project(),this._update()},_clickTolerance:function(){return(this.options.stroke?this.options.weight/2:0)+(this._renderer.options.tolerance||0)}}),gi=fi.extend({options:{fill:!0,radius",
+    ":10},initialize:function(t,e){c(this,e),this._latlng=w(t),this._radius=this.options.radius},setLatLng:function(t){var e=this._latlng;return this._latlng=w(t),this.redraw(),this.fire(\"move\",{oldLatLng:e,latlng:this._latlng})},getLatLng:function(){return this._latlng},setRadius:function(t){return this.options.radius=this._radius=t,this.redraw()},getRadius:function(){return this._radius},setStyle:function(t){var e=t&&t.radius||this._radius;return fi.prototype.setStyle.call(this,t),this.setRadius(e),this},_project:function(){this._point=this._map.latLngToLayerPoint(this._latlng),this._updateBounds()},_updateBounds:function(){var t=this._radius,e=this._radiusY||t,i=this._clickTolerance(),t=[t+i,e+i];this._pxBounds=new f(this._point.subtract(t),this._point.add(t))},_update:function(){this._map&&this._updatePath()},_updatePath:function(){this._renderer._updateCircle(this)},_empty:function(){return this._radius&&!this._renderer._bounds.intersects(this._pxBounds)},_containsPoint:function(t){return t.distanceTo(this._point)<=this._radius+this._clickTolerance()}});var vi=gi.extend({initialize:function(t,e,i){if(c(this,e=\"number\"==typeof e?l({},i,{radius:e}):e),this._latlng=w(t),isNaN(this.options.radius))throw new Error(\"Circle radius cannot be NaN\");this._mRadius=this.options.radius},setRadius:function(t){return this._mRadius=t,this.redraw()},getRadius:function(){return this._mRadius},getBounds:function(){var t=[this._radius,this._radiusY||this._radius];return new s(this._map.layerPointToLatLng(this._point.subtract(t)),this._map.layerPointToLatLng(this._point.add(t)))},setStyle:fi.prototype.setStyle,_project:function(){var t,e,i,n,o,s=this._latlng.lng,r=this._latlng.lat,a=this._map,h=a.options.crs;h.distance===st.distance?(n=Math.PI/180,o=this._mRadius/st.R/n,t=a.project([r+o,s]),e=a.project([r-o,s]),e=t.add(e).divideBy(2),i=a.unproject(e).lat,n=Math.acos((Math.cos(o*n)-Math.sin(r*n)*Math.sin(i*n))/(Math.cos(r*n)*Math.cos(i*n)))/n,!isNaN(n)&&0!==n||(n=o/Math.cos(Math.PI/180*r",
+    ")),this._point=e.subtract(a.getPixelOrigin()),this._radius=isNaN(n)?0:e.x-a.project([i,s-n]).x,this._radiusY=e.y-t.y):(o=h.unproject(h.project(this._latlng).subtract([this._mRadius,0])),this._point=a.latLngToLayerPoint(this._latlng),this._radius=this._point.x-a.latLngToLayerPoint(o).x),this._updateBounds()}});var yi=fi.extend({options:{smoothFactor:1,noClip:!1},initialize:function(t,e){c(this,e),this._setLatLngs(t)},getLatLngs:function(){return this._latlngs},setLatLngs:function(t){return this._setLatLngs(t),this.redraw()},isEmpty:function(){return!this._latlngs.length},closestLayerPoint:function(t){for(var e=1/0,i=null,n=ri,o=0,s=this._parts.length;o<s;o++)for(var r=this._parts[o],a=1,h=r.length;a<h;a++){var l,u,c=n(t,l=r[a-1],u=r[a],!0);c<e&&(e=c,i=n(t,l,u))}return i&&(i.distance=Math.sqrt(e)),i},getCenter:function(){if(this._map)return hi(this._defaultShape(),this._map.options.crs);throw new Error(\"Must add layer to map before using getCenter()\")},getBounds:function(){return this._bounds},addLatLng:function(t,e){return e=e||this._defaultShape(),t=w(t),e.push(t),this._bounds.extend(t),this.redraw()},_setLatLngs:function(t){this._bounds=new s,this._latlngs=this._convertLatLngs(t)},_defaultShape:function(){return I(this._latlngs)?this._latlngs:this._latlngs[0]},_convertLatLngs:function(t){for(var e=[],i=I(t),n=0,o=t.length;n<o;n++)i?(e[n]=w(t[n]),this._bounds.extend(e[n])):e[n]=this._convertLatLngs(t[n]);return e},_project:function(){var t=new f;this._rings=[],this._projectLatlngs(this._latlngs,this._rings,t),this._bounds.isValid()&&t.isValid()&&(this._rawPxBounds=t,this._updateBounds())},_updateBounds:function(){var t=this._clickTolerance(),t=new p(t,t);this._rawPxBounds&&(this._pxBounds=new f([this._rawPxBounds.min.subtract(t),this._rawPxBounds.max.add(t)]))},_projectLatlngs:function(t,e,i){var n,o,s=t[0]instanceof v,r=t.length;if(s){for(o=[],n=0;n<r;n++)o[n]=this._map.latLngToLayerPoint(t[n]),i.extend(o[n]);e.push(o)}else for(n=0;n<r;n++)this._projectLatlngs(t[n]",
+    ",e,i)},_clipPoints:function(){var t=this._renderer._bounds;if(this._parts=[],this._pxBounds&&this._pxBounds.intersects(t))if(this.options.noClip)this._parts=this._rings;else for(var e,i,n,o,s=this._parts,r=0,a=0,h=this._rings.length;r<h;r++)for(e=0,i=(o=this._rings[r]).length;e<i-1;e++)(n=ni(o[e],o[e+1],t,e,!0))&&(s[a]=s[a]||[],s[a].push(n[0]),n[1]===o[e+1]&&e!==i-2||(s[a].push(n[1]),a++))},_simplifyPoints:function(){for(var t=this._parts,e=this.options.smoothFactor,i=0,n=t.length;i<n;i++)t[i]=ei(t[i],e)},_update:function(){this._map&&(this._clipPoints(),this._simplifyPoints(),this._updatePath())},_updatePath:function(){this._renderer._updatePoly(this)},_containsPoint:function(t,e){var i,n,o,s,r,a,h=this._clickTolerance();if(this._pxBounds&&this._pxBounds.contains(t))for(i=0,s=this._parts.length;i<s;i++)for(n=0,o=(r=(a=this._parts[i]).length)-1;n<r;o=n++)if((e||0!==n)&&ii(t,a[o],a[n])<=h)return!0;return!1}});yi._flat=ai;var xi=yi.extend({options:{fill:!0},isEmpty:function(){return!this._latlngs.length||!this._latlngs[0].length},getCenter:function(){if(this._map)return $e(this._defaultShape(),this._map.options.crs);throw new Error(\"Must add layer to map before using getCenter()\")},_convertLatLngs:function(t){var t=yi.prototype._convertLatLngs.call(this,t),e=t.length;return 2<=e&&t[0]instanceof v&&t[0].equals(t[e-1])&&t.pop(),t},_setLatLngs:function(t){yi.prototype._setLatLngs.call(this,t),I(this._latlngs)&&(this._latlngs=[this._latlngs])},_defaultShape:function(){return(I(this._latlngs[0])?this._latlngs:this._latlngs[0])[0]},_clipPoints:function(){var t=this._renderer._bounds,e=this.options.weight,e=new p(e,e),t=new f(t.min.subtract(e),t.max.add(e));if(this._parts=[],this._pxBounds&&this._pxBounds.intersects(t))if(this.options.noClip)this._parts=this._rings;else for(var i,n=0,o=this._rings.length;n<o;n++)(i=Je(this._rings[n],t,!0)).length&&this._parts.push(i)},_updatePath:function(){this._renderer._updatePoly(this,!0)},_containsPoint:function(t){var e,i,n,o,s,r,a,h,l",
+    "=!1;if(!this._pxBounds||!this._pxBounds.contains(t))return!1;for(o=0,a=this._parts.length;o<a;o++)for(s=0,r=(h=(e=this._parts[o]).length)-1;s<h;r=s++)i=e[s],n=e[r],i.y>t.y!=n.y>t.y&&t.x<(n.x-i.x)*(t.y-i.y)/(n.y-i.y)+i.x&&(l=!l);return l||yi.prototype._containsPoint.call(this,t,!0)}});var wi=ci.extend({initialize:function(t,e){c(this,e),this._layers={},t&&this.addData(t)},addData:function(t){var e,i,n,o=d(t)?t:t.features;if(o){for(e=0,i=o.length;e<i;e++)((n=o[e]).geometries||n.geometry||n.features||n.coordinates)&&this.addData(n);return this}var s,r=this.options;return(!r.filter||r.filter(t))&&(s=bi(t,r))?(s.feature=Zi(t),s.defaultOptions=s.options,this.resetStyle(s),r.onEachFeature&&r.onEachFeature(t,s),this.addLayer(s)):this},resetStyle:function(t){return void 0===t?this.eachLayer(this.resetStyle,this):(t.options=l({},t.defaultOptions),this._setLayerStyle(t,this.options.style),this)},setStyle:function(e){return this.eachLayer(function(t){this._setLayerStyle(t,e)},this)},_setLayerStyle:function(t,e){t.setStyle&&(\"function\"==typeof e&&(e=e(t.feature)),t.setStyle(e))}});function bi(t,e){var i,n,o,s,r=\"Feature\"===t.type?t.geometry:t,a=r?r.coordinates:null,h=[],l=e&&e.pointToLayer,u=e&&e.coordsToLatLng||Li;if(!a&&!r)return null;switch(r.type){case\"Point\":return Pi(l,t,i=u(a),e);case\"MultiPoint\":for(o=0,s=a.length;o<s;o++)i=u(a[o]),h.push(Pi(l,t,i,e));return new ci(h);case\"LineString\":case\"MultiLineString\":return n=Ti(a,\"LineString\"===r.type?0:1,u),new yi(n,e);case\"Polygon\":case\"MultiPolygon\":return n=Ti(a,\"Polygon\"===r.type?1:2,u),new xi(n,e);case\"GeometryCollection\":for(o=0,s=r.geometries.length;o<s;o++){var c=bi({geometry:r.geometries[o],type:\"Feature\",properties:t.properties},e);c&&h.push(c)}return new ci(h);case\"FeatureCollection\":for(o=0,s=r.features.length;o<s;o++){var d=bi(r.features[o],e);d&&h.push(d)}return new ci(h);default:throw new Error(\"Invalid GeoJSON object.\")}}function Pi(t,e,i,n){return t?t(e,i):new mi(i,n&&n.markersInheritOptions&&n)}function Li(t){re",
+    "turn new v(t[1],t[0],t[2])}function Ti(t,e,i){for(var n,o=[],s=0,r=t.length;s<r;s++)n=e?Ti(t[s],e-1,i):(i||Li)(t[s]),o.push(n);return o}function Mi(t,e){return void 0!==(t=w(t)).alt?[i(t.lng,e),i(t.lat,e),i(t.alt,e)]:[i(t.lng,e),i(t.lat,e)]}function zi(t,e,i,n){for(var o=[],s=0,r=t.length;s<r;s++)o.push(e?zi(t[s],I(t[s])?0:e-1,i,n):Mi(t[s],n));return!e&&i&&0<o.length&&o.push(o[0].slice()),o}function Ci(t,e){return t.feature?l({},t.feature,{geometry:e}):Zi(e)}function Zi(t){return\"Feature\"===t.type||\"FeatureCollection\"===t.type?t:{type:\"Feature\",properties:{},geometry:t}}Tt={toGeoJSON:function(t){return Ci(this,{type:\"Point\",coordinates:Mi(this.getLatLng(),t)})}};function Si(t,e){return new wi(t,e)}mi.include(Tt),vi.include(Tt),gi.include(Tt),yi.include({toGeoJSON:function(t){var e=!I(this._latlngs);return Ci(this,{type:(e?\"Multi\":\"\")+\"LineString\",coordinates:zi(this._latlngs,e?1:0,!1,t)})}}),xi.include({toGeoJSON:function(t){var e=!I(this._latlngs),i=e&&!I(this._latlngs[0]),t=zi(this._latlngs,i?2:e?1:0,!0,t);return Ci(this,{type:(i?\"Multi\":\"\")+\"Polygon\",coordinates:t=e?t:[t]})}}),ui.include({toMultiPoint:function(e){var i=[];return this.eachLayer(function(t){i.push(t.toGeoJSON(e).geometry.coordinates)}),Ci(this,{type:\"MultiPoint\",coordinates:i})},toGeoJSON:function(e){var i,n,t=this.feature&&this.feature.geometry&&this.feature.geometry.type;return\"MultiPoint\"===t?this.toMultiPoint(e):(i=\"GeometryCollection\"===t,n=[],this.eachLayer(function(t){t.toGeoJSON&&(t=t.toGeoJSON(e),i?n.push(t.geometry):\"FeatureCollection\"===(t=Zi(t)).type?n.push.apply(n,t.features):n.push(t))}),i?Ci(this,{geometries:n,type:\"GeometryCollection\"}):{type:\"FeatureCollection\",features:n})}});var Mt=Si,Ei=o.extend({options:{opacity:1,alt:\"\",interactive:!1,crossOrigin:!1,errorOverlayUrl:\"\",zIndex:1,className:\"\"},initialize:function(t,e,i){this._url=t,this._bounds=g(e),c(this,i)},onAdd:function(){this._image||(this._initImage(),this.options.opacity<1&&this._updateOpacity()),this.options.interactive&",
+    "&(M(this._image,\"leaflet-interactive\"),this.addInteractiveTarget(this._image)),this.getPane().appendChild(this._image),this._reset()},onRemove:function(){T(this._image),this.options.interactive&&this.removeInteractiveTarget(this._image)},setOpacity:function(t){return this.options.opacity=t,this._image&&this._updateOpacity(),this},setStyle:function(t){return t.opacity&&this.setOpacity(t.opacity),this},bringToFront:function(){return this._map&&fe(this._image),this},bringToBack:function(){return this._map&&ge(this._image),this},setUrl:function(t){return this._url=t,this._image&&(this._image.src=t),this},setBounds:function(t){return this._bounds=g(t),this._map&&this._reset(),this},getEvents:function(){var t={zoom:this._reset,viewreset:this._reset};return this._zoomAnimated&&(t.zoomanim=this._animateZoom),t},setZIndex:function(t){return this.options.zIndex=t,this._updateZIndex(),this},getBounds:function(){return this._bounds},getElement:function(){return this._image},_initImage:function(){var t=\"IMG\"===this._url.tagName,e=this._image=t?this._url:P(\"img\");M(e,\"leaflet-image-layer\"),this._zoomAnimated&&M(e,\"leaflet-zoom-animated\"),this.options.className&&M(e,this.options.className),e.onselectstart=u,e.onmousemove=u,e.onload=a(this.fire,this,\"load\"),e.onerror=a(this._overlayOnError,this,\"error\"),!this.options.crossOrigin&&\"\"!==this.options.crossOrigin||(e.crossOrigin=!0===this.options.crossOrigin?\"\":this.options.crossOrigin),this.options.zIndex&&this._updateZIndex(),t?this._url=e.src:(e.src=this._url,e.alt=this.options.alt)},_animateZoom:function(t){var e=this._map.getZoomScale(t.zoom),t=this._map._latLngBoundsToNewLayerBounds(this._bounds,t.zoom,t.center).min;be(this._image,t,e)},_reset:function(){var t=this._image,e=new f(this._map.latLngToLayerPoint(this._bounds.getNorthWest()),this._map.latLngToLayerPoint(this._bounds.getSouthEast())),i=e.getSize();Z(t,e.min),t.style.width=i.x+\"px\",t.style.height=i.y+\"px\"},_updateOpacity:function(){C(this._image,this.options.opacity)},_",
+    "updateZIndex:function(){this._image&&void 0!==this.options.zIndex&&null!==this.options.zIndex&&(this._image.style.zIndex=this.options.zIndex)},_overlayOnError:function(){this.fire(\"error\");var t=this.options.errorOverlayUrl;t&&this._url!==t&&(this._url=t,this._image.src=t)},getCenter:function(){return this._bounds.getCenter()}}),ki=Ei.extend({options:{autoplay:!0,loop:!0,keepAspectRatio:!0,muted:!1,playsInline:!0},_initImage:function(){var t=\"VIDEO\"===this._url.tagName,e=this._image=t?this._url:P(\"video\");if(M(e,\"leaflet-image-layer\"),this._zoomAnimated&&M(e,\"leaflet-zoom-animated\"),this.options.className&&M(e,this.options.className),e.onselectstart=u,e.onmousemove=u,e.onloadeddata=a(this.fire,this,\"load\"),t){for(var i=e.getElementsByTagName(\"source\"),n=[],o=0;o<i.length;o++)n.push(i[o].src);this._url=0<i.length?n:[e.src]}else{d(this._url)||(this._url=[this._url]),!this.options.keepAspectRatio&&Object.prototype.hasOwnProperty.call(e.style,\"objectFit\")&&(e.style.objectFit=\"fill\"),e.autoplay=!!this.options.autoplay,e.loop=!!this.options.loop,e.muted=!!this.options.muted,e.playsInline=!!this.options.playsInline;for(var s=0;s<this._url.length;s++){var r=P(\"source\");r.src=this._url[s],e.appendChild(r)}}}});var Oi=Ei.extend({_initImage:function(){var t=this._image=this._url;M(t,\"leaflet-image-layer\"),this._zoomAnimated&&M(t,\"leaflet-zoom-animated\"),this.options.className&&M(t,this.options.className),t.onselectstart=u,t.onmousemove=u}});var Ai=o.extend({options:{interactive:!1,offset:[0,0],className:\"\",pane:void 0,content:\"\"},initialize:function(t,e){t&&(t instanceof v||d(t))?(this._latlng=w(t),c(this,e)):(c(this,t),this._source=e),this.options.content&&(this._content=this.options.content)},openOn:function(t){return(t=arguments.length?t:this._source._map).hasLayer(this)||t.addLayer(this),this},close:function(){return this._map&&this._map.removeLayer(this),this},toggle:function(t){return this._map?this.close():(arguments.length?this._source=t:t=this._source,this._prepareOpe",
+    "n(),this.openOn(t._map)),this},onAdd:function(t){this._zoomAnimated=t._zoomAnimated,this._container||this._initLayout(),t._fadeAnimated&&C(this._container,0),clearTimeout(this._removeTimeout),this.getPane().appendChild(this._container),this.update(),t._fadeAnimated&&C(this._container,1),this.bringToFront(),this.options.interactive&&(M(this._container,\"leaflet-interactive\"),this.addInteractiveTarget(this._container))},onRemove:function(t){t._fadeAnimated?(C(this._container,0),this._removeTimeout=setTimeout(a(T,void 0,this._container),200)):T(this._container),this.options.interactive&&(z(this._container,\"leaflet-interactive\"),this.removeInteractiveTarget(this._container))},getLatLng:function(){return this._latlng},setLatLng:function(t){return this._latlng=w(t),this._map&&(this._updatePosition(),this._adjustPan()),this},getContent:function(){return this._content},setContent:function(t){return this._content=t,this.update(),this},getElement:function(){return this._container},update:function(){this._map&&(this._container.style.visibility=\"hidden\",this._updateContent(),this._updateLayout(),this._updatePosition(),this._container.style.visibility=\"\",this._adjustPan())},getEvents:function(){var t={zoom:this._updatePosition,viewreset:this._updatePosition};return this._zoomAnimated&&(t.zoomanim=this._animateZoom),t},isOpen:function(){return!!this._map&&this._map.hasLayer(this)},bringToFront:function(){return this._map&&fe(this._container),this},bringToBack:function(){return this._map&&ge(this._container),this},_prepareOpen:function(t){if(!(i=this._source)._map)return!1;if(i instanceof ci){var e,i=null,n=this._source._layers;for(e in n)if(n[e]._map){i=n[e];break}if(!i)return!1;this._source=i}if(!t)if(i.getCenter)t=i.getCenter();else if(i.getLatLng)t=i.getLatLng();else{if(!i.getBounds)throw new Error(\"Unable to get source layer LatLng.\");t=i.getBounds().getCenter()}return this.setLatLng(t),this._map&&this.update(),!0},_updateContent:function(){if(this._content){var t=this._conten",
+    "tNode,e=\"function\"==typeof this._content?this._content(this._source||this):this._content;if(\"string\"==typeof e)t.innerHTML=e;else{for(;t.hasChildNodes();)t.removeChild(t.firstChild);t.appendChild(e)}this.fire(\"contentupdate\")}},_updatePosition:function(){var t,e,i;this._map&&(e=this._map.latLngToLayerPoint(this._latlng),t=m(this.options.offset),i=this._getAnchor(),this._zoomAnimated?Z(this._container,e.add(i)):t=t.add(e).add(i),e=this._containerBottom=-t.y,i=this._containerLeft=-Math.round(this._containerWidth/2)+t.x,this._container.style.bottom=e+\"px\",this._container.style.left=i+\"px\")},_getAnchor:function(){return[0,0]}}),Bi=(A.include({_initOverlay:function(t,e,i,n){var o=e;return o instanceof t||(o=new t(n).setContent(e)),i&&o.setLatLng(i),o}}),o.include({_initOverlay:function(t,e,i,n){var o=i;return o instanceof t?(c(o,n),o._source=this):(o=e&&!n?e:new t(n,this)).setContent(i),o}}),Ai.extend({options:{pane:\"popupPane\",offset:[0,7],maxWidth:300,minWidth:50,maxHeight:null,autoPan:!0,autoPanPaddingTopLeft:null,autoPanPaddingBottomRight:null,autoPanPadding:[5,5],keepInView:!1,closeButton:!0,autoClose:!0,closeOnEscapeKey:!0,className:\"\"},openOn:function(t){return!(t=arguments.length?t:this._source._map).hasLayer(this)&&t._popup&&t._popup.options.autoClose&&t.removeLayer(t._popup),t._popup=this,Ai.prototype.openOn.call(this,t)},onAdd:function(t){Ai.prototype.onAdd.call(this,t),t.fire(\"popupopen\",{popup:this}),this._source&&(this._source.fire(\"popupopen\",{popup:this},!0),this._source instanceof fi||this._source.on(\"preclick\",Ae))},onRemove:function(t){Ai.prototype.onRemove.call(this,t),t.fire(\"popupclose\",{popup:this}),this._source&&(this._source.fire(\"popupclose\",{popup:this},!0),this._source instanceof fi||this._source.off(\"preclick\",Ae))},getEvents:function(){var t=Ai.prototype.getEvents.call(this);return(void 0!==this.options.closeOnClick?this.options.closeOnClick:this._map.options.closePopupOnClick)&&(t.preclick=this.close),this.options.keepInView&&(t.moveend=thi",
+    "s._adjustPan),t},_initLayout:function(){var t=\"leaflet-popup\",e=this._container=P(\"div\",t+\" \"+(this.options.className||\"\")+\" leaflet-zoom-animated\"),i=this._wrapper=P(\"div\",t+\"-content-wrapper\",e);this._contentNode=P(\"div\",t+\"-content\",i),Ie(e),Be(this._contentNode),S(e,\"contextmenu\",Ae),this._tipContainer=P(\"div\",t+\"-tip-container\",e),this._tip=P(\"div\",t+\"-tip\",this._tipContainer),this.options.closeButton&&((i=this._closeButton=P(\"a\",t+\"-close-button\",e)).setAttribute(\"role\",\"button\"),i.setAttribute(\"aria-label\",\"Close popup\"),i.href=\"#close\",i.innerHTML='<span aria-hidden=\"true\">&#215;</span>',S(i,\"click\",function(t){O(t),this.close()},this))},_updateLayout:function(){var t=this._contentNode,e=t.style,i=(e.width=\"\",e.whiteSpace=\"nowrap\",t.offsetWidth),i=Math.min(i,this.options.maxWidth),i=(i=Math.max(i,this.options.minWidth),e.width=i+1+\"px\",e.whiteSpace=\"\",e.height=\"\",t.offsetHeight),n=this.options.maxHeight,o=\"leaflet-popup-scrolled\";(n&&n<i?(e.height=n+\"px\",M):z)(t,o),this._containerWidth=this._container.offsetWidth},_animateZoom:function(t){var t=this._map._latLngToNewLayerPoint(this._latlng,t.zoom,t.center),e=this._getAnchor();Z(this._container,t.add(e))},_adjustPan:function(){var t,e,i,n,o,s,r,a;this.options.autoPan&&(this._map._panAnim&&this._map._panAnim.stop(),this._autopanning?this._autopanning=!1:(t=this._map,e=parseInt(pe(this._container,\"marginBottom\"),10)||0,e=this._container.offsetHeight+e,a=this._containerWidth,(i=new p(this._containerLeft,-e-this._containerBottom))._add(Pe(this._container)),i=t.layerPointToContainerPoint(i),o=m(this.options.autoPanPadding),n=m(this.options.autoPanPaddingTopLeft||o),o=m(this.options.autoPanPaddingBottomRight||o),s=t.getSize(),r=0,i.x+a+o.x>s.x&&(r=i.x+a-s.x+o.x),i.x-r-n.x<(a=0)&&(r=i.x-n.x),i.y+e+o.y>s.y&&(a=i.y+e-s.y+o.y),i.y-a-n.y<0&&(a=i.y-n.y),(r||a)&&(this.options.keepInView&&(this._autopanning=!0),t.fire(\"autopanstart\").panBy([r,a]))))},_getAnchor:function(){return m(this._source&&this._source._getPopupAnchor",
+    "?this._source._getPopupAnchor():[0,0])}})),Ii=(A.mergeOptions({closePopupOnClick:!0}),A.include({openPopup:function(t,e,i){return this._initOverlay(Bi,t,e,i).openOn(this),this},closePopup:function(t){return(t=arguments.length?t:this._popup)&&t.close(),this}}),o.include({bindPopup:function(t,e){return this._popup=this._initOverlay(Bi,this._popup,t,e),this._popupHandlersAdded||(this.on({click:this._openPopup,keypress:this._onKeyPress,remove:this.closePopup,move:this._movePopup}),this._popupHandlersAdded=!0),this},unbindPopup:function(){return this._popup&&(this.off({click:this._openPopup,keypress:this._onKeyPress,remove:this.closePopup,move:this._movePopup}),this._popupHandlersAdded=!1,this._popup=null),this},openPopup:function(t){return this._popup&&(this instanceof ci||(this._popup._source=this),this._popup._prepareOpen(t||this._latlng)&&this._popup.openOn(this._map)),this},closePopup:function(){return this._popup&&this._popup.close(),this},togglePopup:function(){return this._popup&&this._popup.toggle(this),this},isPopupOpen:function(){return!!this._popup&&this._popup.isOpen()},setPopupContent:function(t){return this._popup&&this._popup.setContent(t),this},getPopup:function(){return this._popup},_openPopup:function(t){var e;this._popup&&this._map&&(Re(t),e=t.layer||t.target,this._popup._source!==e||e instanceof fi?(this._popup._source=e,this.openPopup(t.latlng)):this._map.hasLayer(this._popup)?this.closePopup():this.openPopup(t.latlng))},_movePopup:function(t){this._popup.setLatLng(t.latlng)},_onKeyPress:function(t){13===t.originalEvent.keyCode&&this._openPopup(t)}}),Ai.extend({options:{pane:\"tooltipPane\",offset:[0,0],direction:\"auto\",permanent:!1,sticky:!1,opacity:.9},onAdd:function(t){Ai.prototype.onAdd.call(this,t),this.setOpacity(this.options.opacity),t.fire(\"tooltipopen\",{tooltip:this}),this._source&&(this.addEventParent(this._source),this._source.fire(\"tooltipopen\",{tooltip:this},!0))},onRemove:function(t){Ai.prototype.onRemove.call(this,t),t.fire(\"tooltipclos",
+    "e\",{tooltip:this}),this._source&&(this.removeEventParent(this._source),this._source.fire(\"tooltipclose\",{tooltip:this},!0))},getEvents:function(){var t=Ai.prototype.getEvents.call(this);return this.options.permanent||(t.preclick=this.close),t},_initLayout:function(){var t=\"leaflet-tooltip \"+(this.options.className||\"\")+\" leaflet-zoom-\"+(this._zoomAnimated?\"animated\":\"hide\");this._contentNode=this._container=P(\"div\",t),this._container.setAttribute(\"role\",\"tooltip\"),this._container.setAttribute(\"id\",\"leaflet-tooltip-\"+h(this))},_updateLayout:function(){},_adjustPan:function(){},_setPosition:function(t){var e,i=this._map,n=this._container,o=i.latLngToContainerPoint(i.getCenter()),i=i.layerPointToContainerPoint(t),s=this.options.direction,r=n.offsetWidth,a=n.offsetHeight,h=m(this.options.offset),l=this._getAnchor(),i=\"top\"===s?(e=r/2,a):\"bottom\"===s?(e=r/2,0):(e=\"center\"===s?r/2:\"right\"===s?0:\"left\"===s?r:i.x<o.x?(s=\"right\",0):(s=\"left\",r+2*(h.x+l.x)),a/2);t=t.subtract(m(e,i,!0)).add(h).add(l),z(n,\"leaflet-tooltip-right\"),z(n,\"leaflet-tooltip-left\"),z(n,\"leaflet-tooltip-top\"),z(n,\"leaflet-tooltip-bottom\"),M(n,\"leaflet-tooltip-\"+s),Z(n,t)},_updatePosition:function(){var t=this._map.latLngToLayerPoint(this._latlng);this._setPosition(t)},setOpacity:function(t){this.options.opacity=t,this._container&&C(this._container,t)},_animateZoom:function(t){t=this._map._latLngToNewLayerPoint(this._latlng,t.zoom,t.center);this._setPosition(t)},_getAnchor:function(){return m(this._source&&this._source._getTooltipAnchor&&!this.options.sticky?this._source._getTooltipAnchor():[0,0])}})),Ri=(A.include({openTooltip:function(t,e,i){return this._initOverlay(Ii,t,e,i).openOn(this),this},closeTooltip:function(t){return t.close(),this}}),o.include({bindTooltip:function(t,e){return this._tooltip&&this.isTooltipOpen()&&this.unbindTooltip(),this._tooltip=this._initOverlay(Ii,this._tooltip,t,e),this._initTooltipInteractions(),this._tooltip.options.permanent&&this._map&&this._map.hasLayer(this)&&this.",
+    "openTooltip(),this},unbindTooltip:function(){return this._tooltip&&(this._initTooltipInteractions(!0),this.closeTooltip(),this._tooltip=null),this},_initTooltipInteractions:function(t){var e,i;!t&&this._tooltipHandlersAdded||(e=t?\"off\":\"on\",i={remove:this.closeTooltip,move:this._moveTooltip},this._tooltip.options.permanent?i.add=this._openTooltip:(i.mouseover=this._openTooltip,i.mouseout=this.closeTooltip,i.click=this._openTooltip,this._map?this._addFocusListeners():i.add=this._addFocusListeners),this._tooltip.options.sticky&&(i.mousemove=this._moveTooltip),this[e](i),this._tooltipHandlersAdded=!t)},openTooltip:function(t){return this._tooltip&&(this instanceof ci||(this._tooltip._source=this),this._tooltip._prepareOpen(t)&&(this._tooltip.openOn(this._map),this.getElement?this._setAriaDescribedByOnLayer(this):this.eachLayer&&this.eachLayer(this._setAriaDescribedByOnLayer,this))),this},closeTooltip:function(){if(this._tooltip)return this._tooltip.close()},toggleTooltip:function(){return this._tooltip&&this._tooltip.toggle(this),this},isTooltipOpen:function(){return this._tooltip.isOpen()},setTooltipContent:function(t){return this._tooltip&&this._tooltip.setContent(t),this},getTooltip:function(){return this._tooltip},_addFocusListeners:function(){this.getElement?this._addFocusListenersOnLayer(this):this.eachLayer&&this.eachLayer(this._addFocusListenersOnLayer,this)},_addFocusListenersOnLayer:function(t){var e=\"function\"==typeof t.getElement&&t.getElement();e&&(S(e,\"focus\",function(){this._tooltip._source=t,this.openTooltip()},this),S(e,\"blur\",this.closeTooltip,this))},_setAriaDescribedByOnLayer:function(t){t=\"function\"==typeof t.getElement&&t.getElement();t&&t.setAttribute(\"aria-describedby\",this._tooltip._container.id)},_openTooltip:function(t){var e;this._tooltip&&this._map&&(this._map.dragging&&this._map.dragging.moving()&&!this._openOnceFlag?(this._openOnceFlag=!0,(e=this)._map.once(\"moveend\",function(){e._openOnceFlag=!1,e._openTooltip(t)})):(this._tooltip._sourc",
+    "e=t.layer||t.target,this.openTooltip(this._tooltip.options.sticky?t.latlng:void 0)))},_moveTooltip:function(t){var e=t.latlng;this._tooltip.options.sticky&&t.originalEvent&&(t=this._map.mouseEventToContainerPoint(t.originalEvent),t=this._map.containerPointToLayerPoint(t),e=this._map.layerPointToLatLng(t)),this._tooltip.setLatLng(e)}}),di.extend({options:{iconSize:[12,12],html:!1,bgPos:null,className:\"leaflet-div-icon\"},createIcon:function(t){var t=t&&\"DIV\"===t.tagName?t:document.createElement(\"div\"),e=this.options;return e.html instanceof Element?(me(t),t.appendChild(e.html)):t.innerHTML=!1!==e.html?e.html:\"\",e.bgPos&&(e=m(e.bgPos),t.style.backgroundPosition=-e.x+\"px \"+-e.y+\"px\"),this._setIconStyles(t,\"icon\"),t},createShadow:function(){return null}}));di.Default=_i;var Ni=o.extend({options:{tileSize:256,opacity:1,updateWhenIdle:b.mobile,updateWhenZooming:!0,updateInterval:200,zIndex:1,bounds:null,minZoom:0,maxZoom:void 0,maxNativeZoom:void 0,minNativeZoom:void 0,noWrap:!1,pane:\"tilePane\",className:\"\",keepBuffer:2},initialize:function(t){c(this,t)},onAdd:function(){this._initContainer(),this._levels={},this._tiles={},this._resetView()},beforeAdd:function(t){t._addZoomLimit(this)},onRemove:function(t){this._removeAllTiles(),T(this._container),t._removeZoomLimit(this),this._container=null,this._tileZoom=void 0},bringToFront:function(){return this._map&&(fe(this._container),this._setAutoZIndex(Math.max)),this},bringToBack:function(){return this._map&&(ge(this._container),this._setAutoZIndex(Math.min)),this},getContainer:function(){return this._container},setOpacity:function(t){return this.options.opacity=t,this._updateOpacity(),this},setZIndex:function(t){return this.options.zIndex=t,this._updateZIndex(),this},isLoading:function(){return this._loading},redraw:function(){var t;return this._map&&(this._removeAllTiles(),(t=this._clampZoom(this._map.getZoom()))!==this._tileZoom&&(this._tileZoom=t,this._updateLevels()),this._update()),this},getEvents:function(){var t={viewpr",
+    "ereset:this._invalidateAll,viewreset:this._resetView,zoom:this._resetView,moveend:this._onMoveEnd};return this.options.updateWhenIdle||(this._onMove||(this._onMove=j(this._onMoveEnd,this.options.updateInterval,this)),t.move=this._onMove),this._zoomAnimated&&(t.zoomanim=this._animateZoom),t},createTile:function(){return document.createElement(\"div\")},getTileSize:function(){var t=this.options.tileSize;return t instanceof p?t:new p(t,t)},_updateZIndex:function(){this._container&&void 0!==this.options.zIndex&&null!==this.options.zIndex&&(this._container.style.zIndex=this.options.zIndex)},_setAutoZIndex:function(t){for(var e,i=this.getPane().children,n=-t(-1/0,1/0),o=0,s=i.length;o<s;o++)e=i[o].style.zIndex,i[o]!==this._container&&e&&(n=t(n,+e));isFinite(n)&&(this.options.zIndex=n+t(-1,1),this._updateZIndex())},_updateOpacity:function(){if(this._map&&!b.ielt9){C(this._container,this.options.opacity);var t,e=+new Date,i=!1,n=!1;for(t in this._tiles){var o,s=this._tiles[t];s.current&&s.loaded&&(o=Math.min(1,(e-s.loaded)/200),C(s.el,o),o<1?i=!0:(s.active?n=!0:this._onOpaqueTile(s),s.active=!0))}n&&!this._noPrune&&this._pruneTiles(),i&&(r(this._fadeFrame),this._fadeFrame=x(this._updateOpacity,this))}},_onOpaqueTile:u,_initContainer:function(){this._container||(this._container=P(\"div\",\"leaflet-layer \"+(this.options.className||\"\")),this._updateZIndex(),this.options.opacity<1&&this._updateOpacity(),this.getPane().appendChild(this._container))},_updateLevels:function(){var t=this._tileZoom,e=this.options.maxZoom;if(void 0!==t){for(var i in this._levels)i=Number(i),this._levels[i].el.children.length||i===t?(this._levels[i].el.style.zIndex=e-Math.abs(t-i),this._onUpdateLevel(i)):(T(this._levels[i].el),this._removeTilesAtZoom(i),this._onRemoveLevel(i),delete this._levels[i]);var n=this._levels[t],o=this._map;return n||((n=this._levels[t]={}).el=P(\"div\",\"leaflet-tile-container leaflet-zoom-animated\",this._container),n.el.style.zIndex=e,n.origin=o.project(o.unproject(o.getPixelOrigin",
+    "()),t).round(),n.zoom=t,this._setZoomTransform(n,o.getCenter(),o.getZoom()),u(n.el.offsetWidth),this._onCreateLevel(n)),this._level=n}},_onUpdateLevel:u,_onRemoveLevel:u,_onCreateLevel:u,_pruneTiles:function(){if(this._map){var t,e,i,n=this._map.getZoom();if(n>this.options.maxZoom||n<this.options.minZoom)this._removeAllTiles();else{for(t in this._tiles)(i=this._tiles[t]).retain=i.current;for(t in this._tiles)(i=this._tiles[t]).current&&!i.active&&(e=i.coords,this._retainParent(e.x,e.y,e.z,e.z-5)||this._retainChildren(e.x,e.y,e.z,e.z+2));for(t in this._tiles)this._tiles[t].retain||this._removeTile(t)}}},_removeTilesAtZoom:function(t){for(var e in this._tiles)this._tiles[e].coords.z===t&&this._removeTile(e)},_removeAllTiles:function(){for(var t in this._tiles)this._removeTile(t)},_invalidateAll:function(){for(var t in this._levels)T(this._levels[t].el),this._onRemoveLevel(Number(t)),delete this._levels[t];this._removeAllTiles(),this._tileZoom=void 0},_retainParent:function(t,e,i,n){var t=Math.floor(t/2),e=Math.floor(e/2),i=i-1,o=new p(+t,+e),o=(o.z=i,this._tileCoordsToKey(o)),o=this._tiles[o];return o&&o.active?o.retain=!0:(o&&o.loaded&&(o.retain=!0),n<i&&this._retainParent(t,e,i,n))},_retainChildren:function(t,e,i,n){for(var o=2*t;o<2*t+2;o++)for(var s=2*e;s<2*e+2;s++){var r=new p(o,s),r=(r.z=i+1,this._tileCoordsToKey(r)),r=this._tiles[r];r&&r.active?r.retain=!0:(r&&r.loaded&&(r.retain=!0),i+1<n&&this._retainChildren(o,s,i+1,n))}},_resetView:function(t){t=t&&(t.pinch||t.flyTo);this._setView(this._map.getCenter(),this._map.getZoom(),t,t)},_animateZoom:function(t){this._setView(t.center,t.zoom,!0,t.noUpdate)},_clampZoom:function(t){var e=this.options;return void 0!==e.minNativeZoom&&t<e.minNativeZoom?e.minNativeZoom:void 0!==e.maxNativeZoom&&e.maxNativeZoom<t?e.maxNativeZoom:t},_setView:function(t,e,i,n){var o=Math.round(e),o=void 0!==this.options.maxZoom&&o>this.options.maxZoom||void 0!==this.options.minZoom&&o<this.options.minZoom?void 0:this._clampZoom(o),s=this.opt",
+    "ions.updateWhenZooming&&o!==this._tileZoom;n&&!s||(this._tileZoom=o,this._abortLoading&&this._abortLoading(),this._updateLevels(),this._resetGrid(),void 0!==o&&this._update(t),i||this._pruneTiles(),this._noPrune=!!i),this._setZoomTransforms(t,e)},_setZoomTransforms:function(t,e){for(var i in this._levels)this._setZoomTransform(this._levels[i],t,e)},_setZoomTransform:function(t,e,i){var n=this._map.getZoomScale(i,t.zoom),e=t.origin.multiplyBy(n).subtract(this._map._getNewPixelOrigin(e,i)).round();b.any3d?be(t.el,e,n):Z(t.el,e)},_resetGrid:function(){var t=this._map,e=t.options.crs,i=this._tileSize=this.getTileSize(),n=this._tileZoom,o=this._map.getPixelWorldBounds(this._tileZoom);o&&(this._globalTileRange=this._pxBoundsToTileRange(o)),this._wrapX=e.wrapLng&&!this.options.noWrap&&[Math.floor(t.project([0,e.wrapLng[0]],n).x/i.x),Math.ceil(t.project([0,e.wrapLng[1]],n).x/i.y)],this._wrapY=e.wrapLat&&!this.options.noWrap&&[Math.floor(t.project([e.wrapLat[0],0],n).y/i.x),Math.ceil(t.project([e.wrapLat[1],0],n).y/i.y)]},_onMoveEnd:function(){this._map&&!this._map._animatingZoom&&this._update()},_getTiledPixelBounds:function(t){var e=this._map,i=e._animatingZoom?Math.max(e._animateToZoom,e.getZoom()):e.getZoom(),i=e.getZoomScale(i,this._tileZoom),t=e.project(t,this._tileZoom).floor(),e=e.getSize().divideBy(2*i);return new f(t.subtract(e),t.add(e))},_update:function(t){var e=this._map;if(e){var i=this._clampZoom(e.getZoom());if(void 0===t&&(t=e.getCenter()),void 0!==this._tileZoom){var n,e=this._getTiledPixelBounds(t),o=this._pxBoundsToTileRange(e),s=o.getCenter(),r=[],e=this.options.keepBuffer,a=new f(o.getBottomLeft().subtract([e,-e]),o.getTopRight().add([e,-e]));if(!(isFinite(o.min.x)&&isFinite(o.min.y)&&isFinite(o.max.x)&&isFinite(o.max.y)))throw new Error(\"Attempted to load an infinite number of tiles\");for(n in this._tiles){var h=this._tiles[n].coords;h.z===this._tileZoom&&a.contains(new p(h.x,h.y))||(this._tiles[n].current=!1)}if(1<Math.abs(i-this._tileZoom))this._set",
+    "View(t,i);else{for(var l=o.min.y;l<=o.max.y;l++)for(var u=o.min.x;u<=o.max.x;u++){var c,d=new p(u,l);d.z=this._tileZoom,this._isValidTile(d)&&((c=this._tiles[this._tileCoordsToKey(d)])?c.current=!0:r.push(d))}if(r.sort(function(t,e){return t.distanceTo(s)-e.distanceTo(s)}),0!==r.length){this._loading||(this._loading=!0,this.fire(\"loading\"));for(var _=document.createDocumentFragment(),u=0;u<r.length;u++)this._addTile(r[u],_);this._level.el.appendChild(_)}}}}},_isValidTile:function(t){var e=this._map.options.crs;if(!e.infinite){var i=this._globalTileRange;if(!e.wrapLng&&(t.x<i.min.x||t.x>i.max.x)||!e.wrapLat&&(t.y<i.min.y||t.y>i.max.y))return!1}return!this.options.bounds||(e=this._tileCoordsToBounds(t),g(this.options.bounds).overlaps(e))},_keyToBounds:function(t){return this._tileCoordsToBounds(this._keyToTileCoords(t))},_tileCoordsToNwSe:function(t){var e=this._map,i=this.getTileSize(),n=t.scaleBy(i),i=n.add(i);return[e.unproject(n,t.z),e.unproject(i,t.z)]},_tileCoordsToBounds:function(t){t=this._tileCoordsToNwSe(t),t=new s(t[0],t[1]);return t=this.options.noWrap?t:this._map.wrapLatLngBounds(t)},_tileCoordsToKey:function(t){return t.x+\":\"+t.y+\":\"+t.z},_keyToTileCoords:function(t){var t=t.split(\":\"),e=new p(+t[0],+t[1]);return e.z=+t[2],e},_removeTile:function(t){var e=this._tiles[t];e&&(T(e.el),delete this._tiles[t],this.fire(\"tileunload\",{tile:e.el,coords:this._keyToTileCoords(t)}))},_initTile:function(t){M(t,\"leaflet-tile\");var e=this.getTileSize();t.style.width=e.x+\"px\",t.style.height=e.y+\"px\",t.onselectstart=u,t.onmousemove=u,b.ielt9&&this.options.opacity<1&&C(t,this.options.opacity)},_addTile:function(t,e){var i=this._getTilePos(t),n=this._tileCoordsToKey(t),o=this.createTile(this._wrapCoords(t),a(this._tileReady,this,t));this._initTile(o),this.createTile.length<2&&x(a(this._tileReady,this,t,null,o)),Z(o,i),this._tiles[n]={el:o,coords:t,current:!0},e.appendChild(o),this.fire(\"tileloadstart\",{tile:o,coords:t})},_tileReady:function(t,e,i){e&&this.fire(\"tileerror\",",
+    "{error:e,tile:i,coords:t});var n=this._tileCoordsToKey(t);(i=this._tiles[n])&&(i.loaded=+new Date,this._map._fadeAnimated?(C(i.el,0),r(this._fadeFrame),this._fadeFrame=x(this._updateOpacity,this)):(i.active=!0,this._pruneTiles()),e||(M(i.el,\"leaflet-tile-loaded\"),this.fire(\"tileload\",{tile:i.el,coords:t})),this._noTilesToLoad()&&(this._loading=!1,this.fire(\"load\"),b.ielt9||!this._map._fadeAnimated?x(this._pruneTiles,this):setTimeout(a(this._pruneTiles,this),250)))},_getTilePos:function(t){return t.scaleBy(this.getTileSize()).subtract(this._level.origin)},_wrapCoords:function(t){var e=new p(this._wrapX?H(t.x,this._wrapX):t.x,this._wrapY?H(t.y,this._wrapY):t.y);return e.z=t.z,e},_pxBoundsToTileRange:function(t){var e=this.getTileSize();return new f(t.min.unscaleBy(e).floor(),t.max.unscaleBy(e).ceil().subtract([1,1]))},_noTilesToLoad:function(){for(var t in this._tiles)if(!this._tiles[t].loaded)return!1;return!0}});var Di=Ni.extend({options:{minZoom:0,maxZoom:18,subdomains:\"abc\",errorTileUrl:\"\",zoomOffset:0,tms:!1,zoomReverse:!1,detectRetina:!1,crossOrigin:!1,referrerPolicy:!1},initialize:function(t,e){this._url=t,(e=c(this,e)).detectRetina&&b.retina&&0<e.maxZoom?(e.tileSize=Math.floor(e.tileSize/2),e.zoomReverse?(e.zoomOffset--,e.minZoom=Math.min(e.maxZoom,e.minZoom+1)):(e.zoomOffset++,e.maxZoom=Math.max(e.minZoom,e.maxZoom-1)),e.minZoom=Math.max(0,e.minZoom)):e.zoomReverse?e.minZoom=Math.min(e.maxZoom,e.minZoom):e.maxZoom=Math.max(e.minZoom,e.maxZoom),\"string\"==typeof e.subdomains&&(e.subdomains=e.subdomains.split(\"\")),this.on(\"tileunload\",this._onTileRemove)},setUrl:function(t,e){return this._url===t&&void 0===e&&(e=!0),this._url=t,e||this.redraw(),this},createTile:function(t,e){var i=document.createElement(\"img\");return S(i,\"load\",a(this._tileOnLoad,this,e,i)),S(i,\"error\",a(this._tileOnError,this,e,i)),!this.options.crossOrigin&&\"\"!==this.options.crossOrigin||(i.crossOrigin=!0===this.options.crossOrigin?\"\":this.options.crossOrigin),\"string\"==typeof this.options.ref",
+    "errerPolicy&&(i.referrerPolicy=this.options.referrerPolicy),i.alt=\"\",i.src=this.getTileUrl(t),i},getTileUrl:function(t){var e={r:b.retina?\"@2x\":\"\",s:this._getSubdomain(t),x:t.x,y:t.y,z:this._getZoomForUrl()};return this._map&&!this._map.options.crs.infinite&&(t=this._globalTileRange.max.y-t.y,this.options.tms&&(e.y=t),e[\"-y\"]=t),q(this._url,l(e,this.options))},_tileOnLoad:function(t,e){b.ielt9?setTimeout(a(t,this,null,e),0):t(null,e)},_tileOnError:function(t,e,i){var n=this.options.errorTileUrl;n&&e.getAttribute(\"src\")!==n&&(e.src=n),t(i,e)},_onTileRemove:function(t){t.tile.onload=null},_getZoomForUrl:function(){var t=this._tileZoom,e=this.options.maxZoom;return(t=this.options.zoomReverse?e-t:t)+this.options.zoomOffset},_getSubdomain:function(t){t=Math.abs(t.x+t.y)%this.options.subdomains.length;return this.options.subdomains[t]},_abortLoading:function(){var t,e,i;for(t in this._tiles)this._tiles[t].coords.z!==this._tileZoom&&((i=this._tiles[t].el).onload=u,i.onerror=u,i.complete||(i.src=K,e=this._tiles[t].coords,T(i),delete this._tiles[t],this.fire(\"tileabort\",{tile:i,coords:e})))},_removeTile:function(t){var e=this._tiles[t];if(e)return e.el.setAttribute(\"src\",K),Ni.prototype._removeTile.call(this,t)},_tileReady:function(t,e,i){if(this._map&&(!i||i.getAttribute(\"src\")!==K))return Ni.prototype._tileReady.call(this,t,e,i)}});function ji(t,e){return new Di(t,e)}var Hi=Di.extend({defaultWmsParams:{service:\"WMS\",request:\"GetMap\",layers:\"\",styles:\"\",format:\"image/jpeg\",transparent:!1,version:\"1.1.1\"},options:{crs:null,uppercase:!1},initialize:function(t,e){this._url=t;var i,n=l({},this.defaultWmsParams);for(i in e)i in this.options||(n[i]=e[i]);var t=(e=c(this,e)).detectRetina&&b.retina?2:1,o=this.getTileSize();n.width=o.x*t,n.height=o.y*t,this.wmsParams=n},onAdd:function(t){this._crs=this.options.crs||t.options.crs,this._wmsVersion=parseFloat(this.wmsParams.version);var e=1.3<=this._wmsVersion?\"crs\":\"srs\";this.wmsParams[e]=this._crs.code,Di.prototype.onAdd.call(this,t)",
+    "},getTileUrl:function(t){var e=this._tileCoordsToNwSe(t),i=this._crs,i=_(i.project(e[0]),i.project(e[1])),e=i.min,i=i.max,e=(1.3<=this._wmsVersion&&this._crs===li?[e.y,e.x,i.y,i.x]:[e.x,e.y,i.x,i.y]).join(\",\"),i=Di.prototype.getTileUrl.call(this,t);return i+U(this.wmsParams,i,this.options.uppercase)+(this.options.uppercase?\"&BBOX=\":\"&bbox=\")+e},setParams:function(t,e){return l(this.wmsParams,t),e||this.redraw(),this}});Di.WMS=Hi,ji.wms=function(t,e){return new Hi(t,e)};var Wi=o.extend({options:{padding:.1},initialize:function(t){c(this,t),h(this),this._layers=this._layers||{}},onAdd:function(){this._container||(this._initContainer(),M(this._container,\"leaflet-zoom-animated\")),this.getPane().appendChild(this._container),this._update(),this.on(\"update\",this._updatePaths,this)},onRemove:function(){this.off(\"update\",this._updatePaths,this),this._destroyContainer()},getEvents:function(){var t={viewreset:this._reset,zoom:this._onZoom,moveend:this._update,zoomend:this._onZoomEnd};return this._zoomAnimated&&(t.zoomanim=this._onAnimZoom),t},_onAnimZoom:function(t){this._updateTransform(t.center,t.zoom)},_onZoom:function(){this._updateTransform(this._map.getCenter(),this._map.getZoom())},_updateTransform:function(t,e){var i=this._map.getZoomScale(e,this._zoom),n=this._map.getSize().multiplyBy(.5+this.options.padding),o=this._map.project(this._center,e),n=n.multiplyBy(-i).add(o).subtract(this._map._getNewPixelOrigin(t,e));b.any3d?be(this._container,n,i):Z(this._container,n)},_reset:function(){for(var t in this._update(),this._updateTransform(this._center,this._zoom),this._layers)this._layers[t]._reset()},_onZoomEnd:function(){for(var t in this._layers)this._layers[t]._project()},_updatePaths:function(){for(var t in this._layers)this._layers[t]._update()},_update:function(){var t=this.options.padding,e=this._map.getSize(),i=this._map.containerPointToLayerPoint(e.multiplyBy(-t)).round();this._bounds=new f(i,i.add(e.multiplyBy(1+2*t)).round()),this._center=this._map.getCenter(),t",
+    "his._zoom=this._map.getZoom()}}),Fi=Wi.extend({options:{tolerance:0},getEvents:function(){var t=Wi.prototype.getEvents.call(this);return t.viewprereset=this._onViewPreReset,t},_onViewPreReset:function(){this._postponeUpdatePaths=!0},onAdd:function(){Wi.prototype.onAdd.call(this),this._draw()},_initContainer:function(){var t=this._container=document.createElement(\"canvas\");S(t,\"mousemove\",this._onMouseMove,this),S(t,\"click dblclick mousedown mouseup contextmenu\",this._onClick,this),S(t,\"mouseout\",this._handleMouseOut,this),t._leaflet_disable_events=!0,this._ctx=t.getContext(\"2d\")},_destroyContainer:function(){r(this._redrawRequest),delete this._ctx,T(this._container),k(this._container),delete this._container},_updatePaths:function(){if(!this._postponeUpdatePaths){for(var t in this._redrawBounds=null,this._layers)this._layers[t]._update();this._redraw()}},_update:function(){var t,e,i,n;this._map._animatingZoom&&this._bounds||(Wi.prototype._update.call(this),t=this._bounds,e=this._container,i=t.getSize(),n=b.retina?2:1,Z(e,t.min),e.width=n*i.x,e.height=n*i.y,e.style.width=i.x+\"px\",e.style.height=i.y+\"px\",b.retina&&this._ctx.scale(2,2),this._ctx.translate(-t.min.x,-t.min.y),this.fire(\"update\"))},_reset:function(){Wi.prototype._reset.call(this),this._postponeUpdatePaths&&(this._postponeUpdatePaths=!1,this._updatePaths())},_initPath:function(t){this._updateDashArray(t);t=(this._layers[h(t)]=t)._order={layer:t,prev:this._drawLast,next:null};this._drawLast&&(this._drawLast.next=t),this._drawLast=t,this._drawFirst=this._drawFirst||this._drawLast},_addPath:function(t){this._requestRedraw(t)},_removePath:function(t){var e=t._order,i=e.next,e=e.prev;i?i.prev=e:this._drawLast=e,e?e.next=i:this._drawFirst=i,delete t._order,delete this._layers[h(t)],this._requestRedraw(t)},_updatePath:function(t){this._extendRedrawBounds(t),t._project(),t._update(),this._requestRedraw(t)},_updateStyle:function(t){this._updateDashArray(t),this._requestRedraw(t)},_updateDashArray:function(t){if(\"str",
+    "ing\"==typeof t.options.dashArray){for(var e,i=t.options.dashArray.split(/[, ]+/),n=[],o=0;o<i.length;o++){if(e=Number(i[o]),isNaN(e))return;n.push(e)}t.options._dashArray=n}else t.options._dashArray=t.options.dashArray},_requestRedraw:function(t){this._map&&(this._extendRedrawBounds(t),this._redrawRequest=this._redrawRequest||x(this._redraw,this))},_extendRedrawBounds:function(t){var e;t._pxBounds&&(e=(t.options.weight||0)+1,this._redrawBounds=this._redrawBounds||new f,this._redrawBounds.extend(t._pxBounds.min.subtract([e,e])),this._redrawBounds.extend(t._pxBounds.max.add([e,e])))},_redraw:function(){this._redrawRequest=null,this._redrawBounds&&(this._redrawBounds.min._floor(),this._redrawBounds.max._ceil()),this._clear(),this._draw(),this._redrawBounds=null},_clear:function(){var t,e=this._redrawBounds;e?(t=e.getSize(),this._ctx.clearRect(e.min.x,e.min.y,t.x,t.y)):(this._ctx.save(),this._ctx.setTransform(1,0,0,1,0,0),this._ctx.clearRect(0,0,this._container.width,this._container.height),this._ctx.restore())},_draw:function(){var t,e,i=this._redrawBounds;this._ctx.save(),i&&(e=i.getSize(),this._ctx.beginPath(),this._ctx.rect(i.min.x,i.min.y,e.x,e.y),this._ctx.clip()),this._drawing=!0;for(var n=this._drawFirst;n;n=n.next)t=n.layer,(!i||t._pxBounds&&t._pxBounds.intersects(i))&&t._updatePath();this._drawing=!1,this._ctx.restore()},_updatePoly:function(t,e){if(this._drawing){var i,n,o,s,r=t._parts,a=r.length,h=this._ctx;if(a){for(h.beginPath(),i=0;i<a;i++){for(n=0,o=r[i].length;n<o;n++)s=r[i][n],h[n?\"lineTo\":\"moveTo\"](s.x,s.y);e&&h.closePath()}this._fillStroke(h,t)}}},_updateCircle:function(t){var e,i,n,o;this._drawing&&!t._empty()&&(e=t._point,i=this._ctx,n=Math.max(Math.round(t._radius),1),1!=(o=(Math.max(Math.round(t._radiusY),1)||n)/n)&&(i.save(),i.scale(1,o)),i.beginPath(),i.arc(e.x,e.y/o,n,0,2*Math.PI,!1),1!=o&&i.restore(),this._fillStroke(i,t))},_fillStroke:function(t,e){var i=e.options;i.fill&&(t.globalAlpha=i.fillOpacity,t.fillStyle=i.fillColor||i.color,t.fill(i",
+    ".fillRule||\"evenodd\")),i.stroke&&0!==i.weight&&(t.setLineDash&&t.setLineDash(e.options&&e.options._dashArray||[]),t.globalAlpha=i.opacity,t.lineWidth=i.weight,t.strokeStyle=i.color,t.lineCap=i.lineCap,t.lineJoin=i.lineJoin,t.stroke())},_onClick:function(t){for(var e,i,n=this._map.mouseEventToLayerPoint(t),o=this._drawFirst;o;o=o.next)(e=o.layer).options.interactive&&e._containsPoint(n)&&((\"click\"===t.type||\"preclick\"===t.type)&&this._map._draggableMoved(e)||(i=e));this._fireEvent(!!i&&[i],t)},_onMouseMove:function(t){var e;!this._map||this._map.dragging.moving()||this._map._animatingZoom||(e=this._map.mouseEventToLayerPoint(t),this._handleMouseHover(t,e))},_handleMouseOut:function(t){var e=this._hoveredLayer;e&&(z(this._container,\"leaflet-interactive\"),this._fireEvent([e],t,\"mouseout\"),this._hoveredLayer=null,this._mouseHoverThrottled=!1)},_handleMouseHover:function(t,e){if(!this._mouseHoverThrottled){for(var i,n,o=this._drawFirst;o;o=o.next)(i=o.layer).options.interactive&&i._containsPoint(e)&&(n=i);n!==this._hoveredLayer&&(this._handleMouseOut(t),n&&(M(this._container,\"leaflet-interactive\"),this._fireEvent([n],t,\"mouseover\"),this._hoveredLayer=n)),this._fireEvent(!!this._hoveredLayer&&[this._hoveredLayer],t),this._mouseHoverThrottled=!0,setTimeout(a(function(){this._mouseHoverThrottled=!1},this),32)}},_fireEvent:function(t,e,i){this._map._fireDOMEvent(e,i||e.type,t)},_bringToFront:function(t){var e,i,n=t._order;n&&(e=n.next,i=n.prev,e&&((e.prev=i)?i.next=e:e&&(this._drawFirst=e),n.prev=this._drawLast,(this._drawLast.next=n).next=null,this._drawLast=n,this._requestRedraw(t)))},_bringToBack:function(t){var e,i,n=t._order;n&&(e=n.next,(i=n.prev)&&((i.next=e)?e.prev=i:i&&(this._drawLast=i),n.prev=null,n.next=this._drawFirst,this._drawFirst.prev=n,this._drawFirst=n,this._requestRedraw(t)))}});function Ui(t){return b.canvas?new Fi(t):null}var Vi=function(){try{return document.namespaces.add(\"lvml\",\"urn:schemas-microsoft-com:vml\"),function(t){return document.createElemen",
+    "t(\"<lvml:\"+t+' class=\"lvml\">')}}catch(t){}return function(t){return document.createElement(\"<\"+t+' xmlns=\"urn:schemas-microsoft.com:vml\" class=\"lvml\">')}}(),zt={_initContainer:function(){this._container=P(\"div\",\"leaflet-vml-container\")},_update:function(){this._map._animatingZoom||(Wi.prototype._update.call(this),this.fire(\"update\"))},_initPath:function(t){var e=t._container=Vi(\"shape\");M(e,\"leaflet-vml-shape \"+(this.options.className||\"\")),e.coordsize=\"1 1\",t._path=Vi(\"path\"),e.appendChild(t._path),this._updateStyle(t),this._layers[h(t)]=t},_addPath:function(t){var e=t._container;this._container.appendChild(e),t.options.interactive&&t.addInteractiveTarget(e)},_removePath:function(t){var e=t._container;T(e),t.removeInteractiveTarget(e),delete this._layers[h(t)]},_updateStyle:function(t){var e=t._stroke,i=t._fill,n=t.options,o=t._container;o.stroked=!!n.stroke,o.filled=!!n.fill,n.stroke?(e=e||(t._stroke=Vi(\"stroke\")),o.appendChild(e),e.weight=n.weight+\"px\",e.color=n.color,e.opacity=n.opacity,n.dashArray?e.dashStyle=d(n.dashArray)?n.dashArray.join(\" \"):n.dashArray.replace(/( *, *)/g,\" \"):e.dashStyle=\"\",e.endcap=n.lineCap.replace(\"butt\",\"flat\"),e.joinstyle=n.lineJoin):e&&(o.removeChild(e),t._stroke=null),n.fill?(i=i||(t._fill=Vi(\"fill\")),o.appendChild(i),i.color=n.fillColor||n.color,i.opacity=n.fillOpacity):i&&(o.removeChild(i),t._fill=null)},_updateCircle:function(t){var e=t._point.round(),i=Math.round(t._radius),n=Math.round(t._radiusY||i);this._setPath(t,t._empty()?\"M0 0\":\"AL \"+e.x+\",\"+e.y+\" \"+i+\",\"+n+\" 0,23592600\")},_setPath:function(t,e){t._path.v=e},_bringToFront:function(t){fe(t._container)},_bringToBack:function(t){ge(t._container)}},qi=b.vml?Vi:ct,Gi=Wi.extend({_initContainer:function(){this._container=qi(\"svg\"),this._container.setAttribute(\"pointer-events\",\"none\"),this._rootGroup=qi(\"g\"),this._container.appendChild(this._rootGroup)},_destroyContainer:function(){T(this._container),k(this._container),delete this._container,delete this._rootGroup,delete this._sv",
+    "gSize},_update:function(){var t,e,i;this._map._animatingZoom&&this._bounds||(Wi.prototype._update.call(this),e=(t=this._bounds).getSize(),i=this._container,this._svgSize&&this._svgSize.equals(e)||(this._svgSize=e,i.setAttribute(\"width\",e.x),i.setAttribute(\"height\",e.y)),Z(i,t.min),i.setAttribute(\"viewBox\",[t.min.x,t.min.y,e.x,e.y].join(\" \")),this.fire(\"update\"))},_initPath:function(t){var e=t._path=qi(\"path\");t.options.className&&M(e,t.options.className),t.options.interactive&&M(e,\"leaflet-interactive\"),this._updateStyle(t),this._layers[h(t)]=t},_addPath:function(t){this._rootGroup||this._initContainer(),this._rootGroup.appendChild(t._path),t.addInteractiveTarget(t._path)},_removePath:function(t){T(t._path),t.removeInteractiveTarget(t._path),delete this._layers[h(t)]},_updatePath:function(t){t._project(),t._update()},_updateStyle:function(t){var e=t._path,t=t.options;e&&(t.stroke?(e.setAttribute(\"stroke\",t.color),e.setAttribute(\"stroke-opacity\",t.opacity),e.setAttribute(\"stroke-width\",t.weight),e.setAttribute(\"stroke-linecap\",t.lineCap),e.setAttribute(\"stroke-linejoin\",t.lineJoin),t.dashArray?e.setAttribute(\"stroke-dasharray\",t.dashArray):e.removeAttribute(\"stroke-dasharray\"),t.dashOffset?e.setAttribute(\"stroke-dashoffset\",t.dashOffset):e.removeAttribute(\"stroke-dashoffset\")):e.setAttribute(\"stroke\",\"none\"),t.fill?(e.setAttribute(\"fill\",t.fillColor||t.color),e.setAttribute(\"fill-opacity\",t.fillOpacity),e.setAttribute(\"fill-rule\",t.fillRule||\"evenodd\")):e.setAttribute(\"fill\",\"none\"))},_updatePoly:function(t,e){this._setPath(t,dt(t._parts,e))},_updateCircle:function(t){var e=t._point,i=Math.max(Math.round(t._radius),1),n=\"a\"+i+\",\"+(Math.max(Math.round(t._radiusY),1)||i)+\" 0 1,0 \",e=t._empty()?\"M0 0\":\"M\"+(e.x-i)+\",\"+e.y+n+2*i+\",0 \"+n+2*-i+\",0 \";this._setPath(t,e)},_setPath:function(t,e){t._path.setAttribute(\"d\",e)},_bringToFront:function(t){fe(t._path)},_bringToBack:function(t){ge(t._path)}});function Ki(t){return b.svg||b.vml?new Gi(t):null}b.vml&&Gi.include(zt),A.inc",
+    "lude({getRenderer:function(t){t=(t=t.options.renderer||this._getPaneRenderer(t.options.pane)||this.options.renderer||this._renderer)||(this._renderer=this._createRenderer());return this.hasLayer(t)||this.addLayer(t),t},_getPaneRenderer:function(t){var e;return\"overlayPane\"!==t&&void 0!==t&&(void 0===(e=this._paneRenderers[t])&&(e=this._createRenderer({pane:t}),this._paneRenderers[t]=e),e)},_createRenderer:function(t){return this.options.preferCanvas&&Ui(t)||Ki(t)}});var Yi=xi.extend({initialize:function(t,e){xi.prototype.initialize.call(this,this._boundsToLatLngs(t),e)},setBounds:function(t){return this.setLatLngs(this._boundsToLatLngs(t))},_boundsToLatLngs:function(t){return[(t=g(t)).getSouthWest(),t.getNorthWest(),t.getNorthEast(),t.getSouthEast()]}});Gi.create=qi,Gi.pointsToPath=dt,wi.geometryToLayer=bi,wi.coordsToLatLng=Li,wi.coordsToLatLngs=Ti,wi.latLngToCoords=Mi,wi.latLngsToCoords=zi,wi.getFeature=Ci,wi.asFeature=Zi,A.mergeOptions({boxZoom:!0});var _t=n.extend({initialize:function(t){this._map=t,this._container=t._container,this._pane=t._panes.overlayPane,this._resetStateTimeout=0,t.on(\"unload\",this._destroy,this)},addHooks:function(){S(this._container,\"mousedown\",this._onMouseDown,this)},removeHooks:function(){k(this._container,\"mousedown\",this._onMouseDown,this)},moved:function(){return this._moved},_destroy:function(){T(this._pane),delete this._pane},_resetState:function(){this._resetStateTimeout=0,this._moved=!1},_clearDeferredResetState:function(){0!==this._resetStateTimeout&&(clearTimeout(this._resetStateTimeout),this._resetStateTimeout=0)},_onMouseDown:function(t){if(!t.shiftKey||1!==t.which&&1!==t.button)return!1;this._clearDeferredResetState(),this._resetState(),re(),Le(),this._startPoint=this._map.mouseEventToContainerPoint(t),S(document,{contextmenu:Re,mousemove:this._onMouseMove,mouseup:this._onMouseUp,keydown:this._onKeyDown},this)},_onMouseMove:function(t){this._moved||(this._moved=!0,this._box=P(\"div\",\"leaflet-zoom-box\",this._container),M(this.",
+    "_container,\"leaflet-crosshair\"),this._map.fire(\"boxzoomstart\")),this._point=this._map.mouseEventToContainerPoint(t);var t=new f(this._point,this._startPoint),e=t.getSize();Z(this._box,t.min),this._box.style.width=e.x+\"px\",this._box.style.height=e.y+\"px\"},_finish:function(){this._moved&&(T(this._box),z(this._container,\"leaflet-crosshair\")),ae(),Te(),k(document,{contextmenu:Re,mousemove:this._onMouseMove,mouseup:this._onMouseUp,keydown:this._onKeyDown},this)},_onMouseUp:function(t){1!==t.which&&1!==t.button||(this._finish(),this._moved&&(this._clearDeferredResetState(),this._resetStateTimeout=setTimeout(a(this._resetState,this),0),t=new s(this._map.containerPointToLatLng(this._startPoint),this._map.containerPointToLatLng(this._point)),this._map.fitBounds(t).fire(\"boxzoomend\",{boxZoomBounds:t})))},_onKeyDown:function(t){27===t.keyCode&&(this._finish(),this._clearDeferredResetState(),this._resetState())}}),Ct=(A.addInitHook(\"addHandler\",\"boxZoom\",_t),A.mergeOptions({doubleClickZoom:!0}),n.extend({addHooks:function(){this._map.on(\"dblclick\",this._onDoubleClick,this)},removeHooks:function(){this._map.off(\"dblclick\",this._onDoubleClick,this)},_onDoubleClick:function(t){var e=this._map,i=e.getZoom(),n=e.options.zoomDelta,i=t.originalEvent.shiftKey?i-n:i+n;\"center\"===e.options.doubleClickZoom?e.setZoom(i):e.setZoomAround(t.containerPoint,i)}})),Zt=(A.addInitHook(\"addHandler\",\"doubleClickZoom\",Ct),A.mergeOptions({dragging:!0,inertia:!0,inertiaDeceleration:3400,inertiaMaxSpeed:1/0,easeLinearity:.2,worldCopyJump:!1,maxBoundsViscosity:0}),n.extend({addHooks:function(){var t;this._draggable||(t=this._map,this._draggable=new Xe(t._mapPane,t._container),this._draggable.on({dragstart:this._onDragStart,drag:this._onDrag,dragend:this._onDragEnd},this),this._draggable.on(\"predrag\",this._onPreDragLimit,this),t.options.worldCopyJump&&(this._draggable.on(\"predrag\",this._onPreDragWrap,this),t.on(\"zoomend\",this._onZoomEnd,this),t.whenReady(this._onZoomEnd,this))),M(this._map._container,\"lea",
+    "flet-grab leaflet-touch-drag\"),this._draggable.enable(),this._positions=[],this._times=[]},removeHooks:function(){z(this._map._container,\"leaflet-grab\"),z(this._map._container,\"leaflet-touch-drag\"),this._draggable.disable()},moved:function(){return this._draggable&&this._draggable._moved},moving:function(){return this._draggable&&this._draggable._moving},_onDragStart:function(){var t,e=this._map;e._stop(),this._map.options.maxBounds&&this._map.options.maxBoundsViscosity?(t=g(this._map.options.maxBounds),this._offsetLimit=_(this._map.latLngToContainerPoint(t.getNorthWest()).multiplyBy(-1),this._map.latLngToContainerPoint(t.getSouthEast()).multiplyBy(-1).add(this._map.getSize())),this._viscosity=Math.min(1,Math.max(0,this._map.options.maxBoundsViscosity))):this._offsetLimit=null,e.fire(\"movestart\").fire(\"dragstart\"),e.options.inertia&&(this._positions=[],this._times=[])},_onDrag:function(t){var e,i;this._map.options.inertia&&(e=this._lastTime=+new Date,i=this._lastPos=this._draggable._absPos||this._draggable._newPos,this._positions.push(i),this._times.push(e),this._prunePositions(e)),this._map.fire(\"move\",t).fire(\"drag\",t)},_prunePositions:function(t){for(;1<this._positions.length&&50<t-this._times[0];)this._positions.shift(),this._times.shift()},_onZoomEnd:function(){var t=this._map.getSize().divideBy(2),e=this._map.latLngToLayerPoint([0,0]);this._initialWorldOffset=e.subtract(t).x,this._worldWidth=this._map.getPixelWorldBounds().getSize().x},_viscousLimit:function(t,e){return t-(t-e)*this._viscosity},_onPreDragLimit:function(){var t,e;this._viscosity&&this._offsetLimit&&(t=this._draggable._newPos.subtract(this._draggable._startPos),e=this._offsetLimit,t.x<e.min.x&&(t.x=this._viscousLimit(t.x,e.min.x)),t.y<e.min.y&&(t.y=this._viscousLimit(t.y,e.min.y)),t.x>e.max.x&&(t.x=this._viscousLimit(t.x,e.max.x)),t.y>e.max.y&&(t.y=this._viscousLimit(t.y,e.max.y)),this._draggable._newPos=this._draggable._startPos.add(t))},_onPreDragWrap:function(){var t=this._worldWidth,e=Math.r",
+    "ound(t/2),i=this._initialWorldOffset,n=this._draggable._newPos.x,o=(n-e+i)%t+e-i,n=(n+e+i)%t-e-i,t=Math.abs(o+i)<Math.abs(n+i)?o:n;this._draggable._absPos=this._draggable._newPos.clone(),this._draggable._newPos.x=t},_onDragEnd:function(t){var e,i,n,o,s=this._map,r=s.options,a=!r.inertia||t.noInertia||this._times.length<2;s.fire(\"dragend\",t),!a&&(this._prunePositions(+new Date),t=this._lastPos.subtract(this._positions[0]),a=(this._lastTime-this._times[0])/1e3,e=r.easeLinearity,a=(t=t.multiplyBy(e/a)).distanceTo([0,0]),i=Math.min(r.inertiaMaxSpeed,a),t=t.multiplyBy(i/a),n=i/(r.inertiaDeceleration*e),(o=t.multiplyBy(-n/2).round()).x||o.y)?(o=s._limitOffset(o,s.options.maxBounds),x(function(){s.panBy(o,{duration:n,easeLinearity:e,noMoveStart:!0,animate:!0})})):s.fire(\"moveend\")}})),St=(A.addInitHook(\"addHandler\",\"dragging\",Zt),A.mergeOptions({keyboard:!0,keyboardPanDelta:80}),n.extend({keyCodes:{left:[37],right:[39],down:[40],up:[38],zoomIn:[187,107,61,171],zoomOut:[189,109,54,173]},initialize:function(t){this._map=t,this._setPanDelta(t.options.keyboardPanDelta),this._setZoomDelta(t.options.zoomDelta)},addHooks:function(){var t=this._map._container;t.tabIndex<=0&&(t.tabIndex=\"0\"),S(t,{focus:this._onFocus,blur:this._onBlur,mousedown:this._onMouseDown},this),this._map.on({focus:this._addHooks,blur:this._removeHooks},this)},removeHooks:function(){this._removeHooks(),k(this._map._container,{focus:this._onFocus,blur:this._onBlur,mousedown:this._onMouseDown},this),this._map.off({focus:this._addHooks,blur:this._removeHooks},this)},_onMouseDown:function(){var t,e,i;this._focused||(i=document.body,t=document.documentElement,e=i.scrollTop||t.scrollTop,i=i.scrollLeft||t.scrollLeft,this._map._container.focus(),window.scrollTo(i,e))},_onFocus:function(){this._focused=!0,this._map.fire(\"focus\")},_onBlur:function(){this._focused=!1,this._map.fire(\"blur\")},_setPanDelta:function(t){for(var e=this._panKeys={},i=this.keyCodes,n=0,o=i.left.length;n<o;n++)e[i.left[n]]=[-1*t,0];for(n=0,o=i.r",
+    "ight.length;n<o;n++)e[i.right[n]]=[t,0];for(n=0,o=i.down.length;n<o;n++)e[i.down[n]]=[0,t];for(n=0,o=i.up.length;n<o;n++)e[i.up[n]]=[0,-1*t]},_setZoomDelta:function(t){for(var e=this._zoomKeys={},i=this.keyCodes,n=0,o=i.zoomIn.length;n<o;n++)e[i.zoomIn[n]]=t;for(n=0,o=i.zoomOut.length;n<o;n++)e[i.zoomOut[n]]=-t},_addHooks:function(){S(document,\"keydown\",this._onKeyDown,this)},_removeHooks:function(){k(document,\"keydown\",this._onKeyDown,this)},_onKeyDown:function(t){if(!(t.altKey||t.ctrlKey||t.metaKey)){var e,i,n=t.keyCode,o=this._map;if(n in this._panKeys)o._panAnim&&o._panAnim._inProgress||(i=this._panKeys[n],t.shiftKey&&(i=m(i).multiplyBy(3)),o.options.maxBounds&&(i=o._limitOffset(m(i),o.options.maxBounds)),o.options.worldCopyJump?(e=o.wrapLatLng(o.unproject(o.project(o.getCenter()).add(i))),o.panTo(e)):o.panBy(i));else if(n in this._zoomKeys)o.setZoom(o.getZoom()+(t.shiftKey?3:1)*this._zoomKeys[n]);else{if(27!==n||!o._popup||!o._popup.options.closeOnEscapeKey)return;o.closePopup()}Re(t)}}})),Et=(A.addInitHook(\"addHandler\",\"keyboard\",St),A.mergeOptions({scrollWheelZoom:!0,wheelDebounceTime:40,wheelPxPerZoomLevel:60}),n.extend({addHooks:function(){S(this._map._container,\"wheel\",this._onWheelScroll,this),this._delta=0},removeHooks:function(){k(this._map._container,\"wheel\",this._onWheelScroll,this)},_onWheelScroll:function(t){var e=He(t),i=this._map.options.wheelDebounceTime,e=(this._delta+=e,this._lastMousePos=this._map.mouseEventToContainerPoint(t),this._startTime||(this._startTime=+new Date),Math.max(i-(+new Date-this._startTime),0));clearTimeout(this._timer),this._timer=setTimeout(a(this._performZoom,this),e),Re(t)},_performZoom:function(){var t=this._map,e=t.getZoom(),i=this._map.options.zoomSnap||0,n=(t._stop(),this._delta/(4*this._map.options.wheelPxPerZoomLevel)),n=4*Math.log(2/(1+Math.exp(-Math.abs(n))))/Math.LN2,i=i?Math.ceil(n/i)*i:n,n=t._limitZoom(e+(0<this._delta?i:-i))-e;this._delta=0,this._startTime=null,n&&(\"center\"===t.options.scrollWheelZoom?t.setZo",
+    "om(e+n):t.setZoomAround(this._lastMousePos,e+n))}})),kt=(A.addInitHook(\"addHandler\",\"scrollWheelZoom\",Et),A.mergeOptions({tapHold:b.touchNative&&b.safari&&b.mobile,tapTolerance:15}),n.extend({addHooks:function(){S(this._map._container,\"touchstart\",this._onDown,this)},removeHooks:function(){k(this._map._container,\"touchstart\",this._onDown,this)},_onDown:function(t){var e;clearTimeout(this._holdTimeout),1===t.touches.length&&(e=t.touches[0],this._startPos=this._newPos=new p(e.clientX,e.clientY),this._holdTimeout=setTimeout(a(function(){this._cancel(),this._isTapValid()&&(S(document,\"touchend\",O),S(document,\"touchend touchcancel\",this._cancelClickPrevent),this._simulateEvent(\"contextmenu\",e))},this),600),S(document,\"touchend touchcancel contextmenu\",this._cancel,this),S(document,\"touchmove\",this._onMove,this))},_cancelClickPrevent:function t(){k(document,\"touchend\",O),k(document,\"touchend touchcancel\",t)},_cancel:function(){clearTimeout(this._holdTimeout),k(document,\"touchend touchcancel contextmenu\",this._cancel,this),k(document,\"touchmove\",this._onMove,this)},_onMove:function(t){t=t.touches[0];this._newPos=new p(t.clientX,t.clientY)},_isTapValid:function(){return this._newPos.distanceTo(this._startPos)<=this._map.options.tapTolerance},_simulateEvent:function(t,e){t=new MouseEvent(t,{bubbles:!0,cancelable:!0,view:window,screenX:e.screenX,screenY:e.screenY,clientX:e.clientX,clientY:e.clientY});t._simulated=!0,e.target.dispatchEvent(t)}})),Ot=(A.addInitHook(\"addHandler\",\"tapHold\",kt),A.mergeOptions({touchZoom:b.touch,bounceAtZoomLimits:!0}),n.extend({addHooks:function(){M(this._map._container,\"leaflet-touch-zoom\"),S(this._map._container,\"touchstart\",this._onTouchStart,this)},removeHooks:function(){z(this._map._container,\"leaflet-touch-zoom\"),k(this._map._container,\"touchstart\",this._onTouchStart,this)},_onTouchStart:function(t){var e,i,n=this._map;!t.touches||2!==t.touches.length||n._animatingZoom||this._zooming||(e=n.mouseEventToContainerPoint(t.touches[0]),i=n.mouseEv",
+    "entToContainerPoint(t.touches[1]),this._centerPoint=n.getSize()._divideBy(2),this._startLatLng=n.containerPointToLatLng(this._centerPoint),\"center\"!==n.options.touchZoom&&(this._pinchStartLatLng=n.containerPointToLatLng(e.add(i)._divideBy(2))),this._startDist=e.distanceTo(i),this._startZoom=n.getZoom(),this._moved=!1,this._zooming=!0,n._stop(),S(document,\"touchmove\",this._onTouchMove,this),S(document,\"touchend touchcancel\",this._onTouchEnd,this),O(t))},_onTouchMove:function(t){if(t.touches&&2===t.touches.length&&this._zooming){var e=this._map,i=e.mouseEventToContainerPoint(t.touches[0]),n=e.mouseEventToContainerPoint(t.touches[1]),o=i.distanceTo(n)/this._startDist;if(this._zoom=e.getScaleZoom(o,this._startZoom),!e.options.bounceAtZoomLimits&&(this._zoom<e.getMinZoom()&&o<1||this._zoom>e.getMaxZoom()&&1<o)&&(this._zoom=e._limitZoom(this._zoom)),\"center\"===e.options.touchZoom){if(this._center=this._startLatLng,1==o)return}else{i=i._add(n)._divideBy(2)._subtract(this._centerPoint);if(1==o&&0===i.x&&0===i.y)return;this._center=e.unproject(e.project(this._pinchStartLatLng,this._zoom).subtract(i),this._zoom)}this._moved||(e._moveStart(!0,!1),this._moved=!0),r(this._animRequest);n=a(e._move,e,this._center,this._zoom,{pinch:!0,round:!1},void 0);this._animRequest=x(n,this,!0),O(t)}},_onTouchEnd:function(){this._moved&&this._zooming?(this._zooming=!1,r(this._animRequest),k(document,\"touchmove\",this._onTouchMove,this),k(document,\"touchend touchcancel\",this._onTouchEnd,this),this._map.options.zoomAnimation?this._map._animateZoom(this._center,this._map._limitZoom(this._zoom),!0,this._map.options.zoomSnap):this._map._resetView(this._center,this._map._limitZoom(this._zoom))):this._zooming=!1}})),Xi=(A.addInitHook(\"addHandler\",\"touchZoom\",Ot),A.BoxZoom=_t,A.DoubleClickZoom=Ct,A.Drag=Zt,A.Keyboard=St,A.ScrollWheelZoom=Et,A.TapHold=kt,A.TouchZoom=Ot,t.Bounds=f,t.Browser=b,t.CRS=ot,t.Canvas=Fi,t.Circle=vi,t.CircleMarker=gi,t.Class=et,t.Control=B,t.DivIcon=Ri,t.DivOverlay=Ai,t.DomEvent",
+    "=mt,t.DomUtil=pt,t.Draggable=Xe,t.Evented=it,t.FeatureGroup=ci,t.GeoJSON=wi,t.GridLayer=Ni,t.Handler=n,t.Icon=di,t.ImageOverlay=Ei,t.LatLng=v,t.LatLngBounds=s,t.Layer=o,t.LayerGroup=ui,t.LineUtil=vt,t.Map=A,t.Marker=mi,t.Mixin=ft,t.Path=fi,t.Point=p,t.PolyUtil=gt,t.Polygon=xi,t.Polyline=yi,t.Popup=Bi,t.PosAnimation=Fe,t.Projection=wt,t.Rectangle=Yi,t.Renderer=Wi,t.SVG=Gi,t.SVGOverlay=Oi,t.TileLayer=Di,t.Tooltip=Ii,t.Transformation=at,t.Util=tt,t.VideoOverlay=ki,t.bind=a,t.bounds=_,t.canvas=Ui,t.circle=function(t,e,i){return new vi(t,e,i)},t.circleMarker=function(t,e){return new gi(t,e)},t.control=Ue,t.divIcon=function(t){return new Ri(t)},t.extend=l,t.featureGroup=function(t,e){return new ci(t,e)},t.geoJSON=Si,t.geoJson=Mt,t.gridLayer=function(t){return new Ni(t)},t.icon=function(t){return new di(t)},t.imageOverlay=function(t,e,i){return new Ei(t,e,i)},t.latLng=w,t.latLngBounds=g,t.layerGroup=function(t,e){return new ui(t,e)},t.map=function(t,e){return new A(t,e)},t.marker=function(t,e){return new mi(t,e)},t.point=m,t.polygon=function(t,e){return new xi(t,e)},t.polyline=function(t,e){return new yi(t,e)},t.popup=function(t,e){return new Bi(t,e)},t.rectangle=function(t,e){return new Yi(t,e)},t.setOptions=c,t.stamp=h,t.svg=Ki,t.svgOverlay=function(t,e,i){return new Oi(t,e,i)},t.tileLayer=ji,t.tooltip=function(t,e){return new Ii(t,e)},t.transformation=ht,t.version=\"1.9.4\",t.videoOverlay=function(t,e,i){return new ki(t,e,i)},window.L);t.noConflict=function(){return window.L=Xi,this},window.L=t});
+//# sourceMappingURL=leaflet.js.map"), collapse = ""),
+  "leaflet.css" = paste0(c(
+    "/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers \"stretching\" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none",
+    ";
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -m",
+    "oz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5)",
+    ";
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: \"Helvetica Neue\", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px",
+    ";
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-t",
+    "op: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: \"progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678",
+    ", M12=0.70710678, M21=-0.70710678, M22=0.70710678)\";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: \"\";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent print",
+    "ers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+"), collapse = ""),
+  "leaflet.markercluster.js" = paste0(c(
+    "!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?t(exports):\"function\"==typeof define&&define.amd?define([\"exports\"],t):t(((e=e||self).Leaflet=e.Leaflet||{},e.Leaflet.markercluster={}))}(this,function(e){\"use strict\";var t=L.MarkerClusterGroup=L.FeatureGroup.extend({options:{maxClusterRadius:80,iconCreateFunction:null,clusterPane:L.Marker.prototype.options.pane,spiderfyOnEveryZoom:!1,spiderfyOnMaxZoom:!0,showCoverageOnHover:!0,zoomToBoundsOnClick:!0,singleMarkerMode:!1,disableClusteringAtZoom:null,removeOutsideVisibleBounds:!0,animate:!0,animateAddingMarkers:!1,spiderfyShapePositions:null,spiderfyDistanceMultiplier:1,spiderLegPolylineOptions:{weight:1.5,color:\"#222\",opacity:.5},chunkedLoading:!1,chunkInterval:200,chunkDelay:50,chunkProgress:null,polygonOptions:{}},initialize:function(e){L.Util.setOptions(this,e),this.options.iconCreateFunction||(this.options.iconCreateFunction=this._defaultIconCreateFunction),this._featureGroup=L.featureGroup(),this._featureGroup.addEventParent(this),this._nonPointGroup=L.featureGroup(),this._nonPointGroup.addEventParent(this),this._inZoomAnimation=0,this._needsClustering=[],this._needsRemoving=[],this._currentShownBounds=null,this._queue=[],this._childMarkerEventHandlers={dragstart:this._childMarkerDragStart,move:this._childMarkerMoved,dragend:this._childMarkerDragEnd};var t=L.DomUtil.TRANSITION&&this.options.animate;L.extend(this,t?this._withAnimation:this._noAnimation),this._markerCluster=t?L.MarkerCluster:L.MarkerClusterNonAnimated},addLayer:function(e){if(e instanceof L.LayerGroup)return this.addLayers([e]);if(!e.getLatLng)return this._nonPointGroup.addLayer(e),this.fire(\"layeradd\",{layer:e}),this;if(!this._map)return this._needsClustering.push(e),this.fire(\"layeradd\",{layer:e}),this;if(this.hasLayer(e))return this;this._unspiderfy&&this._unspiderfy(),this._addLayer(e,this._maxZoom),this.fire(\"layeradd\",{layer:e}),this._topClusterLevel._recalculateBounds(),this._refreshClustersIcons();var t=e,i=this._zoom;if(",
+    "e.__parent)for(;t.__parent._zoom>=i;)t=t.__parent;return this._currentShownBounds.contains(t.getLatLng())&&(this.options.animateAddingMarkers?this._animationAddLayer(e,t):this._animationAddLayerNonAnimated(e,t)),this},removeLayer:function(e){return e instanceof L.LayerGroup?this.removeLayers([e]):(e.getLatLng?this._map?e.__parent&&(this._unspiderfy&&(this._unspiderfy(),this._unspiderfyLayer(e)),this._removeLayer(e,!0),this.fire(\"layerremove\",{layer:e}),this._topClusterLevel._recalculateBounds(),this._refreshClustersIcons(),e.off(this._childMarkerEventHandlers,this),this._featureGroup.hasLayer(e)&&(this._featureGroup.removeLayer(e),e.clusterShow&&e.clusterShow())):(!this._arraySplice(this._needsClustering,e)&&this.hasLayer(e)&&this._needsRemoving.push({layer:e,latlng:e._latlng}),this.fire(\"layerremove\",{layer:e})):(this._nonPointGroup.removeLayer(e),this.fire(\"layerremove\",{layer:e})),this)},addLayers:function(n,s){if(!L.Util.isArray(n))return this.addLayer(n);var o,a=this._featureGroup,h=this._nonPointGroup,l=this.options.chunkedLoading,u=this.options.chunkInterval,_=this.options.chunkProgress,d=n.length,p=0,c=!0;if(this._map){var f=(new Date).getTime(),m=L.bind(function(){var e=(new Date).getTime();for(this._map&&this._unspiderfy&&this._unspiderfy();p<d;p++){if(l&&p%200==0){var t=(new Date).getTime()-e;if(u<t)break}if((o=n[p])instanceof L.LayerGroup)c&&(n=n.slice(),c=!1),this._extractNonGroupLayers(o,n),d=n.length;else if(o.getLatLng){if(!this.hasLayer(o)&&(this._addLayer(o,this._maxZoom),s||this.fire(\"layeradd\",{layer:o}),o.__parent&&2===o.__parent.getChildCount())){var i=o.__parent.getAllChildMarkers(),r=i[0]===o?i[1]:i[0];a.removeLayer(r)}}else h.addLayer(o),s||this.fire(\"layeradd\",{layer:o})}_&&_(p,d,(new Date).getTime()-f),p===d?(this._topClusterLevel._recalculateBounds(),this._refreshClustersIcons(),this._topClusterLevel._recursivelyAddChildrenToMap(null,this._zoom,this._currentShownBounds)):setTimeout(m,this.options.chunkDelay)},this);m()}else for(var e=this",
+    "._needsClustering;p<d;p++)(o=n[p])instanceof L.LayerGroup?(c&&(n=n.slice(),c=!1),this._extractNonGroupLayers(o,n),d=n.length):o.getLatLng?this.hasLayer(o)||e.push(o):h.addLayer(o);return this},removeLayers:function(e){var t,i,r=e.length,n=this._featureGroup,s=this._nonPointGroup,o=!0;if(!this._map){for(t=0;t<r;t++)(i=e[t])instanceof L.LayerGroup?(o&&(e=e.slice(),o=!1),this._extractNonGroupLayers(i,e),r=e.length):(this._arraySplice(this._needsClustering,i),s.removeLayer(i),this.hasLayer(i)&&this._needsRemoving.push({layer:i,latlng:i._latlng}),this.fire(\"layerremove\",{layer:i}));return this}if(this._unspiderfy){this._unspiderfy();var a=e.slice(),h=r;for(t=0;t<h;t++)(i=a[t])instanceof L.LayerGroup?(this._extractNonGroupLayers(i,a),h=a.length):this._unspiderfyLayer(i)}for(t=0;t<r;t++)(i=e[t])instanceof L.LayerGroup?(o&&(e=e.slice(),o=!1),this._extractNonGroupLayers(i,e),r=e.length):i.__parent?(this._removeLayer(i,!0,!0),this.fire(\"layerremove\",{layer:i}),n.hasLayer(i)&&(n.removeLayer(i),i.clusterShow&&i.clusterShow())):(s.removeLayer(i),this.fire(\"layerremove\",{layer:i}));return this._topClusterLevel._recalculateBounds(),this._refreshClustersIcons(),this._topClusterLevel._recursivelyAddChildrenToMap(null,this._zoom,this._currentShownBounds),this},clearLayers:function(){return this._map||(this._needsClustering=[],this._needsRemoving=[],delete this._gridClusters,delete this._gridUnclustered),this._noanimationUnspiderfy&&this._noanimationUnspiderfy(),this._featureGroup.clearLayers(),this._nonPointGroup.clearLayers(),this.eachLayer(function(e){e.off(this._childMarkerEventHandlers,this),delete e.__parent},this),this._map&&this._generateInitialClusters(),this},getBounds:function(){var e=new L.LatLngBounds;this._topClusterLevel&&e.extend(this._topClusterLevel._bounds);for(var t=this._needsClustering.length-1;0<=t;t--)e.extend(this._needsClustering[t].getLatLng());return e.extend(this._nonPointGroup.getBounds()),e},eachLayer:function(e,t){var i,r,n,s=this._needsClustering.slice",
+    "(),o=this._needsRemoving;for(this._topClusterLevel&&this._topClusterLevel.getAllChildMarkers(s),r=s.length-1;0<=r;r--){for(i=!0,n=o.length-1;0<=n;n--)if(o[n].layer===s[r]){i=!1;break}i&&e.call(t,s[r])}this._nonPointGroup.eachLayer(e,t)},getLayers:function(){var t=[];return this.eachLayer(function(e){t.push(e)}),t},getLayer:function(t){var i=null;return t=parseInt(t,10),this.eachLayer(function(e){L.stamp(e)===t&&(i=e)}),i},hasLayer:function(e){if(!e)return!1;var t,i=this._needsClustering;for(t=i.length-1;0<=t;t--)if(i[t]===e)return!0;for(t=(i=this._needsRemoving).length-1;0<=t;t--)if(i[t].layer===e)return!1;return!(!e.__parent||e.__parent._group!==this)||this._nonPointGroup.hasLayer(e)},zoomToShowLayer:function(e,t){var i=this._map;\"function\"!=typeof t&&(t=function(){});var r=function(){!i.hasLayer(e)&&!i.hasLayer(e.__parent)||this._inZoomAnimation||(this._map.off(\"moveend\",r,this),this.off(\"animationend\",r,this),i.hasLayer(e)?t():e.__parent._icon&&(this.once(\"spiderfied\",t,this),e.__parent.spiderfy()))};e._icon&&this._map.getBounds().contains(e.getLatLng())?t():e.__parent._zoom<Math.round(this._map._zoom)?(this._map.on(\"moveend\",r,this),this._map.panTo(e.getLatLng())):(this._map.on(\"moveend\",r,this),this.on(\"animationend\",r,this),e.__parent.zoomToBounds())},onAdd:function(e){var t,i,r;if(this._map=e,!isFinite(this._map.getMaxZoom()))throw\"Map has no maxZoom specified\";for(this._featureGroup.addTo(e),this._nonPointGroup.addTo(e),this._gridClusters||this._generateInitialClusters(),this._maxLat=e.options.crs.projection.MAX_LATITUDE,t=0,i=this._needsRemoving.length;t<i;t++)(r=this._needsRemoving[t]).newlatlng=r.layer._latlng,r.layer._latlng=r.latlng;for(t=0,i=this._needsRemoving.length;t<i;t++)r=this._needsRemoving[t],this._removeLayer(r.layer,!0),r.layer._latlng=r.newlatlng;this._needsRemoving=[],this._zoom=Math.round(this._map._zoom),this._currentShownBounds=this._getExpandedVisibleBounds(),this._map.on(\"zoomend\",this._zoomEnd,this),this._map.on(\"moveend\",this._moveEn",
+    "d,this),this._spiderfierOnAdd&&this._spiderfierOnAdd(),this._bindEvents(),i=this._needsClustering,this._needsClustering=[],this.addLayers(i,!0)},onRemove:function(e){e.off(\"zoomend\",this._zoomEnd,this),e.off(\"moveend\",this._moveEnd,this),this._unbindEvents(),this._map._mapPane.className=this._map._mapPane.className.replace(\" leaflet-cluster-anim\",\"\"),this._spiderfierOnRemove&&this._spiderfierOnRemove(),delete this._maxLat,this._hideCoverage(),this._featureGroup.remove(),this._nonPointGroup.remove(),this._featureGroup.clearLayers(),this._map=null},getVisibleParent:function(e){for(var t=e;t&&!t._icon;)t=t.__parent;return t||null},_arraySplice:function(e,t){for(var i=e.length-1;0<=i;i--)if(e[i]===t)return e.splice(i,1),!0},_removeFromGridUnclustered:function(e,t){for(var i=this._map,r=this._gridUnclustered,n=Math.floor(this._map.getMinZoom());n<=t&&r[t].removeObject(e,i.project(e.getLatLng(),t));t--);},_childMarkerDragStart:function(e){e.target.__dragStart=e.target._latlng},_childMarkerMoved:function(e){if(!this._ignoreMove&&!e.target.__dragStart){var t=e.target._popup&&e.target._popup.isOpen();this._moveChild(e.target,e.oldLatLng,e.latlng),t&&e.target.openPopup()}},_moveChild:function(e,t,i){e._latlng=t,this.removeLayer(e),e._latlng=i,this.addLayer(e)},_childMarkerDragEnd:function(e){var t=e.target.__dragStart;delete e.target.__dragStart,t&&this._moveChild(e.target,t,e.target._latlng)},_removeLayer:function(e,t,i){var r=this._gridClusters,n=this._gridUnclustered,s=this._featureGroup,o=this._map,a=Math.floor(this._map.getMinZoom());t&&this._removeFromGridUnclustered(e,this._maxZoom);var h,l=e.__parent,u=l._markers;for(this._arraySplice(u,e);l&&(l._childCount--,l._boundsNeedUpdate=!0,!(l._zoom<a));)t&&l._childCount<=1?(h=l._markers[0]===e?l._markers[1]:l._markers[0],r[l._zoom].removeObject(l,o.project(l._cLatLng,l._zoom)),n[l._zoom].addObject(h,o.project(h.getLatLng(),l._zoom)),this._arraySplice(l.__parent._childClusters,l),l.__parent._markers.push(h),h.__parent=l.__par",
+    "ent,l._icon&&(s.removeLayer(l),i||s.addLayer(h))):l._iconNeedsUpdate=!0,l=l.__parent;delete e.__parent},_isOrIsParent:function(e,t){for(;t;){if(e===t)return!0;t=t.parentNode}return!1},fire:function(e,t,i){if(t&&t.layer instanceof L.MarkerCluster){if(t.originalEvent&&this._isOrIsParent(t.layer._icon,t.originalEvent.relatedTarget))return;e=\"cluster\"+e}L.FeatureGroup.prototype.fire.call(this,e,t,i)},listens:function(e,t){return L.FeatureGroup.prototype.listens.call(this,e,t)||L.FeatureGroup.prototype.listens.call(this,\"cluster\"+e,t)},_defaultIconCreateFunction:function(e){var t=e.getChildCount(),i=\" marker-cluster-\";return i+=t<10?\"small\":t<100?\"medium\":\"large\",new L.DivIcon({html:\"<div><span>\"+t+\"</span></div>\",className:\"marker-cluster\"+i,iconSize:new L.Point(40,40)})},_bindEvents:function(){var e=this._map,t=this.options.spiderfyOnMaxZoom,i=this.options.showCoverageOnHover,r=this.options.zoomToBoundsOnClick,n=this.options.spiderfyOnEveryZoom;(t||r||n)&&this.on(\"clusterclick clusterkeypress\",this._zoomOrSpiderfy,this),i&&(this.on(\"clustermouseover\",this._showCoverage,this),this.on(\"clustermouseout\",this._hideCoverage,this),e.on(\"zoomend\",this._hideCoverage,this))},_zoomOrSpiderfy:function(e){var t=e.layer,i=t;if(\"clusterkeypress\"!==e.type||!e.originalEvent||13===e.originalEvent.keyCode){for(;1===i._childClusters.length;)i=i._childClusters[0];i._zoom===this._maxZoom&&i._childCount===t._childCount&&this.options.spiderfyOnMaxZoom?t.spiderfy():this.options.zoomToBoundsOnClick&&t.zoomToBounds(),this.options.spiderfyOnEveryZoom&&t.spiderfy(),e.originalEvent&&13===e.originalEvent.keyCode&&this._map._container.focus()}},_showCoverage:function(e){var t=this._map;this._inZoomAnimation||(this._shownPolygon&&t.removeLayer(this._shownPolygon),2<e.layer.getChildCount()&&e.layer!==this._spiderfied&&(this._shownPolygon=new L.Polygon(e.layer.getConvexHull(),this.options.polygonOptions),t.addLayer(this._shownPolygon)))},_hideCoverage:function(){this._shownPolygon&&(this._map.removeLay",
+    "er(this._shownPolygon),this._shownPolygon=null)},_unbindEvents:function(){var e=this.options.spiderfyOnMaxZoom,t=this.options.showCoverageOnHover,i=this.options.zoomToBoundsOnClick,r=this.options.spiderfyOnEveryZoom,n=this._map;(e||i||r)&&this.off(\"clusterclick clusterkeypress\",this._zoomOrSpiderfy,this),t&&(this.off(\"clustermouseover\",this._showCoverage,this),this.off(\"clustermouseout\",this._hideCoverage,this),n.off(\"zoomend\",this._hideCoverage,this))},_zoomEnd:function(){this._map&&(this._mergeSplitClusters(),this._zoom=Math.round(this._map._zoom),this._currentShownBounds=this._getExpandedVisibleBounds())},_moveEnd:function(){if(!this._inZoomAnimation){var e=this._getExpandedVisibleBounds();this._topClusterLevel._recursivelyRemoveChildrenFromMap(this._currentShownBounds,Math.floor(this._map.getMinZoom()),this._zoom,e),this._topClusterLevel._recursivelyAddChildrenToMap(null,Math.round(this._map._zoom),e),this._currentShownBounds=e}},_generateInitialClusters:function(){var e=Math.ceil(this._map.getMaxZoom()),t=Math.floor(this._map.getMinZoom()),i=this.options.maxClusterRadius,r=i;\"function\"!=typeof i&&(r=function(){return i}),null!==this.options.disableClusteringAtZoom&&(e=this.options.disableClusteringAtZoom-1),this._maxZoom=e,this._gridClusters={},this._gridUnclustered={};for(var n=e;t<=n;n--)this._gridClusters[n]=new L.DistanceGrid(r(n)),this._gridUnclustered[n]=new L.DistanceGrid(r(n));this._topClusterLevel=new this._markerCluster(this,t-1)},_addLayer:function(e,t){var i,r,n=this._gridClusters,s=this._gridUnclustered,o=Math.floor(this._map.getMinZoom());for(this.options.singleMarkerMode&&this._overrideMarkerIcon(e),e.on(this._childMarkerEventHandlers,this);o<=t;t--){i=this._map.project(e.getLatLng(),t);var a=n[t].getNearObject(i);if(a)return a._addChild(e),void(e.__parent=a);if(a=s[t].getNearObject(i)){var h=a.__parent;h&&this._removeLayer(a,!1);var l=new this._markerCluster(this,t,a,e);n[t].addObject(l,this._map.project(l._cLatLng,t)),a.__parent=l;var u=e.__par",
+    "ent=l;for(r=t-1;r>h._zoom;r--)u=new this._markerCluster(this,r,u),n[r].addObject(u,this._map.project(a.getLatLng(),r));return h._addChild(u),void this._removeFromGridUnclustered(a,t)}s[t].addObject(e,i)}this._topClusterLevel._addChild(e),e.__parent=this._topClusterLevel},_refreshClustersIcons:function(){this._featureGroup.eachLayer(function(e){e instanceof L.MarkerCluster&&e._iconNeedsUpdate&&e._updateIcon()})},_enqueue:function(e){this._queue.push(e),this._queueTimeout||(this._queueTimeout=setTimeout(L.bind(this._processQueue,this),300))},_processQueue:function(){for(var e=0;e<this._queue.length;e++)this._queue[e].call(this);this._queue.length=0,clearTimeout(this._queueTimeout),this._queueTimeout=null},_mergeSplitClusters:function(){var e=Math.round(this._map._zoom);this._processQueue(),this._zoom<e&&this._currentShownBounds.intersects(this._getExpandedVisibleBounds())?(this._animationStart(),this._topClusterLevel._recursivelyRemoveChildrenFromMap(this._currentShownBounds,Math.floor(this._map.getMinZoom()),this._zoom,this._getExpandedVisibleBounds()),this._animationZoomIn(this._zoom,e)):this._zoom>e?(this._animationStart(),this._animationZoomOut(this._zoom,e)):this._moveEnd()},_getExpandedVisibleBounds:function(){return this.options.removeOutsideVisibleBounds?L.Browser.mobile?this._checkBoundsMaxLat(this._map.getBounds()):this._checkBoundsMaxLat(this._map.getBounds().pad(1)):this._mapBoundsInfinite},_checkBoundsMaxLat:function(e){var t=this._maxLat;return void 0!==t&&(e.getNorth()>=t&&(e._northEast.lat=1/0),e.getSouth()<=-t&&(e._southWest.lat=-1/0)),e},_animationAddLayerNonAnimated:function(e,t){if(t===e)this._featureGroup.addLayer(e);else if(2===t._childCount){t._addToMap();var i=t.getAllChildMarkers();this._featureGroup.removeLayer(i[0]),this._featureGroup.removeLayer(i[1])}else t._updateIcon()},_extractNonGroupLayers:function(e,t){var i,r=e.getLayers(),n=0;for(t=t||[];n<r.length;n++)(i=r[n])instanceof L.LayerGroup?this._extractNonGroupLayers(i,t):t.push(i);retur",
+    "n t},_overrideMarkerIcon:function(e){return e.options.icon=this.options.iconCreateFunction({getChildCount:function(){return 1},getAllChildMarkers:function(){return[e]}})}});L.MarkerClusterGroup.include({_mapBoundsInfinite:new L.LatLngBounds(new L.LatLng(-1/0,-1/0),new L.LatLng(1/0,1/0))}),L.MarkerClusterGroup.include({_noAnimation:{_animationStart:function(){},_animationZoomIn:function(e,t){this._topClusterLevel._recursivelyRemoveChildrenFromMap(this._currentShownBounds,Math.floor(this._map.getMinZoom()),e),this._topClusterLevel._recursivelyAddChildrenToMap(null,t,this._getExpandedVisibleBounds()),this.fire(\"animationend\")},_animationZoomOut:function(e,t){this._topClusterLevel._recursivelyRemoveChildrenFromMap(this._currentShownBounds,Math.floor(this._map.getMinZoom()),e),this._topClusterLevel._recursivelyAddChildrenToMap(null,t,this._getExpandedVisibleBounds()),this.fire(\"animationend\")},_animationAddLayer:function(e,t){this._animationAddLayerNonAnimated(e,t)}},_withAnimation:{_animationStart:function(){this._map._mapPane.className+=\" leaflet-cluster-anim\",this._inZoomAnimation++},_animationZoomIn:function(n,s){var o,a=this._getExpandedVisibleBounds(),h=this._featureGroup,e=Math.floor(this._map.getMinZoom());this._ignoreMove=!0,this._topClusterLevel._recursively(a,n,e,function(e){var t,i=e._latlng,r=e._markers;for(a.contains(i)||(i=null),e._isSingleParent()&&n+1===s?(h.removeLayer(e),e._recursivelyAddChildrenToMap(null,s,a)):(e.clusterHide(),e._recursivelyAddChildrenToMap(i,s,a)),o=r.length-1;0<=o;o--)t=r[o],a.contains(t._latlng)||h.removeLayer(t)}),this._forceLayout(),this._topClusterLevel._recursivelyBecomeVisible(a,s),h.eachLayer(function(e){e instanceof L.MarkerCluster||!e._icon||e.clusterShow()}),this._topClusterLevel._recursively(a,n,s,function(e){e._recursivelyRestoreChildPositions(s)}),this._ignoreMove=!1,this._enqueue(function(){this._topClusterLevel._recursively(a,n,e,function(e){h.removeLayer(e),e.clusterShow()}),this._animationEnd()})},_animationZoomOut",
+    ":function(e,t){this._animationZoomOutSingle(this._topClusterLevel,e-1,t),this._topClusterLevel._recursivelyAddChildrenToMap(null,t,this._getExpandedVisibleBounds()),this._topClusterLevel._recursivelyRemoveChildrenFromMap(this._currentShownBounds,Math.floor(this._map.getMinZoom()),e,this._getExpandedVisibleBounds())},_animationAddLayer:function(e,t){var i=this,r=this._featureGroup;r.addLayer(e),t!==e&&(2<t._childCount?(t._updateIcon(),this._forceLayout(),this._animationStart(),e._setPos(this._map.latLngToLayerPoint(t.getLatLng())),e.clusterHide(),this._enqueue(function(){r.removeLayer(e),e.clusterShow(),i._animationEnd()})):(this._forceLayout(),i._animationStart(),i._animationZoomOutSingle(t,this._map.getMaxZoom(),this._zoom)))}},_animationZoomOutSingle:function(t,i,r){var n=this._getExpandedVisibleBounds(),s=Math.floor(this._map.getMinZoom());t._recursivelyAnimateChildrenInAndAddSelfToMap(n,s,i+1,r);var o=this;this._forceLayout(),t._recursivelyBecomeVisible(n,r),this._enqueue(function(){if(1===t._childCount){var e=t._markers[0];this._ignoreMove=!0,e.setLatLng(e.getLatLng()),this._ignoreMove=!1,e.clusterShow&&e.clusterShow()}else t._recursively(n,r,s,function(e){e._recursivelyRemoveChildrenFromMap(n,s,i+1)});o._animationEnd()})},_animationEnd:function(){this._map&&(this._map._mapPane.className=this._map._mapPane.className.replace(\" leaflet-cluster-anim\",\"\")),this._inZoomAnimation--,this.fire(\"animationend\")},_forceLayout:function(){L.Util.falseFn(document.body.offsetWidth)}}),L.markerClusterGroup=function(e){return new L.MarkerClusterGroup(e)};var i=L.MarkerCluster=L.Marker.extend({options:L.Icon.prototype.options,initialize:function(e,t,i,r){L.Marker.prototype.initialize.call(this,i?i._cLatLng||i.getLatLng():new L.LatLng(0,0),{icon:this,pane:e.options.clusterPane}),this._group=e,this._zoom=t,this._markers=[],this._childClusters=[],this._childCount=0,this._iconNeedsUpdate=!0,this._boundsNeedUpdate=!0,this._bounds=new L.LatLngBounds,i&&this._addChild(i),r&&this._addCh",
+    "ild(r)},getAllChildMarkers:function(e,t){e=e||[];for(var i=this._childClusters.length-1;0<=i;i--)this._childClusters[i].getAllChildMarkers(e,t);for(var r=this._markers.length-1;0<=r;r--)t&&this._markers[r].__dragStart||e.push(this._markers[r]);return e},getChildCount:function(){return this._childCount},zoomToBounds:function(e){for(var t,i=this._childClusters.slice(),r=this._group._map,n=r.getBoundsZoom(this._bounds),s=this._zoom+1,o=r.getZoom();0<i.length&&s<n;){s++;var a=[];for(t=0;t<i.length;t++)a=a.concat(i[t]._childClusters);i=a}s<n?this._group._map.setView(this._latlng,s):n<=o?this._group._map.setView(this._latlng,o+1):this._group._map.fitBounds(this._bounds,e)},getBounds:function(){var e=new L.LatLngBounds;return e.extend(this._bounds),e},_updateIcon:function(){this._iconNeedsUpdate=!0,this._icon&&this.setIcon(this)},createIcon:function(){return this._iconNeedsUpdate&&(this._iconObj=this._group.options.iconCreateFunction(this),this._iconNeedsUpdate=!1),this._iconObj.createIcon()},createShadow:function(){return this._iconObj.createShadow()},_addChild:function(e,t){this._iconNeedsUpdate=!0,this._boundsNeedUpdate=!0,this._setClusterCenter(e),e instanceof L.MarkerCluster?(t||(this._childClusters.push(e),e.__parent=this),this._childCount+=e._childCount):(t||this._markers.push(e),this._childCount++),this.__parent&&this.__parent._addChild(e,!0)},_setClusterCenter:function(e){this._cLatLng||(this._cLatLng=e._cLatLng||e._latlng)},_resetBounds:function(){var e=this._bounds;e._southWest&&(e._southWest.lat=1/0,e._southWest.lng=1/0),e._northEast&&(e._northEast.lat=-1/0,e._northEast.lng=-1/0)},_recalculateBounds:function(){var e,t,i,r,n=this._markers,s=this._childClusters,o=0,a=0,h=this._childCount;if(0!==h){for(this._resetBounds(),e=0;e<n.length;e++)i=n[e]._latlng,this._bounds.extend(i),o+=i.lat,a+=i.lng;for(e=0;e<s.length;e++)(t=s[e])._boundsNeedUpdate&&t._recalculateBounds(),this._bounds.extend(t._bounds),i=t._wLatLng,r=t._childCount,o+=i.lat*r,a+=i.lng*r;this._latlng=th",
+    "is._wLatLng=new L.LatLng(o/h,a/h),this._boundsNeedUpdate=!1}},_addToMap:function(e){e&&(this._backupLatlng=this._latlng,this.setLatLng(e)),this._group._featureGroup.addLayer(this)},_recursivelyAnimateChildrenIn:function(e,n,t){this._recursively(e,this._group._map.getMinZoom(),t-1,function(e){var t,i,r=e._markers;for(t=r.length-1;0<=t;t--)(i=r[t])._icon&&(i._setPos(n),i.clusterHide())},function(e){var t,i,r=e._childClusters;for(t=r.length-1;0<=t;t--)(i=r[t])._icon&&(i._setPos(n),i.clusterHide())})},_recursivelyAnimateChildrenInAndAddSelfToMap:function(t,i,r,n){this._recursively(t,n,i,function(e){e._recursivelyAnimateChildrenIn(t,e._group._map.latLngToLayerPoint(e.getLatLng()).round(),r),e._isSingleParent()&&r-1===n?(e.clusterShow(),e._recursivelyRemoveChildrenFromMap(t,i,r)):e.clusterHide(),e._addToMap()})},_recursivelyBecomeVisible:function(e,t){this._recursively(e,this._group._map.getMinZoom(),t,null,function(e){e.clusterShow()})},_recursivelyAddChildrenToMap:function(r,n,s){this._recursively(s,this._group._map.getMinZoom()-1,n,function(e){if(n!==e._zoom)for(var t=e._markers.length-1;0<=t;t--){var i=e._markers[t];s.contains(i._latlng)&&(r&&(i._backupLatlng=i.getLatLng(),i.setLatLng(r),i.clusterHide&&i.clusterHide()),e._group._featureGroup.addLayer(i))}},function(e){e._addToMap(r)})},_recursivelyRestoreChildPositions:function(e){for(var t=this._markers.length-1;0<=t;t--){var i=this._markers[t];i._backupLatlng&&(i.setLatLng(i._backupLatlng),delete i._backupLatlng)}if(e-1===this._zoom)for(var r=this._childClusters.length-1;0<=r;r--)this._childClusters[r]._restorePosition();else for(var n=this._childClusters.length-1;0<=n;n--)this._childClusters[n]._recursivelyRestoreChildPositions(e)},_restorePosition:function(){this._backupLatlng&&(this.setLatLng(this._backupLatlng),delete this._backupLatlng)},_recursivelyRemoveChildrenFromMap:function(e,t,i,r){var n,s;this._recursively(e,t-1,i-1,function(e){for(s=e._markers.length-1;0<=s;s--)n=e._markers[s],r&&r.contains(n._latlng)|",
+    "|(e._group._featureGroup.removeLayer(n),n.clusterShow&&n.clusterShow())},function(e){for(s=e._childClusters.length-1;0<=s;s--)n=e._childClusters[s],r&&r.contains(n._latlng)||(e._group._featureGroup.removeLayer(n),n.clusterShow&&n.clusterShow())})},_recursively:function(e,t,i,r,n){var s,o,a=this._childClusters,h=this._zoom;if(t<=h&&(r&&r(this),n&&h===i&&n(this)),h<t||h<i)for(s=a.length-1;0<=s;s--)(o=a[s])._boundsNeedUpdate&&o._recalculateBounds(),e.intersects(o._bounds)&&o._recursively(e,t,i,r,n)},_isSingleParent:function(){return 0<this._childClusters.length&&this._childClusters[0]._childCount===this._childCount}});L.Marker.include({clusterHide:function(){var e=this.options.opacity;return this.setOpacity(0),this.options.opacity=e,this},clusterShow:function(){return this.setOpacity(this.options.opacity)}}),L.DistanceGrid=function(e){this._cellSize=e,this._sqCellSize=e*e,this._grid={},this._objectPoint={}},L.DistanceGrid.prototype={addObject:function(e,t){var i=this._getCoord(t.x),r=this._getCoord(t.y),n=this._grid,s=n[r]=n[r]||{},o=s[i]=s[i]||[],a=L.Util.stamp(e);this._objectPoint[a]=t,o.push(e)},updateObject:function(e,t){this.removeObject(e),this.addObject(e,t)},removeObject:function(e,t){var i,r,n=this._getCoord(t.x),s=this._getCoord(t.y),o=this._grid,a=o[s]=o[s]||{},h=a[n]=a[n]||[];for(delete this._objectPoint[L.Util.stamp(e)],i=0,r=h.length;i<r;i++)if(h[i]===e)return h.splice(i,1),1===r&&delete a[n],!0},eachObject:function(e,t){var i,r,n,s,o,a,h=this._grid;for(i in h)for(r in o=h[i])for(n=0,s=(a=o[r]).length;n<s;n++)e.call(t,a[n])&&(n--,s--)},getNearObject:function(e){var t,i,r,n,s,o,a,h,l=this._getCoord(e.x),u=this._getCoord(e.y),_=this._objectPoint,d=this._sqCellSize,p=null;for(t=u-1;t<=u+1;t++)if(n=this._grid[t])for(i=l-1;i<=l+1;i++)if(s=n[i])for(r=0,o=s.length;r<o;r++)a=s[r],((h=this._sqDist(_[L.Util.stamp(a)],e))<d||h<=d&&null===p)&&(d=h,p=a);return p},_getCoord:function(e){var t=Math.floor(e/this._cellSize);return isFinite(t)?t:e},_sqDist:function(e,t){var",
+    " i=t.x-e.x,r=t.y-e.y;return i*i+r*r}},L.QuickHull={getDistant:function(e,t){var i=t[1].lat-t[0].lat;return(t[0].lng-t[1].lng)*(e.lat-t[0].lat)+i*(e.lng-t[0].lng)},findMostDistantPointFromBaseLine:function(e,t){var i,r,n,s=0,o=null,a=[];for(i=t.length-1;0<=i;i--)r=t[i],0<(n=this.getDistant(r,e))&&(a.push(r),s<n&&(s=n,o=r));return{maxPoint:o,newPoints:a}},buildConvexHull:function(e,t){var i=[],r=this.findMostDistantPointFromBaseLine(e,t);return r.maxPoint?i=(i=i.concat(this.buildConvexHull([e[0],r.maxPoint],r.newPoints))).concat(this.buildConvexHull([r.maxPoint,e[1]],r.newPoints)):[e[0]]},getConvexHull:function(e){var t,i=!1,r=!1,n=!1,s=!1,o=null,a=null,h=null,l=null,u=null,_=null;for(t=e.length-1;0<=t;t--){var d=e[t];(!1===i||d.lat>i)&&(i=(o=d).lat),(!1===r||d.lat<r)&&(r=(a=d).lat),(!1===n||d.lng>n)&&(n=(h=d).lng),(!1===s||d.lng<s)&&(s=(l=d).lng)}return u=r!==i?(_=a,o):(_=l,h),[].concat(this.buildConvexHull([_,u],e),this.buildConvexHull([u,_],e))}},L.MarkerCluster.include({getConvexHull:function(){var e,t,i=this.getAllChildMarkers(),r=[];for(t=i.length-1;0<=t;t--)e=i[t].getLatLng(),r.push(e);return L.QuickHull.getConvexHull(r)}}),L.MarkerCluster.include({_2PI:2*Math.PI,_circleFootSeparation:25,_circleStartAngle:0,_spiralFootSeparation:28,_spiralLengthStart:11,_spiralLengthFactor:5,_circleSpiralSwitchover:9,spiderfy:function(){if(this._group._spiderfied!==this&&!this._group._inZoomAnimation){var e,t=this.getAllChildMarkers(null,!0),i=this._group._map.latLngToLayerPoint(this._latlng);this._group._unspiderfy(),e=(this._group._spiderfied=this)._group.options.spiderfyShapePositions?this._group.options.spiderfyShapePositions(t.length,i):t.length>=this._circleSpiralSwitchover?this._generatePointsSpiral(t.length,i):(i.y+=10,this._generatePointsCircle(t.length,i)),this._animationSpiderfy(t,e)}},unspiderfy:function(e){this._group._inZoomAnimation||(this._animationUnspiderfy(e),this._group._spiderfied=null)},_generatePointsCircle:function(e,t){var i,r,n=this._group.options.spid",
+    "erfyDistanceMultiplier*this._circleFootSeparation*(2+e)/this._2PI,s=this._2PI/e,o=[];for(n=Math.max(n,35),o.length=e,i=0;i<e;i++)r=this._circleStartAngle+i*s,o[i]=new L.Point(t.x+n*Math.cos(r),t.y+n*Math.sin(r))._round();return o},_generatePointsSpiral:function(e,t){var i,r=this._group.options.spiderfyDistanceMultiplier,n=r*this._spiralLengthStart,s=r*this._spiralFootSeparation,o=r*this._spiralLengthFactor*this._2PI,a=0,h=[];for(i=h.length=e;0<=i;i--)i<e&&(h[i]=new L.Point(t.x+n*Math.cos(a),t.y+n*Math.sin(a))._round()),n+=o/(a+=s/n+5e-4*i);return h},_noanimationUnspiderfy:function(){var e,t,i=this._group,r=i._map,n=i._featureGroup,s=this.getAllChildMarkers(null,!0);for(i._ignoreMove=!0,this.setOpacity(1),t=s.length-1;0<=t;t--)e=s[t],n.removeLayer(e),e._preSpiderfyLatlng&&(e.setLatLng(e._preSpiderfyLatlng),delete e._preSpiderfyLatlng),e.setZIndexOffset&&e.setZIndexOffset(0),e._spiderLeg&&(r.removeLayer(e._spiderLeg),delete e._spiderLeg);i.fire(\"unspiderfied\",{cluster:this,markers:s}),i._ignoreMove=!1,i._spiderfied=null}}),L.MarkerClusterNonAnimated=L.MarkerCluster.extend({_animationSpiderfy:function(e,t){var i,r,n,s,o=this._group,a=o._map,h=o._featureGroup,l=this._group.options.spiderLegPolylineOptions;for(o._ignoreMove=!0,i=0;i<e.length;i++)s=a.layerPointToLatLng(t[i]),r=e[i],n=new L.Polyline([this._latlng,s],l),a.addLayer(n),r._spiderLeg=n,r._preSpiderfyLatlng=r._latlng,r.setLatLng(s),r.setZIndexOffset&&r.setZIndexOffset(1e6),h.addLayer(r);this.setOpacity(.3),o._ignoreMove=!1,o.fire(\"spiderfied\",{cluster:this,markers:e})},_animationUnspiderfy:function(){this._noanimationUnspiderfy()}}),L.MarkerCluster.include({_animationSpiderfy:function(e,t){var i,r,n,s,o,a,h=this,l=this._group,u=l._map,_=l._featureGroup,d=this._latlng,p=u.latLngToLayerPoint(d),c=L.Path.SVG,f=L.extend({},this._group.options.spiderLegPolylineOptions),m=f.opacity;for(void 0===m&&(m=L.MarkerClusterGroup.prototype.options.spiderLegPolylineOptions.opacity),c?(f.opacity=0,f.className=(f.className||\"\")+\"",
+    " leaflet-cluster-spider-leg\"):f.opacity=m,l._ignoreMove=!0,i=0;i<e.length;i++)r=e[i],a=u.layerPointToLatLng(t[i]),n=new L.Polyline([d,a],f),u.addLayer(n),r._spiderLeg=n,c&&(o=(s=n._path).getTotalLength()+.1,s.style.strokeDasharray=o,s.style.strokeDashoffset=o),r.setZIndexOffset&&r.setZIndexOffset(1e6),r.clusterHide&&r.clusterHide(),_.addLayer(r),r._setPos&&r._setPos(p);for(l._forceLayout(),l._animationStart(),i=e.length-1;0<=i;i--)a=u.layerPointToLatLng(t[i]),(r=e[i])._preSpiderfyLatlng=r._latlng,r.setLatLng(a),r.clusterShow&&r.clusterShow(),c&&((s=(n=r._spiderLeg)._path).style.strokeDashoffset=0,n.setStyle({opacity:m}));this.setOpacity(.3),l._ignoreMove=!1,setTimeout(function(){l._animationEnd(),l.fire(\"spiderfied\",{cluster:h,markers:e})},200)},_animationUnspiderfy:function(e){var t,i,r,n,s,o,a=this,h=this._group,l=h._map,u=h._featureGroup,_=e?l._latLngToNewLayerPoint(this._latlng,e.zoom,e.center):l.latLngToLayerPoint(this._latlng),d=this.getAllChildMarkers(null,!0),p=L.Path.SVG;for(h._ignoreMove=!0,h._animationStart(),this.setOpacity(1),i=d.length-1;0<=i;i--)(t=d[i])._preSpiderfyLatlng&&(t.closePopup(),t.setLatLng(t._preSpiderfyLatlng),delete t._preSpiderfyLatlng,o=!0,t._setPos&&(t._setPos(_),o=!1),t.clusterHide&&(t.clusterHide(),o=!1),o&&u.removeLayer(t),p&&(s=(n=(r=t._spiderLeg)._path).getTotalLength()+.1,n.style.strokeDashoffset=s,r.setStyle({opacity:0})));h._ignoreMove=!1,setTimeout(function(){var e=0;for(i=d.length-1;0<=i;i--)(t=d[i])._spiderLeg&&e++;for(i=d.length-1;0<=i;i--)(t=d[i])._spiderLeg&&(t.clusterShow&&t.clusterShow(),t.setZIndexOffset&&t.setZIndexOffset(0),1<e&&u.removeLayer(t),l.removeLayer(t._spiderLeg),delete t._spiderLeg);h._animationEnd(),h.fire(\"unspiderfied\",{cluster:a,markers:d})},200)}}),L.MarkerClusterGroup.include({_spiderfied:null,unspiderfy:function(){this._unspiderfy.apply(this,arguments)},_spiderfierOnAdd:function(){this._map.on(\"click\",this._unspiderfyWrapper,this),this._map.options.zoomAnimation&&this._map.on(\"zoomstart\",this._unsp",
+    "iderfyZoomStart,this),this._map.on(\"zoomend\",this._noanimationUnspiderfy,this),L.Browser.touch||this._map.getRenderer(this)},_spiderfierOnRemove:function(){this._map.off(\"click\",this._unspiderfyWrapper,this),this._map.off(\"zoomstart\",this._unspiderfyZoomStart,this),this._map.off(\"zoomanim\",this._unspiderfyZoomAnim,this),this._map.off(\"zoomend\",this._noanimationUnspiderfy,this),this._noanimationUnspiderfy()},_unspiderfyZoomStart:function(){this._map&&this._map.on(\"zoomanim\",this._unspiderfyZoomAnim,this)},_unspiderfyZoomAnim:function(e){L.DomUtil.hasClass(this._map._mapPane,\"leaflet-touching\")||(this._map.off(\"zoomanim\",this._unspiderfyZoomAnim,this),this._unspiderfy(e))},_unspiderfyWrapper:function(){this._unspiderfy()},_unspiderfy:function(e){this._spiderfied&&this._spiderfied.unspiderfy(e)},_noanimationUnspiderfy:function(){this._spiderfied&&this._spiderfied._noanimationUnspiderfy()},_unspiderfyLayer:function(e){e._spiderLeg&&(this._featureGroup.removeLayer(e),e.clusterShow&&e.clusterShow(),e.setZIndexOffset&&e.setZIndexOffset(0),this._map.removeLayer(e._spiderLeg),delete e._spiderLeg)}}),L.MarkerClusterGroup.include({refreshClusters:function(e){return e?e instanceof L.MarkerClusterGroup?e=e._topClusterLevel.getAllChildMarkers():e instanceof L.LayerGroup?e=e._layers:e instanceof L.MarkerCluster?e=e.getAllChildMarkers():e instanceof L.Marker&&(e=[e]):e=this._topClusterLevel.getAllChildMarkers(),this._flagParentsIconsNeedUpdate(e),this._refreshClustersIcons(),this.options.singleMarkerMode&&this._refreshSingleMarkerModeMarkers(e),this},_flagParentsIconsNeedUpdate:function(e){var t,i;for(t in e)for(i=e[t].__parent;i;)i._iconNeedsUpdate=!0,i=i.__parent},_refreshSingleMarkerModeMarkers:function(e){var t,i;for(t in e)i=e[t],this.hasLayer(i)&&i.setIcon(this._overrideMarkerIcon(i))}}),L.Marker.include({refreshIconOptions:function(e,t){var i=this.options.icon;return L.setOptions(i,e),this.setIcon(i),t&&this.__parent&&this.__parent._group.refreshClusters(this),this}}),e.Mark",
+    "erClusterGroup=t,e.MarkerCluster=i,Object.defineProperty(e,\"__esModule\",{value:!0})});
+//# sourceMappingURL=leaflet.markercluster.js.map"), collapse = ""),
+  "MarkerCluster.css" = paste0(c(
+    ".leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-anim .leaflet-marker-shadow {
+	-webkit-transition: -webkit-transform 0.3s ease-out, opacity 0.3s ease-in;
+	-moz-transition: -moz-transform 0.3s ease-out, opacity 0.3s ease-in;
+	-o-transition: -o-transform 0.3s ease-out, opacity 0.3s ease-in;
+	transition: transform 0.3s ease-out, opacity 0.3s ease-in;
+}
+
+.leaflet-cluster-spider-leg {
+	/* stroke-dashoffset (duration and function) should match with leaflet-marker-icon transform in order to track it exactly */
+	-webkit-transition: -webkit-stroke-dashoffset 0.3s ease-out, -webkit-stroke-opacity 0.3s ease-in;
+	-moz-transition: -moz-stroke-dashoffset 0.3s ease-out, -moz-stroke-opacity 0.3s ease-in;
+	-o-transition: -o-stroke-dashoffset 0.3s ease-out, -o-stroke-opacity 0.3s ease-in;
+	transition: stroke-dashoffset 0.3s ease-out, stroke-opacity 0.3s ease-in;
+}
+"), collapse = ""),
+  "MarkerCluster.Default.css" = paste0(c(
+    ".marker-cluster-small {
+	background-color: rgba(181, 226, 140, 0.6);
+	}
+.marker-cluster-small div {
+	background-color: rgba(110, 204, 57, 0.6);
+	}
+
+.marker-cluster-medium {
+	background-color: rgba(241, 211, 87, 0.6);
+	}
+.marker-cluster-medium div {
+	background-color: rgba(240, 194, 12, 0.6);
+	}
+
+.marker-cluster-large {
+	background-color: rgba(253, 156, 115, 0.6);
+	}
+.marker-cluster-large div {
+	background-color: rgba(241, 128, 23, 0.6);
+	}
+
+	/* IE 6-8 fallback colors */
+.leaflet-oldie .marker-cluster-small {
+	background-color: rgb(181, 226, 140);
+	}
+.leaflet-oldie .marker-cluster-small div {
+	background-color: rgb(110, 204, 57);
+	}
+
+.leaflet-oldie .marker-cluster-medium {
+	background-color: rgb(241, 211, 87);
+	}
+.leaflet-oldie .marker-cluster-medium div {
+	background-color: rgb(240, 194, 12);
+	}
+
+.leaflet-oldie .marker-cluster-large {
+	background-color: rgb(253, 156, 115);
+	}
+.leaflet-oldie .marker-cluster-large div {
+	background-color: rgb(241, 128, 23);
+}
+
+.marker-cluster {
+	background-clip: padding-box;
+	border-radius: 20px;
+	}
+.marker-cluster div {
+	width: 30px;
+	height: 30px;
+	margin-left: 5px;
+	margin-top: 5px;
+
+	text-align: center;
+	border-radius: 15px;
+	font: 12px \"Helvetica Neue\", Arial, Helvetica, sans-serif;
+	}
+.marker-cluster span {
+	line-height: 30px;
+	}"), collapse = ""),
+  "images/layers.png" = "iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAQAAAADQ4RFAAACf0lEQVR4AY1UM3gkARTePdvdoTxXKc+qTl3aU5U6b2Kbkz3Gtq3Zw6ziLGNPzrYx7946Tr6/ee/XeCQ4D3ykPtL5tHno4n0d/h3+xfuWHGLX81cn7r0iTNzjr7LrlxCqPtkbTQEHeqOrTy4Yyt3VCi/IOB0v7rVC7q45Q3Gr5K6jt+3Gl5nCoDD4MtO+j96Wu8atmhGqcNGHObuf8OM/x3AMx38+4Z2sPqzCxRFK2aF2e5Jol56XTLyggAMTL56XOMoS1W4pOyjUcGGQdZxU6qRh7B9Zp+PfpOFlqt0zyDZckPi1ttmIp03jX8gyJ8a/PG2yutpS/Vol7peZIbZcKBAEEheEIAgFbDkz5H6Zrkm2hVWGiXKiF4Ycw0RWKdtC16Q7qe3X4iOMxruonzegJzWaXFrU9utOSsLUmrc0YjeWYjCW4PDMADElpJSSQ0vQvA1Tm6/JlKnqFs1EGyZiFCqnRZTEJJJiKRYzVYzJck2Rm6P4iH+cmSY0YzimYa8l0EtTODFWhcMIMVqdsI2uiTvKmTisIDHJ3od5GILVhBCarCfVRmo4uTjkhrhzkiBV7SsaqS+TzrzM1qpGGUFt28pIySQHR6h7F6KSwGWm97ay+Z+ZqMcEjEWebE7wxCSQwpkhJqoZA5ivCdZDjJepuJ9IQjGGUmuXJdBFUygxVqVsxFsLMbDe8ZbDYVCGKxs+W080max1hFCarCfV+C1KATwcnvE9gRRuMP2prdbWGowm1KB1y+zwMMENkM755cJ2yPDtqhTI6ED1M/82yIDtC/4j4BijjeObflpO9I9MwXTCsSX8jWAFeHr05WoLTJ5G8IQVS/7vwR6ohirYM7f6HzYpogfS3R2OAAAAAElFTkSuQmCC",
+  "images/layers-2x.png" = "iVBORw0KGgoAAAANSUhEUgAAADQAAAA0CAQAAABvcdNgAAAEsklEQVR4AWL4TydIhpZK1kpWOlg0w3ZXP6D2soBtG42jeI6ZmQTHzAxiTbSJsYLjO9HhP+WOmcuhciVnmHVQcJnp7DFvScowZorad/+V/fVzMdMT2g9Cv9guXGv/7pYOrXh2U+RRR3dSd9JRx6bIFc/ekqHI29JC6pJ5ZEh1yWkhkbcFeSjxgx3L2m1cb1C7bceyxA+CNjT/Ifff+/kDk2u/w/33/IeCMOSaWZ4glosqT3DNnNZQ7Cs58/3Ce5HL78iZH/vKVIaYlqzfdLu8Vi7dnvUbEza5Idt36tquZFldl6N5Z/POLof0XLK61mZCmJSWjVF9tEjUluu74IUXvgttuVIHE7YxSkaYhJZam7yiM9Pv82JYfl9nptxZaxMJE4YSPty+vF0+Y2up9d3wwijfjZbabqm/3bZ9ecKHsiGmRflnn1MW4pjHf9oLufyn2z3y1D6n8g8TZhxyzipLNPnAUpsOiuWimg52psrTZYnOWYNDTMuWBWa0tJb4rgq1UvmutpaYEbZlwU3CLJm/ayYjHW5/h7xWLn9Hh1vepDkyf7dE7MtT5LR4e7yYpHrkhOUpEfssBLq2pPhAqoSWKUkk7EDqkmK6RrCEzqDjhNDWNE+XSMvkJRDWlZTmCW0l0PHQGRZY5t1L83kT0Y3l2SItk5JAWHl2dCOBm+fPu3fo5/3v61RMCO9Jx2EEYYhb0rmNQMX/vm7gqOEJLcXTGw3CAuRNeyaPWwjR8PRqKQ1PDA/dpv+on9Shox52WFnx0KY8onHayrJzm87i5h9xGw/tfkev0jGsQizqezUKjk12hBMKJ4kbCqGPVNXudyyrShovGw5CgxsRICxF6aRmSjlBnHRzg7Gx8fKqEubI2rahQYdR1YgDIRQO7JvQyD52hoIQx0mxa0ODtW2Iozn1le2iIRdzwWewedyZzewidueOGqlsn1MvcnQpuVwLGG3/IR1hIKxCjelIDZ8ldqWz25jWAsnldEnK0Zxro19TGVb2ffIZEsIO89EIEDvKMPrzmBOQcKQ+rroye6NgRRxqR4U8EAkz0CL6uSGOm6KQCdWjvjRiSP1BPalCRS5iQYiEIvxuBMJEWgzSoHADcVMuN7IuqqTeyUPq22qFimFtxDyBBJEwNyt6TM88blFHao/6tWWhuuOM4SAK4EI4QmFHA+SEyWlp4EQoJ13cYGzMu7yszEIBOm2rVmHUNqwAIQabISNMRstmdhNWcFLsSm+0tjJH1MdRxO5Nx0WDMhCtgD6OKgZeljJqJKc9po8juskR9XN0Y1lZ3mWjLR9JCO1jRDMd0fpYC2VnvjBSEFg7wBENc0R9HFlb0xvF1+TBEpF68d+DHR6IOWVv2BECtxo46hOFUBd/APU57WIoEwJhIi2CdpyZX0m93BZicktMj1AS9dClteUFAUNUIEygRZCtik5zSxI9MubTBH1GOiHsiLJ3OCoSZkILa9PxiN0EbvhsAo8tdAf9Seepd36lGWHmtNANTv5Jd0z4QYyeo/UEJqxKRpg5LZx6btLPsOaEmdMyxYdlc8LMaJnikDlhclqmPiQnTEpLUIZEwkRagjYkEibQErwhkTAKCLQEbUgkzJQWc/0PstHHcfEdQ+UAAAAASUVORK5CYII=")
+qps_lf_local <- function() { if (isTRUE(getOption("qps.lf_no_local"))) return(""); d <- file.path(tempdir(), "qps_lf")
+  ok <- tryCatch({ dir.create(file.path(d, "images"), recursive = TRUE, showWarnings = FALSE)
+    for (nm in names(QPS_LF_LIB)) { f <- file.path(d, nm); x <- QPS_LF_LIB[[nm]]; if (grepl("\\.png$", nm)) writeBin(jsonlite::base64_dec(x), f) else writeBin(charToRaw(x), f) }; TRUE }, error = function(e) FALSE)
+  if (isTRUE(ok) && all(file.exists(file.path(d, names(QPS_LF_LIB))))) d else "" }
+QPS_LF_DIR <- qps_lf_local(); if (nzchar(QPS_LF_DIR)) shiny::addResourcePath("qps_lf", QPS_LF_DIR)
+qps_lf_cfg <- function() { f <- function(u, i = NULL, k = NULL) Filter(Negate(is.null), list(u = u, i = i, k = k))
+  cdn <- function(name, lb, mb) list(name = name, css = list(f(paste0(lb, "leaflet.css"), SRI[["leaflet.css"]]), f(paste0(mb, "MarkerCluster.css"), SRI[["MarkerCluster.css"]]), f(paste0(mb, "MarkerCluster.Default.css"), SRI[["MarkerCluster.Default.css"]])),
+    js = list(f(paste0(lb, "leaflet.js"), SRI[["leaflet.js"]], "L"), f(paste0(mb, "leaflet.markercluster.js"), SRI[["leaflet.markercluster.js"]], "MC")))
+  SRI <- list("leaflet.js" = "sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==", "leaflet.css" = "sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==", "leaflet.markercluster.js" = "sha512-OFs3W4DIZ5ZkrDhBFtsCP6JXtMEDGmhl0QPlmWYBJay40TT1n3gt2Xuw8Pf/iezgW9CdabjkNChRqozl/YADmg==", "MarkerCluster.css" = "sha512-mQ77VzAakzdpWdgfL/lM1ksNy89uFgibRQANsNneSTMD/bj0Y/8+94XMwYhnbzx8eki2hrbPpDm0vD0CiT2lcg==", "MarkerCluster.Default.css" = "sha512-6ZCLMiYwTeli2rVh3XAPxy3YoR5fVxGdH/pz+KMCzRY2M65Emgkw00Yqmhh8qLGeYQ3LbVZGdmOX9KUjSKr0TA==")
+  src <- list(cdn("cdnjs", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/", "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/"),
+    cdn("jsDelivr", "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/", "https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/"))
+  if (nzchar(QPS_LF_DIR)) src <- c(list(list(name = "local", css = list(f("qps_lf/leaflet.css"), f("qps_lf/MarkerCluster.css"), f("qps_lf/MarkerCluster.Default.css")), js = list(f("qps_lf/leaflet.js", k = "L"), f("qps_lf/leaflet.markercluster.js", k = "MC")))), src)
+  paste0("window.QPS_LF=", jsonlite::toJSON(src, auto_unbox = TRUE), ";") }
+# Sayi bicimi: 412345 -> "412.345" (Turkce / Almanca / ...: nokta) ya da "412,345"; "bin" kisaltmasi kosu dilinden.
+qps_fmt_int <- function(x, big = ".") ifelse(is.finite(x), formatC(round(x), format = "d", big.mark = big, decimal.mark = if (identical(big, ".")) "," else "."), "\u2014")
 
 # Bir modelin veri setine gore cozumu.
 #   ids_all : veri setindeki sample ID'ler; lab_of : adlandirilmis vektor sample ID -> GECERLI etiket (kullanicinin sanal etiketleri dahil)
@@ -4275,6 +5576,7 @@ build_raw_report <- function(batch, right, left, meta, labelmap, rcond_lines, co
   if (nzchar(meta$pool_note %||% "")) add(meta$pool_note)   # v6.6 (S2)
   if (nzchar(meta$xs_note %||% "")) add("extra sets: ", meta$xs_note)   # v6.6 (C4)
   if (nzchar(meta$kin_note %||% "")) add(meta$kin_note)   # v6.7 (D2)
+  if (nzchar(meta$k5_note %||% "")) add(meta$k5_note)   # v6.8 (K5)
   add("")
   if (!is.null(vfam) && nrow(vfam)) {
     add("## 1b. VIRTUAL LABELS (original file not modified)"); add("")
@@ -5390,9 +6692,7 @@ add_tr("xs_added", "Ek set eklendi: %s", "Extra set added: %s", "已添加附加
 add_tr("xs_dup", "Bu set zaten ekli: %s", "This set is already added: %s", "此数据集已添加：%s", "यह सेट पहले से जोड़ा गया है: %s", "Este conjunto ya está añadido: %s", "Ce jeu est déjà ajouté : %s", "هذه المجموعة مضافة بالفعل: %s", "এই সেট আগেই যোগ করা আছে: %s", "Este conjunto já foi adicionado: %s", "Этот набор уже добавлен: %s", "یہ سیٹ پہلے سے شامل ہے: %s", "Dieses Set ist bereits hinzugefügt: %s", "このセットは追加済みです: %s", "이 세트는 이미 추가되어 있습니다: %s", "Set ini sudah ditambahkan: %s")
 add_tr("xs_removed", "Ek set kaldırıldı: %s", "Extra set removed: %s", "已移除附加数据集：%s", "अतिरिक्त सेट हटाया गया: %s", "Conjunto adicional quitado: %s", "Jeu supplémentaire retiré : %s", "أُزيلت المجموعة الإضافية: %s", "অতিরিক্ত সেট সরানো হয়েছে: %s", "Conjunto extra removido: %s", "Доп. набор удалён: %s", "اضافی سیٹ ہٹا دیا گیا: %s", "Zusatzset entfernt: %s", "追加セットを削除しました: %s", "추가 세트 제거됨: %s", "Set tambahan dihapus: %s")
 add_tr("xs_drop_bad", "Ek set olarak PLINK dosyası (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) ya da ham kit (.txt/.csv/.zip/.gz) bırakılabilir: %s", "Only PLINK files (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) or raw kits (.txt/.csv/.zip/.gz) can be dropped as extra sets: %s", "只能拖放 PLINK 文件（.bed/.bim/.fam）、EIGENSTRAT（.geno/.snp/.ind）或原始试剂盒（.txt/.csv/.zip/.gz）作为附加数据集：%s", "अतिरिक्त सेट के रूप में केवल PLINK फ़ाइलें (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) या कच्चे किट (.txt/.csv/.zip/.gz) छोड़े जा सकते हैं: %s", "Solo se pueden soltar archivos PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) o kits brutos (.txt/.csv/.zip/.gz) como conjunto adicional: %s", "Seuls des fichiers PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) ou des kits bruts (.txt/.csv/.zip/.gz) peuvent être déposés comme jeu supplémentaire : %s", "يمكن إفلات ملفات PLINK ‏(.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) أو العُدد الخام ‏(.txt/.csv/.zip/.gz) فقط كمجموعة إضافية: %s", "অতিরিক্ত সেট হিসেবে কেবল PLINK ফাইল (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) বা কাঁচা কিট (.txt/.csv/.zip/.gz) ছাড়া যায়: %s", "Só arquivos PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) ou kits brutos (.txt/.csv/.zip/.gz) podem ser soltos como conjunto extra: %s", "Как доп. набор можно перетащить только файлы PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) или сырые киты (.txt/.csv/.zip/.gz): %s", "اضافی سیٹ کے طور پر صرف PLINK فائلیں (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) یا خام کٹس (.txt/.csv/.zip/.gz) چھوڑی جا سکتی ہیں: %s", "Als Zusatzset können nur PLINK-Dateien (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) oder Rohkits (.txt/.csv/.zip/.gz) abgelegt werden: %s", "追加セットとしてドロップできるのは PLINK ファイル（.bed/.bim/.fam）、EIGENSTRAT（.geno/.snp/.ind）または生キット（.txt/.csv/.zip/.gz）のみです: %s", "추가 세트로는 PLINK 파일(.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) 또는 원시 키트(.txt/.csv/.zip/.gz)만 놓을 수 있습니다: %s", "Hanya berkas PLINK (.bed/.bim/.fam), EIGENSTRAT (.geno/.snp/.ind) atau kit mentah (.txt/.csv/.zip/.gz) yang dapat diletakkan sebagai set tambahan: %s")
-add_tr("xs_mixed", "Bu popülasyonlarda panel ve ek set bireyleri karışık: %s. Bir popülasyonun bireyleri tek bir setten gelmeli.", "These populations mix panel and extra-set samples: %s. A population's samples must come from a single set.", "这些群体混合了面板和附加数据集的样本：%s。一个群体的样本必须来自同一个数据集。", "इन आबादियों में पैनल और अतिरिक्त सेट के नमूने मिले हुए हैं: %s। एक आबादी के नमूने एक ही सेट से आने चाहिए।", "Estas poblaciones mezclan muestras del panel y de conjuntos adicionales: %s. Las muestras de una población deben venir de un solo conjunto.", "Ces populations mélangent des échantillons du panel et de jeux supplémentaires : %s. Les échantillons d'une population doivent provenir d'un seul jeu.", "تخلط هذه المجموعات السكانية بين عينات اللوحة والمجموعات الإضافية: %s. يجب أن تأتي عينات المجموعة السكانية من مجموعة واحدة.", "এই জনগোষ্ঠীগুলোতে প্যানেল ও অতিরিক্ত সেটের নমুনা মিশে আছে: %s। একটি জনগোষ্ঠীর নমুনা একটি সেট থেকেই আসতে হবে।", "Estas populações misturam amostras do painel e de conjuntos extras: %s. As amostras de uma população devem vir de um único conjunto.", "В этих популяциях смешаны образцы панели и доп. наборов: %s. Образцы одной популяции должны быть из одного набора.", "ان آبادیوں میں پینل اور اضافی سیٹ کے نمونے ملے ہوئے ہیں: %s۔ ایک آبادی کے نمونے ایک ہی سیٹ سے آنے چاہییں۔", "Diese Populationen mischen Panel- und Zusatzset-Proben: %s. Die Proben einer Population müssen aus einem einzigen Set stammen.", "これらの集団ではパネルと追加セットのサンプルが混在しています: %s。1 つの集団のサンプルは 1 つのセットから来る必要があります。", "이 집단들은 패널과 추가 세트 샘플이 섞여 있습니다: %s. 한 집단의 샘플은 하나의 세트에서 와야 합니다.", "Populasi ini mencampur sampel panel dan set tambahan: %s. Sampel satu populasi harus berasal dari satu set.")
 add_tr("xs_nopop", "Bu popülasyonların bireyi bulunamadı: %s", "No samples found for these populations: %s", "未找到这些群体的样本：%s", "इन आबादियों के नमूने नहीं मिले: %s", "No se encontraron muestras de estas poblaciones: %s", "Aucun échantillon trouvé pour ces populations : %s", "لم يُعثر على عينات لهذه المجموعات السكانية: %s", "এই জনগোষ্ঠীগুলোর কোনো নমুনা পাওয়া যায়নি: %s", "Nenhuma amostra encontrada para estas populações: %s", "Не найдены образцы этих популяций: %s", "ان آبادیوں کے نمونے نہیں ملے: %s", "Für diese Populationen wurden keine Proben gefunden: %s", "これらの集団のサンプルが見つかりません: %s", "이 집단들의 샘플을 찾을 수 없습니다: %s", "Tidak ditemukan sampel untuk populasi ini: %s")
-add_tr("xs_not_here", "Ek set etiketi seçili (%s): bu analiz ek setlerle çalışmıyor. Ek set etiketlerini çıkarın ya da birleştirilmiş bir set kullanın.", "Extra-set label selected (%s): this analysis does not work with extra sets. Remove the extra-set labels or use a merged set.", "已选择附加数据集标签（%s）：此分析不支持附加数据集。请移除附加数据集标签或使用合并后的数据集。", "अतिरिक्त सेट का लेबल चुना गया है (%s): यह विश्लेषण अतिरिक्त सेटों के साथ काम नहीं करता। अतिरिक्त सेट लेबल हटाएँ या मर्ज किया हुआ सेट उपयोग करें।", "Etiqueta de conjunto adicional seleccionada (%s): este análisis no funciona con conjuntos adicionales. Quite esas etiquetas o use un conjunto fusionado.", "Étiquette de jeu supplémentaire sélectionnée (%s) : cette analyse ne fonctionne pas avec des jeux supplémentaires. Retirez ces étiquettes ou utilisez un jeu fusionné.", "تسمية مجموعة إضافية مختارة (%s): هذا التحليل لا يعمل مع المجموعات الإضافية. أزل تسميات المجموعات الإضافية أو استخدم مجموعة مدمجة.", "অতিরিক্ত সেটের লেবেল নির্বাচিত (%s): এই বিশ্লেষণ অতিরিক্ত সেটের সঙ্গে চলে না। অতিরিক্ত সেটের লেবেল সরান বা মার্জ করা সেট ব্যবহার করুন।", "Rótulo de conjunto extra selecionado (%s): esta análise não funciona com conjuntos extras. Remova esses rótulos ou use um conjunto fundido.", "Выбрана метка доп. набора (%s): этот анализ не работает с доп. наборами. Уберите метки доп. наборов или используйте объединённый набор.", "اضافی سیٹ کا لیبل منتخب ہے (%s): یہ تجزیہ اضافی سیٹوں کے ساتھ کام نہیں کرتا۔ اضافی سیٹ کے لیبل ہٹائیں یا ضم شدہ سیٹ استعمال کریں۔", "Zusatzset-Label gewählt (%s): Diese Analyse funktioniert nicht mit Zusatzsets. Entfernen Sie die Zusatzset-Labels oder verwenden Sie ein zusammengeführtes Set.", "追加セットのラベルが選択されています（%s）。この解析は追加セットでは動作しません。追加セットのラベルを外すか、結合済みセットを使ってください。", "추가 세트 레이블이 선택됨(%s): 이 분석은 추가 세트로 작동하지 않습니다. 추가 세트 레이블을 빼거나 병합된 세트를 사용하세요.", "Label set tambahan dipilih (%s): analisis ini tidak bekerja dengan set tambahan. Hapus label set tambahan atau gunakan set gabungan.")
 add_tr("xs_no_panel", "Ek set kullanmak için önce genotip setini (panel) seçin.", "Choose the genotype set (panel) first to use extra sets.", "要使用附加数据集，请先选择基因型数据集（面板）。", "अतिरिक्त सेट उपयोग करने के लिए पहले जीनोटाइप सेट (पैनल) चुनें।", "Para usar conjuntos adicionales, elija primero el conjunto de genotipos (panel).", "Pour utiliser des jeux supplémentaires, choisissez d'abord le jeu de génotypes (panel).", "لاستخدام المجموعات الإضافية اختر مجموعة الأنماط الجينية (اللوحة) أولًا.", "অতিরিক্ত সেট ব্যবহারের জন্য আগে জিনোটাইপ সেট (প্যানেল) বাছুন।", "Para usar conjuntos extras, escolha primeiro o conjunto de genótipos (painel).", "Чтобы использовать доп. наборы, сначала выберите набор генотипов (панель).", "اضافی سیٹ استعمال کرنے کے لیے پہلے جینوٹائپ سیٹ (پینل) منتخب کریں۔", "Um Zusatzsets zu nutzen, zuerst das Genotyp-Set (Panel) wählen.", "追加セットを使うには、先に遺伝型セット（パネル）を選んでください。", "추가 세트를 쓰려면 먼저 유전형 세트(패널)를 선택하세요.", "Untuk memakai set tambahan, pilih set genotipe (panel) terlebih dahulu.")
 # v6.4 test (adim 3): ham kit donusumu
 add_tr("rk_converting", "Ham kit panele hizalanıyor", "Aligning raw kit to the panel", "正在将原始试剂盒对齐到面板", "कच्चा किट पैनल से संरेखित हो रहा है", "Alineando el kit bruto al panel", "Alignement du kit brut sur le panel", "جارٍ محاذاة العُدّة الخام مع اللوحة", "কাঁচা কিট প্যানেলে সারিবদ্ধ হচ্ছে", "Alinhando o kit bruto ao painel", "Выравнивание сырого кита по панели", "خام کٹ پینل کے مطابق کی جا رہی ہے", "Rohkit wird am Panel ausgerichtet", "生キットをパネルに揃えています", "원시 키트를 패널에 맞추는 중", "Menyelaraskan kit mentah ke panel")
@@ -5458,6 +6758,196 @@ add_tr("qps_closed_text", "Bu sekmeyi kapatabilirsiniz. Yeniden açmak için \"q
 add_tr("qps_closed_text_r", "Bu sekmeyi kapatabilirsiniz. Yeniden açmak için programı yeniden başlatın.", "You can close this tab. To open it again, start the program again.", "您可以关闭此标签页。要再次打开，请重新启动程序。", "आप यह टैब बंद कर सकते हैं। फिर से खोलने के लिए प्रोग्राम को दोबारा शुरू करें।", "Puede cerrar esta pestaña. Para abrirlo de nuevo, vuelva a iniciar el programa.", "Vous pouvez fermer cet onglet. Pour le rouvrir, relancez le programme.", "يمكنك إغلاق هذا التبويب. لفتحه مجددًا، أعد تشغيل البرنامج.", "আপনি এই ট্যাবটি বন্ধ করতে পারেন। আবার খুলতে প্রোগ্রামটি আবার চালু করুন।", "Você pode fechar esta aba. Para abri-lo novamente, inicie o programa outra vez.", "Эту вкладку можно закрыть. Чтобы открыть снова, запустите программу ещё раз.", "آپ یہ ٹیب بند کر سکتے ہیں۔ دوبارہ کھولنے کے لیے پروگرام دوبارہ شروع کریں۔", "Sie können diesen Tab schließen. Zum erneuten Öffnen starten Sie das Programm neu.", "このタブは閉じてかまいません。再び開くにはプログラムをもう一度起動してください。", "이 탭을 닫아도 됩니다. 다시 열려면 프로그램을 다시 시작하세요.", "Anda dapat menutup tab ini. Untuk membukanya lagi, jalankan program kembali.")
 # v6.4 (adim 4)
 add_tr("prog_eta_phase", "bu aşama için kalan ~%s", "~%s left for this stage", "此阶段剩余约 %s", "इस चरण के लिए शेष ~%s", "quedan ~%s para esta etapa", "~%s restant pour cette étape", "متبقٍ ~%s لهذه المرحلة", "এই ধাপের জন্য বাকি ~%s", "restam ~%s para esta etapa", "осталось ~%s на этом этапе", "اس مرحلے کے لیے باقی ~%s", "noch ~%s für diesen Schritt", "この段階の残り ~%s", "이 단계 남은 시간 ~%s", "sisa ~%s untuk tahap ini")
+add_tr("kin_switch", "Akrabalık denetimi", "Kinship check", "亲缘关系检查", "रिश्तेदारी जाँच", "Comprobación de parentesco", "Contrôle de parenté", "فحص القرابة", "আত্মীয়তা যাচাই", "Verificação de parentesco", "Проверка родства", "رشتہ داری جانچ", "Verwandtschaftsprüfung", "血縁チェック", "친족 검사", "Pemeriksaan kekerabatan")
+add_tr("kin_switch_hint", "Açıkken her koşunun başında modelin bireyleri arasında aynı kişi / yakın akraba (farklı poplar) ve pop içi kopya denetimi yapılır: Tekli, Toplu, Sıralı, Rotasyon ve ön tanımlı modeller. Kapalıyken çıktıda \"kinship check: off\" yazar.", "When on, each run starts by checking the model's individuals for the same person / close relatives (different populations) and within-population copies: single, batch, sequential, rotation and predefined models. When off, the outputs say \"kinship check: off\".", "开启时，每次运行开始前检查模型个体中的同一人/近亲（不同群体）以及群体内副本：单个、批量、顺序、轮换和预定义模型。关闭时，输出中显示“kinship check: off”。", "चालू होने पर हर रन की शुरुआत में मॉडल के व्यक्तियों में एक ही व्यक्ति / निकट संबंधी (अलग आबादियाँ) और आबादी के भीतर प्रतियों की जाँच होती है: एकल, बैच, क्रमिक, रोटेशन और पूर्वनिर्धारित मॉडल। बंद होने पर आउटपुट में \"kinship check: off\" लिखा जाता है।", "Si está activada, cada ejecución comienza comprobando en los individuos del modelo la misma persona / parientes cercanos (poblaciones distintas) y las copias dentro de una población: modelos individuales, por lotes, secuenciales, rotación y predefinidos. Si está desactivada, las salidas indican \"kinship check: off\".", "Activé, chaque exécution commence par rechercher parmi les individus du modèle la même personne / des proches parents (populations différentes) et les copies au sein d'une population : modèles simples, par lot, séquentiels, rotation et prédéfinis. Désactivé, les sorties indiquent « kinship check: off ».", "عند التفعيل يبدأ كل تشغيل بفحص أفراد النموذج بحثًا عن الشخص نفسه / الأقارب المقربين (مجموعات مختلفة) والنسخ داخل المجموعة: النماذج المفردة والدفعية والمتسلسلة والتدوير والمعرّفة مسبقًا. عند الإيقاف تُكتب في المخرجات عبارة \"kinship check: off\".", "চালু থাকলে প্রতিটি রানের শুরুতে মডেলের ব্যক্তিদের মধ্যে একই ব্যক্তি / নিকট আত্মীয় (ভিন্ন জনগোষ্ঠী) এবং জনগোষ্ঠীর ভেতরের কপি যাচাই হয়: একক, ব্যাচ, ক্রমিক, রোটেশন ও পূর্বনির্ধারিত মডেল। বন্ধ থাকলে আউটপুটে \"kinship check: off\" লেখা থাকে।", "Quando ativada, cada execução começa verificando nos indivíduos do modelo a mesma pessoa / parentes próximos (populações diferentes) e cópias dentro da população: modelos únicos, em lote, sequenciais, rotação e predefinidos. Quando desativada, as saídas indicam \"kinship check: off\".", "Если включено, каждый расчёт начинается с проверки особей модели на одного и того же человека / близких родственников (разные популяции) и копии внутри популяции: одиночные, пакетные, последовательные модели, ротация и предопределённые модели. Если выключено, в выводе пишется «kinship check: off».", "آن ہونے پر ہر رن کے آغاز میں ماڈل کے افراد میں ایک ہی شخص / قریبی رشتہ دار (مختلف آبادیاں) اور آبادی کے اندر نقول کی جانچ ہوتی ہے: واحد، بیچ، ترتیبی، روٹیشن اور پہلے سے طے شدہ ماڈل۔ بند ہونے پر آؤٹ پٹ میں \"kinship check: off\" لکھا جاتا ہے۔", "Wenn eingeschaltet, prüft jeder Lauf zu Beginn die Individuen des Modells auf dieselbe Person / nahe Verwandte (verschiedene Populationen) und Kopien innerhalb einer Population: Einzel-, Stapel-, sequenzielle, Rotations- und vordefinierte Modelle. Ausgeschaltet steht in den Ausgaben „kinship check: off“.", "オンのとき、各実行の最初にモデルの個体について同一人物/近親（異なる集団）と集団内の重複を検査します：単一、一括、逐次、ローテーション、定義済みモデル。オフのときは出力に「kinship check: off」と記されます。", "켜면 각 실행 시작 시 모델 개체 사이의 동일인/가까운 친척(서로 다른 집단)과 집단 내 사본을 검사합니다: 단일, 일괄, 순차, 회전, 사전 정의 모델. 끄면 출력에 \"kinship check: off\"가 표시됩니다.", "Jika aktif, setiap proses diawali pemeriksaan individu model untuk orang yang sama / kerabat dekat (populasi berbeda) dan salinan dalam populasi: model tunggal, batch, berurutan, rotasi, dan model bawaan. Jika nonaktif, keluaran mencantumkan \"kinship check: off\".")
+add_tr("k14_title", "Panel değişiyor", "Changing the panel", "正在更换面板", "पैनल बदला जा रहा है", "Cambio de panel", "Changement de panel", "تغيير اللوحة", "প্যানেল পরিবর্তন", "Troca de painel", "Смена панели", "پینل تبدیل ہو رہا ہے", "Panelwechsel", "パネルの変更", "패널 변경", "Mengganti panel")
+add_tr("k14_text", "Yeni panelle (%1$s) şu %2$d ek set kullanılamayacak (başka panele göre dönüştürülmüş ham kitler ya da yeni panelin kendisi). Panel değiştirilsin mi?", "These %2$d extra sets cannot be used with the new panel (%1$s) (raw kits converted for another panel, or the new panel itself). Change the panel?", "以下 %2$d 个附加数据集无法与新面板（%1$s）一起使用（为其他面板转换的原始试剂盒，或新面板本身）。要更换面板吗？", "ये %2$d अतिरिक्त सेट नए पैनल (%1$s) के साथ उपयोग नहीं हो सकेंगे (दूसरे पैनल के लिए बदले गए कच्चे किट, या नया पैनल स्वयं)। पैनल बदलें?", "Estos %2$d conjuntos adicionales no se podrán usar con el nuevo panel (%1$s) (kits brutos convertidos para otro panel, o el propio panel nuevo). ¿Cambiar el panel?", "Ces %2$d jeux supplémentaires ne pourront pas être utilisés avec le nouveau panel (%1$s) (kits bruts convertis pour un autre panel, ou le nouveau panel lui-même). Changer de panel ?", "لن يمكن استخدام هذه المجموعات الإضافية (%2$d) مع اللوحة الجديدة (%1$s) (عُدد خام محوّلة للوحة أخرى، أو اللوحة الجديدة نفسها). هل تريد تغيير اللوحة؟", "নতুন প্যানেলের (%1$s) সঙ্গে এই %2$dটি অতিরিক্ত সেট ব্যবহার করা যাবে না (অন্য প্যানেলের জন্য রূপান্তরিত কাঁচা কিট, অথবা নতুন প্যানেল নিজেই)। প্যানেল বদলাবেন?", "Estes %2$d conjuntos extras não poderão ser usados com o novo painel (%1$s) (kits brutos convertidos para outro painel, ou o próprio painel novo). Trocar o painel?", "Эти дополнительные наборы (%2$d) нельзя будет использовать с новой панелью (%1$s) (сырые наборы, преобразованные для другой панели, или сама новая панель). Сменить панель?", "یہ %2$d اضافی سیٹ نئے پینل (%1$s) کے ساتھ استعمال نہیں ہو سکیں گے (کسی دوسرے پینل کے لیے تبدیل کیے گئے خام کٹ، یا نیا پینل خود)۔ پینل تبدیل کریں؟", "Diese %2$d Zusatzsets können mit dem neuen Panel (%1$s) nicht verwendet werden (für ein anderes Panel umgewandelte Rohkits oder das neue Panel selbst). Panel wechseln?", "次の %2$d 個の追加セットは新しいパネル（%1$s）では使えません（別のパネル用に変換した生キット、または新しいパネル自体）。パネルを変更しますか？", "다음 추가 세트 %2$d개는 새 패널(%1$s)과 함께 사용할 수 없습니다(다른 패널용으로 변환된 원시 키트 또는 새 패널 자체). 패널을 변경할까요?", "%2$d set tambahan berikut tidak dapat digunakan dengan panel baru (%1$s) (kit mentah yang dikonversi untuk panel lain, atau panel baru itu sendiri). Ganti panel?")
+add_tr("k14_more", "… ve %d ek set daha", "… and %d more extra sets", "……以及另外 %d 个附加数据集", "… और %d अतिरिक्त सेट", "… y %d conjuntos adicionales más", "… et %d autres jeux supplémentaires", "… و%d مجموعة إضافية أخرى", "… এবং আরও %dটি অতিরিক্ত সেট", "… e mais %d conjuntos extras", "… и ещё %d доп. наборов", "… اور %d مزید اضافی سیٹ", "… und %d weitere Zusatzsets", "…ほか %d 個の追加セット", "… 외 추가 세트 %d개", "… dan %d set tambahan lainnya")
+add_tr("k14_go", "Değiştir", "Change", "更换", "बदलें", "Cambiar", "Changer", "تغيير", "বদলান", "Trocar", "Сменить", "تبدیل کریں", "Wechseln", "変更", "변경", "Ganti")
+add_tr("k14_cancel", "Vazgeç", "Cancel", "取消", "रद्द करें", "Cancelar", "Annuler", "إلغاء", "বাতিল", "Cancelar", "Отмена", "منسوخ کریں", "Abbrechen", "キャンセル", "취소", "Batal")
+add_tr("k14_cancelled", "Panel değiştirilmedi.", "The panel was not changed.", "面板未更换。", "पैनल नहीं बदला गया।", "No se cambió el panel.", "Le panel n'a pas été changé.", "لم تُغيَّر اللوحة.", "প্যানেল বদলানো হয়নি।", "O painel não foi trocado.", "Панель не изменена.", "پینل تبدیل نہیں کیا گیا۔", "Das Panel wurde nicht gewechselt.", "パネルは変更されませんでした。", "패널을 변경하지 않았습니다.", "Panel tidak diganti.")
+add_tr("k16_ask", "%d biriken koşu var. Kaydedilsin mi? Kaydedilirse program bir sonraki açılışta Biriken modeller'e geri getirir.", "There are %d accumulated runs. Save them? If saved, the program brings them back to Accumulated models the next time it opens.", "有 %d 个已累积的运行。要保存吗？保存后，程序下次打开时会将它们恢复到“已累积模型”。", "%d संचित रन हैं। क्या इन्हें सहेजें? सहेजने पर प्रोग्राम अगली बार खुलने पर इन्हें संचित मॉडल में वापस लाएगा।", "Hay %d ejecuciones acumuladas. ¿Guardarlas? Si se guardan, el programa las devolverá a Modelos acumulados la próxima vez que se abra.", "Il y a %d exécutions accumulées. Les enregistrer ? Si elles sont enregistrées, le programme les remettra dans Modèles accumulés à la prochaine ouverture.", "هناك %d تشغيلات متراكمة. هل تريد حفظها؟ إذا حُفظت، يعيدها البرنامج إلى النماذج المتراكمة عند فتحه في المرة القادمة.", "%dটি সঞ্চিত রান আছে। সংরক্ষণ করবেন? সংরক্ষণ করলে প্রোগ্রাম পরের বার খোলার সময় এগুলো সঞ্চিত মডেলে ফিরিয়ে আনবে।", "Há %d execuções acumuladas. Salvá-las? Se salvas, o programa as trará de volta a Modelos acumulados na próxima vez que abrir.", "Накоплено расчётов: %d. Сохранить их? Если сохранить, при следующем запуске программа вернёт их в «Накопленные модели».", "%d جمع شدہ رن ہیں۔ کیا انہیں محفوظ کیا جائے؟ محفوظ کرنے پر پروگرام اگلی بار کھلنے پر انہیں جمع شدہ ماڈلز میں واپس لے آئے گا۔", "Es gibt %d angesammelte Läufe. Speichern? Gespeicherte Läufe holt das Programm beim nächsten Start in „Angesammelte Modelle“ zurück.", "蓄積された実行が %d 件あります。保存しますか？保存すると、次回起動時に「蓄積モデル」に戻されます。", "누적된 실행이 %d개 있습니다. 저장할까요? 저장하면 다음에 프로그램을 열 때 누적 모델로 다시 불러옵니다.", "Ada %d proses terkumpul. Simpan? Jika disimpan, program mengembalikannya ke Model terkumpul saat dibuka berikutnya.")
+add_tr("k16_save", "Kaydet ve kapat", "Save and close", "保存并关闭", "सहेजें और बंद करें", "Guardar y cerrar", "Enregistrer et fermer", "حفظ وإغلاق", "সংরক্ষণ করে বন্ধ করুন", "Salvar e fechar", "Сохранить и закрыть", "محفوظ کریں اور بند کریں", "Speichern und schließen", "保存して閉じる", "저장하고 닫기", "Simpan dan tutup")
+add_tr("k16_nosave", "Kaydetmeden kapat", "Close without saving", "不保存并关闭", "बिना सहेजे बंद करें", "Cerrar sin guardar", "Fermer sans enregistrer", "إغلاق دون حفظ", "সংরক্ষণ না করে বন্ধ করুন", "Fechar sem salvar", "Закрыть без сохранения", "محفوظ کیے بغیر بند کریں", "Ohne Speichern schließen", "保存せずに閉じる", "저장하지 않고 닫기", "Tutup tanpa menyimpan")
+add_tr("k16_restored", "Önceki oturumdan %d biriken koşu geri yüklendi (Biriken modeller).", "%d accumulated runs from the previous session were restored (Accumulated models).", "已恢复上一会话的 %d 个累积运行（已累积模型）。", "पिछले सत्र के %d संचित रन वापस लाए गए (संचित मॉडल)।", "Se restauraron %d ejecuciones acumuladas de la sesión anterior (Modelos acumulados).", "%d exécutions accumulées de la session précédente ont été restaurées (Modèles accumulés).", "تمت استعادة %d تشغيلات متراكمة من الجلسة السابقة (النماذج المتراكمة).", "আগের সেশনের %dটি সঞ্চিত রান ফিরিয়ে আনা হয়েছে (সঞ্চিত মডেল)।", "%d execuções acumuladas da sessão anterior foram restauradas (Modelos acumulados).", "Восстановлено накопленных расчётов из прошлого сеанса: %d («Накопленные модели»).", "پچھلے سیشن کے %d جمع شدہ رن بحال کیے گئے (جمع شدہ ماڈلز)۔", "%d angesammelte Läufe aus der vorigen Sitzung wurden wiederhergestellt (Angesammelte Modelle).", "前回のセッションの蓄積実行 %d 件を復元しました（蓄積モデル）。", "이전 세션의 누적 실행 %d개를 복원했습니다(누적 모델).", "%d proses terkumpul dari sesi sebelumnya dipulihkan (Model terkumpul).")
+add_tr("k16_save_err", "Biriken koşular kaydedilemedi; program kapatılmadı: %s", "The accumulated runs could not be saved; the program was not closed: %s", "无法保存累积的运行；程序未关闭：%s", "संचित रन सहेजे नहीं जा सके; प्रोग्राम बंद नहीं किया गया: %s", "No se pudieron guardar las ejecuciones acumuladas; el programa no se cerró: %s", "Les exécutions accumulées n'ont pas pu être enregistrées ; le programme n'a pas été fermé : %s", "تعذّر حفظ التشغيلات المتراكمة؛ لم يُغلق البرنامج: %s", "সঞ্চিত রান সংরক্ষণ করা যায়নি; প্রোগ্রাম বন্ধ করা হয়নি: %s", "Não foi possível salvar as execuções acumuladas; o programa não foi fechado: %s", "Не удалось сохранить накопленные расчёты; программа не закрыта: %s", "جمع شدہ رن محفوظ نہیں ہو سکے؛ پروگرام بند نہیں کیا گیا: %s", "Die angesammelten Läufe konnten nicht gespeichert werden; das Programm wurde nicht geschlossen: %s", "蓄積実行を保存できなかったため、プログラムは閉じていません：%s", "누적 실행을 저장하지 못해 프로그램을 닫지 않았습니다: %s", "Proses terkumpul tidak dapat disimpan; program tidak ditutup: %s")
+add_tr("kb_title", "Ham kitler", "Raw kits", "原始试剂盒", "कच्चे किट", "Kits brutos", "Kits bruts", "العُدد الخام", "কাঁচা কিট", "Kits brutos", "Сырые наборы", "خام کٹس", "Rohkits", "生キット", "원시 키트", "Kit mentah")
+add_tr("kb_s_wait", "sırada", "queued", "排队中", "कतार में", "en cola", "en attente", "في الانتظار", "অপেক্ষমাণ", "na fila", "в очереди", "قطار میں", "wartet", "待機中", "대기 중", "antre")
+add_tr("kb_s_conv", "dönüştürülüyor", "converting", "正在转换", "बदला जा रहा है", "convirtiendo", "conversion", "جارٍ التحويل", "রূপান্তর হচ্ছে", "convertendo", "преобразуется", "تبدیل ہو رہا ہے", "wird umgewandelt", "変換中", "변환 중", "mengonversi")
+add_tr("kb_s_reuse", "kayıtlı setten", "from saved set", "来自已保存数据集", "सहेजे गए सेट से", "del conjunto guardado", "depuis le jeu enregistré", "من مجموعة محفوظة", "সংরক্ষিত সেট থেকে", "do conjunto salvo", "из сохранённого набора", "محفوظ سیٹ سے", "aus gespeichertem Set", "保存済みセットから", "저장된 세트에서", "dari set tersimpan")
+add_tr("kb_s_ok", "dönüştürüldü", "converted", "已转换", "बदला गया", "convertido", "converti", "تم التحويل", "রূপান্তরিত", "convertido", "преобразован", "تبدیل ہو گیا", "umgewandelt", "変換済み", "변환됨", "terkonversi")
+add_tr("kb_s_check", "uyumluluk denetimi", "compatibility check", "兼容性检查", "संगतता जाँच", "comprobación de compatibilidad", "contrôle de compatibilité", "فحص التوافق", "সামঞ্জস্য যাচাই", "verificação de compatibilidade", "проверка совместимости", "مطابقت کی جانچ", "Kompatibilitätsprüfung", "互換性チェック", "호환성 검사", "pemeriksaan kompatibilitas")
+add_tr("kb_s_green", "eklendi", "added", "已添加", "जोड़ा गया", "añadido", "ajouté", "أُضيف", "যোগ হয়েছে", "adicionado", "добавлен", "شامل ہو گیا", "hinzugefügt", "追加済み", "추가됨", "ditambahkan")
+add_tr("kb_s_yellow", "eklendi (sarı)", "added (yellow)", "已添加（黄色）", "जोड़ा गया (पीला)", "añadido (amarillo)", "ajouté (jaune)", "أُضيف (أصفر)", "যোগ হয়েছে (হলুদ)", "adicionado (amarelo)", "добавлен (жёлтый)", "شامل ہو گیا (پیلا)", "hinzugefügt (gelb)", "追加済み（黄）", "추가됨(노랑)", "ditambahkan (kuning)")
+add_tr("kb_s_red", "kullanılamıyor (kırmızı)", "not usable (red)", "不可用（红色）", "उपयोग योग्य नहीं (लाल)", "no utilizable (rojo)", "inutilisable (rouge)", "غير قابل للاستخدام (أحمر)", "ব্যবহারযোগ্য নয় (লাল)", "inutilizável (vermelho)", "непригоден (красный)", "قابلِ استعمال نہیں (سرخ)", "nicht verwendbar (rot)", "使用不可（赤）", "사용 불가(빨강)", "tidak dapat dipakai (merah)")
+add_tr("kb_s_drop", "düştü", "dropped", "已舍弃", "छोड़ा गया", "descartado", "écarté", "أُسقط", "বাদ পড়েছে", "descartado", "отброшен", "خارج ہو گیا", "verworfen", "除外", "제외됨", "dibuang")
+add_tr("kb_full", "Tam liste", "Full list", "完整列表", "पूरी सूची", "Lista completa", "Liste complète", "القائمة الكاملة", "পূর্ণ তালিকা", "Lista completa", "Полный список", "مکمل فہرست", "Vollständige Liste", "全リスト", "전체 목록", "Daftar lengkap")
+add_tr("kb_compact", "Kompakt görünüm", "Compact view", "紧凑视图", "संक्षिप्त दृश्य", "Vista compacta", "Vue compacte", "عرض مضغوط", "সংক্ষিপ্ত দৃশ্য", "Visualização compacta", "Компактный вид", "مختصر منظر", "Kompaktansicht", "コンパクト表示", "간단히 보기", "Tampilan ringkas")
+add_tr("kb_min", "Simge durumuna küçült", "Minimize", "最小化", "छोटा करें", "Minimizar", "Réduire", "تصغير", "ছোট করুন", "Minimizar", "Свернуть", "چھوٹا کریں", "Minimieren", "最小化", "최소화", "Perkecil")
+add_tr("kb_close", "Kapat", "Close", "关闭", "बंद करें", "Cerrar", "Fermer", "إغلاق", "বন্ধ করুন", "Fechar", "Закрыть", "بند کریں", "Schließen", "閉じる", "닫기", "Tutup")
+add_tr("kb_t_read", "okunuyor", "reading", "读取中", "पढ़ा जा रहा है", "leyendo", "lecture", "جارٍ القراءة", "পড়া হচ্ছে", "lendo", "чтение", "پڑھا جا رہا ہے", "wird gelesen", "読み込み中", "읽는 중", "membaca")
+add_tr("kb_t_align", "panele hizalanıyor", "aligning to the panel", "正在对齐到面板", "पैनल से संरेखित हो रहा है", "alineando con el panel", "alignement sur le panel", "جارٍ المحاذاة مع اللوحة", "প্যানেলের সঙ্গে সারিবদ্ধ হচ্ছে", "alinhando ao painel", "выравнивание по панели", "پینل سے ہم آہنگ ہو رہا ہے", "Ausrichtung am Panel", "パネルに整列中", "패널에 정렬 중", "menyelaraskan ke panel")
+add_tr("kb_t_write", "PLINK seti yazılıyor", "writing the PLINK set", "正在写入 PLINK 数据集", "PLINK सेट लिखा जा रहा है", "escribiendo el conjunto PLINK", "écriture du jeu PLINK", "جارٍ كتابة مجموعة PLINK", "PLINK সেট লেখা হচ্ছে", "gravando o conjunto PLINK", "запись набора PLINK", "PLINK سیٹ لکھا جا رہا ہے", "PLINK-Set wird geschrieben", "PLINK セットを書き込み中", "PLINK 세트 쓰는 중", "menulis set PLINK")
+add_tr("kb_t_dup", "zaten ekli", "already added", "已添加过", "पहले से जोड़ा गया", "ya añadido", "déjà ajouté", "مضاف بالفعل", "আগেই যোগ করা", "já adicionado", "уже добавлен", "پہلے سے شامل", "bereits hinzugefügt", "追加済み（既存）", "이미 추가됨", "sudah ditambahkan")
+add_tr("kb_det_check", "Uyumluluk denetimi %d/%d - %s", "Compatibility check %d/%d - %s", "兼容性检查 %d/%d - %s", "संगतता जाँच %d/%d - %s", "Comprobación de compatibilidad %d/%d - %s", "Contrôle de compatibilité %d/%d - %s", "فحص التوافق %d/%d - %s", "সামঞ্জস্য যাচাই %d/%d - %s", "Verificação de compatibilidade %d/%d - %s", "Проверка совместимости %d/%d - %s", "مطابقت کی جانچ %d/%d - %s", "Kompatibilitätsprüfung %d/%d - %s", "互換性チェック %d/%d - %s", "호환성 검사 %d/%d - %s", "Pemeriksaan kompatibilitas %d/%d - %s")
+add_tr("kb_sum_kits", "%d kit: %d dönüştürüldü, %d kayıtlı setten, %d düştü", "%d kits: %d converted, %d from saved sets, %d dropped", "%d 个试剂盒：%d 个已转换，%d 个来自已保存数据集，%d 个已舍弃", "%d किट: %d बदले गए, %d सहेजे गए सेट से, %d छोड़े गए", "%d kits: %d convertidos, %d de conjuntos guardados, %d descartados", "%d kits : %d convertis, %d depuis des jeux enregistrés, %d écartés", "%d عُدّة: %d محوّلة، %d من مجموعات محفوظة، %d مُسقطة", "%dটি কিট: %dটি রূপান্তরিত, %dটি সংরক্ষিত সেট থেকে, %dটি বাদ", "%d kits: %d convertidos, %d de conjuntos salvos, %d descartados", "Наборов: %d; преобразовано: %d, из сохранённых: %d, отброшено: %d", "%d کٹس: %d تبدیل ہوئیں، %d محفوظ سیٹس سے، %d خارج", "%d Kits: %d umgewandelt, %d aus gespeicherten Sets, %d verworfen", "%d キット：変換 %d、保存済みセットから %d、除外 %d", "키트 %d개: 변환 %d, 저장된 세트에서 %d, 제외 %d", "%d kit: %d dikonversi, %d dari set tersimpan, %d dibuang")
+add_tr("kb_sum_sets", "%d ek set eklendi: %d uygun, %d sarı, %d kırmızı", "%d extra sets added: %d suitable, %d yellow, %d red", "已添加 %d 个附加数据集：%d 个合适，%d 个黄色，%d 个红色", "%d अतिरिक्त सेट जोड़े गए: %d उपयुक्त, %d पीले, %d लाल", "%d conjuntos adicionales añadidos: %d aptos, %d amarillos, %d rojos", "%d jeux supplémentaires ajoutés : %d adaptés, %d jaunes, %d rouges", "أُضيفت %d مجموعات إضافية: %d مناسبة، %d صفراء، %d حمراء", "%dটি অতিরিক্ত সেট যোগ হয়েছে: %dটি উপযুক্ত, %dটি হলুদ, %dটি লাল", "%d conjuntos extras adicionados: %d adequados, %d amarelos, %d vermelhos", "Добавлено доп. наборов: %d; подходящих: %d, жёлтых: %d, красных: %d", "%d اضافی سیٹ شامل ہوئے: %d موزوں، %d پیلے، %d سرخ", "%d Zusatzsets hinzugefügt: %d geeignet, %d gelb, %d rot", "追加セット %d 個を追加：適合 %d、黄 %d、赤 %d", "추가 세트 %d개 추가: 적합 %d, 노랑 %d, 빨강 %d", "%d set tambahan ditambahkan: %d sesuai, %d kuning, %d merah")
+add_tr("kb_dropped", "düşenler: %s - ayrıntı konsolda", "dropped: %s - details in the console", "已舍弃：%s - 详情见控制台", "छोड़े गए: %s - विवरण कंसोल में", "descartados: %s - detalles en la consola", "écartés : %s - détails dans la console", "المُسقطة: %s - التفاصيل في وحدة التحكم", "বাদ পড়েছে: %s - বিস্তারিত কনসোলে", "descartados: %s - detalhes no console", "отброшены: %s - подробности в консоли", "خارج: %s - تفصیل کنسول میں", "verworfen: %s - Einzelheiten in der Konsole", "除外：%s - 詳細はコンソール", "제외됨: %s - 자세한 내용은 콘솔", "dibuang: %s - rincian di konsol")
+add_tr("n_more", " ve %d daha", " and %d more", " 等另外 %d 个", " और %d", " y %d más", " et %d autres", " و%d أخرى", " এবং আরও %dটি", " e mais %d", " и ещё %d", " اور %d مزید", " und %d weitere", " ほか %d 件", " 외 %d개", " dan %d lainnya")
+add_tr("n_more_files", " ve %d dosya daha", " and %d more files", " 等另外 %d 个文件", " और %d फ़ाइलें", " y %d archivos más", " et %d autres fichiers", " و%d ملفات أخرى", " এবং আরও %dটি ফাইল", " e mais %d arquivos", " и ещё %d файлов", " اور %d مزید فائلیں", " und %d weitere Dateien", " ほか %d 個のファイル", " 외 파일 %d개", " dan %d berkas lainnya")
+add_tr("rk_uploading_n", "Ham kit yükleniyor: %d dosya - %s", "Uploading raw kits: %d files - %s", "正在上传原始试剂盒：%d 个文件 - %s", "कच्चे किट अपलोड हो रहे हैं: %d फ़ाइलें - %s", "Subiendo kits brutos: %d archivos - %s", "Chargement de kits bruts : %d fichiers - %s", "جارٍ رفع العُدد الخام: %d ملفات - %s", "কাঁচা কিট আপলোড হচ্ছে: %dটি ফাইল - %s", "Enviando kits brutos: %d arquivos - %s", "Загрузка сырых наборов: файлов %d - %s", "خام کٹس اپ لوڈ ہو رہی ہیں: %d فائلیں - %s", "Rohkits werden hochgeladen: %d Dateien - %s", "生キットをアップロード中：%d ファイル - %s", "원시 키트 업로드 중: 파일 %d개 - %s", "Mengunggah kit mentah: %d berkas - %s")
+add_tr("k11_act", "Harici etiket dosyalarında / sanal etiketlerde birey önbelleğinde olmayan %d panel bireyi var; bir sonraki panel taramasına bir kerelik %s eklenecek.", "The external label files / virtual labels contain %d panel individuals not yet in the individual cache; the next panel scan will take %s longer, once.", "外部标签文件/虚拟标签中有 %d 个面板个体尚未进入个体缓存；下一次面板扫描将一次性增加约 %s。", "बाहरी लेबल फ़ाइलों / आभासी लेबलों में %d पैनल व्यक्ति हैं जो व्यक्ति कैश में नहीं हैं; अगला पैनल स्कैन एक बार %s अधिक लेगा।", "Los archivos de etiquetas externas / etiquetas virtuales contienen %d individuos del panel que aún no están en la caché de individuos; el próximo escaneo del panel tardará %s más, una sola vez.", "Les fichiers d'étiquettes externes / étiquettes virtuelles contiennent %d individus du panel absents du cache d'individus ; le prochain balayage du panel prendra %s de plus, une seule fois.", "تحتوي ملفات التسميات الخارجية / التسميات الافتراضية على %d فردًا من اللوحة غير موجودين بعد في ذاكرة الأفراد المؤقتة؛ سيستغرق المسح التالي للوحة %s إضافية مرة واحدة.", "বাহ্যিক লেবেল ফাইল / ভার্চুয়াল লেবেলে এমন %dজন প্যানেল ব্যক্তি আছেন যাঁরা ব্যক্তি ক্যাশে নেই; পরের প্যানেল স্ক্যানে একবার %s বেশি লাগবে।", "Os arquivos de rótulos externos / rótulos virtuais contêm %d indivíduos do painel que ainda não estão no cache de indivíduos; a próxima varredura do painel levará %s a mais, uma única vez.", "Во внешних файлах меток / виртуальных метках есть особи панели (%d), которых ещё нет в кэше особей; следующее сканирование панели один раз займёт на %s больше.", "بیرونی لیبل فائلوں / ورچوئل لیبلز میں %d پینل افراد ایسے ہیں جو انفرادی کیش میں نہیں؛ اگلا پینل اسکین ایک بار %s زیادہ لے گا۔", "Die externen Etikettdateien / virtuellen Etiketten enthalten %d Panel-Individuen, die noch nicht im Individuen-Cache sind; der nächste Panel-Scan dauert einmalig %s länger.", "外部ラベルファイル／仮想ラベルに個体キャッシュ未登録のパネル個体が %d 件あります。次回のパネル走査が一度だけ %s 長くなります。", "외부 라벨 파일/가상 라벨에 개체 캐시에 없는 패널 개체가 %d개 있습니다. 다음 패널 스캔이 한 번 %s 더 걸립니다.", "Berkas label eksternal / label virtual berisi %d individu panel yang belum ada di cache individu; pemindaian panel berikutnya akan memakan %s lebih lama, satu kali.")
+add_tr("k11_info", "Panel taranacak: model %s", "The panel will be scanned: model %s", "将扫描面板：模型 %s", "पैनल स्कैन होगा: मॉडल %s", "Se escaneará el panel: modelo %s", "Le panel sera balayé : modèle %s", "سيُمسح اللوحة: النموذج %s", "প্যানেল স্ক্যান হবে: মডেল %s", "O painel será varrido: modelo %s", "Панель будет просканирована: модель %s", "پینل اسکین ہوگا: ماڈل %s", "Das Panel wird gescannt: Modell %s", "パネルを走査します：モデル %s", "패널을 스캔합니다: 모델 %s", "Panel akan dipindai: model %s")
+add_tr("k11_info_x", " + harici dosya bireyleri %s (bir kerelik)", " + external file individuals %s (once)", " + 外部文件个体 %s（一次性）", " + बाहरी फ़ाइल के व्यक्ति %s (एक बार)", " + individuos de archivos externos %s (una vez)", " + individus des fichiers externes %s (une fois)", " + أفراد الملفات الخارجية %s (مرة واحدة)", " + বাহ্যিক ফাইলের ব্যক্তি %s (একবার)", " + indivíduos dos arquivos externos %s (uma vez)", " + особи из внешних файлов %s (один раз)", " + بیرونی فائل کے افراد %s (ایک بار)", " + Individuen der externen Dateien %s (einmalig)", " + 外部ファイルの個体 %s（初回のみ）", " + 외부 파일 개체 %s(한 번)", " + individu berkas eksternal %s (satu kali)")
+add_tr("k11_scan_left", "panel taranıyor - kalan ~%s", "scanning the panel - ~%s left", "正在扫描面板 - 剩余约 %s", "पैनल स्कैन हो रहा है - ~%s शेष", "escaneando el panel - quedan ~%s", "balayage du panel - ~%s restant", "جارٍ مسح اللوحة - المتبقي ~%s", "প্যানেল স্ক্যান হচ্ছে - বাকি ~%s", "varrendo o painel - restam ~%s", "сканирование панели - осталось ~%s", "پینل اسکین ہو رہا ہے - باقی ~%s", "Panel wird gescannt - noch ~%s", "パネル走査中 - 残り約 %s", "패널 스캔 중 - 약 %s 남음", "memindai panel - sisa ~%s")
+add_tr("k11_lt1", "~1 dk'dan az", "under ~1 min", "不到约 1 分钟", "~1 मिनट से कम", "menos de ~1 min", "moins de ~1 min", "أقل من ~1 دقيقة", "~১ মিনিটের কম", "menos de ~1 min", "меньше ~1 мин", "~1 منٹ سے کم", "unter ~1 Min.", "約1分未満", "약 1분 미만", "kurang dari ~1 mnt")
+add_tr("k11_min", "~%d dk", "~%d min", "约 %d 分钟", "~%d मिनट", "~%d min", "~%d min", "~%d دقيقة", "~%d মিনিট", "~%d min", "~%d мин", "~%d منٹ", "~%d Min.", "約 %d 分", "약 %d분", "~%d mnt")
+add_tr("k9_edit", "Etiketi düzenle", "Edit label", "编辑标签", "लेबल संपादित करें", "Editar etiqueta", "Modifier l'étiquette", "تعديل التسمية", "লেবেল সম্পাদনা", "Editar rótulo", "Изменить метку", "لیبل میں ترمیم", "Etikett bearbeiten", "ラベルを編集", "라벨 편집", "Ubah label")
+add_tr("k9_orig", "Özgün ad: %s", "Original name: %s", "原始名称：%s", "मूल नाम: %s", "Nombre original: %s", "Nom d'origine : %s", "الاسم الأصلي: %s", "মূল নাম: %s", "Nome original: %s", "Исходное имя: %s", "اصل نام: %s", "Ursprünglicher Name: %s", "元の名前：%s", "원래 이름: %s", "Nama asli: %s")
+add_tr("k9_bad", "Geçersiz etiket adı (boşluk ya da \\ / : * ? \" < > | olamaz): %s", "Invalid label name (no spaces or \\ / : * ? \" < > |): %s", "标签名称无效（不能含空格或 \\ / : * ? \" < > |）：%s", "अमान्य लेबल नाम (रिक्त स्थान या \\ / : * ? \" < > | नहीं): %s", "Nombre de etiqueta no válido (sin espacios ni \\ / : * ? \" < > |): %s", "Nom d'étiquette invalide (ni espaces ni \\ / : * ? \" < > |) : %s", "اسم تسمية غير صالح (بلا مسافات أو \\ / : * ? \" < > |): %s", "অবৈধ লেবেল নাম (স্পেস বা \\ / : * ? \" < > | চলবে না): %s", "Nome de rótulo inválido (sem espaços nem \\ / : * ? \" < > |): %s", "Недопустимое имя метки (без пробелов и \\ / : * ? \" < > |): %s", "غلط لیبل نام (خالی جگہ یا \\ / : * ? \" < > | نہیں): %s", "Ungültiger Etikettname (keine Leerzeichen und kein \\ / : * ? \" < > |): %s", "無効なラベル名です（空白や \\ / : * ? \" < > | は使えません）：%s", "잘못된 라벨 이름(공백이나 \\ / : * ? \" < > | 불가): %s", "Nama label tidak valid (tanpa spasi atau \\ / : * ? \" < > |): %s")
+add_tr("k9_title", "Ek set etiketi", "Extra set label", "附加数据集标签", "अतिरिक्त सेट लेबल", "Etiqueta del conjunto adicional", "Étiquette du jeu supplémentaire", "تسمية المجموعة الإضافية", "অতিরিক্ত সেটের লেবেল", "Rótulo do conjunto extra", "Метка доп. набора", "اضافی سیٹ کا لیبل", "Etikett des Zusatzsets", "追加セットのラベル", "추가 세트 라벨", "Label set tambahan")
+add_tr("k9_join_panel", "%1$s etiketi panel etiketi %2$s'e katılsın mı? Panel ve ek set bireylerinden oluşan karışık bir pop olur (frekanslar sayım ağırlıklı birleşir).", "Join label %1$s to the panel label %2$s? It becomes a mixed population of panel and extra-set individuals (frequencies are combined weighted by counts).", "将标签 %1$s 并入面板标签 %2$s？它将成为由面板和附加数据集个体组成的混合群体（频率按计数加权合并）。", "क्या लेबल %1$s को पैनल लेबल %2$s में जोड़ें? यह पैनल और अतिरिक्त सेट के व्यक्तियों की मिश्रित आबादी बनेगी (आवृत्तियाँ गिनती-भारित मिलती हैं)।", "¿Unir la etiqueta %1$s a la etiqueta del panel %2$s? Será una población mixta de individuos del panel y del conjunto adicional (frecuencias combinadas ponderadas por recuentos).", "Rattacher l'étiquette %1$s à l'étiquette du panel %2$s ? Elle devient une population mixte d'individus du panel et du jeu supplémentaire (fréquences combinées pondérées par les effectifs).", "هل تُضم التسمية %1$s إلى تسمية اللوحة %2$s؟ ستصبح مجموعة مختلطة من أفراد اللوحة والمجموعة الإضافية (تُدمج الترددات مرجّحة بالأعداد).", "লেবেল %1$s কি প্যানেল লেবেল %2$s-এ যুক্ত হবে? প্যানেল ও অতিরিক্ত সেটের ব্যক্তিদের মিশ্র জনগোষ্ঠী হবে (ফ্রিকোয়েন্সি গণনা-ভারিত হয়ে মেলে)।", "Juntar o rótulo %1$s ao rótulo do painel %2$s? Será uma população mista de indivíduos do painel e do conjunto extra (frequências combinadas ponderadas pelas contagens).", "Присоединить метку %1$s к метке панели %2$s? Получится смешанная популяция из особей панели и доп. набора (частоты объединяются с весом по числу наблюдений).", "کیا لیبل %1$s کو پینل لیبل %2$s میں شامل کیا جائے؟ یہ پینل اور اضافی سیٹ کے افراد کی مخلوط آبادی بنے گی (تعدد گنتی کے وزن سے ملتے ہیں)۔", "Etikett %1$s dem Panel-Etikett %2$s anschließen? Es entsteht eine gemischte Population aus Panel- und Zusatzset-Individuen (Frequenzen nach Anzahl gewichtet zusammengeführt).", "ラベル %1$s をパネルのラベル %2$s に統合しますか？パネルと追加セットの個体からなる混合集団になります（頻度はカウントで重み付けして統合）。", "라벨 %1$s을(를) 패널 라벨 %2$s에 합칠까요? 패널과 추가 세트 개체로 이루어진 혼합 집단이 됩니다(빈도는 개수 가중으로 합쳐짐).", "Gabungkan label %1$s ke label panel %2$s? Ini menjadi populasi campuran individu panel dan set tambahan (frekuensi digabung berbobot jumlah).")
+add_tr("k9_join_xs", "%1$s etiketi ek set etiketi %2$s ile birleşsin mi?", "Merge label %1$s with the extra-set label %2$s?", "将标签 %1$s 与附加数据集标签 %2$s 合并？", "क्या लेबल %1$s को अतिरिक्त सेट लेबल %2$s के साथ मिलाएँ?", "¿Fusionar la etiqueta %1$s con la etiqueta del conjunto adicional %2$s?", "Fusionner l'étiquette %1$s avec l'étiquette du jeu supplémentaire %2$s ?", "هل تُدمج التسمية %1$s مع تسمية المجموعة الإضافية %2$s؟", "লেবেল %1$s কি অতিরিক্ত সেটের লেবেল %2$s-এর সঙ্গে মিলবে?", "Mesclar o rótulo %1$s com o rótulo do conjunto extra %2$s?", "Объединить метку %1$s с меткой доп. набора %2$s?", "کیا لیبل %1$s کو اضافی سیٹ کے لیبل %2$s کے ساتھ ملایا جائے؟", "Etikett %1$s mit dem Zusatzset-Etikett %2$s zusammenführen?", "ラベル %1$s を追加セットのラベル %2$s と統合しますか？", "라벨 %1$s을(를) 추가 세트 라벨 %2$s과(와) 합칠까요?", "Gabungkan label %1$s dengan label set tambahan %2$s?")
+add_tr("k9_join_btn", "Birleştir", "Merge", "合并", "मिलाएँ", "Fusionar", "Fusionner", "دمج", "মেলান", "Mesclar", "Объединить", "ملائیں", "Zusammenführen", "統合", "합치기", "Gabungkan")
+add_tr("k4_kits_btn", "Ek kitler", "Extra kits", "附加试剂盒", "अतिरिक्त किट", "Kits adicionales", "Kits supplémentaires", "العُدد الإضافية", "অতিরিক্ত কিট", "Kits extras", "Доп. наборы", "اضافی کٹس", "Zusatzkits", "追加キット", "추가 키트", "Kit tambahan")
+add_tr("k4_kits_hint", "Yalnız ham kitler (yeşil / sarı). Sütun süzgeçleriyle (metin, firma, en az SNP) süzün; satırları seçip Target / Left / Right'a ekleyin.", "Raw kits only (green / yellow). Filter with the column filters (text, company, minimum SNPs); select rows and add them to Target / Left / Right.", "仅原始试剂盒（绿/黄）。用列筛选（文本、公司、最少 SNP）筛选；选中行后加入 Target / Left / Right。", "केवल कच्चे किट (हरा / पीला)। कॉलम फ़िल्टर (पाठ, कंपनी, न्यूनतम SNP) से छाँटें; पंक्तियाँ चुनकर Target / Left / Right में जोड़ें।", "Solo kits brutos (verde / amarillo). Filtre con los filtros de columna (texto, empresa, SNP mínimos); seleccione filas y añádalas a Target / Left / Right.", "Kits bruts uniquement (vert / jaune). Filtrez avec les filtres de colonne (texte, société, SNP minimum) ; sélectionnez des lignes et ajoutez-les à Target / Left / Right.", "العُدد الخام فقط (أخضر / أصفر). صفِّ بمرشحات الأعمدة (نص، شركة، أدنى SNP)؛ حدّد الصفوف وأضفها إلى Target / Left / Right.", "শুধু কাঁচা কিট (সবুজ / হলুদ)। কলাম ফিল্টার (লেখা, কোম্পানি, ন্যূনতম SNP) দিয়ে ছাঁকুন; সারি বেছে Target / Left / Right-এ যোগ করুন।", "Apenas kits brutos (verde / amarelo). Filtre com os filtros de coluna (texto, empresa, mínimo de SNPs); selecione linhas e adicione a Target / Left / Right.", "Только сырые наборы (зелёные / жёлтые). Фильтруйте по столбцам (текст, компания, минимум SNP); выделите строки и добавьте в Target / Left / Right.", "صرف خام کٹس (سبز / پیلی)۔ کالم فلٹرز (متن، کمپنی، کم از کم SNP) سے چھانٹیں؛ قطاریں چن کر Target / Left / Right میں شامل کریں۔", "Nur Rohkits (grün / gelb). Mit den Spaltenfiltern (Text, Firma, mindestens SNPs) filtern; Zeilen wählen und zu Target / Left / Right hinzufügen.", "生キットのみ（緑／黄）。列フィルター（テキスト、会社、最少 SNP）で絞り込み、行を選んで Target / Left / Right に追加します。", "원시 키트만(초록/노랑). 열 필터(텍스트, 회사, 최소 SNP)로 거르고 행을 선택해 Target / Left / Right에 추가하세요.", "Hanya kit mentah (hijau / kuning). Saring dengan filter kolom (teks, perusahaan, SNP minimum); pilih baris lalu tambahkan ke Target / Left / Right.")
+add_tr("k4_none", "Yüklü ham kit yok.", "No raw kits are loaded.", "未加载原始试剂盒。", "कोई कच्चा किट लोड नहीं है।", "No hay kits brutos cargados.", "Aucun kit brut chargé.", "لا توجد عُدد خام محمّلة.", "কোনো কাঁচা কিট লোড নেই।", "Nenhum kit bruto carregado.", "Сырые наборы не загружены.", "کوئی خام کٹ لوڈ نہیں۔", "Keine Rohkits geladen.", "読み込まれた生キットはありません。", "불러온 원시 키트가 없습니다.", "Tidak ada kit mentah yang dimuat.")
+add_tr("k4_add_f", "Süzülenlerin hepsini Target'a ekle", "Add all filtered to Target", "将所有筛选结果加入 Target", "सभी छँटे हुए Target में जोड़ें", "Añadir todos los filtrados a Target", "Ajouter tous les filtrés à Target", "أضف كل المُصفّى إلى Target", "সব ছাঁকা Target-এ যোগ করুন", "Adicionar todos os filtrados a Target", "Добавить все отфильтрованные в Target", "تمام چھانٹے ہوئے Target میں شامل کریں", "Alle gefilterten zu Target hinzufügen", "絞り込み結果をすべて Target に追加", "걸러진 항목 모두 Target에 추가", "Tambahkan semua hasil saringan ke Target")
+add_tr("k4_add_t", "Seçilenleri Target'a", "Selected to Target", "所选加入 Target", "चुने हुए Target में", "Seleccionados a Target", "Sélection vers Target", "المحدد إلى Target", "নির্বাচিত Target-এ", "Selecionados para Target", "Выбранные в Target", "منتخب Target میں", "Ausgewählte zu Target", "選択を Target へ", "선택 항목을 Target에", "Terpilih ke Target")
+add_tr("k4_add_l", "Seçilenleri Left'e", "Selected to Left", "所选加入 Left", "चुने हुए Left में", "Seleccionados a Left", "Sélection vers Left", "المحدد إلى Left", "নির্বাচিত Left-এ", "Selecionados para Left", "Выбранные в Left", "منتخب Left میں", "Ausgewählte zu Left", "選択を Left へ", "선택 항목을 Left에", "Terpilih ke Left")
+add_tr("k4_add_r", "Seçilenleri Right'a", "Selected to Right", "所选加入 Right", "चुने हुए Right में", "Seleccionados a Right", "Sélection vers Right", "المحدد إلى Right", "নির্বাচিত Right-এ", "Selecionados para Right", "Выбранные в Right", "منتخب Right میں", "Ausgewählte zu Right", "選択を Right へ", "선택 항목을 Right에", "Terpilih ke Right")
+add_tr("k4_rm_t", "Target'taki kitleri çıkar", "Remove kits from Target", "从 Target 移除试剂盒", "Target से किट हटाएँ", "Quitar los kits de Target", "Retirer les kits de Target", "أزل العُدد من Target", "Target থেকে কিট সরান", "Remover os kits de Target", "Убрать наборы из Target", "Target سے کٹس ہٹائیں", "Kits aus Target entfernen", "Target からキットを外す", "Target에서 키트 제거", "Hapus kit dari Target")
+add_tr("k4_rm_sel", "Seçilenleri kaldır", "Remove selected", "移除所选", "चुने हुए हटाएँ", "Quitar seleccionados", "Retirer la sélection", "أزل المحدد", "নির্বাচিত সরান", "Remover selecionados", "Удалить выбранные", "منتخب ہٹائیں", "Ausgewählte entfernen", "選択を削除", "선택 항목 제거", "Hapus terpilih")
+add_tr("k4_c_set", "Set", "Set", "数据集", "सेट", "Conjunto", "Jeu", "المجموعة", "সেট", "Conjunto", "Набор", "سیٹ", "Set", "セット", "세트", "Set")
+add_tr("k4_c_labels", "Etiketler", "Labels", "标签", "लेबल", "Etiquetas", "Étiquettes", "التسميات", "লেবেল", "Rótulos", "Метки", "لیبلز", "Etiketten", "ラベル", "라벨", "Label")
+add_tr("k4_c_status", "Durum", "Status", "状态", "स्थिति", "Estado", "État", "الحالة", "অবস্থা", "Status", "Статус", "حالت", "Status", "状態", "상태", "Status")
+add_tr("k4_c_file", "Ham dosya", "Raw file", "原始文件", "कच्ची फ़ाइल", "Archivo bruto", "Fichier brut", "الملف الخام", "কাঁচা ফাইল", "Arquivo bruto", "Исходный файл", "خام فائل", "Rohdatei", "生ファイル", "원시 파일", "Berkas mentah")
+add_tr("k4_c_note", "Not", "Note", "备注", "टिप्पणी", "Nota", "Note", "ملاحظة", "নোট", "Nota", "Примечание", "نوٹ", "Hinweis", "メモ", "비고", "Catatan")
+add_tr("k4_c_firm", "Firma", "Company", "公司", "कंपनी", "Empresa", "Société", "الشركة", "কোম্পানি", "Empresa", "Компания", "کمپنی", "Firma", "会社", "회사", "Perusahaan")
+add_tr("k4_info", "allsnps=FALSE - %d kit hedef: her biri kendi havuzunda (önbellekte %d, kurulacak %d) - ek süre %s", "allsnps=FALSE - %d kit targets: each in its own pool (%d cached, %d to build) - extra time %s", "allsnps=FALSE - %d 个试剂盒目标：各自使用独立池（已缓存 %d，待构建 %d）- 额外时间 %s", "allsnps=FALSE - %d किट लक्ष्य: हर एक अपने पूल में (%d कैश में, %d बनने हैं) - अतिरिक्त समय %s", "allsnps=FALSE - %d kits objetivo: cada uno en su propio pool (%d en caché, %d por construir) - tiempo extra %s", "allsnps=FALSE - %d kits cibles : chacun dans son propre pool (%d en cache, %d à construire) - temps supplémentaire %s", "allsnps=FALSE - %d عُدد هدف: كلٌّ في تجمّعه الخاص (%d في الذاكرة المؤقتة، %d للبناء) - وقت إضافي %s", "allsnps=FALSE - %dটি কিট লক্ষ্য: প্রতিটি নিজের পুলে (%dটি ক্যাশে, %dটি তৈরি হবে) - অতিরিক্ত সময় %s", "allsnps=FALSE - %d kits alvo: cada um no seu próprio pool (%d em cache, %d a construir) - tempo extra %s", "allsnps=FALSE - наборов-целей: %d; каждый в своём пуле (в кэше %d, строить %d) - доп. время %s", "allsnps=FALSE - %d کٹ اہداف: ہر ایک اپنے پول میں (%d کیش میں، %d بننے ہیں) - اضافی وقت %s", "allsnps=FALSE - %d Kit-Ziele: jedes im eigenen Pool (%d im Cache, %d zu bauen) - zusätzliche Zeit %s", "allsnps=FALSE - キット対象 %d 件：それぞれ専用プール（キャッシュ済み %d、構築 %d）- 追加時間 %s", "allsnps=FALSE - 키트 대상 %d개: 각자 별도 풀(캐시 %d, 구축 %d) - 추가 시간 %s", "allsnps=FALSE - %d kit target: masing-masing di pool sendiri (%d di cache, %d akan dibangun) - waktu tambahan %s")
+add_tr("k4_info_none", "allsnps=FALSE - %d kit hedef: her biri kendi havuzunda (hepsi önbellekte, ek süre yok)", "allsnps=FALSE - %d kit targets: each in its own pool (all cached, no extra time)", "allsnps=FALSE - %d 个试剂盒目标：各自使用独立池（全部已缓存，无额外时间）", "allsnps=FALSE - %d किट लक्ष्य: हर एक अपने पूल में (सब कैश में, अतिरिक्त समय नहीं)", "allsnps=FALSE - %d kits objetivo: cada uno en su propio pool (todos en caché, sin tiempo extra)", "allsnps=FALSE - %d kits cibles : chacun dans son propre pool (tous en cache, pas de temps supplémentaire)", "allsnps=FALSE - %d عُدد هدف: كلٌّ في تجمّعه الخاص (كلها في الذاكرة المؤقتة، بلا وقت إضافي)", "allsnps=FALSE - %dটি কিট লক্ষ্য: প্রতিটি নিজের পুলে (সব ক্যাশে, অতিরিক্ত সময় নেই)", "allsnps=FALSE - %d kits alvo: cada um no seu próprio pool (todos em cache, sem tempo extra)", "allsnps=FALSE - наборов-целей: %d; каждый в своём пуле (все в кэше, без доп. времени)", "allsnps=FALSE - %d کٹ اہداف: ہر ایک اپنے پول میں (سب کیش میں، اضافی وقت نہیں)", "allsnps=FALSE - %d Kit-Ziele: jedes im eigenen Pool (alle im Cache, keine zusätzliche Zeit)", "allsnps=FALSE - キット対象 %d 件：それぞれ専用プール（すべてキャッシュ済み、追加時間なし）", "allsnps=FALSE - 키트 대상 %d개: 각자 별도 풀(모두 캐시, 추가 시간 없음)", "allsnps=FALSE - %d kit target: masing-masing di pool sendiri (semua di cache, tanpa waktu tambahan)")
+add_tr("k4_info0", "allsnps=FALSE - %d kit hedef: her biri kendi havuzunda koşar (Left ve Right seçilince süre hesaplanır)", "allsnps=FALSE - %d kit targets: each runs in its own pool (time is estimated once Left and Right are chosen)", "allsnps=FALSE - %d 个试剂盒目标：各自在独立池中运行（选定 Left 和 Right 后估算时间）", "allsnps=FALSE - %d किट लक्ष्य: हर एक अपने पूल में चलेगा (Left और Right चुनने पर समय अनुमानित होगा)", "allsnps=FALSE - %d kits objetivo: cada uno se ejecuta en su propio pool (el tiempo se estima al elegir Left y Right)", "allsnps=FALSE - %d kits cibles : chacun s'exécute dans son propre pool (temps estimé dès que Left et Right sont choisis)", "allsnps=FALSE - %d عُدد هدف: كلٌّ يعمل في تجمّعه الخاص (يُقدَّر الوقت بعد اختيار Left وRight)", "allsnps=FALSE - %dটি কিট লক্ষ্য: প্রতিটি নিজের পুলে চলবে (Left ও Right বাছলে সময় হিসাব হবে)", "allsnps=FALSE - %d kits alvo: cada um roda no seu próprio pool (o tempo é estimado ao escolher Left e Right)", "allsnps=FALSE - наборов-целей: %d; каждый считается в своём пуле (время оценивается после выбора Left и Right)", "allsnps=FALSE - %d کٹ اہداف: ہر ایک اپنے پول میں چلے گا (Left اور Right چننے پر وقت کا اندازہ ہوگا)", "allsnps=FALSE - %d Kit-Ziele: jedes läuft im eigenen Pool (Zeit wird geschätzt, sobald Left und Right gewählt sind)", "allsnps=FALSE - キット対象 %d 件：それぞれ専用プールで実行（Left と Right を選ぶと時間を見積もり）", "allsnps=FALSE - 키트 대상 %d개: 각자 별도 풀에서 실행(Left와 Right 선택 시 시간 추정)", "allsnps=FALSE - %d kit target: masing-masing berjalan di pool sendiri (waktu diperkirakan setelah Left dan Right dipilih)")
+add_tr("k4_prog", "kit havuzu %d/%d - %s - kalan ~%s", "kit pool %d/%d - %s - ~%s left", "试剂盒池 %d/%d - %s - 剩余约 %s", "किट पूल %d/%d - %s - ~%s शेष", "pool del kit %d/%d - %s - quedan ~%s", "pool du kit %d/%d - %s - ~%s restant", "تجمّع العُدّة %d/%d - %s - المتبقي ~%s", "কিট পুল %d/%d - %s - বাকি ~%s", "pool do kit %d/%d - %s - restam ~%s", "пул набора %d/%d - %s - осталось ~%s", "کٹ پول %d/%d - %s - باقی ~%s", "Kit-Pool %d/%d - %s - noch ~%s", "キットプール %d/%d - %s - 残り約 %s", "키트 풀 %d/%d - %s - 약 %s 남음", "pool kit %d/%d - %s - sisa ~%s")
+add_tr("info_tip", "Örnek bilgisi", "Sample info", "样本信息", "नमूना जानकारी", "Información de la muestra", "Infos sur l'échantillon", "معلومات العينة", "নমুনার তথ্য", "Informações da amostra", "Сведения об образце", "نمونے کی معلومات", "Probeninfo", "サンプル情報", "샘플 정보", "Info sampel")
+add_tr("info_anno_load", ".anno okunuyor (ilk kez; sonra önbellekten): %s", "Reading .anno (first time; cached afterwards): %s", "正在读取 .anno（首次；之后使用缓存）：%s", ".anno पढ़ी जा रही है (पहली बार; बाद में कैश से): %s", "Leyendo .anno (primera vez; luego desde la caché): %s", "Lecture du .anno (première fois ; ensuite depuis le cache) : %s", "جارٍ قراءة ‎.anno (أول مرة؛ ثم من الذاكرة المؤقتة): %s", ".anno পড়া হচ্ছে (প্রথমবার; পরে ক্যাশ থেকে): %s", "Lendo .anno (primeira vez; depois do cache): %s", "Чтение .anno (впервые; далее из кэша): %s", ".anno پڑھی جا رہی ہے (پہلی بار؛ بعد میں کیش سے): %s", ".anno wird gelesen (erstmals; danach aus dem Cache): %s", ".anno を読み込み中（初回のみ。以後はキャッシュ）: %s", ".anno 읽는 중 (처음만; 이후 캐시): %s", "Membaca .anno (pertama kali; selanjutnya dari cache): %s")
+add_tr("info_full", "Tam ekran", "Full screen", "全屏", "पूर्ण स्क्रीन", "Pantalla completa", "Plein écran", "ملء الشاشة", "পূর্ণ পর্দা", "Tela cheia", "Во весь экран", "پوری اسکرین", "Vollbild", "全画面", "전체 화면", "Layar penuh")
+add_tr("info_close", "Kapat", "Close", "关闭", "बंद करें", "Cerrar", "Fermer", "إغلاق", "বন্ধ", "Fechar", "Закрыть", "بند کریں", "Schließen", "閉じる", "닫기", "Tutup")
+add_tr("info_title_ind", "Örnek: %s", "Sample: %s", "样本：%s", "नमूना: %s", "Muestra: %s", "Échantillon : %s", "العينة: %s", "নমুনা: %s", "Amostra: %s", "Образец: %s", "نمونہ: %s", "Probe: %s", "サンプル: %s", "샘플: %s", "Sampel: %s")
+add_tr("info_title_lab", "Etiket: %s (%d birey)", "Label: %s (%d individuals)", "标签：%s（%d 个个体）", "लेबल: %s (%d व्यक्ति)", "Etiqueta: %s (%d individuos)", "Étiquette : %s (%d individus)", "التسمية: %s (%d فردًا)", "লেবেল: %s (%d ব্যক্তি)", "Rótulo: %s (%d indivíduos)", "Метка: %s (%d особей)", "لیبل: %s (%d افراد)", "Etikett: %s (%d Individuen)", "ラベル: %s（%d 個体）", "라벨: %s (%d 개체)", "Label: %s (%d individu)")
+add_tr("info_f_id", "Kimlik", "ID", "编号", "आईडी", "ID", "ID", "المعرّف", "আইডি", "ID", "ID", "شناخت", "ID", "ID", "ID", "ID")
+add_tr("info_f_date", "Tarih", "Date", "年代", "तिथि", "Fecha", "Date", "التاريخ", "তারিখ", "Data", "Датировка", "تاریخ", "Datierung", "年代", "연대", "Tanggal")
+add_tr("info_f_label", "Panel etiketi", "Panel label", "面板标签", "पैनल लेबल", "Etiqueta del panel", "Étiquette du panel", "تسمية اللوحة", "প্যানেল লেবেল", "Rótulo do painel", "Метка панели", "پینل لیبل", "Panel-Etikett", "パネルのラベル", "패널 라벨", "Label panel")
+add_tr("info_f_place", "Yer, ülke", "Locality, country", "地点、国家", "स्थान, देश", "Localidad, país", "Lieu, pays", "الموقع، البلد", "স্থান, দেশ", "Local, país", "Место, страна", "مقام، ملک", "Fundort, Land", "地点・国", "장소, 국가", "Lokasi, negara")
+add_tr("info_f_data", "Veri türü, kütüphane", "Data type, library", "数据类型、文库", "डेटा प्रकार, लाइब्रेरी", "Tipo de datos, biblioteca", "Type de données, banque", "نوع البيانات، المكتبة", "ডেটার ধরন, লাইব্রেরি", "Tipo de dados, biblioteca", "Тип данных, библиотека", "ڈیٹا کی قسم، لائبریری", "Datentyp, Bibliothek", "データ種別・ライブラリ", "데이터 유형, 라이브러리", "Jenis data, pustaka")
+add_tr("info_f_ass", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT", "ASSESSMENT")
+add_tr("info_f_sex", "Moleküler cinsiyet", "Molecular sex", "分子性别", "आणविक लिंग", "Sexo molecular", "Sexe moléculaire", "الجنس الجزيئي", "আণবিক লিঙ্গ", "Sexo molecular", "Молекулярный пол", "سالماتی جنس", "Molekulares Geschlecht", "分子性別", "분자적 성별", "Jenis kelamin molekuler")
+add_tr("info_f_hap", "Haplogruplar", "Haplogroups", "单倍群", "हैप्लोग्रुप", "Haplogrupos", "Haplogroupes", "المجموعات الفردانية", "হ্যাপ্লোগ্রুপ", "Haplogrupos", "Гаплогруппы", "ہیپلوگروپ", "Haplogruppen", "ハプログループ", "하플로그룹", "Haplogrup")
+add_tr("info_f_dam", "Hasar, kontaminasyon", "Damage, contamination", "损伤、污染", "क्षति, संदूषण", "Daño, contaminación", "Dommages, contamination", "التلف، التلوث", "ক্ষতি, দূষণ", "Dano, contaminação", "Повреждения, контаминация", "نقصان، آلودگی", "Schäden, Kontamination", "損傷・汚染", "손상, 오염", "Kerusakan, kontaminasi")
+add_tr("info_f_pub", "Yayın", "Publication", "文献", "प्रकाशन", "Publicación", "Publication", "المنشور", "প্রকাশনা", "Publicação", "Публикация", "اشاعت", "Publikation", "文献", "논문", "Publikasi")
+add_tr("info_f_snp", "SNP sayısı (aktif dosya, otozomal)", "SNPs (active file, autosomal)", "SNP 数（当前文件，常染色体）", "SNP संख्या (सक्रिय फ़ाइल, ऑटोसोमल)", "SNP (archivo activo, autosómicos)", "SNP (fichier actif, autosomiques)", "عدد SNP (الملف النشط، جسمية)", "SNP সংখ্যা (সক্রিয় ফাইল, অটোসোমাল)", "SNPs (arquivo ativo, autossômicos)", "SNP (активный файл, аутосомные)", "SNP تعداد (فعال فائل، آٹوسومل)", "SNPs (aktive Datei, autosomal)", "SNP 数（現在のファイル、常染色体）", "SNP 수 (현재 파일, 상염색체)", "Jumlah SNP (berkas aktif, autosom)")
+add_tr("info_f_src", "Kaynak", "Source", "来源", "स्रोत", "Origen", "Source", "المصدر", "উৎস", "Origem", "Источник", "ماخذ", "Quelle", "出典", "출처", "Sumber")
+add_tr("info_tag_ctx", "bağlamsal", "contextual", "考古背景", "संदर्भगत", "contextual", "contextuelle", "سياقي", "প্রসঙ্গভিত্তিক", "contextual", "по контексту", "سیاقی", "kontextuell", "文脈年代", "맥락 연대", "kontekstual")
+add_tr("info_tag_tether", "genetik akrabaya bağlı", "tethered to a genetic relative", "依据遗传亲属", "आनुवंशिक संबंधी से जुड़ा", "vinculada a un pariente genético", "rattachée à un apparenté génétique", "مرتبط بقريب جيني", "জিনগত আত্মীয়ের সঙ্গে যুক্ত", "vinculada a um parente genético", "по генетическому родственнику", "جینیاتی رشتہ دار سے منسلک", "an genetischen Verwandten gekoppelt", "遺伝的近縁者に基づく", "유전적 친척에 연동", "terikat kerabat genetik")
+add_tr("info_tag_modern", "günümüz", "present-day", "现代", "वर्तमान", "actual", "actuel", "معاصر", "বর্তমান", "atual", "современный", "موجودہ", "heutig", "現代", "현대", "masa kini")
+add_tr("info_n_mismatch", "Full Date ile ortalama BP uyuşmuyor.", "Full Date and mean BP do not match.", "Full Date 与平均 BP 不一致。", "Full Date और औसत BP मेल नहीं खाते।", "Full Date y la media BP no coinciden.", "Full Date et la moyenne BP ne concordent pas.", "لا يتطابق Full Date مع متوسط BP.", "Full Date এবং গড় BP মেলে না।", "Full Date e a média BP não coincidem.", "Full Date и среднее BP не совпадают.", "Full Date اور اوسط BP مطابق نہیں۔", "Full Date und mittleres BP stimmen nicht überein.", "Full Date と平均 BP が一致しません。", "Full Date와 평균 BP가 일치하지 않습니다.", "Full Date dan rerata BP tidak cocok.")
+add_tr("info_n_cal", "CRA'nın IntCal20 ile kalibrasyonu: %s", "Calibration of the CRA with IntCal20: %s", "CRA 用 IntCal20 校正：%s", "CRA का IntCal20 से अंशांकन: %s", "Calibración del CRA con IntCal20: %s", "Calibration de l'âge CRA avec IntCal20 : %s", "معايرة CRA باستخدام IntCal20: %s", "IntCal20 দিয়ে CRA-এর ক্যালিব্রেশন: %s", "Calibração da CRA com IntCal20: %s", "Калибровка CRA по IntCal20: %s", "IntCal20 سے CRA کی کیلیبریشن: %s", "Kalibrierung des CRA mit IntCal20: %s", "IntCal20 による CRA の較正: %s", "IntCal20으로 CRA 보정: %s", "Kalibrasi CRA dengan IntCal20: %s")
+add_tr("info_n_era", "Full Date'in çağ etiketi (BCE/CE) ters okunursa Date mean ile uyuşuyor.", "If the era label (BCE/CE) of Full Date is read the other way round, it matches Date mean.", "若将 Full Date 的纪元标记（BCE/CE）反向理解，则与 Date mean 一致。", "यदि Full Date का युग लेबल (BCE/CE) उल्टा पढ़ा जाए तो यह Date mean से मेल खाता है।", "Si la etiqueta de era (BCE/CE) de Full Date se lee al revés, coincide con Date mean.", "Si l'étiquette d'ère (BCE/CE) de Full Date est lue à l'inverse, elle concorde avec Date mean.", "إذا قُرئت تسمية الحقبة (BCE/CE) في Full Date بالعكس فإنها تتطابق مع Date mean.", "Full Date-এর যুগ লেবেল (BCE/CE) উল্টো পড়লে Date mean-এর সঙ্গে মেলে।", "Se o rótulo de era (BCE/CE) de Full Date for lido ao contrário, coincide com Date mean.", "Если метку эпохи (BCE/CE) в Full Date прочитать наоборот, она совпадает с Date mean.", "اگر Full Date کا دور لیبل (BCE/CE) الٹا پڑھا جائے تو یہ Date mean سے مطابقت رکھتا ہے۔", "Wird die Epochenangabe (BCE/CE) von Full Date umgekehrt gelesen, stimmt sie mit Date mean überein.", "Full Date の紀元表記（BCE/CE）を逆に読むと Date mean と一致します。", "Full Date의 기원 표기(BCE/CE)를 반대로 읽으면 Date mean과 일치합니다.", "Jika label era (BCE/CE) Full Date dibaca terbalik, cocok dengan Date mean.")
+add_tr("info_n_calbp", "Full Date sayıları cal BP okunursa yeniden kalibrasyonla uyuşuyor.", "If the Full Date numbers are read as cal BP, they match the recalibration.", "若将 Full Date 的数字视为 cal BP，则与重新校正结果一致。", "यदि Full Date की संख्याएँ cal BP पढ़ी जाएँ तो वे पुनः अंशांकन से मेल खाती हैं।", "Si los números de Full Date se leen como cal BP, coinciden con la recalibración.", "Si les nombres de Full Date sont lus en cal BP, ils concordent avec la recalibration.", "إذا قُرئت أرقام Full Date على أنها cal BP فإنها تتطابق مع إعادة المعايرة.", "Full Date-এর সংখ্যাগুলি cal BP পড়লে পুনঃক্যালিব্রেশনের সঙ্গে মেলে।", "Se os números de Full Date forem lidos como cal BP, coincidem com a recalibração.", "Если числа Full Date читать как cal BP, они совпадают с перекалибровкой.", "اگر Full Date کے اعداد cal BP پڑھے جائیں تو وہ دوبارہ کیلیبریشن سے ملتے ہیں۔", "Werden die Zahlen von Full Date als cal BP gelesen, stimmen sie mit der Neukalibrierung überein.", "Full Date の数値を cal BP と読むと再較正と一致します。", "Full Date의 숫자를 cal BP로 읽으면 재보정과 일치합니다.", "Jika angka Full Date dibaca sebagai cal BP, cocok dengan kalibrasi ulang.")
+add_tr("info_mean_bp", "ort. %s BP", "mean %s BP", "平均 %s BP", "औसत %s BP", "media %s BP", "moyenne %s BP", "المتوسط %s BP", "গড় %s BP", "média %s BP", "среднее %s BP", "اوسط %s BP", "Mittel %s BP", "平均 %s BP", "평균 %s BP", "rerata %s BP")
+add_tr("info_janno", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno（%s）", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno (%s)", "Poseidon .janno（%s）", "Poseidon .janno (%s)", "Poseidon .janno (%s)")
+add_tr("info_janno_diff", ".janno ile .anno aralığı uyuşmuyor.", "The .janno and .anno ranges do not match.", ".janno 与 .anno 的范围不一致。", ".janno और .anno की सीमाएँ मेल नहीं खातीं।", "Los intervalos de .janno y .anno no coinciden.", "Les intervalles .janno et .anno ne concordent pas.", "لا يتطابق نطاقا ‎.janno و‎.anno.", ".janno এবং .anno-এর পরিসর মেলে না।", "Os intervalos de .janno e .anno não coincidem.", "Интервалы .janno и .anno не совпадают.", ".janno اور .anno کی حدود مطابق نہیں۔", "Die Bereiche in .janno und .anno stimmen nicht überein.", ".janno と .anno の範囲が一致しません。", ".janno와 .anno의 범위가 일치하지 않습니다.", "Rentang .janno dan .anno tidak cocok.")
+add_tr("info_kit", "Ham kit (_kit.txt)", "Raw kit (_kit.txt)", "原始试剂盒（_kit.txt）", "कच्चा किट (_kit.txt)", "Kit bruto (_kit.txt)", "Kit brut (_kit.txt)", "عُدّة خام (‎_kit.txt)", "কাঁচা কিট (_kit.txt)", "Kit bruto (_kit.txt)", "Исходный набор (_kit.txt)", "خام کٹ (_kit.txt)", "Rohkit (_kit.txt)", "生キット（_kit.txt）", "원시 키트 (_kit.txt)", "Kit mentah (_kit.txt)")
+add_tr("info_no_anno", "Bu set için .anno bulunamadı.", "No .anno was found for this set.", "未找到此数据集的 .anno。", "इस सेट के लिए .anno नहीं मिला।", "No se encontró un .anno para este conjunto.", "Aucun .anno trouvé pour ce jeu.", "لم يُعثر على ملف ‎.anno لهذه المجموعة.", "এই সেটের জন্য .anno পাওয়া যায়নি।", "Nenhum .anno encontrado para este conjunto.", "Для этого набора .anno не найден.", "اس سیٹ کے لیے .anno نہیں ملا۔", "Für diesen Datensatz wurde keine .anno gefunden.", "このセットの .anno が見つかりません。", "이 세트의 .anno를 찾지 못했습니다.", "Tidak ditemukan .anno untuk set ini.")
+add_tr("info_pick_anno", ".anno dosyası seç", "Choose .anno file", "选择 .anno 文件", ".anno फ़ाइल चुनें", "Elegir archivo .anno", "Choisir un fichier .anno", "اختر ملف ‎.anno", ".anno ফাইল বেছে নিন", "Escolher arquivo .anno", "Выбрать файл .anno", ".anno فائل منتخب کریں", ".anno-Datei wählen", ".anno ファイルを選択", ".anno 파일 선택", "Pilih berkas .anno")
+add_tr("info_osm", "OpenStreetMap'te aç", "Open in OpenStreetMap", "在 OpenStreetMap 中打开", "OpenStreetMap में खोलें", "Abrir en OpenStreetMap", "Ouvrir dans OpenStreetMap", "افتح في OpenStreetMap", "OpenStreetMap-এ খুলুন", "Abrir no OpenStreetMap", "Открыть в OpenStreetMap", "OpenStreetMap میں کھولیں", "In OpenStreetMap öffnen", "OpenStreetMap で開く", "OpenStreetMap에서 열기", "Buka di OpenStreetMap")
+add_tr("info_to_lab", "Etiket penceresi: %s", "Label window: %s", "标签窗口：%s", "लेबल विंडो: %s", "Ventana de la etiqueta: %s", "Fenêtre de l'étiquette : %s", "نافذة التسمية: %s", "লেবেল উইন্ডো: %s", "Janela do rótulo: %s", "Окно метки: %s", "لیبل ونڈو: %s", "Etikettenfenster: %s", "ラベルのウィンドウ: %s", "라벨 창: %s", "Jendela label: %s")
+add_tr("info_allcols", "Bütün sütunlar", "All columns", "所有列", "सभी कॉलम", "Todas las columnas", "Toutes les colonnes", "كل الأعمدة", "সব কলাম", "Todas as colunas", "Все столбцы", "تمام کالم", "Alle Spalten", "すべての列", "모든 열", "Semua kolom")
+add_tr("info_extra", "Ek set: %s", "Extra set: %s", "附加数据集：%s", "अतिरिक्त सेट: %s", "Conjunto adicional: %s", "Jeu supplémentaire : %s", "مجموعة إضافية: %s", "অতিরিক্ত সেট: %s", "Conjunto extra: %s", "Доп. набор: %s", "اضافی سیٹ: %s", "Zusatzset: %s", "追加セット: %s", "추가 세트: %s", "Set tambahan: %s")
+add_tr("info_unknown", "Bu ad etkin sette yok: %s", "This name is not in the active set: %s", "此名称不在当前数据集中：%s", "यह नाम सक्रिय सेट में नहीं है: %s", "Este nombre no está en el conjunto activo: %s", "Ce nom n'est pas dans le jeu actif : %s", "هذا الاسم غير موجود في المجموعة النشطة: %s", "এই নাম সক্রিয় সেটে নেই: %s", "Este nome não está no conjunto ativo: %s", "Этого имени нет в активном наборе: %s", "یہ نام فعال سیٹ میں نہیں: %s", "Dieser Name ist nicht im aktiven Datensatz: %s", "この名前は現在のセットにありません: %s", "이 이름은 현재 세트에 없습니다: %s", "Nama ini tidak ada di set aktif: %s")
+add_tr("info_c_bp", "Ort. BP", "Mean BP", "平均 BP", "औसत BP", "BP medio", "BP moyen", "متوسط BP", "গড় BP", "BP médio", "Среднее BP", "اوسط BP", "Mittel BP", "平均 BP", "평균 BP", "Rerata BP")
+add_tr("info_c_place", "Yer", "Locality", "地点", "स्थान", "Localidad", "Lieu", "الموقع", "স্থান", "Local", "Место", "مقام", "Fundort", "地点", "장소", "Lokasi")
+add_tr("info_c_lat", "Enlem", "Latitude", "纬度", "अक्षांश", "Latitud", "Latitude", "خط العرض", "অক্ষাংশ", "Latitude", "Широта", "عرض بلد", "Breite", "緯度", "위도", "Lintang")
+add_tr("info_c_lon", "Boylam", "Longitude", "经度", "देशांतर", "Longitud", "Longitude", "خط الطول", "দ্রাঘিমাংশ", "Longitude", "Долгота", "طول بلد", "Länge", "経度", "경도", "Bujur")
+add_tr("map_noloc", "konum yok: %d birey", "no location: %d individual(s)", "无位置：%d 个个体", "स्थान नहीं: %d व्यक्ति", "sin ubicación: %d individuo(s)", "sans localisation : %d individu(s)", "بلا موقع: %d فرد", "অবস্থান নেই: %d ব্যক্তি", "sem localização: %d indivíduo(s)", "без координат: %d особ.", "مقام نہیں: %d افراد", "ohne Ort: %d Individuum/en", "位置なし: %d 個体", "위치 없음: %d 개체", "tanpa lokasi: %d individu")
+add_tr("map_noloc_cell", "konum yok", "no location", "无位置", "स्थान नहीं", "sin ubicación", "sans localisation", "بلا موقع", "অবস্থান নেই", "sem localização", "нет координат", "مقام نہیں", "ohne Ort", "位置なし", "위치 없음", "tanpa lokasi")
+add_tr("map_none", "Bu bireylerde konum bilgisi yok.", "None of these individuals has a location.", "这些个体均无位置信息。", "इनमें से किसी व्यक्ति का स्थान नहीं है।", "Ninguno de estos individuos tiene ubicación.", "Aucun de ces individus n'a de localisation.", "لا يوجد موقع لأي من هؤلاء الأفراد.", "এই ব্যক্তিদের কারও অবস্থান নেই।", "Nenhum destes indivíduos tem localização.", "Ни у одной из этих особей нет координат.", "ان میں سے کسی فرد کا مقام نہیں۔", "Keines dieser Individuen hat eine Ortsangabe.", "これらの個体には位置情報がありません。", "이 개체들에는 위치 정보가 없습니다.", "Tidak ada individu ini yang memiliki lokasi.")
+add_tr("map_leg_p", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS", "PASS")
+add_tr("map_leg_q", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE", "QUESTIONABLE")
+add_tr("map_leg_c", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL", "CRITICAL")
+add_tr("map_leg_n", "ASSESSMENT yok", "no ASSESSMENT", "无 ASSESSMENT", "ASSESSMENT नहीं", "sin ASSESSMENT", "sans ASSESSMENT", "بلا ASSESSMENT", "ASSESSMENT নেই", "sem ASSESSMENT", "нет ASSESSMENT", "ASSESSMENT نہیں", "ohne ASSESSMENT", "ASSESSMENT なし", "ASSESSMENT 없음", "tanpa ASSESSMENT")
+add_tr("map_lowcov", "soluk: eşiğin altında", "faded: below the threshold", "淡色：低于阈值", "फीका: सीमा से नीचे", "atenuado: bajo el umbral", "estompé : sous le seuil", "باهت: دون العتبة", "ফিকে: সীমার নিচে", "esmaecido: abaixo do limiar", "бледные: ниже порога", "ہلکا: حد سے نیچے", "blass: unter der Schwelle", "淡色: しきい値未満", "흐리게: 임계값 미만", "pudar: di bawah ambang")
+add_tr("bm_dg", "Koyu gri", "Dark gray", "深灰", "गहरा धूसर", "Gris oscuro", "Gris foncé", "رمادي داكن", "গাঢ় ধূসর", "Cinza escuro", "Тёмно-серая", "گہرا سرمئی", "Dunkelgrau", "ダークグレー", "진한 회색", "Abu-abu gelap")
+add_tr("bm_lg", "Açık gri", "Light gray", "浅灰", "हल्का धूसर", "Gris claro", "Gris clair", "رمادي فاتح", "হালকা ধূসর", "Cinza claro", "Светло-серая", "ہلکا سرمئی", "Hellgrau", "ライトグレー", "연한 회색", "Abu-abu terang")
+add_tr("bm_hs", "Gölgeli kabartma (koyu)", "Hillshade (dark)", "山体阴影（深色）", "पहाड़ी छाया (गहरा)", "Sombreado (oscuro)", "Ombrage (sombre)", "تظليل التضاريس (داكن)", "পাহাড়ি ছায়া (গাঢ়)", "Sombreamento (escuro)", "Отмывка рельефа (тёмная)", "پہاڑی سایہ (گہرا)", "Schummerung (dunkel)", "陰影起伏（ダーク）", "음영 기복 (어두움)", "Bayangan relief (gelap)")
+add_tr("bm_topo", "Topografik", "Topographic", "地形图", "स्थलाकृतिक", "Topográfico", "Topographique", "طبوغرافي", "ভূসংস্থানিক", "Topográfico", "Топографическая", "ٹوپوگرافک", "Topografisch", "地形図", "지형도", "Topografi")
+add_tr("bm_natgeo", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic", "National Geographic")
+add_tr("bm_img", "Uydu görüntüsü", "Imagery", "卫星影像", "उपग्रह चित्र", "Imágenes satelitales", "Imagerie satellite", "صور فضائية", "উপগ্রহ চিত্র", "Imagens de satélite", "Спутниковые снимки", "سیٹلائٹ تصاویر", "Satellitenbild", "衛星画像", "위성 영상", "Citra satelit")
+add_tr("bm_ref", "Adlar ve sınırlar", "Names and borders", "地名与边界", "नाम और सीमाएँ", "Nombres y fronteras", "Noms et frontières", "الأسماء والحدود", "নাম ও সীমানা", "Nomes e fronteiras", "Названия и границы", "نام اور سرحدیں", "Namen und Grenzen", "地名と境界", "지명과 경계", "Nama dan batas")
+add_tr("k5_min", "Bireyde en az SNP (eşik)", "Minimum SNPs per individual (threshold)", "每个个体最少 SNP（阈值）", "प्रति व्यक्ति न्यूनतम SNP (सीमा)", "SNP mínimos por individuo (umbral)", "SNP minimum par individu (seuil)", "الحد الأدنى من SNP لكل فرد (العتبة)", "প্রতি ব্যক্তিতে ন্যূনতম SNP (সীমা)", "SNPs mínimos por indivíduo (limiar)", "Минимум SNP на особь (порог)", "فی فرد کم از کم SNP (حد)", "Mindestzahl SNPs je Individuum (Schwelle)", "個体あたり最小 SNP 数（しきい値）", "개체당 최소 SNP (임계값)", "SNP minimum per individu (ambang)")
+add_tr("k5_drop", "Eşiğin altındaki bireyleri modelden çıkar", "Exclude individuals below the threshold from the model", "从模型中排除低于阈值的个体", "सीमा से नीचे के व्यक्तियों को मॉडल से हटाएँ", "Excluir del modelo a los individuos bajo el umbral", "Exclure du modèle les individus sous le seuil", "استبعد الأفراد دون العتبة من النموذج", "সীমার নিচের ব্যক্তিদের মডেল থেকে বাদ দিন", "Excluir do modelo os indivíduos abaixo do limiar", "Исключать из модели особей ниже порога", "حد سے نیچے کے افراد کو ماڈل سے نکالیں", "Individuen unter der Schwelle aus dem Modell ausschließen", "しきい値未満の個体をモデルから除外", "임계값 미만 개체를 모델에서 제외", "Keluarkan individu di bawah ambang dari model")
+add_tr("k5_live", "Eşik %s: Left ve Right'tan %d birey çıkacak (%d etikette)", "Threshold %s: %d individual(s) will be excluded from Left and Right (in %d label(s))", "阈值 %s：将从 Left 和 Right 中排除 %d 个个体（%d 个标签）", "सीमा %s: Left और Right से %d व्यक्ति हटेंगे (%d लेबल में)", "Umbral %s: se excluirán %d individuo(s) de Left y Right (en %d etiqueta(s))", "Seuil %s : %d individu(s) seront exclus de Left et Right (dans %d étiquette(s))", "العتبة %s: سيُستبعد %d فردًا من Left وRight (في %d تسمية)", "সীমা %s: Left ও Right থেকে %d ব্যক্তি বাদ যাবে (%d লেবেলে)", "Limiar %s: %d indivíduo(s) serão excluídos de Left e Right (em %d rótulo(s))", "Порог %s: из Left и Right будут исключены %d особ. (в %d метк.)", "حد %s: Left اور Right سے %d افراد نکلیں گے (%d لیبلز میں)", "Schwelle %s: %d Individuum/en werden aus Left und Right ausgeschlossen (in %d Etikett/en)", "しきい値 %s: Left と Right から %d 個体を除外（%d ラベル）", "임계값 %s: Left와 Right에서 %d 개체 제외 (%d개 라벨)", "Ambang %s: %d individu dikeluarkan dari Left dan Right (di %d label)")
+add_tr("k5_live_exc", ", %d istisna", ", %d exception(s)", "，%d 个例外", ", %d अपवाद", ", %d excepción(es)", ", %d exception(s)", "، %d استثناء", ", %d ব্যতিক্রম", ", %d exceção(ões)", ", исключений: %d", "، %d استثنا", ", %d Ausnahme(n)", "、例外 %d", ", 예외 %d", ", %d pengecualian")
+add_tr("k5_live_none", "Eşik %s: Left ve Right'ta eşiğin altında birey yok.", "Threshold %s: no individuals below the threshold in Left and Right.", "阈值 %s：Left 和 Right 中没有低于阈值的个体。", "सीमा %s: Left और Right में सीमा से नीचे कोई व्यक्ति नहीं।", "Umbral %s: no hay individuos bajo el umbral en Left y Right.", "Seuil %s : aucun individu sous le seuil dans Left et Right.", "العتبة %s: لا أفراد دون العتبة في Left وRight.", "সীমা %s: Left ও Right-এ সীমার নিচে কোনো ব্যক্তি নেই।", "Limiar %s: nenhum indivíduo abaixo do limiar em Left e Right.", "Порог %s: в Left и Right нет особей ниже порога.", "حد %s: Left اور Right میں حد سے نیچے کوئی فرد نہیں۔", "Schwelle %s: keine Individuen unter der Schwelle in Left und Right.", "しきい値 %s: Left と Right にしきい値未満の個体はありません。", "임계값 %s: Left와 Right에 임계값 미만 개체가 없습니다.", "Ambang %s: tidak ada individu di bawah ambang di Left dan Right.")
+add_tr("k5_live_off", "Eşik %s: seçili etiketlerde eşiğin altında %d birey (soluk gösterilir; çıkarma anahtarı kapalı).", "Threshold %s: %d individual(s) below the threshold in the selected labels (shown faded; the exclusion switch is off).", "阈值 %s：所选标签中有 %d 个低于阈值的个体（淡色显示；排除开关已关闭）。", "सीमा %s: चुने लेबलों में सीमा से नीचे %d व्यक्ति (फीके दिखते हैं; हटाने का स्विच बंद)।", "Umbral %s: %d individuo(s) bajo el umbral en las etiquetas seleccionadas (atenuados; el interruptor de exclusión está apagado).", "Seuil %s : %d individu(s) sous le seuil dans les étiquettes choisies (estompés ; l'exclusion est désactivée).", "العتبة %s: %d فردًا دون العتبة في التسميات المختارة (يظهرون باهتين؛ مفتاح الاستبعاد مغلق).", "সীমা %s: নির্বাচিত লেবেলে সীমার নিচে %d ব্যক্তি (ফিকে দেখায়; বাদ দেওয়ার সুইচ বন্ধ)।", "Limiar %s: %d indivíduo(s) abaixo do limiar nos rótulos selecionados (esmaecidos; a exclusão está desligada).", "Порог %s: в выбранных метках %d особ. ниже порога (показаны бледно; исключение выключено).", "حد %s: منتخب لیبلز میں حد سے نیچے %d افراد (ہلکے دکھائے جاتے ہیں؛ اخراج کا سوئچ بند ہے)۔", "Schwelle %s: %d Individuum/en unter der Schwelle in den gewählten Etiketten (blass dargestellt; Ausschluss ist aus).", "しきい値 %s: 選択ラベルにしきい値未満の個体が %d（淡色表示。除外スイッチはオフ）。", "임계값 %s: 선택한 라벨에 임계값 미만 개체 %d (흐리게 표시, 제외 스위치 꺼짐).", "Ambang %s: %d individu di bawah ambang pada label terpilih (ditampilkan pudar; sakelar pengecualian mati).")
+add_tr("k5_live_tgt", "Target'ta eşiğin altında %d birey: çıkarılmaz, sonuçta işaretlenir.", "%d target individual(s) below the threshold: not excluded, flagged in the result.", "Target 中有 %d 个低于阈值的个体：不排除，在结果中标注。", "Target में सीमा से नीचे %d व्यक्ति: हटाए नहीं जाते, परिणाम में चिह्नित।", "%d individuo(s) de Target bajo el umbral: no se excluyen, se marcan en el resultado.", "%d individu(s) de Target sous le seuil : non exclus, signalés dans le résultat.", "%d فردًا من Target دون العتبة: لا يُستبعدون، ويُعلَّمون في النتيجة.", "Target-এ সীমার নিচে %d ব্যক্তি: বাদ যায় না, ফলাফলে চিহ্নিত।", "%d indivíduo(s) de Target abaixo do limiar: não excluídos, marcados no resultado.", "В Target %d особ. ниже порога: не исключаются, отмечаются в результате.", "Target میں حد سے نیچے %d افراد: نکالے نہیں جاتے، نتیجے میں نشان زد۔", "%d Target-Individuum/en unter der Schwelle: nicht ausgeschlossen, im Ergebnis markiert.", "Target のしきい値未満の個体 %d: 除外せず、結果に表示します。", "Target에서 임계값 미만 개체 %d: 제외하지 않고 결과에 표시합니다.", "%d individu Target di bawah ambang: tidak dikeluarkan, ditandai di hasil.")
+add_tr("k5_show", "listeyi göster", "show list", "显示列表", "सूची दिखाएँ", "mostrar lista", "afficher la liste", "اعرض القائمة", "তালিকা দেখান", "mostrar lista", "показать список", "فہرست دکھائیں", "Liste anzeigen", "一覧を表示", "목록 보기", "tampilkan daftar")
+add_tr("k5_all_out", "Bu etiketlerin bütün bireyleri eşiğin altında, koşu başlamaz (listeden birkaç birey geri eklenebilir): %s", "All individuals of these labels are below the threshold, so the run will not start (some can be added back from the list): %s", "这些标签的所有个体都低于阈值，运行不会开始（可从列表中加回部分个体）：%s", "इन लेबलों के सभी व्यक्ति सीमा से नीचे हैं, इसलिए रन शुरू नहीं होगा (सूची से कुछ वापस जोड़े जा सकते हैं): %s", "Todos los individuos de estas etiquetas están bajo el umbral; la ejecución no comenzará (se pueden volver a añadir algunos desde la lista): %s", "Tous les individus de ces étiquettes sont sous le seuil ; l'exécution ne démarre pas (certains peuvent être réintégrés depuis la liste) : %s", "كل أفراد هذه التسميات دون العتبة، فلن يبدأ التشغيل (يمكن إعادة بعضهم من القائمة): %s", "এই লেবেলগুলির সব ব্যক্তি সীমার নিচে, তাই রান শুরু হবে না (তালিকা থেকে কয়েকজনকে ফেরানো যায়): %s", "Todos os indivíduos destes rótulos estão abaixo do limiar; a execução não começa (alguns podem ser readicionados pela lista): %s", "Все особи этих меток ниже порога, запуск не начнётся (некоторых можно вернуть из списка): %s", "ان لیبلز کے تمام افراد حد سے نیچے ہیں، اس لیے رن شروع نہیں ہوگا (فہرست سے کچھ واپس شامل کیے جا سکتے ہیں): %s", "Alle Individuen dieser Etiketten liegen unter der Schwelle, der Lauf startet nicht (einige können über die Liste wieder aufgenommen werden): %s", "これらのラベルの全個体がしきい値未満のため実行を開始しません（一覧から一部を戻せます）: %s", "이 라벨들의 모든 개체가 임계값 미만이라 실행이 시작되지 않습니다(목록에서 일부를 다시 넣을 수 있음): %s", "Semua individu label ini di bawah ambang sehingga proses tidak dimulai (beberapa dapat dikembalikan dari daftar): %s")
+add_tr("k5_pending", "kapsam hesaplanıyor", "coverage being computed", "正在计算覆盖度", "कवरेज की गणना हो रही है", "calculando la cobertura", "couverture en cours de calcul", "جارٍ حساب التغطية", "কভারেজ গণনা চলছে", "calculando a cobertura", "покрытие вычисляется", "کوریج کا حساب جاری", "Abdeckung wird berechnet", "カバレッジを計算中", "커버리지 계산 중", "cakupan sedang dihitung")
+add_tr("k5_list_title", "Eşiğin altındaki bireyler (eşik %s)", "Individuals below the threshold (threshold %s)", "低于阈值的个体（阈值 %s）", "सीमा से नीचे के व्यक्ति (सीमा %s)", "Individuos bajo el umbral (umbral %s)", "Individus sous le seuil (seuil %s)", "الأفراد دون العتبة (العتبة %s)", "সীমার নিচের ব্যক্তি (সীমা %s)", "Indivíduos abaixo do limiar (limiar %s)", "Особи ниже порога (порог %s)", "حد سے نیچے کے افراد (حد %s)", "Individuen unter der Schwelle (Schwelle %s)", "しきい値未満の個体（しきい値 %s）", "임계값 미만 개체 (임계값 %s)", "Individu di bawah ambang (ambang %s)")
+add_tr("k5_list_none", "Eşiğin altında birey yok.", "No individuals below the threshold.", "没有低于阈值的个体。", "सीमा से नीचे कोई व्यक्ति नहीं।", "No hay individuos bajo el umbral.", "Aucun individu sous le seuil.", "لا أفراد دون العتبة.", "সীমার নিচে কোনো ব্যক্তি নেই।", "Nenhum indivíduo abaixo do limiar.", "Нет особей ниже порога.", "حد سے نیچے کوئی فرد نہیں۔", "Keine Individuen unter der Schwelle.", "しきい値未満の個体はありません。", "임계값 미만 개체가 없습니다.", "Tidak ada individu di bawah ambang.")
+add_tr("k5_keep", "Yine de dahil et (istisna)", "Include anyway (exception)", "仍然包含（例外）", "फिर भी शामिल करें (अपवाद)", "Incluir de todos modos (excepción)", "Inclure quand même (exception)", "ضمّن على أي حال (استثناء)", "তবুও অন্তর্ভুক্ত করুন (ব্যতিক্রম)", "Incluir mesmo assim (exceção)", "Всё равно включить (исключение)", "پھر بھی شامل کریں (استثنا)", "Trotzdem einbeziehen (Ausnahme)", "それでも含める（例外）", "그래도 포함 (예외)", "Tetap sertakan (pengecualian)")
+add_tr("k5_keep_hint", "İşaretlenen bireyler eşikten muaf tutulur; istisnalar diğer koşu ayarlarıyla birlikte saklanır.", "Ticked individuals are exempt from the threshold; exceptions are saved with the other run settings.", "勾选的个体不受阈值限制；例外与其他运行设置一起保存。", "चिह्नित व्यक्ति सीमा से मुक्त रहते हैं; अपवाद अन्य रन सेटिंग्स के साथ सहेजे जाते हैं।", "Los individuos marcados quedan exentos del umbral; las excepciones se guardan con los demás ajustes.", "Les individus cochés sont exemptés du seuil ; les exceptions sont enregistrées avec les autres réglages.", "الأفراد المحددون معفون من العتبة؛ تُحفظ الاستثناءات مع إعدادات التشغيل الأخرى.", "চিহ্নিত ব্যক্তিরা সীমা থেকে মুক্ত; ব্যতিক্রমগুলি অন্য রান সেটিংসের সঙ্গে সংরক্ষিত হয়।", "Os indivíduos marcados ficam isentos do limiar; as exceções são guardadas com as demais configurações.", "Отмеченные особи освобождаются от порога; исключения сохраняются вместе с другими настройками запуска.", "نشان زد افراد حد سے مستثنیٰ رہتے ہیں؛ استثنا دیگر رن ترتیبات کے ساتھ محفوظ ہوتے ہیں۔", "Angekreuzte Individuen sind von der Schwelle ausgenommen; Ausnahmen werden mit den übrigen Laufeinstellungen gespeichert.", "チェックした個体はしきい値の対象外。例外は他の実行設定と一緒に保存されます。", "체크한 개체는 임계값에서 제외되며, 예외는 다른 실행 설정과 함께 저장됩니다.", "Individu yang dicentang dikecualikan dari ambang; pengecualian disimpan bersama pengaturan lain.")
+add_tr("k5_save", "İstisnaları kaydet", "Save exceptions", "保存例外", "अपवाद सहेजें", "Guardar excepciones", "Enregistrer les exceptions", "احفظ الاستثناءات", "ব্যতিক্রম সংরক্ষণ", "Salvar exceções", "Сохранить исключения", "استثنا محفوظ کریں", "Ausnahmen speichern", "例外を保存", "예외 저장", "Simpan pengecualian")
+add_tr("k5_card", "eşik %s: %d birey çıkarıldı, %d birey istisna", "threshold %s: %d individual(s) excluded, %d exception(s)", "阈值 %s：排除 %d 个个体，%d 个例外", "सीमा %s: %d व्यक्ति हटाए गए, %d अपवाद", "umbral %s: %d individuo(s) excluido(s), %d excepción(es)", "seuil %s : %d individu(s) exclu(s), %d exception(s)", "العتبة %s: استُبعد %d فردًا، %d استثناء", "সীমা %s: %d ব্যক্তি বাদ, %d ব্যতিক্রম", "limiar %s: %d indivíduo(s) excluído(s), %d exceção(ões)", "порог %s: исключено %d особ., исключений %d", "حد %s: %d افراد نکالے گئے، %d استثنا", "Schwelle %s: %d Individuum/en ausgeschlossen, %d Ausnahme(n)", "しきい値 %s: %d 個体を除外、例外 %d", "임계값 %s: %d 개체 제외, 예외 %d", "ambang %s: %d individu dikeluarkan, %d pengecualian")
+add_tr("k5_tgt_low", "Target'ta eşiğin altında (çıkarılmadı): %s", "Target below the threshold (not excluded): %s", "Target 低于阈值（未排除）：%s", "Target सीमा से नीचे (हटाया नहीं गया): %s", "Target bajo el umbral (no excluido): %s", "Target sous le seuil (non exclu) : %s", "Target دون العتبة (لم يُستبعد): %s", "Target সীমার নিচে (বাদ দেওয়া হয়নি): %s", "Target abaixo do limiar (não excluído): %s", "Target ниже порога (не исключён): %s", "Target حد سے نیچے (نکالا نہیں گیا): %s", "Target unter der Schwelle (nicht ausgeschlossen): %s", "Target がしきい値未満（除外せず）: %s", "Target 임계값 미만 (제외 안 함): %s", "Target di bawah ambang (tidak dikeluarkan): %s")
+add_tr("info_w_rr", "Liste yenilendi, pencere açılmadı; istediğin satırın i'sine yeniden tıkla.", "The list was just refreshed, so no window was opened; click the i of the row you want again.", "列表刚刚刷新，未打开窗口；请再次点击所需行的 i。", "सूची अभी ताज़ा हुई, इसलिए विंडो नहीं खुली; जिस पंक्ति को चाहते हैं उसके i पर फिर से क्लिक करें।", "La lista se acaba de actualizar y no se abrió ninguna ventana; vuelve a hacer clic en la i de la fila que quieres.", "La liste vient d’être actualisée, aucune fenêtre n’a été ouverte ; cliquez à nouveau sur le i de la ligne voulue.", "تم تحديث القائمة للتو فلم تُفتح أي نافذة؛ انقر مرة أخرى على i في الصف الذي تريده.", "তালিকাটি এইমাত্র হালনাগাদ হয়েছে, তাই কোনো উইন্ডো খোলেনি; যে সারি চান তার i-তে আবার ক্লিক করুন।", "A lista acabou de ser atualizada e nenhuma janela foi aberta; clique novamente no i da linha desejada.", "Список только что обновился, окно не открыто; нажмите ещё раз на i нужной строки.", "فہرست ابھی تازہ ہوئی، اس لیے کوئی ونڈو نہیں کھلی؛ مطلوبہ قطار کے i پر دوبارہ کلک کریں۔", "Die Liste wurde gerade aktualisiert, daher wurde kein Fenster geöffnet; klicken Sie erneut auf das i der gewünschten Zeile.", "リストが更新されたため、ウィンドウは開きませんでした。目的の行の i をもう一度クリックしてください。", "목록이 방금 새로 고쳐져 창이 열리지 않았습니다. 원하는 행의 i를 다시 클릭하세요.", "Daftar baru saja diperbarui sehingga jendela tidak dibuka; klik lagi i pada baris yang Anda inginkan.")
+add_tr("info_w_ld", "Liste güncelleniyor; bitince yeniden tıkla.", "The list is still updating; click again when it has finished.", "列表仍在更新；完成后请再次点击。", "सूची अभी अपडेट हो रही है; पूरा होने पर फिर से क्लिक करें।", "La lista se está actualizando; haz clic de nuevo cuando termine.", "La liste est en cours de mise à jour ; cliquez à nouveau quand elle est terminée.", "القائمة قيد التحديث؛ انقر مرة أخرى عند انتهائها.", "তালিকাটি হালনাগাদ হচ্ছে; শেষ হলে আবার ক্লিক করুন।", "A lista está sendo atualizada; clique novamente quando terminar.", "Список обновляется; нажмите ещё раз, когда обновление завершится.", "فہرست اپ ڈیٹ ہو رہی ہے؛ مکمل ہونے پر دوبارہ کلک کریں۔", "Die Liste wird noch aktualisiert; klicken Sie erneut, wenn sie fertig ist.", "リストを更新中です。完了したらもう一度クリックしてください。", "목록을 업데이트하는 중입니다. 완료되면 다시 클릭하세요.", "Daftar sedang diperbarui; klik lagi setelah selesai.")
+add_tr("info_w_pd", "Önceki bilgi penceresi açılıyor; lütfen bekle.", "The previous info window is still opening; please wait.", "上一个信息窗口正在打开；请稍候。", "पिछली जानकारी विंडो अभी खुल रही है; कृपया प्रतीक्षा करें।", "La ventana de información anterior se está abriendo; espera, por favor.", "La fenêtre d’information précédente est en cours d’ouverture ; veuillez patienter.", "نافذة المعلومات السابقة قيد الفتح؛ يرجى الانتظار.", "আগের তথ্য উইন্ডোটি খুলছে; অনুগ্রহ করে অপেক্ষা করুন।", "A janela de informações anterior está abrindo; aguarde.", "Предыдущее информационное окно ещё открывается; подождите.", "پچھلی معلوماتی ونڈو کھل رہی ہے؛ براہ کرم انتظار کریں۔", "Das vorherige Infofenster wird noch geöffnet; bitte warten.", "前の情報ウィンドウを開いています。お待ちください。", "이전 정보 창을 여는 중입니다. 잠시 기다려 주세요.", "Jendela info sebelumnya sedang dibuka; harap tunggu.")
+add_tr("busy_ind", "Program çalışıyor, lütfen bekle…", "The program is busy, please wait…", "程序正在处理，请稍候…", "प्रोग्राम व्यस्त है, कृपया प्रतीक्षा करें…", "El programa está ocupado, espera…", "Le programme est occupé, veuillez patienter…", "البرنامج مشغول، يرجى الانتظار…", "প্রোগ্রামটি ব্যস্ত, অনুগ্রহ করে অপেক্ষা করুন…", "O programa está ocupado, aguarde…", "Программа занята, подождите…", "پروگرام مصروف ہے، براہ کرم انتظار کریں…", "Das Programm arbeitet, bitte warten…", "処理中です。お待ちください…", "프로그램이 작업 중입니다. 잠시 기다려 주세요…", "Program sedang bekerja, harap tunggu…")
+add_tr("map_loading", "Harita yükleniyor…", "Loading map…", "正在加载地图…", "मानचित्र लोड हो रहा है…", "Cargando mapa…", "Chargement de la carte…", "جارٍ تحميل الخريطة…", "মানচিত্র লোড হচ্ছে…", "Carregando mapa…", "Загрузка карты…", "نقشہ لوڈ ہو رہا ہے…", "Karte wird geladen…", "地図を読み込み中…", "지도를 불러오는 중…", "Memuat peta…")
+add_tr("map_nolib", "Harita kütüphanesi yüklenemedi (programın içindeki kopya, cdnjs ve jsDelivr denendi). Tablo aşağıda.", "The map library could not be loaded (the built-in copy, cdnjs and jsDelivr were tried). The table is below.", "无法加载地图库（已尝试内置副本、cdnjs 和 jsDelivr）。表格见下方。", "मानचित्र लाइब्रेरी लोड नहीं हो सकी (अंतर्निहित प्रति, cdnjs और jsDelivr आज़माए गए)। तालिका नीचे है।", "No se pudo cargar la biblioteca del mapa (se probaron la copia integrada, cdnjs y jsDelivr). La tabla está abajo.", "La bibliothèque de carte n’a pas pu être chargée (copie intégrée, cdnjs et jsDelivr essayés). Le tableau est ci-dessous.", "تعذّر تحميل مكتبة الخريطة (جُرّبت النسخة المضمّنة وcdnjs وjsDelivr). الجدول أدناه.", "মানচিত্র লাইব্রেরি লোড করা যায়নি (অন্তর্নির্মিত কপি, cdnjs ও jsDelivr চেষ্টা করা হয়েছে)। সারণি নিচে।", "Não foi possível carregar a biblioteca do mapa (foram tentados a cópia embutida, cdnjs e jsDelivr). A tabela está abaixo.", "Не удалось загрузить библиотеку карты (испробованы встроенная копия, cdnjs и jsDelivr). Таблица ниже.", "نقشے کی لائبریری لوڈ نہیں ہو سکی (اندرونی نقل، cdnjs اور jsDelivr آزمائے گئے)۔ جدول نیچے ہے۔", "Die Kartenbibliothek konnte nicht geladen werden (eingebaute Kopie, cdnjs und jsDelivr versucht). Die Tabelle steht unten.", "地図ライブラリを読み込めませんでした（内蔵コピー、cdnjs、jsDelivr を試行）。表は下にあります。", "지도 라이브러리를 불러올 수 없습니다(내장 사본, cdnjs, jsDelivr 시도). 표는 아래에 있습니다.", "Pustaka peta tidak dapat dimuat (salinan bawaan, cdnjs, dan jsDelivr telah dicoba). Tabel ada di bawah.")
+add_tr("map_tile_fb", "Esri altlığı yanıt vermedi; CARTO altlığına geçildi.", "The Esri basemap did not respond; switched to the CARTO basemap.", "Esri 底图无响应；已切换到 CARTO 底图。", "Esri आधार मानचित्र ने जवाब नहीं दिया; CARTO आधार मानचित्र पर स्विच किया गया।", "El mapa base de Esri no respondió; se cambió al mapa base de CARTO.", "Le fond de carte Esri n’a pas répondu ; passage au fond CARTO.", "لم تستجب خريطة الأساس من Esri؛ تم التحويل إلى خريطة الأساس من CARTO.", "Esri বেসম্যাপ সাড়া দেয়নি; CARTO বেসম্যাপে বদলানো হয়েছে।", "O mapa base da Esri não respondeu; mudou-se para o mapa base da CARTO.", "Подложка Esri не ответила; выполнен переход на подложку CARTO.", "Esri بیس میپ نے جواب نہیں دیا؛ CARTO بیس میپ پر منتقل کر دیا گیا۔", "Die Esri-Grundkarte antwortete nicht; zur CARTO-Grundkarte gewechselt.", "Esri の背景地図が応答しないため、CARTO の背景地図に切り替えました。", "Esri 배경 지도가 응답하지 않아 CARTO 배경 지도로 전환했습니다.", "Peta dasar Esri tidak merespons; beralih ke peta dasar CARTO.")
+add_tr("map_tile_none", "Altlık yüklenemedi (internet bağlantısı yok olabilir); noktalar yine de gösteriliyor.", "The basemap could not be loaded (there may be no internet connection); the points are still shown.", "无法加载底图（可能没有网络连接）；点仍会显示。", "आधार मानचित्र लोड नहीं हो सका (शायद इंटरनेट कनेक्शन नहीं है); बिंदु फिर भी दिखाए जा रहे हैं।", "No se pudo cargar el mapa base (puede que no haya conexión a internet); los puntos se muestran igualmente.", "Le fond de carte n’a pas pu être chargé (pas de connexion internet ?) ; les points restent affichés.", "تعذّر تحميل خريطة الأساس (قد لا يوجد اتصال بالإنترنت)؛ لا تزال النقاط معروضة.", "বেসম্যাপ লোড করা যায়নি (ইন্টারনেট সংযোগ নাও থাকতে পারে); বিন্দুগুলো তবুও দেখানো হচ্ছে।", "Não foi possível carregar o mapa base (talvez não haja conexão com a internet); os pontos continuam visíveis.", "Не удалось загрузить подложку (возможно, нет подключения к интернету); точки всё равно показаны.", "بیس میپ لوڈ نہیں ہو سکا (شاید انٹرنیٹ کنکشن نہیں ہے)؛ نقاط پھر بھی دکھائے جا رہے ہیں۔", "Die Grundkarte konnte nicht geladen werden (evtl. keine Internetverbindung); die Punkte werden trotzdem angezeigt.", "背景地図を読み込めませんでした（インターネット接続がない可能性があります）。点は表示されています。", "배경 지도를 불러올 수 없습니다(인터넷 연결이 없을 수 있음). 점은 계속 표시됩니다.", "Peta dasar tidak dapat dimuat (mungkin tidak ada koneksi internet); titik tetap ditampilkan.")
+add_tr("k4_lost", "Onay penceresi yanıtlanmadan kapandı; değişiklik uygulanmadı.", "The confirmation window closed without an answer; the change was not applied.", "确认窗口未作答即已关闭；更改未应用。", "पुष्टि विंडो बिना उत्तर के बंद हो गई; परिवर्तन लागू नहीं हुआ।", "La ventana de confirmación se cerró sin respuesta; el cambio no se aplicó.", "La fenêtre de confirmation s’est fermée sans réponse ; la modification n’a pas été appliquée.", "أُغلقت نافذة التأكيد دون إجابة؛ لم يُطبَّق التغيير.", "নিশ্চিতকরণ উইন্ডো উত্তর ছাড়াই বন্ধ হয়েছে; পরিবর্তনটি প্রয়োগ হয়নি।", "A janela de confirmação fechou sem resposta; a alteração não foi aplicada.", "Окно подтверждения закрылось без ответа; изменение не применено.", "تصدیقی ونڈو جواب کے بغیر بند ہو گئی؛ تبدیلی لاگو نہیں ہوئی۔", "Das Bestätigungsfenster wurde ohne Antwort geschlossen; die Änderung wurde nicht übernommen.", "確認ウィンドウが応答なしで閉じられたため、変更は適用されませんでした。", "확인 창이 응답 없이 닫혀 변경 사항이 적용되지 않았습니다.", "Jendela konfirmasi tertutup tanpa jawaban; perubahan tidak diterapkan.")
+add_tr("msg_paste_unap", " Sanal etiket olarak tanımlı ama uygulanmamış (harici etiket anahtarı kapalı ya da onay bekliyor): %s", " Defined as a virtual label but not applied (external labels switch off or confirmation pending): %s", " 已定义为虚拟标签但未应用（外部标签开关已关闭或等待确认）：%s", " आभासी लेबल के रूप में परिभाषित, पर लागू नहीं (बाहरी लेबल स्विच बंद या पुष्टि लंबित): %s", " Definidos como etiqueta virtual pero no aplicados (interruptor de etiquetas externas apagado o confirmación pendiente): %s", " Définies comme étiquettes virtuelles mais non appliquées (interrupteur des étiquettes externes désactivé ou confirmation en attente) : %s", " معرّفة كوسم افتراضي لكنها غير مطبّقة (مفتاح الوسوم الخارجية مغلق أو التأكيد معلّق): %s", " ভার্চুয়াল লেবেল হিসেবে সংজ্ঞায়িত কিন্তু প্রয়োগ হয়নি (বাহ্যিক লেবেল সুইচ বন্ধ বা নিশ্চিতকরণ বাকি): %s", " Definidos como rótulo virtual, mas não aplicados (interruptor de rótulos externos desligado ou confirmação pendente): %s", " Заданы как виртуальные метки, но не применены (переключатель внешних меток выключен или ожидается подтверждение): %s", " ورچوئل لیبل کے طور پر متعین مگر لاگو نہیں (بیرونی لیبل سوئچ بند یا تصدیق زیر التوا): %s", " Als virtuelles Label definiert, aber nicht angewendet (Schalter für externe Labels aus oder Bestätigung ausstehend): %s", " 仮想ラベルとして定義済みだが未適用（外部ラベルのスイッチがオフ、または確認待ち）: %s", " 가상 레이블로 정의되었으나 적용되지 않음(외부 레이블 스위치 꺼짐 또는 확인 대기 중): %s", " Didefinisikan sebagai label virtual tetapi belum diterapkan (sakelar label eksternal mati atau konfirmasi tertunda): %s")
+add_tr("xs_skip_other", "Başka panele hizalanmış %d kayıtlı kit bu panelde yüklenmedi (%s); o panel seçilince yeniden gelir.", "%d saved kit(s) aligned to another panel were not loaded for this panel (%s); they come back when that panel is selected.", "%d 个已保存的试剂盒对齐到另一个面板，未在此面板中加载（%s）；选择该面板时会重新出现。", "दूसरे पैनल से संरेखित %d सहेजे गए किट इस पैनल में लोड नहीं हुए (%s); वह पैनल चुनने पर वापस आएँगे।", "%d kits guardados alineados con otro panel no se cargaron en este panel (%s); vuelven al seleccionar ese panel.", "%d kit(s) enregistré(s) aligné(s) sur un autre panel non chargé(s) pour ce panel (%s) ; ils reviennent quand ce panel est sélectionné.", "لم تُحمَّل %d من الأطقم المحفوظة المحاذاة للوحة أخرى في هذه اللوحة (%s)؛ تعود عند اختيار تلك اللوحة.", "অন্য প্যানেলের সাথে সারিবদ্ধ %dটি সংরক্ষিত কিট এই প্যানেলে লোড হয়নি (%s); সেই প্যানেল বাছলে আবার আসবে।", "%d kits salvos alinhados a outro painel não foram carregados neste painel (%s); voltam quando esse painel for selecionado.", "Сохранённые наборы, выровненные по другой панели (%d), не загружены для этой панели (%s); они вернутся при выборе той панели.", "دوسرے پینل سے ہم آہنگ %d محفوظ کٹس اس پینل میں لوڈ نہیں ہوئیں (%s)؛ وہ پینل منتخب کرنے پر واپس آئیں گی۔", "%d gespeicherte Kit(s), die auf ein anderes Panel ausgerichtet sind, wurden für dieses Panel nicht geladen (%s); sie kehren zurück, wenn dieses Panel gewählt wird.", "別のパネルに整列済みの保存キット %d 件はこのパネルでは読み込まれませんでした（%s）。そのパネルを選ぶと戻ります。", "다른 패널에 정렬된 저장 키트 %d개는 이 패널에서 불러오지 않았습니다(%s). 해당 패널을 선택하면 다시 나타납니다.", "%d kit tersimpan yang diselaraskan ke panel lain tidak dimuat untuk panel ini (%s); kit akan kembali saat panel itu dipilih.")
+# v6.8 saha S9: ust gosterge adim metinleri
+add_tr("bs_title", "Program çalışıyor", "The program is working", "程序正在运行", "प्रोग्राम काम कर रहा है", "El programa está trabajando", "Le programme travaille", "البرنامج يعمل", "প্রোগ্রাম কাজ করছে", "O programa está trabalhando", "Программа работает", "پروگرام کام کر رہا ہے", "Das Programm arbeitet", "処理中", "프로그램이 작업 중입니다", "Program sedang bekerja")
+add_tr("bs_sec", "%s sn", "%s s", "%s 秒", "%s से.", "%s s", "%s s", "%s ث", "%s সে.", "%s s", "%s с", "%s سیکنڈ", "%s s", "%s 秒", "%s초", "%s dtk")
+add_tr("bs_op", "İşlem: %s", "Operation: %s", "操作：%s", "कार्य: %s", "Operación: %s", "Opération : %s", "العملية: %s", "কাজ: %s", "Operação: %s", "Операция: %s", "عمل: %s", "Vorgang: %s", "処理: %s", "작업: %s", "Proses: %s")
+add_tr("bs_open", "Set açılıyor: %s", "Opening the set: %s", "正在打开数据集：%s", "सेट खोला जा रहा है: %s", "Abriendo el conjunto: %s", "Ouverture du jeu : %s", "جارٍ فتح المجموعة: %s", "সেট খোলা হচ্ছে: %s", "Abrindo o conjunto: %s", "Открывается набор: %s", "سیٹ کھولا جا رہا ہے: %s", "Set wird geöffnet: %s", "セットを開いています: %s", "세트를 여는 중: %s", "Membuka set: %s")
+add_tr("bs_drop_find", "Bırakılan dosya hatırlanan klasörlerde aranıyor: %s", "Looking for the dropped file in the remembered folders: %s", "正在记住的文件夹中查找拖放的文件：%s", "छोड़ी गई फ़ाइल याद रखे फ़ोल्डरों में खोजी जा रही है: %s", "Buscando el archivo soltado en las carpetas recordadas: %s", "Recherche du fichier déposé dans les dossiers mémorisés : %s", "جارٍ البحث عن الملف المُفلَت في المجلدات المحفوظة: %s", "ছেড়ে দেওয়া ফাইলটি মনে রাখা ফোল্ডারে খোঁজা হচ্ছে: %s", "Procurando o arquivo solto nas pastas lembradas: %s", "Поиск перетащенного файла в запомненных папках: %s", "چھوڑی گئی فائل یاد رکھے فولڈرز میں تلاش کی جا رہی ہے: %s", "Abgelegte Datei wird in den gemerkten Ordnern gesucht: %s", "ドロップしたファイルを記憶済みフォルダーで検索中: %s", "기억된 폴더에서 끌어놓은 파일을 찾는 중: %s", "Mencari file yang dijatuhkan di folder yang diingat: %s")
+add_tr("bs_drop_wide", "Bırakılan dosya program ve kullanıcı klasörlerinde aranıyor (en çok 5 sn): %s", "Searching the program and user folders for the dropped file (at most 5 s): %s", "正在程序和用户文件夹中查找拖放的文件（最多 5 秒）：%s", "छोड़ी गई फ़ाइल प्रोग्राम और उपयोगकर्ता फ़ोल्डरों में खोजी जा रही है (अधिकतम 5 से.): %s", "Buscando el archivo soltado en las carpetas del programa y del usuario (máx. 5 s): %s", "Recherche du fichier déposé dans les dossiers du programme et de l'utilisateur (5 s au plus) : %s", "جارٍ البحث عن الملف المُفلَت في مجلدات البرنامج والمستخدم (5 ث كحد أقصى): %s", "ছেড়ে দেওয়া ফাইলটি প্রোগ্রাম ও ব্যবহারকারীর ফোল্ডারে খোঁজা হচ্ছে (সর্বোচ্চ ৫ সে.): %s", "Procurando o arquivo solto nas pastas do programa e do usuário (no máx. 5 s): %s", "Поиск перетащенного файла в папках программы и пользователя (не более 5 с): %s", "چھوڑی گئی فائل پروگرام اور صارف کے فولڈرز میں تلاش کی جا رہی ہے (زیادہ سے زیادہ 5 سیکنڈ): %s", "Abgelegte Datei wird in Programm- und Benutzerordnern gesucht (höchstens 5 s): %s", "ドロップしたファイルをプログラムとユーザーのフォルダーで検索中（最大 5 秒）: %s", "프로그램 및 사용자 폴더에서 끌어놓은 파일을 찾는 중(최대 5초): %s", "Mencari file yang dijatuhkan di folder program dan pengguna (maks. 5 dtk): %s")
+add_tr("bs_tg_cache", "TGENO denetimi: sonuç önbellekten okunuyor", "TGENO check: reading the result from the cache", "TGENO 检查：正在从缓存读取结果", "TGENO जाँच: परिणाम कैश से पढ़ा जा रहा है", "Comprobación TGENO: leyendo el resultado de la caché", "Vérification TGENO : lecture du résultat dans le cache", "فحص TGENO: قراءة النتيجة من ذاكرة التخزين المؤقت", "TGENO যাচাই: ফলাফল ক্যাশ থেকে পড়া হচ্ছে", "Verificação TGENO: lendo o resultado do cache", "Проверка TGENO: результат читается из кэша", "TGENO جانچ: نتیجہ کیش سے پڑھا جا رہا ہے", "TGENO-Prüfung: Ergebnis wird aus dem Cache gelesen", "TGENO チェック: キャッシュから結果を読み込み中", "TGENO 검사: 캐시에서 결과를 읽는 중", "Pemeriksaan TGENO: membaca hasil dari cache")
+add_tr("bs_tg_ind", "TGENO denetimi: birey listesi (.ind) okunuyor — %s birey", "TGENO check: reading the individual list (.ind) — %s individuals", "TGENO 检查：正在读取个体列表（.ind）— %s 个个体", "TGENO जाँच: व्यक्ति सूची (.ind) पढ़ी जा रही है — %s व्यक्ति", "Comprobación TGENO: leyendo la lista de individuos (.ind) — %s individuos", "Vérification TGENO : lecture de la liste des individus (.ind) — %s individus", "فحص TGENO: قراءة قائمة الأفراد (.ind) — %s فردًا", "TGENO যাচাই: ব্যক্তির তালিকা (.ind) পড়া হচ্ছে — %s জন", "Verificação TGENO: lendo a lista de indivíduos (.ind) — %s indivíduos", "Проверка TGENO: читается список особей (.ind) — %s", "TGENO جانچ: افراد کی فہرست (.ind) پڑھی جا رہی ہے — %s افراد", "TGENO-Prüfung: Individuenliste (.ind) wird gelesen — %s Individuen", "TGENO チェック: 個体リスト（.ind）を読み込み中 — %s 個体", "TGENO 검사: 개체 목록(.ind)을 읽는 중 — %s명", "Pemeriksaan TGENO: membaca daftar individu (.ind) — %s individu")
+add_tr("bs_tg_snp", "TGENO denetimi: SNP listesi (.snp) okunuyor — %s SNP, %s MB (yalnız bu dosyanın ilk açılışında; sonra önbellekten)", "TGENO check: reading the SNP list (.snp) — %s SNPs, %s MB (only the first time this file is opened; cached afterwards)", "TGENO 检查：正在读取 SNP 列表（.snp）— %s 个 SNP，%s MB（仅在首次打开此文件时；之后使用缓存）", "TGENO जाँच: SNP सूची (.snp) पढ़ी जा रही है — %s SNP, %s MB (केवल इस फ़ाइल को पहली बार खोलने पर; बाद में कैश से)", "Comprobación TGENO: leyendo la lista de SNP (.snp) — %s SNP, %s MB (solo la primera vez que se abre este archivo; después desde la caché)", "Vérification TGENO : lecture de la liste des SNP (.snp) — %s SNP, %s Mo (seulement à la première ouverture de ce fichier ; ensuite depuis le cache)", "فحص TGENO: قراءة قائمة SNP (.snp) — %s SNP، %s ميغابايت (عند أول فتح لهذا الملف فقط؛ بعدها من ذاكرة التخزين المؤقت)", "TGENO যাচাই: SNP তালিকা (.snp) পড়া হচ্ছে — %s SNP, %s MB (শুধু এই ফাইল প্রথমবার খোলার সময়; পরে ক্যাশ থেকে)", "Verificação TGENO: lendo a lista de SNPs (.snp) — %s SNPs, %s MB (só na primeira abertura deste arquivo; depois do cache)", "Проверка TGENO: читается список SNP (.snp) — %s SNP, %s МБ (только при первом открытии этого файла; затем из кэша)", "TGENO جانچ: SNP فہرست (.snp) پڑھی جا رہی ہے — %s SNP، %s MB (صرف اس فائل کو پہلی بار کھولنے پر؛ بعد میں کیش سے)", "TGENO-Prüfung: SNP-Liste (.snp) wird gelesen — %s SNPs, %s MB (nur beim ersten Öffnen dieser Datei; danach aus dem Cache)", "TGENO チェック: SNP リスト（.snp）を読み込み中 — %s SNP、%s MB（このファイルを初めて開くときのみ。以降はキャッシュ）", "TGENO 검사: SNP 목록(.snp)을 읽는 중 — SNP %s개, %s MB(이 파일을 처음 열 때만, 이후 캐시 사용)", "Pemeriksaan TGENO: membaca daftar SNP (.snp) — %s SNP, %s MB (hanya saat file ini pertama kali dibuka; selanjutnya dari cache)")
+add_tr("bs_tg_hash", "TGENO denetimi: kimlik özeti .geno başlığıyla karşılaştırılıyor — %s / %s SNP", "TGENO check: comparing the identity hash with the .geno header — %s / %s SNPs", "TGENO 检查：正在将标识哈希与 .geno 文件头比对 — %s / %s 个 SNP", "TGENO जाँच: पहचान हैश की .geno हेडर से तुलना — %s / %s SNP", "Comprobación TGENO: comparando el hash de identidad con la cabecera .geno — %s / %s SNP", "Vérification TGENO : comparaison de l'empreinte d'identité avec l'en-tête .geno — %s / %s SNP", "فحص TGENO: مقارنة بصمة الهوية مع ترويسة .geno — %s / %s SNP", "TGENO যাচাই: পরিচয় হ্যাশ .geno হেডারের সঙ্গে মেলানো হচ্ছে — %s / %s SNP", "Verificação TGENO: comparando o hash de identidade com o cabeçalho .geno — %s / %s SNPs", "Проверка TGENO: хеш идентификаторов сверяется с заголовком .geno — %s / %s SNP", "TGENO جانچ: شناختی ہیش کا .geno ہیڈر سے موازنہ — %s / %s SNP", "TGENO-Prüfung: Identitäts-Hash wird mit dem .geno-Kopf verglichen — %s / %s SNPs", "TGENO チェック: 識別ハッシュを .geno ヘッダーと照合中 — %s / %s SNP", "TGENO 검사: 식별 해시를 .geno 헤더와 비교하는 중 — %s / %s SNP", "Pemeriksaan TGENO: mencocokkan hash identitas dengan header .geno — %s / %s SNP")
+add_tr("bs_snp_count", "SNP'ler sayılıyor: %s (%s MB)", "Counting SNPs: %s (%s MB)", "正在统计 SNP：%s（%s MB）", "SNP गिने जा रहे हैं: %s (%s MB)", "Contando SNP: %s (%s MB)", "Comptage des SNP : %s (%s Mo)", "جارٍ عدّ SNP: %s (%s ميغابايت)", "SNP গোনা হচ্ছে: %s (%s MB)", "Contando SNPs: %s (%s MB)", "Подсчёт SNP: %s (%s МБ)", "SNP گنے جا رہے ہیں: %s (%s MB)", "SNPs werden gezählt: %s (%s MB)", "SNP を数えています: %s（%s MB）", "SNP를 세는 중: %s(%s MB)", "Menghitung SNP: %s (%s MB)")
+add_tr("bs_labels", "Etiket dosyası okunuyor: %s", "Reading the label file: %s", "正在读取标签文件：%s", "लेबल फ़ाइल पढ़ी जा रही है: %s", "Leyendo el archivo de etiquetas: %s", "Lecture du fichier d'étiquettes : %s", "جارٍ قراءة ملف التسميات: %s", "লেবেল ফাইল পড়া হচ্ছে: %s", "Lendo o arquivo de rótulos: %s", "Читается файл меток: %s", "لیبل فائل پڑھی جا رہی ہے: %s", "Etikettendatei wird gelesen: %s", "ラベルファイルを読み込み中: %s", "라벨 파일을 읽는 중: %s", "Membaca file label: %s")
+add_tr("bs_vfam", "Sanal etiketler uygulanıyor, seçim kutuları dolduruluyor (%s etiket)", "Applying virtual labels and filling the selection boxes (%s labels)", "正在应用虚拟标签并填充选择框（%s 个标签）", "आभासी लेबल लागू किए जा रहे हैं, चयन बॉक्स भरे जा रहे हैं (%s लेबल)", "Aplicando etiquetas virtuales y llenando los cuadros de selección (%s etiquetas)", "Application des étiquettes virtuelles et remplissage des listes de sélection (%s étiquettes)", "جارٍ تطبيق التسميات الافتراضية وملء مربعات الاختيار (%s تسمية)", "ভার্চুয়াল লেবেল প্রয়োগ ও নির্বাচন বাক্স পূরণ করা হচ্ছে (%s লেবেল)", "Aplicando rótulos virtuais e preenchendo as caixas de seleção (%s rótulos)", "Применяются виртуальные метки, заполняются поля выбора (%s меток)", "ورچوئل لیبل لاگو اور انتخابی خانے بھرے جا رہے ہیں (%s لیبل)", "Virtuelle Etiketten werden angewendet, Auswahlfelder gefüllt (%s Etiketten)", "仮想ラベルを適用し、選択ボックスを準備中（%s ラベル）", "가상 라벨 적용 및 선택 상자 채우는 중(라벨 %s개)", "Menerapkan label virtual dan mengisi kotak pilihan (%s label)")
+add_tr("bs_xs", "Ek setler bu panele göre denetleniyor (%s set)", "Checking the extra sets against this panel (%s sets)", "正在按此面板检查附加数据集（%s 个）", "अतिरिक्त सेट इस पैनल के अनुसार जाँचे जा रहे हैं (%s सेट)", "Comprobando los conjuntos adicionales con este panel (%s conjuntos)", "Vérification des jeux supplémentaires pour ce panel (%s jeux)", "جارٍ فحص المجموعات الإضافية وفق هذه اللوحة (%s مجموعة)", "এই প্যানেল অনুযায়ী অতিরিক্ত সেট যাচাই করা হচ্ছে (%s সেট)", "Verificando os conjuntos extras com este painel (%s conjuntos)", "Дополнительные наборы проверяются для этой панели (%s)", "اضافی سیٹ اس پینل کے مطابق جانچے جا رہے ہیں (%s سیٹ)", "Zusatzsets werden für dieses Panel geprüft (%s Sets)", "追加セットをこのパネルに照らして確認中（%s セット）", "이 패널 기준으로 추가 세트 확인 중(%s개)", "Memeriksa set tambahan terhadap panel ini (%s set)")
+add_tr("bs_restore", "Bu panelin önceki ayarları ve havuzları geri yükleniyor", "Restoring this panel's previous settings and pools", "正在恢复此面板之前的设置和池", "इस पैनल की पिछली सेटिंग्स और पूल बहाल किए जा रहे हैं", "Restaurando la configuración y los pools anteriores de este panel", "Restauration des réglages et des pools précédents de ce panel", "جارٍ استعادة الإعدادات والمجمّعات السابقة لهذه اللوحة", "এই প্যানেলের আগের সেটিং ও পুল ফেরানো হচ্ছে", "Restaurando as configurações e pools anteriores deste painel", "Восстанавливаются прежние настройки и пулы этой панели", "اس پینل کی پچھلی ترتیبات اور پول بحال کیے جا رہے ہیں", "Frühere Einstellungen und Pools dieses Panels werden wiederhergestellt", "このパネルの以前の設定とプールを復元中", "이 패널의 이전 설정과 풀을 복원하는 중", "Memulihkan pengaturan dan pool sebelumnya untuk panel ini")
+add_tr("bs_screen", "Ekran güncelleniyor (kapsam, açılır listeler)", "Updating the screen (coverage, drop-down lists)", "正在更新界面（覆盖度、下拉列表）", "स्क्रीन अपडेट हो रही है (कवरेज, ड्रॉप-डाउन सूचियाँ)", "Actualizando la pantalla (cobertura, listas desplegables)", "Mise à jour de l'écran (couverture, listes déroulantes)", "جارٍ تحديث الشاشة (التغطية، القوائم المنسدلة)", "স্ক্রিন হালনাগাদ হচ্ছে (কভারেজ, ড্রপ-ডাউন তালিকা)", "Atualizando a tela (cobertura, listas suspensas)", "Обновляется экран (покрытие, раскрывающиеся списки)", "اسکرین تازہ کی جا رہی ہے (کوریج، ڈراپ ڈاؤن فہرستیں)", "Bildschirm wird aktualisiert (Abdeckung, Auswahllisten)", "画面を更新中（カバレッジ、ドロップダウンリスト）", "화면 갱신 중(커버리지, 드롭다운 목록)", "Memperbarui layar (cakupan, daftar tarik-turun)")
+add_tr("bs_anno", "Örnek bilgi dosyası okunuyor: %s (%s MB; ilk kez, sonra önbellekten)", "Reading the sample information file: %s (%s MB; first time, cached afterwards)", "正在读取样本信息文件：%s（%s MB；首次读取，之后使用缓存）", "नमूना जानकारी फ़ाइल पढ़ी जा रही है: %s (%s MB; पहली बार, बाद में कैश से)", "Leyendo el archivo de información de muestras: %s (%s MB; primera vez, después desde la caché)", "Lecture du fichier d'informations sur les échantillons : %s (%s Mo ; première fois, ensuite depuis le cache)", "جارٍ قراءة ملف معلومات العينات: %s (%s ميغابايت؛ أول مرة، ثم من ذاكرة التخزين المؤقت)", "নমুনার তথ্য ফাইল পড়া হচ্ছে: %s (%s MB; প্রথমবার, পরে ক্যাশ থেকে)", "Lendo o arquivo de informações das amostras: %s (%s MB; primeira vez, depois do cache)", "Читается файл сведений об образцах: %s (%s МБ; впервые, затем из кэша)", "نمونہ معلومات فائل پڑھی جا رہی ہے: %s (%s MB؛ پہلی بار، بعد میں کیش سے)", "Probeninformationsdatei wird gelesen: %s (%s MB; erstmals, danach aus dem Cache)", "サンプル情報ファイルを読み込み中: %s（%s MB。初回のみ、以降はキャッシュ）", "샘플 정보 파일을 읽는 중: %s(%s MB, 처음만, 이후 캐시)", "Membaca file informasi sampel: %s (%s MB; pertama kali, selanjutnya dari cache)")
+add_tr("bs_panel_snp", "Panel SNP tablosu okunuyor: %s (%s MB; oturumda bir kez)", "Reading the panel SNP table: %s (%s MB; once per session)", "正在读取面板 SNP 表：%s（%s MB；每个会话一次）", "पैनल SNP तालिका पढ़ी जा रही है: %s (%s MB; प्रति सत्र एक बार)", "Leyendo la tabla de SNP del panel: %s (%s MB; una vez por sesión)", "Lecture de la table des SNP du panel : %s (%s Mo ; une fois par session)", "جارٍ قراءة جدول SNP للوحة: %s (%s ميغابايت؛ مرة واحدة في الجلسة)", "প্যানেলের SNP টেবিল পড়া হচ্ছে: %s (%s MB; প্রতি সেশনে একবার)", "Lendo a tabela de SNPs do painel: %s (%s MB; uma vez por sessão)", "Читается таблица SNP панели: %s (%s МБ; один раз за сеанс)", "پینل کی SNP جدول پڑھی جا رہی ہے: %s (%s MB؛ ہر سیشن میں ایک بار)", "SNP-Tabelle des Panels wird gelesen: %s (%s MB; einmal pro Sitzung)", "パネルの SNP 表を読み込み中: %s（%s MB。セッションごとに 1 回）", "패널 SNP 표를 읽는 중: %s(%s MB, 세션당 한 번)", "Membaca tabel SNP panel: %s (%s MB; sekali per sesi)")
+add_tr("bs_cov", "Kapsam (SNP sayısı) bireylerle eşleştiriliyor: %s birey", "Matching coverage (SNP counts) to individuals: %s individuals", "正在将覆盖度（SNP 数）与个体匹配：%s 个个体", "कवरेज (SNP संख्या) व्यक्तियों से मिलाई जा रही है: %s व्यक्ति", "Asociando la cobertura (número de SNP) a los individuos: %s individuos", "Association de la couverture (nombre de SNP) aux individus : %s individus", "جارٍ مطابقة التغطية (عدد SNP) مع الأفراد: %s فردًا", "কভারেজ (SNP সংখ্যা) ব্যক্তির সঙ্গে মেলানো হচ্ছে: %s জন", "Associando a cobertura (número de SNPs) aos indivíduos: %s indivíduos", "Покрытие (число SNP) сопоставляется с особями: %s", "کوریج (SNP تعداد) افراد سے ملائی جا رہی ہے: %s افراد", "Abdeckung (SNP-Anzahl) wird den Individuen zugeordnet: %s Individuen", "カバレッジ（SNP 数）を個体に対応付け中: %s 個体", "커버리지(SNP 수)를 개체와 맞추는 중: %s명", "Mencocokkan cakupan (jumlah SNP) dengan individu: %s individu")
+add_tr("bs_keys", "Açılır liste bilgileri hazırlanıyor: %s etiket, %s birey", "Preparing the drop-down list information: %s labels, %s individuals", "正在准备下拉列表信息：%s 个标签，%s 个个体", "ड्रॉप-डाउन सूची की जानकारी तैयार हो रही है: %s लेबल, %s व्यक्ति", "Preparando la información de las listas desplegables: %s etiquetas, %s individuos", "Préparation des informations des listes déroulantes : %s étiquettes, %s individus", "جارٍ تجهيز معلومات القوائم المنسدلة: %s تسمية، %s فردًا", "ড্রপ-ডাউন তালিকার তথ্য তৈরি হচ্ছে: %s লেবেল, %s জন", "Preparando as informações das listas suspensas: %s rótulos, %s indivíduos", "Готовятся сведения для раскрывающихся списков: %s меток, %s особей", "ڈراپ ڈاؤن فہرست کی معلومات تیار کی جا رہی ہیں: %s لیبل، %s افراد", "Informationen für die Auswahllisten werden vorbereitet: %s Etiketten, %s Individuen", "ドロップダウンリストの情報を準備中: %s ラベル、%s 個体", "드롭다운 목록 정보 준비 중: 라벨 %s개, 개체 %s명", "Menyiapkan informasi daftar tarik-turun: %s label, %s individu")
+add_tr("bs_done", "Set açıldı: %s — %s. Adımlar ve süreleri Konsol'da.", "Set opened: %s — %s. The steps and their durations are in the Console.", "数据集已打开：%s — %s。各步骤及耗时见控制台。", "सेट खुल गया: %s — %s। चरण और उनकी अवधि कंसोल में हैं।", "Conjunto abierto: %s — %s. Los pasos y sus duraciones están en la Consola.", "Jeu ouvert : %s — %s. Les étapes et leurs durées sont dans la Console.", "تم فتح المجموعة: %s — %s. الخطوات ومدتها في وحدة التحكم.", "সেট খোলা হয়েছে: %s — %s। ধাপ ও সময় কনসোলে।", "Conjunto aberto: %s — %s. As etapas e suas durações estão no Console.", "Набор открыт: %s — %s. Шаги и их длительность — в Консоли.", "سیٹ کھل گیا: %s — %s۔ مراحل اور ان کا دورانیہ کنسول میں ہے۔", "Set geöffnet: %s — %s. Schritte und Dauer stehen in der Konsole.", "セットを開きました: %s — %s。手順と所要時間はコンソールにあります。", "세트를 열었습니다: %s — %s. 단계와 소요 시간은 콘솔에 있습니다.", "Set dibuka: %s — %s. Langkah dan durasinya ada di Konsol.")
+# v6.8 saha S10: Kapsama gore suz tablosunda grup basliklari
+add_tr("k6_f_in", "Süzgeci geçen — sanal etikete girecek: %s", "Passing the filter — will go into the virtual label: %s", "通过筛选 — 将加入虚拟标签：%s", "फ़िल्टर पार करने वाले — आभासी लेबल में जाएँगे: %s", "Pasan el filtro — entrarán en la etiqueta virtual: %s", "Passent le filtre — iront dans l'étiquette virtuelle : %s", "اجتازت المرشّح — ستدخل في التسمية الافتراضية: %s", "ফিল্টার পেরিয়েছে — ভার্চুয়াল লেবেলে যাবে: %s", "Passam pelo filtro — entrarão no rótulo virtual: %s", "Прошли фильтр — войдут в виртуальную метку: %s", "فلٹر سے گزرے — ورچوئل لیبل میں جائیں گے: %s", "Filter bestanden — kommen in das virtuelle Etikett: %s", "フィルター通過 — 仮想ラベルに入る: %s", "필터 통과 — 가상 라벨에 들어감: %s", "Lolos filter — akan masuk ke label virtual: %s")
+add_tr("k6_f_out", "Süzgeçte kalan — sanal etikete girmeyecek: %s", "Filtered out — will not go into the virtual label: %s", "被筛除 — 不会加入虚拟标签：%s", "फ़िल्टर में रुके — आभासी लेबल में नहीं जाएँगे: %s", "Excluidos por el filtro — no entrarán en la etiqueta virtual: %s", "Écartés par le filtre — n'iront pas dans l'étiquette virtuelle : %s", "استبعدها المرشّح — لن تدخل في التسمية الافتراضية: %s", "ফিল্টারে আটকেছে — ভার্চুয়াল লেবেলে যাবে না: %s", "Excluídos pelo filtro — não entrarão no rótulo virtual: %s", "Отсеяны фильтром — не войдут в виртуальную метку: %s", "فلٹر میں رکے — ورچوئل لیبل میں نہیں جائیں گے: %s", "Herausgefiltert — kommen nicht in das virtuelle Etikett: %s", "フィルターで除外 — 仮想ラベルに入らない: %s", "필터에서 제외 — 가상 라벨에 들어가지 않음: %s", "Tersaring keluar — tidak akan masuk ke label virtual: %s")
+add_tr("k5_snp", "SNP", "SNPs", "SNP", "SNP", "SNP", "SNP", "SNP", "SNP", "SNP", "SNP", "SNP", "SNPs", "SNP", "SNP", "SNP")
+add_tr("k5_big", ".", ",", ",", ",", ".", " ", ",", ",", ".", " ", ",", ".", ",", ",", ".")
+add_tr("k5_lab_fmt", "%d birey - ort. %s", "%d individuals - avg. %s", "%d 个个体 - 平均 %s", "%d व्यक्ति - औसत %s", "%d individuos - prom. %s", "%d individus - moy. %s", "%d فردًا - متوسط %s", "%d ব্যক্তি - গড় %s", "%d indivíduos - média %s", "%d особ. - сред. %s", "%d افراد - اوسط %s", "%d Individuen - Mittel %s", "%d 個体 - 平均 %s", "%d 개체 - 평균 %s", "%d individu - rerata %s")
+add_tr("k5_covf", "Kapsama göre süz...", "Filter by coverage...", "按覆盖度筛选...", "कवरेज से छाँटें...", "Filtrar por cobertura...", "Filtrer par couverture...", "صفِّ حسب التغطية...", "কভারেজ অনুযায়ী ছাঁকুন...", "Filtrar por cobertura...", "Фильтр по покрытию...", "کوریج کے لحاظ سے چھانیں...", "Nach Abdeckung filtern...", "カバレッジで絞り込む...", "커버리지로 거르기...", "Saring menurut cakupan...")
+add_tr("k5_f_thr", "Eşik (SNP)", "Threshold (SNPs)", "阈值（SNP）", "सीमा (SNP)", "Umbral (SNP)", "Seuil (SNP)", "العتبة (SNP)", "সীমা (SNP)", "Limiar (SNPs)", "Порог (SNP)", "حد (SNP)", "Schwelle (SNPs)", "しきい値（SNP）", "임계값 (SNP)", "Ambang (SNP)")
+add_tr("k5_f_top", "ya da en yüksek N birey", "or the top N individuals", "或前 N 个个体", "या शीर्ष N व्यक्ति", "o los N mejores individuos", "ou les N meilleurs individus", "أو أعلى N فردًا", "অথবা শীর্ষ N ব্যক্তি", "ou os N melhores indivíduos", "или N лучших особей", "یا سرفہرست N افراد", "oder die besten N Individuen", "または上位 N 個体", "또는 상위 N 개체", "atau N individu teratas")
+add_tr("k5_f_make_btn", "Sanal etiketi oluştur", "Create virtual label", "创建虚拟标签", "आभासी लेबल बनाएँ", "Crear etiqueta virtual", "Créer l'étiquette virtuelle", "أنشئ تسمية افتراضية", "ভার্চুয়াল লেবেল তৈরি করুন", "Criar rótulo virtual", "Создать виртуальную метку", "مجازی لیبل بنائیں", "Virtuelles Etikett erstellen", "仮想ラベルを作成", "가상 라벨 만들기", "Buat label virtual")
+add_tr("k5_f_sel", "%d / %d birey seçili:", "%d / %d individuals selected:", "已选 %d / %d 个个体：", "%d / %d व्यक्ति चुने गए:", "%d / %d individuos seleccionados:", "%d / %d individus sélectionnés :", "المحدد %d / %d فردًا:", "%d / %d ব্যক্তি নির্বাচিত:", "%d / %d indivíduos selecionados:", "выбрано %d / %d особ.:", "%d / %d افراد منتخب:", "%d / %d Individuen ausgewählt:", "%d / %d 個体を選択:", "%d / %d 개체 선택:", "%d / %d individu dipilih:")
+add_tr("k5_f_done", "Sanal etiket oluşturuldu: %s (%d birey)", "Virtual label created: %s (%d individuals)", "已创建虚拟标签：%s（%d 个个体）", "आभासी लेबल बना: %s (%d व्यक्ति)", "Etiqueta virtual creada: %s (%d individuos)", "Étiquette virtuelle créée : %s (%d individus)", "أُنشئت تسمية افتراضية: %s (%d فردًا)", "ভার্চুয়াল লেবেল তৈরি: %s (%d ব্যক্তি)", "Rótulo virtual criado: %s (%d indivíduos)", "Создана виртуальная метка: %s (%d особ.)", "مجازی لیبل بن گیا: %s (%d افراد)", "Virtuelles Etikett erstellt: %s (%d Individuen)", "仮想ラベルを作成: %s（%d 個体）", "가상 라벨 생성: %s (%d 개체)", "Label virtual dibuat: %s (%d individu)")
+add_tr("k5_f_none", "Seçili birey yok.", "No individuals selected.", "未选择个体。", "कोई व्यक्ति नहीं चुना गया।", "No hay individuos seleccionados.", "Aucun individu sélectionné.", "لم يُحدد أي فرد.", "কোনো ব্যক্তি নির্বাচিত নয়।", "Nenhum indivíduo selecionado.", "Особи не выбраны.", "کوئی فرد منتخب نہیں۔", "Keine Individuen ausgewählt.", "個体が選択されていません。", "선택한 개체가 없습니다.", "Tidak ada individu dipilih.")
+add_tr("k5_cov_run", "Kapsam hesaplanıyor (ilk geçiş): %s - %s - kalan ~%s", "Computing coverage (first pass): %s - %s - ~%s left", "正在计算覆盖度（首次扫描）：%s - %s - 剩余约 %s", "कवरेज की गणना (पहला पास): %s - %s - ~%s शेष", "Calculando la cobertura (primera pasada): %s - %s - quedan ~%s", "Calcul de la couverture (premier passage) : %s - %s - ~%s restant", "جارٍ حساب التغطية (المرور الأول): %s - %s - المتبقي ~%s", "কভারেজ গণনা (প্রথম পাস): %s - %s - বাকি ~%s", "Calculando a cobertura (primeira passagem): %s - %s - faltam ~%s", "Вычисление покрытия (первый проход): %s - %s - осталось ~%s", "کوریج کا حساب (پہلا پاس): %s - %s - باقی ~%s", "Abdeckung wird berechnet (erster Durchlauf): %s - %s - noch ~%s", "カバレッジを計算中（初回走査）: %s - %s - 残り約 %s", "커버리지 계산 중 (첫 패스): %s - %s - 남은 시간 ~%s", "Menghitung cakupan (pemindaian pertama): %s - %s - sisa ~%s")
+add_tr("k5_cov_done", "Kapsam hesaplandı: %s - %d birey (%s sn)", "Coverage computed: %s - %d individuals (%s s)", "覆盖度计算完成：%s - %d 个个体（%s 秒）", "कवरेज की गणना पूरी: %s - %d व्यक्ति (%s से.)", "Cobertura calculada: %s - %d individuos (%s s)", "Couverture calculée : %s - %d individus (%s s)", "اكتمل حساب التغطية: %s - %d فردًا (%s ث)", "কভারেজ গণনা সম্পন্ন: %s - %d ব্যক্তি (%s সে.)", "Cobertura calculada: %s - %d indivíduos (%s s)", "Покрытие вычислено: %s - %d особ. (%s с)", "کوریج کا حساب مکمل: %s - %d افراد (%s سیکنڈ)", "Abdeckung berechnet: %s - %d Individuen (%s s)", "カバレッジ計算完了: %s - %d 個体（%s 秒）", "커버리지 계산 완료: %s - %d 개체 (%s초)", "Cakupan selesai dihitung: %s - %d individu (%s dtk)")
 # Aktif dil (reactive olmayan basit global; sunucu her oturumda ayarlar)
 .QPS_LANG <- new.env(parent = emptyenv()); .QPS_LANG$code <- "tr"
 set_lang <- function(code) { if (code %in% LANGS) .QPS_LANG$code <- code; invisible(code) }
@@ -5536,6 +7026,7 @@ qps_css <- tags$head(
     .shiny-notification-message{background:var(--qps-card);color:var(--qps-text);border-left:4px solid #3b82f6;}
     .shiny-notification-warning{background:var(--qps-card);color:var(--qps-text);border-left:4px solid #f59e0b;}
     .shiny-notification-error{background:var(--qps-card);color:var(--qps-text);border-left:4px solid #ef4444;}
+    .shiny-notification-content-text{max-height:9.6em;overflow:auto;overflow-wrap:anywhere;}
     /* ---- GORUNURLUK: cikti kutulari (prefix / etiket yolu) ---- */
     pre.shiny-text-output, .shiny-text-output{background:var(--qps-inset)!important;color:var(--qps-text)!important;
       border:1px solid var(--qps-border)!important;border-radius:8px;padding:8px 10px;min-height:38px;
@@ -5700,14 +7191,14 @@ sdb <- function(...) { t <- shinyDirButton(...);  t[[length(t)]] }
 
 build_ui <- function(lang = "tr") {
   set_lang(lang)
-  ph <- list(placeholder = tr("select_search"), score = I("qpsScore"))   # v6.1 (K17): sunucuyla ayni siralama
+  ph <- list(placeholder = tr("select_search"), score = I("qpsScore"), render = I("qpsRender"))   # v6.1 (K17): sunucuyla ayni siralama; v6.8 (K5, K6): secenekte kapsam ve "i"
   dirbtn <- function(id) span(class = "qps-dirbtn",
     sdb(id, paste0(" ", tr("save_folder")), tr("save_folder"), icon = icon("folder-open"), class = "btn-sm"))
 
   # NOT: page_navbar tam bir SAYFA uretir; uiOutput icine gomulemez.
   # Sayfa-ici esdegeri navset_bar kullaniliyor (ayni nav_panel API'si).
   navset_bar(
-    title = tags$span(tags$strong("qpAdm Studio v6.7"),
+    title = tags$span(tags$strong("qpAdm Studio v6.8"),
                       tags$small(" by mozy70", class = "ms-1", style = "opacity:.65;font-weight:400;")),
     id = "main_nav", fillable = FALSE,
     header = tagList(if (is_rtl(lang)) tags$style(HTML("body{direction:rtl;} .navbar{direction:rtl;}")) else NULL,
@@ -5796,6 +7287,8 @@ build_ui <- function(lang = "tr") {
             hint(tr("sel_hint")),
             selectizeInput("target", tr("targets_label"), NULL, multiple = TRUE, width = "100%", options = ph),
             uiOutput("chips_target"),
+            div(class = "mb-1", actionLink("k4_kits", tagList(icon("users"), " ", tr("k4_kits_btn")))),   # v6.8 (K4): ek kit secici
+            uiOutput("run_info_ui"),   # v6.8 (K11): panel taranacaksa sure kestirimi; (K4) kit basina havuz satiri
             # v6.1 ADIM 2b: kullanicinin adlandirmasi (degistirilmez)
             div(class = "d-flex flex-wrap align-items-center gap-3 mb-1",
               input_switch("split_ind", tr("split_ind"), value = FALSE),
@@ -5846,6 +7339,9 @@ build_ui <- function(lang = "tr") {
           card_body(
             div(class = "d-grid gap-2",
               actionButton("run_true", tr("run_allsnps_true"), class = "btn-warning", icon = icon("bolt"))),
+            div(class = "mt-2", title = tr("kin_switch_hint"), input_switch("kin_on", tr("kin_switch"), value = FALSE)),   # v6.8 (K10)
+            div(class = "mt-2", numericInput("cov_min", tr("k5_min"), value = 0, min = 0, step = 10000, width = "100%"),   # v6.8 (K5): kapsam esigi + cikarma anahtari
+              input_switch("cov_drop", tr("k5_drop"), value = FALSE), uiOutput("k5_live")),
             tags$hr(class = "my-2"),
             input_switch("enable_false", tr("enable_false_switch"), value = FALSE),
             uiOutput("run_false_ui"),
@@ -5863,7 +7359,7 @@ build_ui <- function(lang = "tr") {
     # ------------------------------------------------------------ SONUÇLAR
     nav_panel(
       title = tr("tab_results"), value = "results", icon = icon("chart-pie"),
-      card(card_header(tr("model_summary")), card_body(uiOutput("k1_live"), uiOutput("graph_run_ui"), uiOutput("stat_boxes"), uiOutput("pdm_note_ui"))),
+      card(card_header(tr("model_summary")), card_body(uiOutput("k1_live"), uiOutput("graph_run_ui"), uiOutput("stat_boxes"), uiOutput("pdm_note_ui"), uiOutput("k5_note_ui"))),
       uiOutput("pdm_sum_ui"),   # v6.3 test (O10)
       card(full_screen = TRUE, card_header(tr("weights_title")), card_body(uiOutput("weights_ui"))),
       uiOutput("rightset_ui"),
@@ -6355,7 +7851,7 @@ build_ui <- function(lang = "tr") {
             tags$li(tr("help_c1")), tags$li(tr("help_c2")), tags$li(tr("help_c3")),
             tags$li(tr("help_c4")), tags$li(tr("help_c5"))),
           tags$hr(), h6(tr("paste_formats")), tags$pre(PASTE_EX), tags$hr(), p(tr("sel_hint")),
-          tags$hr(), p(class = "text-muted small", "qpAdm Studio v6.7 • admixtools2 GUI • by mozy70")))
+          tags$hr(), p(class = "text-muted small", "qpAdm Studio v6.8 • admixtools2 GUI • by mozy70")))
     ),
 
     nav_spacer(),
@@ -6473,6 +7969,7 @@ qps_sel_assets <- tags$head(tags$style(HTML("
       add('remove',function(){var rest=s.items.filter(function(v){return vals.indexOf(v)<0;});s.setValue(rest);s.close();});
       var grp=vals.filter(function(v){return !IND[v];});
       if(SPLIT.indexOf(id)>=0&&grp.length)add('split',function(){Shiny.setInputValue('qps_sel_split',{id:id,v:grp,n:Math.random()},{priority:'event'});});
+      if(SPLIT.indexOf(id)>=0&&grp.length===1&&LAB.covf)add('covf',function(){Shiny.setInputValue('qps_sel_covf',{id:id,v:grp,n:Math.random()},{priority:'event'});});
       document.body.appendChild(m);var w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(0,Math.min(e.clientX,window.innerWidth-w-4))+'px';m.style.top=Math.max(0,Math.min(e.clientY,window.innerHeight-h-4))+'px';CTX=m;},true);
     document.addEventListener('mousedown',function(e){if(CTX&&!CTX.contains(e.target))ctxClose();},true);
     document.addEventListener('keydown',function(e){if(e.key==='Escape')ctxClose();},true);
@@ -6484,13 +7981,406 @@ qps_sel_assets <- tags$head(tags$style(HTML("
       s.removeItem(v);s.focus();s.setCaret(idx);s.setTextboxValue(txt);s.showInput();s.on('item_add',onAdd);s.on('blur',onBlur);
       if(s.settings.load&&s.onSearchChange)s.onSearchChange(txt);s.refreshOptions(true);},true);
   })();
+")), tags$script(HTML("
+  /* v6.8 saha duzeltmesi S7: sunucunun secim kutusuna gonderdigi DONUSUM guncellemeleri (sanal etiket yeniden adlandirma /
+     dusen etiket, sekmeye girince seceneklerin yuklenmesi, ekleme) kutunun O ANKI icerigine uygulanir. Sunucu mesgulken
+     (orn. sanal etiket onayi ~6 sn) kutuya eklenen / cikarilan ad, sunucunun eski gorunumuyle hesaplanmis guncellemeyle
+     silinmez. Sunucu once qps_sel_merge (base: sunucunun gordugu secim, val: gonderdigi secim, rn: eski -> yeni ad,
+     gone: artik olmayan etiketler) yollar; ardindan gelen ayni val'li kutu guncellemesi bu bilgiyle birlestirilir. Shiny
+     degeri seceneklerin ilk yuklenisinde koyar; birlestirme o anda (kutunun o anki icerigiyle) yapilir. Kutu sunucunun
+     gordugu durumdaysa sunucunun secimi aynen uygulanir. */
+  (function(){
+    var Q={};
+    var own=function(o,k){return o!=null&&Object.prototype.hasOwnProperty.call(o,k);};
+    var A=function(x){return x==null?[]:[].concat(x).map(String);};
+    var K=function(x){return JSON.stringify(A(x));};
+    /* saf kural: st = kutunun durumu (guncelleme gelmeden onceki + sonradan secilen), pre / now ayri */
+    window.qpsSelMerge=function(st,pre,now,inf,val){
+      var base=A(inf.base),rn=inf.rn||{},gone={},inV={},inB={},rb={},out=[];
+      A(inf.gone).forEach(function(g){gone[g]=1;});val.forEach(function(v){inV[v]=1;});
+      base.forEach(function(b){inB[b]=1;rb[own(rn,b)?String(rn[b]):b]=1;});
+      if(K(st)===K(base))return val.slice();
+      if(inf.strict){out=val.slice();now.forEach(function(x){if(pre.indexOf(x)<0&&out.indexOf(x)<0&&!gone[x])out.push(x);});return out;}
+      st.forEach(function(x){var r=own(rn,x),y=r?String(rn[x]):x;if(gone[y]||(gone[x]&&!r))return;if(inB[x]&&!inV[y])return;if(out.indexOf(y)<0)out.push(y);});
+      val.forEach(function(y){if(!rb[y]&&out.indexOf(y)<0)out.push(y);});
+      return out;};
+    function take(id,v){var q=Q[id];if(!q)return null;var t=Date.now(),k=K(v),e=null;q=q.filter(function(x){return t-x.t<120000;});
+      for(var i=0;i<q.length;i++)if(K(q[i].val)===k){e=q[i];q.splice(i,1);break;}
+      Q[id]=q;return e;}
+    function merge(s,pre,keep,inf,v0){
+      var val=A(v0),now=s.items.slice(),st=[];pre.concat(now).forEach(function(x){if(st.indexOf(x)<0)st.push(x);});
+      var out=window.qpsSelMerge(st,pre,now,inf,val);
+      if(s.settings.maxItems===1)out=out.length?[out[out.length-1]]:[];
+      var vf=s.settings.valueField||'value',lf=s.settings.labelField||'label';
+      out.forEach(function(x){if(!own(s.options,x)){var o=keep[x]?$.extend({},keep[x]):null;if(!o){o={};o[vf]=x;o[lf]=x;}try{s.addOption(o);}catch(e){}}});
+      return out;}
+    function patch(){
+      if(!window.Shiny||!Shiny.inputBindings||!Shiny.inputBindings.getBindings)return false;
+      var bs=Shiny.inputBindings.getBindings(),B=null;for(var i=0;i<bs.length;i++){var b=bs[i]&&(bs[i].binding||bs[i]);if(b&&(b.name==='shiny.selectInput'||bs[i].name==='shiny.selectInput'))B=b;}
+      if(!B)return false;if(B.__qpsMerge)return true;
+      var orig=B.receiveMessage;
+      B.receiveMessage=function(el,data){
+        try{var s=el&&el.selectize;
+          if(s&&data&&own(data,'url')&&own(data,'value')){var id=el.id,v0=data.value,inf=take(id,v0),got=!!inf,pre=s.items.slice(),keep={};
+            pre.forEach(function(x){if(own(s.options,x))keep[x]=$.extend({},s.options[x]);});
+            /* bilgi bu mesajdan sonra gelmis olabilir (Shiny surumune gore sira): deger konurken yeniden aranir */
+            Object.defineProperty(data,'value',{configurable:true,enumerable:true,get:function(){if(!got){inf=take(id,v0);got=true;}return inf?merge(s,pre,keep,inf,v0):v0;}});}
+        }catch(e){}
+        return orig.call(this,el,data);};
+      B.__qpsMerge=true;return true;}
+    patch();
+    $(document).on('shiny:connected',function(){patch();
+      Shiny.addCustomMessageHandler('qps_sel_merge',function(m){if(!m||!m.id)return;(Q[m.id]=Q[m.id]||[]).push({val:A(m.val),base:A(m.base),rn:m.rn||{},gone:A(m.gone),strict:!!m.strict,t:Date.now()});});});
+  })();
 ")))
 
 qps_bt_assets <- tags$head(tags$style(HTML("\n  .qps-bt-wrap{width:100%;overflow-x:auto;}\n  .qps-bt{border-collapse:collapse;font-size:13px;}\n  .qps-bt th,.qps-bt td{border:1px solid var(--bs-border-color);padding:.25em .45em;text-align:center;vertical-align:middle;}\n  .qps-bt th{cursor:pointer;user-select:none;vertical-align:bottom;}\n  .qps-bt th .qps-bt-rot{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:inline-block;}\n  .qps-bt th.qps-bt-t{text-align:left;}\n  .qps-bt td.qps-bt-t{text-align:left;white-space:nowrap;font-weight:600;}\n  .qps-bt .qps-bt-v{font-weight:700;}\n  .qps-bt .qps-bt-s{font-size:.78em;opacity:.9;white-space:nowrap;}\n  .qps-bt th[data-dir=\"asc\"]::after{content:\" \\25B2\";}\n  .qps-bt th[data-dir=\"desc\"]::after{content:\" \\25BC\";}\n")), tags$script(HTML("\n  /* v6.1 ADIM 3 (istek 6): toplu kosu tablosu -- ekrana sigdirma (yazi boyutu 7-13 px) ve basliga tiklayarak\n     artan/azalan siralama; sira sunucuya bt_sort ile gider (PNG ayni sirayla). */\n  window.qpsBtFit=function(){var w=document.querySelector('.qps-bt-wrap'),t=document.getElementById('qps_bt');if(!w||!t||!w.clientWidth)return;var f=13;t.style.fontSize='13px';\n    for(var i=0;i<6&&f>7&&t.scrollWidth>w.clientWidth;i++){f=Math.max(7,Math.floor(f*w.clientWidth/t.scrollWidth*10)/10);t.style.fontSize=f+'px';}};\n  $(window).on('resize',function(){window.qpsBtFit();});\n  $(document).on('shown.bs.tab shiny:value',function(){setTimeout(window.qpsBtFit,60);});\n  $(document).on('click','#qps_bt th[data-col]',function(){var th=this,col=th.getAttribute('data-col'),tb=document.querySelector('#qps_bt tbody'),idx=Array.prototype.indexOf.call(th.parentNode.children,th);\n    var dir=th.getAttribute('data-dir')==='desc'?'asc':'desc';$('#qps_bt th').removeAttr('data-dir');th.setAttribute('data-dir',dir);\n    var rows=Array.prototype.slice.call(tb.rows);rows.sort(function(a,b){var x=a.cells[idx].getAttribute('data-v'),y=b.cells[idx].getAttribute('data-v');\n      if(col==='target'){var c=String(x).localeCompare(String(y));return dir==='asc'?c:-c;}var nx=parseFloat(x),ny=parseFloat(y);\n      if(isNaN(nx)&&isNaN(ny))return 0;if(isNaN(nx))return 1;if(isNaN(ny))return -1;return dir==='asc'?nx-ny:ny-nx;});\n    rows.forEach(function(r){tb.appendChild(r);});Shiny.setInputValue('bt_sort',{col:col,dir:dir,t:Date.now()},{priority:'event'});});\n  /* v6.2 (K5): tablo panoya. Sunucu yolu (Windows): sunucu PowerShell ile yazar. Tarayici yolu: tiklama aninda\n     ClipboardItem'a bir Promise verilir (kullanici hareketi korunur); PNG sunucudan gelince cozulur. */\n  window.qpsClipWait=null;\n  window.qpsClipRes=function(ok,err){Shiny.setInputValue('qps_clip_res',{ok:ok,err:err||'',n:Math.random()},{priority:'event'});};\n  $(document).on('click','#bt_clip',function(){if(this.getAttribute('data-mode')!=='browser')return;\n    try{if(!navigator.clipboard||!window.ClipboardItem)throw new Error('Clipboard API');\n      var p=new Promise(function(res,rej){window.qpsClipWait={res:res,rej:rej};});\n      navigator.clipboard.write([new ClipboardItem({'image/png':p})]).then(function(){window.qpsClipRes(true);},function(e){window.qpsClipRes(false,String((e&&e.message)||e));});\n    }catch(e){window.qpsClipWait=null;window.qpsClipRes(false,String((e&&e.message)||e));}});\n  $(document).on('shiny:connected',function(){Shiny.addCustomMessageHandler('qps_clip_img',function(m){var w=window.qpsClipWait;window.qpsClipWait=null;if(!w)return;\n    if(!m||!m.b64){w.rej(new Error((m&&m.err)||'no image'));return;}\n    var b=atob(m.b64),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);w.res(new Blob([u],{type:'image/png'}));});\n    Shiny.addCustomMessageHandler('qps_k9_dis',function(m){window.qpsK9=m;window.qpsK9Apply();});});\n  /* v6.2 (K9): birden cok target varken Sirali model anahtari pasif; kip acikken Etiketi bireylere ayir pasif. */\n  window.qpsK9={seq:false,split:false};\n  window.qpsK9Apply=function(){var s=window.qpsK9||{};[['seq_on',s.seq],['split_ind',s.split]].forEach(function(a){var el=document.getElementById(a[0]);if(!el)return;\n    el.disabled=!!a[1];var w=el.closest('.form-check');if(w)w.style.opacity=a[1]?'0.5':'';});};\n  $(document).on('shiny:value',function(e){if(e.name==='app_ui')setTimeout(window.qpsK9Apply,60);});\n")))
 
 # Kok UI: tema + CSS/JS sabit; navbar ve icerigi dile gore yeniden kurulur.
-ui <- page_fluid(title = QPS_VERSION, theme = app_theme, qps_css, qps_head, qps_adv_js, qps_sf_assets, qps_drop_assets, qps_sel_assets, qps_bt_assets,
-                 tags$div(class = "p-0", uiOutput("app_ui")))
+# v6.8 (K3): toplu ham kit ilerleme kutusu -- sabit konumlu panel (sol alt; sag alttaki bildirimlerle cakismaz). Uc gorunum
+# tarayicida tutulur: kompakt (cubuk + siradaki 3 kit), simge (yalniz cubuk), tam liste (kaydirilabilir). Sunucu her durum
+# degisiminde butun listeyi gonderir (qps_kitbox); kapatma dugmesi yalniz bitince. Kirmizi yoksa bitisten 30 sn sonra kapanir.
+qps_kb_assets <- tags$head(tags$style(HTML("
+  #qps-kb{position:fixed;left:18px;bottom:18px;width:360px;max-width:calc(100vw - 36px);z-index:1040;background:var(--qps-card,#fff);color:var(--qps-text,#222);
+    border:1px solid var(--qps-border,#ccc);border-left:4px solid #3b82f6;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.16);padding:8px 10px;font-size:12.5px;}
+  #qps-kb.qps-kb-bad{border-left-color:#ef4444;}
+  #qps-kb.qps-kb-fin:not(.qps-kb-bad){border-left-color:#10b981;}
+  .qps-kb-h{display:flex;align-items:center;gap:6px;}
+  .qps-kb-c{color:var(--qps-muted,#666);}
+  .qps-kb-bs{margin-left:auto;display:flex;gap:2px;}
+  .qps-kb-b{border:1px solid transparent;background:none;color:inherit;padding:0 5px;border-radius:5px;line-height:1.4;cursor:pointer;}
+  .qps-kb-b.on,.qps-kb-b:hover{border-color:var(--qps-border,#ccc);}
+  .qps-kb-bar{height:6px;background:var(--qps-inset,#eee);border-radius:3px;margin:6px 0 3px;overflow:hidden;}
+  .qps-kb-bar>div{height:100%;background:#3b82f6;transition:width .3s;}
+  .qps-kb-det{color:var(--qps-muted,#666);overflow-wrap:anywhere;}
+  .qps-kb-sum{font-weight:600;margin-top:2px;overflow-wrap:anywhere;}
+  .qps-kb-l{margin-top:4px;}
+  .qps-kb-lf{max-height:45vh;overflow-y:auto;}
+  .qps-kb-r{padding:2px 0;border-top:1px solid var(--qps-border,#eee);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;}
+  .qps-kb-d{width:8px;height:8px;border-radius:50%;background:#9ca3af;flex:none;}
+  .qps-kb-n{flex:1;min-width:0;overflow-wrap:anywhere;}
+  .qps-kb-s{color:var(--qps-muted,#666);font-size:11.5px;}
+  .qps-kb-t{flex-basis:100%;padding-left:14px;color:var(--qps-muted,#666);font-size:11.5px;overflow-wrap:anywhere;}
+  .qps-kb-conv .qps-kb-d,.qps-kb-check .qps-kb-d{background:#3b82f6;}
+  .qps-kb-ok .qps-kb-d,.qps-kb-green .qps-kb-d,.qps-kb-reuse .qps-kb-d{background:#10b981;}
+  .qps-kb-yellow .qps-kb-d{background:#f59e0b;}
+  .qps-kb-red .qps-kb-d,.qps-kb-drop .qps-kb-d{background:#ef4444;}
+  .qps-kb-red .qps-kb-t,.qps-kb-drop .qps-kb-t{color:#ef4444;}
+")), tags$script(HTML("
+  window.qpsKb={v:'c',m:null,h:null};
+  window.qpsKbA=function(x){return x==null?[]:(Array.isArray(x)?x:[x]);};
+  window.qpsKbE=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  window.qpsKbDraw=function(){var K=window.qpsKb,m=K.m,b=document.getElementById('qps-kb');
+    if(!m){if(b)b.parentNode.removeChild(b);return;}
+    if(!b){b=document.createElement('div');b.id='qps-kb';document.body.appendChild(b);
+      b.addEventListener('click',function(e){var a=e.target.closest('[data-kbv]');if(!a)return;var v=a.getAttribute('data-kbv');
+        if(v==='x'){K.m=null;clearTimeout(K.h);window.qpsKbDraw();return;}K.v=v;window.qpsKbDraw();});}
+    var L=m.lab||{},A=window.qpsKbA,E=window.qpsKbE,n=A(m.n),s=A(m.s),t=A(m.t),v=K.v,act={wait:1,conv:1,check:1},nd=0,i,rows=[];
+    for(i=0;i<s.length;i++)if(!act[s[i]])nd++;
+    if(v!=='m')for(i=0;i<n.length;i++){if(v==='c'&&(!act[s[i]]||rows.length>=3))continue;
+      rows.push('<div class=\"qps-kb-r qps-kb-'+s[i]+'\"><span class=\"qps-kb-d\"></span><span class=\"qps-kb-n\">'+E(n[i])+'</span><span class=\"qps-kb-s\">'+E(L[s[i]]||s[i])+'</span>'+(t[i]?'<div class=\"qps-kb-t\">'+E(t[i])+'</div>':'')+'</div>');}
+    var btn=function(k,ic,ti){return '<button type=\"button\" class=\"qps-kb-b'+(v===k?' on':'')+'\" data-kbv=\"'+k+'\" title=\"'+E(ti)+'\">'+ic+'</button>';};
+    var f=Math.max(0,Math.min(1,+m.frac||0)),old=b.querySelector('.qps-kb-l'),sc=old?old.scrollTop:0;
+    b.className=(m.done?'qps-kb-fin':'')+(m.red?' qps-kb-bad':'');
+    b.innerHTML='<div class=\"qps-kb-h\"><b>'+E(L.title)+'</b> <span class=\"qps-kb-c\">'+nd+'/'+n.length+'</span><span class=\"qps-kb-bs\">'+btn('c','&#9635;',L.compact)+btn('f','&#9776;',L.full)+btn('m','&#8211;',L.min)+(m.done?btn('x','&#10005;',L.close):'')+'</span></div>'+
+      '<div class=\"qps-kb-bar\"><div style=\"width:'+(100*f).toFixed(1)+'%\"></div></div>'+(m.det?'<div class=\"qps-kb-det\">'+E(m.det)+'</div>':'')+(m.sum?'<div class=\"qps-kb-sum\">'+E(m.sum)+'</div>':'')+
+      (rows.length?'<div class=\"qps-kb-l'+(v==='f'?' qps-kb-lf':'')+'\">'+rows.join('')+'</div>':'');
+    var nl=b.querySelector('.qps-kb-l');if(nl&&v==='f')nl.scrollTop=sc;};
+  Shiny.addCustomMessageHandler('qps_kitbox',function(m){var K=window.qpsKb;clearTimeout(K.h);if(!m||m.close){K.m=null;}else{if(!K.m)K.v='c';K.m=m;
+    if(m.done&&!m.red)K.h=setTimeout(function(){K.m=null;window.qpsKbDraw();},30000);}window.qpsKbDraw();});
+")))
+# v6.8 (K9): ek set etiketinin satir ici duzenlenmesi (kalem; Enter kaydet, Esc vazgec, "ozgun ada don")
+qps_k9_assets <- tags$head(tags$style(HTML("
+  .qps-xl{display:inline-flex;align-items:center;border:1px solid var(--bs-border-color);border-radius:.6rem;padding:0 .4rem;margin:0 .25rem .2rem 0;font-size:.78rem;}
+  .qps-xl input{font-size:.78rem;padding:0 .2rem;width:11rem;}
+  .qps-xl .qps-xl-or{font-size:.72rem;margin-left:.3rem;}
+")), tags$script(HTML("
+  $(document).on('click','.qps-xl-ed',function(e){e.preventDefault();e.stopPropagation();var s=this.closest('.qps-xl');if(!s||s.querySelector('input'))return;
+    var lab=s.getAttribute('data-lab'),org=s.getAttribute('data-orig'),set=s.getAttribute('data-set'),keep=s.innerHTML;
+    var inp=document.createElement('input');inp.type='text';inp.value=lab;s.innerHTML='';s.appendChild(inp);
+    if(org&&org!==lab){var a=document.createElement('a');a.href='#';a.className='qps-xl-or';a.textContent=(window.qpsK9Orig||'orig')+': '+org;a.onclick=function(ev){ev.preventDefault();Shiny.setInputValue('xs_ren',{set:set,lab:lab,v:'',t:Date.now()},{priority:'event'});};s.appendChild(a);}
+    inp.focus();inp.select();
+    inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();Shiny.setInputValue('xs_ren',{set:set,lab:lab,v:inp.value,t:Date.now()},{priority:'event'});}
+      else if(ev.key==='Escape'){ev.preventDefault();s.innerHTML=keep;}});
+    inp.addEventListener('blur',function(){setTimeout(function(){if(s.contains(inp)&&document.activeElement!==inp)s.innerHTML=keep;},250);});});
+")))
+# v6.8 (K6, K5, K19): ornek bilgi penceresi -- "i" dugmesi, acilir liste secenegi (kapsam), tarayici, harita gorunumu
+qps_info_assets <- tags$head(tags$style(HTML("
+.qps-info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;margin:0 0 0 5px;border-radius:50%;font:italic 700 10px/1 Georgia,'Times New Roman',serif;color:#fff;background:#8a94a6;cursor:pointer;opacity:.5;vertical-align:middle;flex:none;user-select:none;text-decoration:none;}
+.qps-info:hover{opacity:1;background:#3b82f6;}
+.qps-info::after{content:'';position:absolute;inset:-6px;border-radius:50%;}
+.selectize-dropdown .option .qps-info{float:right;margin-top:3px;opacity:.35;}
+.selectize-dropdown .option.active .qps-info{opacity:.9;}
+.qps-cov{color:var(--qps-muted,#888);font-size:.86em;}
+.selectize-dropdown .option.qps-low{opacity:.55;}
+.qps-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.qps-dot.qps-ass-p{background:#2e9d4f;} .qps-dot.qps-ass-q{background:#d39e00;} .qps-dot.qps-ass-c{background:#c0392b;}
+span.qps-ass-p{color:#2e9d4f;font-weight:600;} span.qps-ass-q{color:#b38600;font-weight:600;} span.qps-ass-c{color:#c0392b;font-weight:600;} span.qps-ass-n{color:#8a8a8a;}
+.qps-low{opacity:.5;}
+.qps-date-d{font-weight:700;}
+.qps-tag14{font-size:.72em;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 3px;margin-left:5px;vertical-align:middle;}
+.qps-tagx{font-size:.75em;color:var(--qps-muted,#888);margin-left:5px;}
+.qps-dnote{color:#a16207;}
+[data-bs-theme='dark'] .qps-dnote{color:#facc15;}
+.qps-k6t th{font-weight:600;color:var(--qps-muted,#666);width:1%;}
+.modal-dialog.qps-full{max-width:100vw!important;width:100vw;margin:0;height:100vh;}
+.modal-dialog.qps-full .modal-content{min-height:100vh;border-radius:0;}
+.modal-dialog.qps-full .qps-k6map{height:60vh!important;}
+.qps-mapleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle;}
+.marker-cluster.qps-cl{background:rgba(120,120,120,.35);}
+.marker-cluster.qps-cl div{background:rgba(70,70,70,.85);color:#fff;font-weight:600;}
+.leaflet-tooltip.qps-cnt{background:transparent;border:0;box-shadow:none;color:#fff;font-weight:700;font-size:11px;text-shadow:0 0 2px #000;}
+.leaflet-tooltip.qps-cnt:before{display:none;}
+.qps-pp{margin:2px 0;line-height:1.35;}
+.qps-k5list .checkbox{margin:2px 0;}
+.qps-toast{position:fixed;z-index:2000;max-width:360px;padding:6px 10px;border-radius:6px;background:#1f2937;color:#fff;font-size:.82rem;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;transition:opacity .4s;}
+.qps-toast-out{opacity:0;}
+.qps-k6map{position:relative;width:100%;}
+.qps-k6map .leaflet-control-layers-expanded{background:#ffffff;color:#111827;padding:6px 10px 6px 8px;}
+.qps-k6map .leaflet-control-layers-expanded label,.qps-k6map .leaflet-control-layers-expanded span{color:#111827!important;font-size:.8rem;line-height:1.5;}
+.qps-k6map .leaflet-control-layers-separator{border-top:1px solid #d1d5db;}
+.qps-k6map .leaflet-control-layers input{accent-color:#2563eb;}
+.qps-mapmsg{display:flex;align-items:center;justify-content:center;height:100%;color:var(--qps-muted,#888);font-size:.9rem;text-align:center;padding:1rem;border:1px dashed var(--bs-border-color);border-radius:6px;}
+.qps-mapnote{position:absolute;left:8px;bottom:8px;z-index:800;background:rgba(0,0,0,.65);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:4px;pointer-events:none;}
+.qps-k6tw{max-height:45vh;overflow:auto;}
+.modal-dialog.qps-full .qps-k6tw{max-height:none;}
+.qps-k6tbl{font-size:.85rem;}
+.qps-k6tbl thead th{position:sticky;top:0;z-index:2;background:var(--bs-body-bg);cursor:pointer;white-space:nowrap;user-select:none;}
+.qps-k6tbl thead th[data-d='a']::after{content:' \\25B2';font-size:.7em;}
+.qps-k6tbl thead th[data-d='d']::after{content:' \\25BC';font-size:.7em;}
+.qps-k6tbl tbody tr{cursor:pointer;}
+.qps-k6tbl td.qps-n{text-align:right;white-space:nowrap;}
+.qps-k6tbl tr.qps-fgrp{cursor:default;}
+.qps-k6tbl tr.qps-fgrp td{font-weight:700;font-size:.8rem;padding:.35rem .5rem;border-top:2px solid;}
+.qps-k6tbl tr.qps-fgrp-in td{color:#4ade80;border-top-color:#22c55e;background-color:rgba(34,197,94,.14);}
+.qps-k6tbl tr.qps-fgrp-out td{color:#f87171;border-top-color:#ef4444;background-color:rgba(239,68,68,.12);}
+.qps-k6tbl tr.qps-fin>td{background-color:rgba(34,197,94,.08);}
+.qps-k6tbl tr.qps-fin>td:first-child{border-left:3px solid #22c55e;}
+.qps-k6tbl tr.qps-fin.qps-low{opacity:1;}
+.qps-k6tbl tr.qps-fout>td{background-color:rgba(239,68,68,.06);opacity:.55;}
+.qps-k6tbl tr.qps-fout>td:first-child{border-left:3px solid #ef4444;}
+")), tags$script(HTML(qps_lf_cfg())), tags$script(HTML("
+(function(){
+  /* v6.8 (K6, K5): ornek bilgi penceresi -- \"i\" dugmesi her yerde. Tek belge duzeyi dinleyici (YAKALAMA asamasi): \"i\"
+     tiklamasi alttaki ogenin kendi davranisini (secim, siralama, satir secimi, harita surukleme) tetiklemez. Ad listeleri ve
+     kapsam metinleri sunucudan (qps_info_keys). Tarayici \"i\"yi iki yolla koyar: [data-qps-k] ozniteligi tasiyan ogeler ve metni
+     tam olarak bir etiket ya da birey adi olan yaprak ogeler (tablo hucreleri, cipsler, sonuc kartlari).
+     v6.8 saha duzeltmeleri: S2/S4 \"i\" korumalari (liste yeni cizildi / arama suruyor / onceki istek bekliyor) uyari metniyle;
+     S5 coklu secim kutusunda secimden sonra liste kapanir, arama metni secili kalir; S3/S6 bilgi penceresi Shiny'nin tek
+     penceresinden bagimsiz (#qps-k6m): onay penceresinin yerine gecmez, ustunde acilir; harita ve tablo pencereyle birlikte
+     gelir, harita tarayicida Leaflet ile cizilir (kutuphane: programin icindeki kopya -> cdnjs -> jsDelivr; altlik: Esri ->
+     CARTO). */
+  var K={l:{},i:{},ic:{},lc:{},low:{},ass:{},pend:'',tip:'i',w:{}};
+  function esc(t){return String(t).replace(/[&<>\"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+  function infoI(k,ctx){return '<span class=\"qps-info\" data-qps-k=\"'+esc(k)+'\"'+(ctx?' data-qps-ctx=\"'+esc(ctx)+'\"':'')+' title=\"'+esc(K.tip)+'\">i</span>';}
+  window.qpsInfoI=infoI;
+  /* acilir liste secenegi: ad + kapsam (K5 madde 1, ayni satirda) + \"i\"; birey satiri \"etiket\\u0001ID\" */
+  window.qpsRender={option:function(item,escape){var v=String(item.value),t=item.label!=null?String(item.label):v,p=v.indexOf('\\u0001'),id=p>=0?v.slice(p+1):null,lab=p>=0?v.slice(0,p):v;
+    var s=K.pend&&(id||K.l[v]||K.i[v])?K.pend:(id?(K.ic[id]||''):(K.lc[v]||K.ic[v]||''));var a=K.ass[id||v]||'',low=K.low[id||v];
+    return '<div class=\"option'+(low?' qps-low':'')+'\">'+(a?'<span class=\"qps-dot qps-ass-'+a+'\"></span>':'')+escape(t)+(s?'<span class=\"qps-cov\"> - '+escape(s)+'</span>':'')+infoI(id||v,id?lab:'')+'</div>';}};
+  function hit(e){return e.target&&e.target.closest?e.target.closest('.qps-info'):null;}
+  ['mousedown','mouseup','pointerdown','pointerup','dblclick'].forEach(function(ev){document.addEventListener(ev,function(e){if(hit(e)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);});
+  /* S2/S4: kisa uyari (tiklanan ogenin yaninda; 2,6 sn) */
+  function toast(msg,el){if(!msg)return;var o=document.querySelector('.qps-toast');if(o)o.remove();var d=document.createElement('div');d.className='qps-toast';d.setAttribute('role','status');d.textContent=msg;document.body.appendChild(d);
+    var r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,w=d.offsetWidth,h=d.offsetHeight,vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+    var x=r?Math.min(Math.max(8,r.right-w),vw-w-8):Math.max(8,(vw-w)/2),y=r?(r.top-h-8>8?r.top-h-8:r.bottom+8):vh-h-24;d.style.left=x+'px';d.style.top=Math.min(y,vh-h-8)+'px';
+    setTimeout(function(){d.classList.add('qps-toast-out');setTimeout(function(){d.remove();},400);},2600);}
+  window.qpsToast=toast;
+  var REST=null,DDT=0,PEND=0;
+  function selOf(dd){if(!dd||!window.qpsSel)return null;var ctl=dd.closest('.selectize-control')||(dd.previousElementSibling);return ctl?qpsSel.inst(ctl.querySelector('.selectize-input')||ctl):null;}
+  document.addEventListener('click',function(e){var t=hit(e);if(!t)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    var ctx=t.getAttribute('data-qps-ctx')||'';if(!ctx){var c=t.closest('[data-qps-ctxlab]');if(c)ctx=c.getAttribute('data-qps-ctxlab')||'';}
+    var dd=t.closest('.selectize-dropdown'),s=dd?selOf(dd):null,q='';
+    if(s){q=s.$control_input?String(s.$control_input.val()||''):'';
+      if(Date.now()-DDT<600){toast(K.w.rr,t);return;}
+      /* satir yazilan aramayla eslesmiyorsa liste henuz guncellenmemistir (sunucu aramasi suruyor) */
+      var op=t.closest('.option'),it=op?s.options[op.getAttribute('data-value')]:null;if(q&&it&&window.qpsScore&&!(qpsScore(q)(it)>0)){toast(K.w.ld,t);return;}}
+    if(PEND&&Date.now()-PEND<15000){toast(K.w.pd,t);return;}
+    if(s)REST={s:s,q:q};
+    PEND=Date.now();if(window.Shiny&&Shiny.setInputValue)Shiny.setInputValue('qps_info',{k:t.getAttribute('data-qps-k'),ctx:ctx,n:Math.random()},{priority:'event'});},true);
+  /* pencere kapaninca acilir liste ve arama metni yerinde; arama metni secili gelir (yeni yazilan onun yerine gecer) */
+  function restore(){if(!REST||document.querySelector('.modal.show'))return;var r=REST;REST=null;if(!r.s)return;try{r.s.focus();if(r.q){r.s.setTextboxValue(r.q);if(r.s.onSearchChange)r.s.onSearchChange(r.q);r.s.lastQuery=r.q;}r.s.refreshOptions(true);r.s.open();if(r.q)r.s.$control_input[0].select();}catch(x){}}
+  $(document).on('hidden.bs.modal',function(){if(REST)setTimeout(restore,350);});
+  $(document).on('shown.bs.modal',function(){setTimeout(function(){window.dispatchEvent(new Event('resize'));},60);});
+  /* S5: coklu secim kutusu -- secimden sonra liste kapanir (alttaki kutulari ve dugmeleri ortmez); yazilan arama metni secili
+     kalir: yeni yazilan onun yerine gecer, asagi ok / tiklama ayni sonuclari yeniden acar. */
+  function patchSel(s){var P=s&&Object.getPrototypeOf(s);if(!P||P._qpsP||typeof P.onOptionSelect!=='function')return;P._qpsP=1;var os=P.onOptionSelect;
+    P.onOptionSelect=function(e){var me=this,multi=me.settings&&me.settings.mode==='multi',q=multi&&me.$control_input?String(me.$control_input.val()||''):'';var r=os.apply(me,arguments);
+      if(multi){try{me.close();if(q){me.setTextboxValue(q);me.lastQuery=q;me.refreshOptions(false);me.close();var el=me.$control_input[0];setTimeout(function(){if(me.isFocused&&el.value===q)el.select();},0);}}catch(x){}}return r;};}
+  document.addEventListener('focusin',function(e){var c=e.target&&e.target.closest&&e.target.closest('.selectize-control');if(c&&window.qpsSel)patchSel(qpsSel.inst(c));},true);
+  /* klavye: acilir listede vurgulu secenekte Alt+I */
+  document.addEventListener('keydown',function(e){if(!(e.altKey&&(e.key==='i'||e.key==='I'||e.keyCode===73)))return;var a=document.activeElement;if(!a||!a.closest||!a.closest('.selectize-control')||!window.qpsSel)return;
+    var s=qpsSel.inst(a);if(!s||!s.$activeOption||!s.$activeOption.length)return;var sp=s.$activeOption.find('.qps-info')[0];if(sp){e.preventDefault();e.stopPropagation();sp.click();}},true);
+  window.qpsInfoFull=function(b){var d=b.closest('.modal-dialog');if(d){d.classList.toggle('qps-full');setTimeout(function(){window.dispatchEvent(new Event('resize'));mapsIn(d).forEach(function(m){m.map.invalidateSize();});},80);}};
+  /* S4 -> v6.8 saha S9: mesgul gostergesi ayri betikte (busy_step) */
+
+  /* ---- Leaflet yukleyici: kaynaklar sirayla, ayni anda tek kaynak; her adimdan sonra L ve kumeleme denetlenir ---- */
+  var LF=null,LFQ=[];
+  function lfOk(){return !!(window.L&&L.version&&L.map&&L.MarkerClusterGroup);}
+  function lfSet(s,cb){var links=[];(s.css||[]).forEach(function(f){var l=document.createElement('link');l.rel='stylesheet';l.href=f.u;if(f.i){l.integrity=f.i;l.crossOrigin='anonymous';}l.setAttribute('data-qps-lf',s.name);document.head.appendChild(l);links.push(l);});
+    var js=(s.js||[]).filter(function(f){return f.k==='L'?!(window.L&&L.version):!(window.L&&L.MarkerClusterGroup);});
+    (function nx(){if(!js.length)return cb(true,links);var f=js.shift(),el=document.createElement('script'),fd=false,to=setTimeout(function(){fin(false);},6000);
+      function fin(ok){if(fd)return;fd=true;clearTimeout(to);if(!ok){el.remove();return cb(false,links);}nx();}
+      el.src=f.u;if(f.i){el.integrity=f.i;el.crossOrigin='anonymous';}el.onload=function(){fin(true);};el.onerror=function(){fin(false);};document.head.appendChild(el);})();}
+  function lfLoad(cb){if(LF==='ok')return cb(true);LFQ.push(cb);if(LF==='loading')return;LF='loading';var src=window.QPS_LF||[],i=0;
+    function done(ok,name){LF=ok?'ok':null;if(window.Shiny&&Shiny.setInputValue)Shiny.setInputValue('qps_lf_src',{src:ok?name:'',n:Math.random()},{priority:'event'});var q=LFQ;LFQ=[];q.forEach(function(f){f(ok);});}
+    (function nx(){if(lfOk())return done(true,i?src[i-1].name:'page');if(i>=src.length)return done(false,'');var s=src[i++];
+      lfSet(s,function(ok,links){if(ok&&lfOk())return done(true,s.name);links.forEach(function(l){l.remove();});nx();});})();}
+
+  /* ---- bilgi penceresi (#qps-k6m) ---- */
+  var TFB=0;   /* Esri yanit vermediyse 10 dk boyunca dogrudan yedek altlik */
+  function mapsIn(root){var o=[];(root?root.querySelectorAll('.qps-k6map'):[]).forEach(function(b){if(b._qps)o.push(b._qps);});return o;}
+  function shell(){return document.getElementById('qps-k6m');}
+  function cur(){var sh=shell();return sh?sh.querySelector('#qps-k6-body .qps-k6c:last-child'):null;}
+  function note(box,msg){var n=box.querySelector('.qps-mapnote');if(!n){n=document.createElement('div');n.className='qps-mapnote';box.appendChild(n);}n.textContent=msg;}
+  function drawMap(box){if(box._qps||box._qpsBusy)return;var d;try{d=JSON.parse(box.getAttribute('data-qps-map')||'{}');}catch(x){return;}box._qpsBusy=1;box.innerHTML='<div class=\"qps-mapmsg\">'+esc(K.w.mload||'')+'</div>';
+    lfLoad(function(ok){box._qpsBusy=0;if(!document.body.contains(box))return;box.innerHTML='';if(!ok){box.innerHTML='<div class=\"qps-mapmsg\">'+esc(K.w.nolib||'')+'</div>';return;}
+      var map=L.map(box,{worldCopyJump:true}),bl={},keyOf={},b0=null,fb=null,ov={};if(map.attributionControl)map.attributionControl.setPrefix('<a href=\"https://leafletjs.com\" target=\"_blank\">Leaflet</a>');
+      (d.bm||[]).forEach(function(b){var l=L.tileLayer(b.url,{attribution:b.att,maxZoom:19,maxNativeZoom:b.mz});bl[b.name]=l;keyOf[b.name]=b.key;if(b.key===d.base)b0=l;});
+      if(!b0){var f=(d.bm||[])[0];if(f)b0=bl[f.name];}
+      if(d.fb){fb=L.tileLayer(d.fb.url,{attribution:d.fb.att,subdomains:d.fb.sub||'abc',maxZoom:19});}
+      var ref=d.ref?L.tileLayer(d.ref.url,{attribution:d.ref.att,maxZoom:19,maxNativeZoom:d.ref.mz,zIndex:5}):null;if(ref)ov[d.ref.name]=ref;
+      var useFb=fb&&TFB&&Date.now()-TFB<600000;(useFb?fb:b0).addTo(map);if(ref&&d.refOn)ref.addTo(map);
+      if(useFb)note(box,K.w.tfb||'');
+      if(!useFb&&b0&&fb){var nl=0,ne=0,sw=false;b0.on('tileload',function(){nl++;});b0.on('tileerror',function(){ne++;});
+        setTimeout(function(){if(sw||nl>0||ne<3||!map.hasLayer(b0))return;sw=true;TFB=Date.now();map.removeLayer(b0);fb.addTo(map);note(box,K.w.tfb||'');
+          var fl=0,fe=0;fb.on('tileload',function(){fl++;});fb.on('tileerror',function(){fe++;});setTimeout(function(){if(!fl&&fe>=3)note(box,K.w.tnone||'');},7000);},7000);}
+      L.control.layers(bl,ov,{collapsed:true}).addTo(map);
+      var pref=function(){var b='';for(var nm in bl)if(map.hasLayer(bl[nm]))b=keyOf[nm];if(b&&window.Shiny)Shiny.setInputValue('k6_map_pref',{base:b,ref:!!(ref&&map.hasLayer(ref)),n:Math.random()},{priority:'event'});};
+      map.on('baselayerchange overlayadd overlayremove',pref);
+      var cl=L.markerClusterGroup({spiderfyOnMaxZoom:true,showCoverageOnHover:false,zoomToBoundsOnClick:true,iconCreateFunction:function(c){var n=c.getChildCount(),s=n<10?30:(n<100?36:42);return L.divIcon({html:'<div><span>'+n+'</span></div>',className:'marker-cluster qps-cl',iconSize:L.point(s,s)});}});
+      map.createPane('qps_hl').style.zIndex=650;var mk={},pts=d.pts||[],hl=[],sel=L.layerGroup().addTo(map);
+      pts.forEach(function(p){var one=p.n<=1,m;
+        if(p.hl){m=L.circleMarker([p.lat,p.lon],{pane:'qps_hl',radius:11,weight:4,color:'#3b82f6',opacity:1,fillColor:p.col,fillOpacity:1});m.bindTooltip(p.n>1?(p.label+' ('+p.n+')'):p.label);m.addTo(map);hl.push(m);}
+        else{m=L.circleMarker([p.lat,p.lon],{radius:one?6:9,weight:one?1:2,color:'#ffffff',fillColor:p.col});if(one)m.bindTooltip(p.label);else m.bindTooltip(String(p.n),{permanent:true,direction:'center',className:'qps-cnt'});cl.addLayer(m);}
+        m.bindPopup(p.popup,{maxWidth:420});m._qpsP=p;mk[p.key]=m;m.on('click',function(){rowsFor(box,p.key);});});
+      map.addLayer(cl);
+      var Q={map:map,cl:cl,mk:mk,sel:sel,pts:pts};box._qps=Q;style(box);
+      if(!pts.length)map.setView([35,30],3);else{var u={};pts.forEach(function(p){u[p.lat.toFixed(4)+' '+p.lon.toFixed(4)]=1;});if(Object.keys(u).length<=1)map.setView([pts[0].lat,pts[0].lon],6);else map.fitBounds(L.latLngBounds(pts.map(function(p){return [p.lat,p.lon];})),{padding:[24,24],maxZoom:8});}
+      setTimeout(function(){map.invalidateSize();},150);});}
+  /* soluk: kapsam esigi (fd) ya da \"Kapsama gore suz\" seciminin disinda kalan kisi.
+     v6.8 saha S10: secim satir (ornek) duzeyinde, sunucudaki k6_fsel ile ayni kural: en yuksek N (SNP'ye gore; esitlikte
+     tablonun kaynak sirasi data-o), yoksa esik, ikisi de bossa hepsi. I = gecen ornekler, P = gecen kisiler (harita). */
+  function fsel(c){var a=c.querySelector('#k6_f_thr'),b=c.querySelector('#k6_f_top');if(!a&&!b)return null;var thr=parseFloat(a&&a.value),top=parseInt(b&&b.value,10);
+    var rows=[].slice.call(c.querySelectorAll('.qps-k6tbl tbody tr[data-id]'));var v=rows.map(function(r){var s=parseFloat(r.getAttribute('data-snp'));return {id:r.getAttribute('data-id'),p:r.getAttribute('data-person'),s:isFinite(s)?s:-1,o:parseInt(r.getAttribute('data-o'),10)||0};});var ok;
+    if(top>0){ok=v.slice().sort(function(x,y){return (y.s-x.s)||(x.o-y.o);}).slice(0,top);}else if(thr>0)ok=v.filter(function(x){return x.s>=thr;});else ok=v;
+    var I={},P={};ok.forEach(function(x){I[x.id]=1;P[x.p]=1;});return {I:I,P:P};}
+  function filtSel(c){var F=fsel(c);return F?F.P:null;}
+  /* v6.8 saha S10: tablo iki grup -- suzgeci gecenler ustte (yesil), kalanlar altta (kirmizi, soluk); grup basliklari sayili.
+     Grup icinde gecerli sutun siralamasi korunur. Suzme bolumu yoksa (olagan etiket penceresi) dokunulmaz. */
+  window.qpsFiltRegroup=function(c){var t=c&&c.querySelector('.qps-k6tbl');if(!t)return;var tb=t.tBodies[0];[].slice.call(tb.querySelectorAll('tr.qps-fgrp')).forEach(function(r){r.remove();});
+    var F=fsel(c);if(!F){[].slice.call(tb.rows).forEach(function(r){r.classList.remove('qps-fin','qps-fout');});return;}
+    var ins=[],outs=[];[].slice.call(tb.rows).forEach(function(r){var on=!!F.I[r.getAttribute('data-id')];r.classList.toggle('qps-fin',on);r.classList.toggle('qps-fout',!on);(on?ins:outs).push(r);});
+    var nc=(t.tHead&&t.tHead.rows[0])?t.tHead.rows[0].cells.length:8;
+    var hd=function(txt,cl){var tr=document.createElement('tr');tr.className='qps-fgrp '+cl;var td=document.createElement('td');td.colSpan=nc;td.textContent=txt;tr.appendChild(td);return tr;};
+    if(ins.length)tb.appendChild(hd((t.getAttribute('data-fin')||'%s').replace('%s',ins.length),'qps-fgrp-in'));ins.forEach(function(r){tb.appendChild(r);});
+    if(outs.length)tb.appendChild(hd((t.getAttribute('data-fout')||'%s').replace('%s',outs.length),'qps-fgrp-out'));outs.forEach(function(r){tb.appendChild(r);});};
+  function style(box){var Q=box._qps;if(!Q)return;var c=box.closest('.qps-k6c'),P=c?filtSel(c):null;
+    Q.pts.forEach(function(p){if(p.hl)return;var m=Q.mk[p.key];if(!m)return;var f=p.fd||(P&&!P[p.person]),one=p.n<=1;m.setStyle({opacity:f?.35:(one?.9:.95),fillOpacity:f?.25:.9});});}
+  function rowsFor(box,key){var c=box.closest('.qps-k6c');if(!c)return;var rs=c.querySelectorAll('.qps-k6tbl tbody tr'),first=null;rs.forEach(function(r){var on=r.getAttribute('data-key')===key;r.classList.toggle('table-active',on);if(on&&!first)first=r;});
+    if(first){var sc=first.closest('.qps-k6tw');if(sc){var t=first.offsetTop-sc.clientHeight/2;sc.scrollTo({top:Math.max(0,t),behavior:'smooth'});}}}
+  function markFor(c,r){var box=c.querySelector('.qps-k6map'),Q=box&&box._qps;if(!Q)return;var key=r.getAttribute('data-key');Q.sel.clearLayers();var m=key&&(Q.mk[key]);if(!m)return;var ll=m.getLatLng();
+    var ring=function(){Q.sel.clearLayers();L.circleMarker(ll,{radius:14,weight:3,color:'#f59e0b',fill:false,interactive:false}).addTo(Q.sel);};if(Q.cl.hasLayer(m))Q.cl.zoomToShowLayer(m,function(){Q.map.setView(ll,Math.max(Q.map.getZoom(),9));ring();});else{Q.map.setView(ll,9);ring();}}
+  function initTbl(c){var t=c.querySelector('.qps-k6tbl');if(!t||t._qps)return;t._qps=1;
+    t.addEventListener('click',function(e){if(hit(e)||(e.target.closest&&e.target.closest('a')))return;var th=e.target.closest&&e.target.closest('thead th');
+      if(th){var ix=[].indexOf.call(th.parentNode.children,th),num=th.getAttribute('data-t')==='n',dir=th.getAttribute('data-d')==='a'?'d':'a';[].forEach.call(th.parentNode.children,function(h){h.removeAttribute('data-d');});th.setAttribute('data-d',dir);
+        var tb=t.tBodies[0],rs=[].slice.call(tb.rows).filter(function(r){return !r.classList.contains('qps-fgrp');});rs.sort(function(a,b){var x=a.cells[ix].getAttribute('data-v'),y=b.cells[ix].getAttribute('data-v');if(num){x=parseFloat(x);y=parseFloat(y);x=isFinite(x)?x:-Infinity;y=isFinite(y)?y:-Infinity;return dir==='a'?x-y:y-x;}return dir==='a'?String(x).localeCompare(String(y)):String(y).localeCompare(String(x));});rs.forEach(function(r){tb.appendChild(r);});window.qpsFiltRegroup(c);return;}
+      var r=e.target.closest&&e.target.closest('tbody tr');if(!r||r.classList.contains('qps-fgrp'))return;t.querySelectorAll('tbody tr.table-active').forEach(function(x){x.classList.remove('table-active');});r.classList.add('table-active');markFor(c,r);});}
+  function initFilt(c){['k6_f_thr','k6_f_top'].forEach(function(id){var el=c.querySelector('#'+id);if(el&&!el._qps){el._qps=1;el.addEventListener('input',function(){c.querySelectorAll('.qps-k6map').forEach(style);window.qpsFiltRegroup(c);});}});}
+  function initC(c){if(!c)return;c.querySelectorAll('.qps-k6map').forEach(drawMap);initTbl(c);initFilt(c);window.qpsFiltRegroup(c);}
+  function zfix(){var sh=shell(),sm=document.querySelector('#shiny-modal.show');if(!sh)return;var bds=document.querySelectorAll('.modal-backdrop');if(sm){sh.style.zIndex=1065;if(bds.length)bds[bds.length-1].style.zIndex=1060;
+    try{var bi=bootstrap.Modal.getInstance(sm);if(bi&&bi._focustrap){bi._focustrap.deactivate();sh._qpsFT=bi;}}catch(x){}}else{sh.style.zIndex='';for(var i=0;i<bds.length;i++)bds[i].style.zIndex='';}}
+  window.qpsK6Show=function(n){var sh=shell(),c=cur();if(!sh||!c||(n!=null&&String(c.getAttribute('data-n'))!==String(n)))return;PEND=0;
+    var hd=sh.querySelector('.modal-title'),ft=sh.querySelector('.modal-footer'),ct=c.querySelector('.qps-k6c-ttl'),cf=c.querySelector('.qps-k6c-foot');
+    hd.innerHTML='';if(ct)while(ct.firstChild)hd.appendChild(ct.firstChild);ft.innerHTML='';if(cf)while(cf.firstChild)ft.appendChild(cf.firstChild);
+    if(sh.classList.contains('show')){initC(c);return;}var bm=bootstrap.Modal.getOrCreateInstance(sh);sh.querySelector('.modal-dialog').classList.remove('qps-full');bm.show();};
+  $(document).on('show.bs.modal','#qps-k6m',function(){var sm=document.querySelector('#shiny-modal.show');this.style.zIndex=sm?1065:'';});
+  $(document).on('shown.bs.modal','#qps-k6m',function(){zfix();initC(cur());});
+  /* kapanirken yeni bir pencere icerigi geldiyse (hizli tiklama) yalniz eskiler temizlenir, yenisi acilir */
+  $(document).on('hide.bs.modal','#qps-k6m',function(){var c=cur();this._qpsHideN=c?parseInt(c.getAttribute('data-n'),10):0;});
+  $(document).on('hidden.bs.modal','#qps-k6m',function(){var sh=this,sm=document.querySelector('#shiny-modal.show');if(sh._qpsFT){try{if(sm)sh._qpsFT._focustrap.activate();}catch(x){}sh._qpsFT=null;}
+    if(sm){document.body.classList.add('modal-open');document.body.style.overflow='hidden';}var b=sh.querySelector('#qps-k6-body'),hn=sh._qpsHideN||0,nw=null;
+    [].slice.call(b.querySelectorAll('.qps-k6c')).forEach(function(c){if(parseInt(c.getAttribute('data-n'),10)>hn){nw=c;return;}c.querySelectorAll('.qps-k6map').forEach(function(x){if(x._qps){try{x._qps.map.remove();}catch(e){}x._qps=null;}});if(window.Shiny&&Shiny.unbindAll)Shiny.unbindAll(c);c.remove();});
+    if(nw)setTimeout(function(){window.qpsK6Show(nw.getAttribute('data-n'));},0);});
+  /* Shiny penceresi acilirken bilgi penceresi aciksa kapanir (alta dusmesin) */
+  $(document).on('show.bs.modal','#shiny-modal',function(){var sh=shell();if(sh&&sh.classList.contains('show')){try{bootstrap.Modal.getInstance(sh).hide();}catch(x){}}});
+
+  /* tarayici: \"i\" ekleme */
+  var SKIP='input,textarea,select,option,pre,code,script,style,button,.btn,.selectize-control,.selectize-dropdown,.qps-info,.navbar,.nav-link,.modal-title,.dropdown-menu,.qps-noinfo,.leaflet-control,.shiny-notification,.qps-ctx,.qps-rubber,.qps-toast';
+  var NUM=/^[-+0-9.,eE%\\s]+$/;
+  function addI(el,k){var sp=document.createElement('span');sp.className='qps-info';sp.setAttribute('data-qps-k',k);sp.title=K.tip;sp.textContent='i';el.appendChild(sp);}
+  function scanEl(root){if(!root||root.nodeType!==1)return;var list=[];if(root.matches&&root.matches('td,th,span,div,li,b,strong,[data-qps-k]'))list.push(root);
+    var q=root.querySelectorAll?root.querySelectorAll('td,th,span,div,li,b,strong,[data-qps-k]'):[];for(var i=0;i<q.length;i++)list.push(q[i]);
+    for(var j=0;j<list.length;j++){var x=list[j];if(x.classList&&x.classList.contains('qps-info'))continue;var dk=x.getAttribute('data-qps-k');
+      if(dk!==null){var has=false;for(var c=0;c<x.children.length;c++)if(x.children[c].classList.contains('qps-info')){has=true;break;}if(!has&&!x.closest('.selectize-dropdown'))addI(x,dk);continue;}
+      if(x.children.length)continue;var t=(x.textContent||'').trim();if(t.length<2||t.length>160||NUM.test(t))continue;if(!(K.l[t]||K.i[t]))continue;if(x.closest(SKIP))continue;addI(x,t);}}
+  function scanAll(){if(document.body)scanEl(document.body);}
+  var pend=[],tm=null;function flush(){tm=null;var a=pend;pend=[];for(var i=0;i<a.length;i++)if(document.body.contains(a[i]))scanEl(a[i]);}
+  function k4gone(n){return n.nodeType===1&&((n.classList&&n.classList.contains('qps-k4m'))||(n.querySelector&&n.querySelector('.qps-k4m')));}
+  var mo=new MutationObserver(function(ms){var k4=false,k6=null;for(var i=0;i<ms.length;i++){var m=ms[i];
+      if(m.type==='childList'){var tg=m.target;if(tg&&tg.closest&&tg.closest('.selectize-dropdown-content'))DDT=Date.now();
+        for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];if(n.nodeType===1){if(n.classList&&n.classList.contains('qps-k6c'))k6=n;if(!(n.classList&&n.classList.contains('qps-info')))pend.push(n);}else if(n.nodeType===3&&n.parentNode)pend.push(n.parentNode);}
+        for(var r=0;r<m.removedNodes.length;r++)if(k4gone(m.removedNodes[r]))k4=true;}
+      else if(m.type==='characterData'&&m.target.parentNode)pend.push(m.target.parentNode);}
+    if(k4&&!document.querySelector('.qps-k4m')&&window.Shiny&&Shiny.setInputValue)Shiny.setInputValue('k4_lost',Math.random(),{priority:'event'});
+    if(k6)setTimeout(function(){window.qpsK6Show(k6.getAttribute('data-n'));},0);
+    if(pend.length&&!tm)tm=setTimeout(flush,120);});
+  document.addEventListener('DOMContentLoaded',function(){mo.observe(document.body,{childList:true,subtree:true,characterData:true});});
+  function setKeys(m){var o=function(a){var r={};(a||[]).forEach(function(x){r[x]=1;});return r;};K.l=o(m.l);K.i=o(m.i);K.ic=(m.ic&&!Array.isArray(m.ic))?m.ic:{};K.lc=(m.lc&&!Array.isArray(m.lc))?m.lc:{};K.pend=m.pend||'';K.low=o(m.low);K.ass=(m.ass&&!Array.isArray(m.ass))?m.ass:{};K.tip=m.tip||K.tip;K.w=(m.w&&!Array.isArray(m.w))?m.w:K.w;scanAll();}
+  $(document).on('shiny:connected',function(){Shiny.addCustomMessageHandler('qps_info_keys',setKeys);
+    Shiny.addCustomMessageHandler('qps_k6_ack',function(m){PEND=0;});
+    Shiny.addCustomMessageHandler('qps_k6_hide',function(m){var sh=shell();if(sh&&sh.classList.contains('show')){try{bootstrap.Modal.getInstance(sh).hide();}catch(x){}}});});
+})();
+")), tags$style(HTML("
+#qps-busy{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:2100;padding:4px 14px 5px;border-radius:10px;background:rgba(245,158,11,.96);color:#111;font-size:.8rem;line-height:1.35;display:none;pointer-events:none;max-width:min(900px,82vw);box-shadow:0 2px 10px rgba(0,0,0,.35);}
+#qps-busy.on{display:block;}
+#qps-busy .qb-h{font-weight:700;white-space:nowrap;}
+#qps-busy .qb-dots{display:inline-block;margin:0 7px 0 2px;}
+#qps-busy .qb-dots i{display:inline-block;width:5px;height:5px;margin:0 1.5px;border-radius:50%;background:#111;vertical-align:middle;opacity:.2;animation:qpsBusyDot 1.2s infinite ease-in-out;}
+#qps-busy .qb-dots i:nth-child(2){animation-delay:.2s;}
+#qps-busy .qb-dots i:nth-child(3){animation-delay:.4s;}
+@keyframes qpsBusyDot{0%,80%,100%{opacity:.2;transform:translateY(0);}40%{opacity:1;transform:translateY(-3px);}}
+#qps-busy .qb-s{font-weight:400;opacity:.85;}
+#qps-busy .qb-c{font-weight:600;margin-top:2px;}
+#qps-busy .qb-t{margin-top:1px;}
+")), tags$script(HTML("
+  /* v6.8 saha S9: ust gosterge -- \"Program calisiyor\" + hareketli uc nokta + gecen sure; altinda o an calisan is ve neyi
+     bekledigi (sunucunun qps_busy_step iletileri; sunucu mesgulken de hemen gelir). Aciklama yoksa islemin adi (safe_run).
+     Sunucu 1 sn'den uzun mesgulse gorunur; bosa cikinca kalkar. */
+  (function(){
+    var B={on:false,t0:0,ts:0,h:'',t:'',k:'',f:'',tm:null,sw:null},W={};
+    function fmt(s){return (W.sec||'%s s').replace('%s',s);}
+    function el(){var b=document.getElementById('qps-busy');
+      if(!b){b=document.createElement('div');b.id='qps-busy';b.setAttribute('role','status');b.setAttribute('aria-live','polite');document.body.appendChild(b);}
+      if(!b.querySelector('.qb-h')){b.innerHTML='<div class=\"qb-h\"><span class=\"qb-ti\"></span><span class=\"qb-dots\"><i></i><i></i><i></i></span><span class=\"qb-s\"></span></div><div class=\"qb-c\"></div><div class=\"qb-t\"></div>';}
+      return b;}
+    function draw(){if(!B.on)return;var b=el(),now=Date.now();
+      b.querySelector('.qb-ti').textContent=W.title||'';
+      b.querySelector('.qb-s').textContent=fmt(Math.floor((now-B.t0)/1000));
+      var c=b.querySelector('.qb-c');c.textContent=B.h;c.style.display=B.h?'':'none';
+      var tx=B.t||(B.f?(W.op||'%s').replace('%s',B.f):''),st=B.t&&B.ts?Math.floor((now-B.ts)/1000):0,t=b.querySelector('.qb-t');
+      t.textContent=tx+(st>=2?'  ·  '+fmt(st):'');t.style.display=tx?'':'none';}
+    function reset(){B.h='';B.t='';B.k='';B.f='';B.ts=0;}
+    $(document).on('shiny:busy',function(){if(B.sw||B.on)return;B.t0=Date.now();
+      B.sw=setTimeout(function(){B.sw=null;B.on=true;el().classList.add('on');draw();B.tm=setInterval(draw,500);},1000);});
+    $(document).on('shiny:idle',function(){if(B.sw){clearTimeout(B.sw);B.sw=null;}if(B.tm){clearInterval(B.tm);B.tm=null;}B.on=false;reset();
+      var b=document.getElementById('qps-busy');if(b)b.classList.remove('on');});
+    window.qpsBusyState=function(){return {on:B.on,h:B.h,t:B.t,k:B.k,f:B.f};};
+    $(document).on('shiny:connected',function(){
+      Shiny.addCustomMessageHandler('qps_busy_step',function(m){if(!m)return;
+        if(m.w)W=m.w;
+        if(m.h!==undefined&&m.h!==null)B.h=String(m.h);
+        if(m.t!==undefined&&m.t!==null){if(m.k!==B.k)B.ts=Date.now();B.t=String(m.t);B.k=String(m.k||'');}
+        if(m.f!==undefined&&m.f!==null)B.f=String(m.f);
+        draw();});});
+  })();
+")))
+# v6.8 S3/S6: bilgi penceresi kabugu (Shiny'nin tek penceresinden bagimsiz; icerik sunucudan insertUI ile, baslik ve alt
+# dugmeler tarayicida yerine tasinir)
+qps_k6_shell <- tags$div(id = "qps-k6m", class = "modal fade", tabindex = "-1", `aria-hidden` = "true", tags$div(class = "modal-dialog modal-xl", tags$div(class = "modal-content",
+  tags$div(class = "modal-header", tags$h4(class = "modal-title")), tags$div(class = "modal-body", id = "qps-k6-body"), tags$div(class = "modal-footer"))))
+ui <- page_fluid(title = QPS_VERSION, theme = app_theme, qps_css, qps_head, qps_adv_js, qps_sf_assets, qps_drop_assets, qps_sel_assets, qps_bt_assets, qps_kb_assets, qps_k9_assets, qps_info_assets,
+                 tags$div(class = "p-0", uiOutput("app_ui")), qps_k6_shell)
 
 server <- function(input, output, session) {
 
@@ -6511,9 +8401,20 @@ server <- function(input, output, session) {
   qps_quit_now <- function() { session$sendCustomMessage("qps_closed", list(title = QPS_VERSION, head = tr("qps_closed_head"), text = tr(if (qps_autostop()) "qps_closed_text" else "qps_closed_text_r")))
     later::later(qps_stop_all, 1) }   # ileti tarayiciya ulassin diye 1 sn sonra
   observeEvent(input$qps_quit, {
-    if (length(qps_children())) showModal(modalDialog(title = tr("qps_quit"), tr("qps_quit_busy"), easyClose = TRUE,
+    nr <- length(rv$runs); busy <- length(qps_children()) > 0L
+    if (nr > 0L) showModal(modalDialog(title = tr("qps_quit"), p(sprintf(tr("k16_ask"), nr)), if (busy) p(class = "text-danger", tr("qps_quit_busy")), easyClose = TRUE,   # v6.8 (K16)
+      footer = tagList(modalButton(tr("qps_quit_cancel")), actionButton("k16_nosave", tr("k16_nosave"), class = "btn-outline-danger"), actionButton("k16_save", tr("k16_save"), class = "btn-primary"))))
+    else if (busy) showModal(modalDialog(title = tr("qps_quit"), tr("qps_quit_busy"), easyClose = TRUE,
       footer = tagList(modalButton(tr("qps_quit_cancel")), actionButton("qps_quit_yes", tr("qps_quit_yes"), class = "btn-danger"))))
     else qps_quit_now() })
+  # v6.8 (K16): yalniz "Programi kapat"taki soruyla; baska kapanmada (pencere, konsol, .bat'li kendiliginden kapanma) yazilmaz.
+  k16_save_now <- function() { st <- list(v = QPS_VERSION, t = format(Sys.time(), "%Y-%m-%d %H:%M:%S"), runs = isolate(rv$runs), batches = isolate(rv$batches), prefix = isolate(rv$prefix))
+    tmp <- paste0(K16_FILE, ".tmp"); saveRDS(st, tmp); if (file.exists(K16_FILE)) unlink(K16_FILE); if (!file.rename(tmp, K16_FILE)) stop("could not write ", K16_FILE)
+    console_add(sprintf("[%s] %d accumulated run(s) saved to %s", format(Sys.time(), "%H:%M:%S"), length(st$runs), K16_FILE)); invisible(TRUE) }
+  observeEvent(input$k16_save, { removeModal()
+    ok <- tryCatch({ k16_save_now(); TRUE }, error = function(e) { showNotification(sprintf(tr("k16_save_err"), conditionMessage(e)), type = "error", duration = NULL); FALSE })
+    if (ok) qps_quit_now() })
+  observeEvent(input$k16_nosave, { removeModal(); qps_quit_now() })
   observeEvent(input$qps_quit_yes, { removeModal(); qps_quit_now() })
   # is suruyorsa sekme kapatma / yenileme tarayici onayi ister (2 sn'de bir; yalniz degisince gonderilir)
   qps_busy_last <- NA
@@ -6523,12 +8424,20 @@ server <- function(input, output, session) {
   # v6.1 ADIM 2a (K17): sunucu tarafli secicilerin arama ucu qps_selectize_json'a baglanir (siralama, sonra kesme).
   # Kayit adi girdinin kimligidir; ayni adla yeniden kayit Shiny'ninkinin yerine gecer (ayni URL). Sinama
   # oturumunda (downloads yok) sessizce atlanir.
+  # v6.8 S7: DONUSUM guncellemesi (merge = list(base, rn, gone, strict)): tarayici, ardindan gelen ayni secimli kutu
+  # guncellemesini kutunun o anki icerigine uygular (base = sunucunun gordugu secim; rn = eski -> yeni ad; gone = artik olmayan
+  # etiketler; cok sayida etiket dustuyse (panel degisimi) strict: sunucunun secimi + sonradan secilenler). merge yoksa
+  # (Temizle, setten doldur, kosuyu geri yukle ...) sunucunun secimi aynen uygulanir.
+  sel_merge_send <- function(id, val, m) { g <- as.character(m$gone %||% character(0)); st <- isTRUE(m$strict) || length(g) > 3000L; rn <- m$rn
+    session$sendCustomMessage("qps_sel_merge", list(id = id, val = I(as.character(val %||% character(0))), base = I(as.character(m$base %||% character(0))),
+      rn = if (length(rn)) as.list(stats::setNames(as.character(rn), names(rn))) else NULL, gone = I(if (st) character(0) else g), strict = st)) }
   .qps_usi <- updateSelectizeInput
-  updateSelectizeInput <- function(session, inputId, ..., choices = NULL, server = FALSE) {
+  updateSelectizeInput <- function(session, inputId, ..., choices = NULL, selected = NULL, server = FALSE, merge = NULL) {
     # v6.2 (K3): secim kutusuna duz etiket listesi gelirse sample ID satirlari + bireysel girdiler eklenir (her cagri yeri).
     if (isTRUE(server) && inputId %in% names(K4_BOXES) && length(choices) && is.null(names(choices)))
       choices <- box_choices(choices, isolate(rv$labelmap), c(isolate((rv$split_ent %||% SPLIT_EMPTY)$VirtualLabel), isolate(rv$pdm_extra)))   # v6.3 test
-    r <- .qps_usi(session, inputId, ..., choices = choices, server = server)
+    if (isTRUE(server) && is.list(merge) && !is.null(selected)) sel_merge_send(inputId, selected, merge)   # v6.8 S7
+    r <- .qps_usi(session, inputId, ..., choices = choices, selected = selected, server = server)
     if (isTRUE(server)) tryCatch({ d <- session$downloads$get(inputId); if (!is.null(d$data)) session$registerDataObj(inputId, d$data, qps_selectize_json) }, error = function(e) NULL)
     invisible(r)
   }
@@ -6579,7 +8488,7 @@ server <- function(input, output, session) {
   # Secenekleri yalnizca GEREKTIGINDE gonder (21k etiketi her dilde 11 kutuya
   # yollamak acilisi kilitliyordu). snap: geri yuklenecek secimler.
   # SAF fonksiyon: hicbir reaktif deger OKUMAZ/YAZMAZ -> onFlushed icinde guvenli.
-  send_choices <- function(ids, labs, labelmap, ids_all, snap = list(), tgt_extra = character(0)) {
+  send_choices <- function(ids, labs, labelmap, ids_all, snap = list(), tgt_extra = character(0), merge = TRUE) {
     if (!length(labs) || !length(ids)) return(invisible(NULL))
     keep <- function(nm) intersect(snap[[nm]] %||% character(0), if (nm %in% names(K4_BOXES)) c(labs, tgt_extra) else labs)   # v6.2 (K3)
     for (nm in ids) {
@@ -6588,7 +8497,8 @@ server <- function(input, output, session) {
       } else if (nm == "vfam_samples") {
         updateSelectizeInput(session, "vfam_samples", choices = ids_all, server = TRUE)
       } else {
-        updateSelectizeInput(session, nm, choices = if (nm %in% names(K4_BOXES)) box_choices(labs, labelmap, tgt_extra) else labs, selected = keep(nm), server = TRUE)
+        updateSelectizeInput(session, nm, choices = if (nm %in% names(K4_BOXES)) box_choices(labs, labelmap, tgt_extra) else labs, selected = keep(nm), server = TRUE,
+          merge = if (isTRUE(merge) && nm %in% names(K4_BOXES)) list(base = snap[[nm]]))   # v6.8 S7
       }
     }
     invisible(NULL)
@@ -6637,7 +8547,7 @@ server <- function(input, output, session) {
       rot_allsnps = input$rot_allsnps, rot_fleg = input$rot_fleg,
       fst_maxmiss = input$fst_maxmiss, fst_blgsize = input$fst_blgsize,
       fst_adjph = input$fst_adjph, fst_autoonly = input$fst_autoonly,
-      enable_false = input$enable_false, split_ind = input$split_ind, seq_on = input$seq_on)
+      enable_false = input$enable_false, split_ind = input$split_ind, seq_on = input$seq_on, kin_on = input$kin_on, cov_min = input$cov_min, cov_drop = input$cov_drop)
     labs_now  <- rv$labels          # <-- burada okumak GUVENLI (reaktif baglam)
     ent_now   <- c((rv$split_ent %||% SPLIT_EMPTY)$VirtualLabel, rv$pdm_extra)   # v6.1 DUZELTME + v6.3 test
     map_now   <- rv$labelmap
@@ -6655,11 +8565,11 @@ server <- function(input, output, session) {
     # UI yeniden cizildikten SONRA: yalnizca DUZ verilerle calis (rv$ yok!)
     session$onFlushed(function() {
       # DIKKAT: burasi reaktif baglam DEGILDIR -> yalnizca duz veri + saf fonksiyon.
-      send_choices(ids_needed, labs_now, map_now, idsall, snap, tgt_extra = ent_now)
-      for (nm in c("rot_min","rot_max","rot_pfull","rot_pnested","fst_maxmiss","fst_blgsize"))
+      send_choices(ids_needed, labs_now, map_now, idsall, snap, tgt_extra = ent_now, merge = FALSE)   # v6.8 S7: UI yeni kuruldu
+      for (nm in c("rot_min","rot_max","rot_pfull","rot_pnested","fst_maxmiss","fst_blgsize","cov_min"))
         if (!is.null(snap[[nm]])) updateNumericInput(session, nm, value = snap[[nm]])
       for (nm in c("png_res","respreset")) if (!is.null(snap[[nm]])) updateSelectInput(session, nm, selected = snap[[nm]])
-      for (nm in c("rot_allsnps","rot_fleg","fst_adjph","fst_autoonly","enable_false","split_ind","seq_on"))
+      for (nm in c("rot_allsnps","rot_fleg","fst_adjph","fst_autoonly","enable_false","split_ind","seq_on","kin_on","cov_drop"))
         if (!is.null(snap[[nm]])) update_switch(nm, value = isTRUE(snap[[nm]]))
       updateSelectInput(session, "rset",       choices = rsets, selected = sel_sets$rset %||% rsets[1])
       updateSelectInput(session, "rset_edit",  choices = rsets, selected = sel_sets$rset_edit %||% rsets[1])
@@ -6725,6 +8635,11 @@ server <- function(input, output, session) {
                        xsets = list())   # v6.4 test: ek setler (xs_check_set ciktilari, eklenme sirasi)
 
   updateSelectInput(session, "png_res", selected = defs$png_res)
+  if (isTRUE(defs$def_kin)) session$onFlushed(function() update_switch("kin_on", value = TRUE), once = TRUE)   # v6.8 (K10): ilk cizimden sonra
+  observeEvent(input$kin_on, { v <- isTRUE(input$kin_on); if (!identical(v, isTRUE(rv$defx$def_kin))) def_store(def_kin = v) }, ignoreInit = TRUE)
+  # v6.8 (K10): akrabalik denetimi arka plan argumani (qpAdm ve rotasyon)
+  kin_arg <- function(pfx, orig) { kf <- qps_kin_bg; environment(kf) <- globalenv()
+    list(fun = kf, cache = file.path(CACHE_BASE, "kin_cache.rds"), nsnp = QPS_KIN_SNP, maxind = QPS_KIN_MAXIND, psig = tryCatch(qps_panel_sig(pool_psig_src(pfx, orig)), error = function(e) "")) }
   # v6.1: varsayilan set, son klasorler, set gecmisi ve varsayilan Right/Left adlari da ayni dosyada (rv$defx).
   save_defaults <- function() saveRDS(c(list(right = rv$right_sets, left = rv$left_sets, png_res = input$png_res %||% "1280x800"), rv$defx), DEF_FILE)
 
@@ -6768,7 +8683,7 @@ server <- function(input, output, session) {
     for (i in which(!tok & !(x %in% labs) & !(x %in% regv))) { v <- x[i]; hit <- FALSE
       cand <- labs[startsWith(v, paste0(labs, "_"))]
       for (L in cand[order(-nchar(cand))]) { id <- substring(v, nchar(L) + 2L)
-        if (id %in% c(rv$labelmap[[L]], rv$base_labelmap[[L]])) { out[i] <- ind_ensure(L, id); hit <- TRUE; break } }
+        if (id %in% c(rv$labelmap[[L]], xs_base()[[L]])) { out[i] <- ind_ensure(L, id); hit <- TRUE; break } }   # v6.8 (K8)
       if (!hit) { miss <- c(miss, v); out[i] <- NA_character_ } }
     list(ok = unique(out[!is.na(out)]), miss = miss)
   }
@@ -6776,7 +8691,7 @@ server <- function(input, output, session) {
   ind_resolve <- function(id, v) {
     v <- as.character(v %||% character(0)); if (!any(grepl("\u0001", v, fixed = TRUE))) return(invisible(FALSE))
     out <- sel_valid(v)
-    updateSelectizeInput(session, id, choices = rv$labels, selected = out, server = TRUE)
+    updateSelectizeInput(session, id, choices = rv$labels, selected = out, server = TRUE, merge = list(base = v))   # v6.8 S7
     invisible(TRUE)
   }
   for (bx in names(K4_BOXES)) local({ id <- bx
@@ -6805,7 +8720,8 @@ server <- function(input, output, session) {
   }
   run_prefix <- function(ic) if (is.null(ic$sp) && !isTRUE(ic$pdm)) eff_prefix() else split_prefix(ic$vfam)   # v6.3 test: + on tanimli kurallar
   run_vkey <- function(ic) if (is.null(ic$sp) && !isTRUE(ic$pdm)) pool_vkey() else paste0(vfam_hash(ic$vfam), "#", labfile_fp(rv$prefix))
-  set_sel <- function(id, sel) updateSelectizeInput(session, id, choices = if (identical(id, "target")) tgt_choices(rv$labels) else rv$labels, selected = sel, server = TRUE)
+  set_sel <- function(id, sel, base = NULL) updateSelectizeInput(session, id, choices = if (identical(id, "target")) tgt_choices(rv$labels) else rv$labels, selected = sel, server = TRUE,
+    merge = if (!is.null(base)) list(base = base))   # v6.8 S7: base verilirse ekleme / donusum (kutunun o anki icerigine)
 
   load_labels <- function(path) {
     labs <- tryCatch(read_pop_labels(path), error = function(e) { showNotification(paste0(tr("msg_label_read_fail"), ": ", conditionMessage(e)), type = "error", duration = NULL); character(0) })
@@ -6820,6 +8736,8 @@ server <- function(input, output, session) {
   # artik olmayan degerler duser. Hesaplanan secimler sel_snap$v'de (rv$labels gozlemcisi ayni degerleri kullanir).
   sel_snap <- new.env(parent = emptyenv())
   apply_vfam_to_ui <- function(notify = TRUE, rename = NULL) {
+    old <- as.character(isolate(rv$labels) %||% character(0))   # v6.8 S7: dusen etiketler icin
+    qps_step("bs_vfam", length(isolate(rv$base_labels) %||% character(0)))   # v6.8 S9
     m <- vfam_apply_labels(xs_base(), rv$vfam)   # v6.4 test: panel + ek set etiketleri
     xmk <- xs_marks(); if (length(xmk)) attr(m, "xmark") <- xmk[intersect(names(xmk), names(m))]
     labs <- sort(unique(names(m)))
@@ -6827,8 +8745,9 @@ server <- function(input, output, session) {
     rv$labelmap <- m; rv$labels <- labs
     rv$id_df <- if (length(m)) data.frame(id = unlist(m, use.names = FALSE), label = rep(names(m), lengths(m)), stringsAsFactors = FALSE) else data.frame(id = character(0), label = character(0))
     r0 <- split_reg(); if (nrow(r0)) rv$split_ent <- r0[r0$SampleID %in% rv$id_df$id, , drop = FALSE]   # v6.1 DUZELTME
-    tx <- tgt_choices(labs); ns <- list()
-    for (id in names(K4_BOXES)) { v <- as.character(isolate(input[[id]]) %||% character(0))
+    tx <- tgt_choices(labs); ns <- list(); bs <- list()
+    gone <- setdiff(old, tx); if (length(rename)) gone <- setdiff(gone, names(rename))   # v6.8 S7
+    for (id in names(K4_BOXES)) { v <- as.character(isolate(input[[id]]) %||% character(0)); bs[id] <- list(v)
       if (length(rename) && length(v)) { h <- v %in% names(rename); v[h] <- unname(rename[v[h]]) }
       ns[id] <- list(intersect(unique(v), tx)) }   # v6.2 (K3): her kutuda bireysel girdiler de gecerli
     sel_snap$v <- ns
@@ -6836,11 +8755,12 @@ server <- function(input, output, session) {
     if (length(ss)) { ss <- lapply(ss, function(v) { if (length(rename)) { h <- v %in% names(rename); v[h] <- unname(rename[v[h]]) }; intersect(unique(v), tx) })
       ss <- ss[lengths(ss) > 0]; if (length(ss)) ss <- ss[!duplicated(vapply(ss, seq_key, character(1)))]
       if (!identical(ss, isolate(rv$seq_sets))) rv$seq_sets <- ss }
-    updateSelectizeInput(session, "target", choices = tx, selected = ns$target, server = TRUE)
-    updateSelectizeInput(session, "left",  choices = labs, selected = ns$left,  server = TRUE)
-    updateSelectizeInput(session, "right", choices = labs, selected = ns$right, server = TRUE)
+    mg <- function(id) list(base = bs[[id]], rn = rename, gone = gone)   # v6.8 S7: tarayicida kutunun o anki icerigine
+    updateSelectizeInput(session, "target", choices = tx, selected = ns$target, server = TRUE, merge = mg("target"))
+    updateSelectizeInput(session, "left",  choices = labs, selected = ns$left,  server = TRUE, merge = mg("left"))
+    updateSelectizeInput(session, "right", choices = labs, selected = ns$right, server = TRUE, merge = mg("right"))
     for (id in setdiff(names(K4_BOXES), c("target", "left", "right")))
-      if (length(isolate(input[[id]]))) updateSelectizeInput(session, id, choices = labs, selected = ns[[id]], server = TRUE)
+      if (length(isolate(input[[id]]))) updateSelectizeInput(session, id, choices = labs, selected = ns[[id]], server = TRUE, merge = mg(id))
     updateSelectizeInput(session, "vfam_pick_lab", choices = labs, server = TRUE)
     updateSelectizeInput(session, "vfam_samples", choices = rv$id_df$id, server = TRUE)
     if (notify) showNotification(tr("msg_vfam_applied"), type = "message")
@@ -6884,7 +8804,7 @@ server <- function(input, output, session) {
   # v6.2 (Ek): havuz icerik baglami. vf = kosunun sanal kurallari (bireysel girdiler dahil). lm her seferinde setin kendi
   # etiketlerinden yeniden kurulur (rv$labelmap ile ayni kural: vfam_apply_labels).
   pool_ctx <- function(vf = rv$vfam) list(orig = if (is.null(rv$prefix)) NULL else normalizePath(rv$prefix, mustWork = FALSE),
-                                          lm = vfam_apply_labels(rv$base_labelmap, vf))
+                                          lm = vfam_lm_base(vf))
   # v5.9 karar 7: diske yazilamayan pop adiyla havuz kurulmasin.
   pops_disk_ok <- function(pops) {
     b <- unique(pops[label_bad(pops)])
@@ -6955,16 +8875,20 @@ server <- function(input, output, session) {
       showNotification(sprintf(tr("k4_done"), sum(u$Kind %in% c("shrunk", "grown", "changed")), sum(u$Kind == "renamed"), sum(u$Kind == "gone")), type = "message", duration = 10) }
   }
   vfam_try <- function(newv, done = NULL, cancel = NULL, notify = FALSE) {
-    eff <- vfam_effects(rv$labelmap, vfam_apply_labels(rv$base_labelmap, newv), k4_sel())
+    eff <- vfam_effects(rv$labelmap, vfam_lm_base(newv), k4_sel())
     if (!nrow(eff$rows)) { vfam_commit(newv, eff$rn, notify); if (is.function(done)) done(); return(invisible(TRUE)) }
     k4_pend(list(v = newv, eff = eff, done = done, cancel = cancel, notify = notify))
-    showModal(modalDialog(title = tr("k4_title"), easyClose = FALSE, p(tr("k4_body")), k4_effect_ui(eff$rows),
+    showModal(modalDialog(title = tr("k4_title"), easyClose = FALSE, div(class = "qps-k4m", p(tr("k4_body")), k4_effect_ui(eff$rows)),
       footer = tagList(actionButton("k4_cancel", tr("ow_cancel")), actionButton("k4_apply", tr("k4_apply"), class = "btn-warning"))))
     invisible(FALSE)
   }
   observeEvent(input$k4_apply, { p <- k4_pend(); k4_pend(NULL); removeModal(); if (is.null(p)) return()
     safe_run({ vfam_commit(p$v, p$eff$rn, p$notify, p$eff); if (is.function(p$done)) p$done() }, tr("op_vfam")) })
   observeEvent(input$k4_cancel, { p <- k4_pend(); k4_pend(NULL); removeModal(); if (!is.null(p) && is.function(p$cancel)) p$cancel() })
+  # v6.8 S6: onay penceresi yanitlanmadan sayfadan kalktiysa (ornegin baska bir pencere yerine gecti) degisiklik uygulanmaz;
+  # vazgecme yolu calisir (harici etiket anahtari geri doner) -- gorunen durum = gercek durum
+  observeEvent(input$k4_lost, { p <- k4_pend(); if (is.null(p)) return(); k4_pend(NULL); if (is.function(p$cancel)) p$cancel()
+    showNotification(tr("k4_lost"), type = "warning", duration = 8); console_add(sprintf("[%s] virtual label confirmation closed without an answer; change not applied", format(Sys.time(), "%H:%M:%S"))) })
   # Harici etiket anahtari: kullanici vazgecince anahtar geri cevrilir (skip: gozlemci bir kez atlanir); programla
   # kapatildiginda (dosya listesi degisti) onay sorulmaz (force).
   ext_sw <- new.env(parent = emptyenv()); ext_sw$skip <- FALSE; ext_sw$force <- FALSE
@@ -6979,7 +8903,7 @@ server <- function(input, output, session) {
     if (length(input$vfam_samples))  ids <- c(ids, input$vfam_samples)
     ids <- unique(ids[nzchar(ids)])
     if (!length(ids)) { showNotification(tr("msg_vfam_pick_any"), type = "error"); return() }
-    orig <- rv$base_labelmap
+    orig <- xs_base()   # v6.8 (K8): ek set bireylerinin ozgun etiketi de
     origlab <- vapply(ids, function(i) { hit <- names(orig)[vapply(orig, function(v) i %in% v, logical(1))]
       if (length(hit)) hit[1] else NA_character_ }, character(1))
     cur <- rv$vfam
@@ -7097,9 +9021,9 @@ server <- function(input, output, session) {
   ext_guard <- function() { if (bg_busy()) { showNotification(tr("ext_busy"), type = "error", duration = 10); return(FALSE) }; TRUE }
   ext_log <- function(...) console_add(sprintf("[%s] external labels: %s", format(Sys.time(), "%H:%M:%S"), paste0(...)))
   ext_recompute <- function() {
-    x <- ext_merge(rv$ext_files, rv$ext_order, rv$ext_ovr, rv$base_labelmap)
+    x <- ext_merge(rv$ext_files, rv$ext_order, rv$ext_ovr, xs_base())   # v6.8 (K8): panel + ek set kimlikleri
     if (is.null(x)) { rv$ext_res <- NULL; rv$ext_map <- NULL; rv$ext_rep <- NULL; rv$ext_file <- NULL; return(invisible(NULL)) }
-    rep <- ext_overlap_report(x$map[, c("SampleID", "Label")], rv$base_labelmap); rep$File <- x$map$File
+    rep <- ext_overlap_report(x$map[, c("SampleID", "Label")], xs_base()); rep$File <- x$map$File
     rv$ext_res <- x; rv$ext_map <- x$map[, c("SampleID", "Label")]; rv$ext_rep <- rep
     rv$ext_file <- paste(vapply(rv$ext_files[x$on], function(f) f$name, ""), collapse = ", ")
     invisible(NULL)
@@ -7125,7 +9049,7 @@ server <- function(input, output, session) {
   # drop = TRUE: dosya tarayiciya birakildi; disk yolu yok, oturumun gecici klasorundeki kopyasi okunur. Ayni dosya
   # ikinci kez eklenmez: diskten eklenende yol ayni, birakilanda ad + md5 ayni.
   add_ext_paths <- function(paths, names = basename(paths), drop = FALSE) {
-    known <- unlist(rv$base_labelmap, use.names = FALSE)
+    known <- unlist(xs_base(), use.names = FALSE)   # v6.8 (K8)
     if (!length(known)) { showNotification(tr("ext_need_labels"), type = "error"); return() }
     if (!ext_guard()) return()
     files <- rv$ext_files; new <- character(0)
@@ -7171,7 +9095,7 @@ server <- function(input, output, session) {
   output$ext_files_tbl <- renderDT({
     lang_rv(); ord <- rv$ext_order
     if (!length(ord)) return(adv_info_dt(tr("ext_none")))
-    f <- rv$ext_files[ord]; known <- unlist(rv$base_labelmap, use.names = FALSE)
+    f <- rv$ext_files[ord]; known <- unlist(xs_base(), use.names = FALSE)   # v6.8 (K8)
     d <- data.frame(No = seq_along(ord), File = vapply(f, function(z) z$name, ""), Type = vapply(f, function(z) z$ext, ""),
       Rows = vapply(f, function(z) nrow(z$df), integer(1)), IDs = vapply(f, function(z) length(unique(z$df$SampleID)), integer(1)),
       Matched = vapply(f, function(z) sum(unique(z$df$SampleID) %in% known), integer(1)),
@@ -7216,7 +9140,7 @@ server <- function(input, output, session) {
   output$ext_conf <- renderDT({
     lang_rv(); x <- rv$ext_res; c0 <- if (is.null(x)) NULL else x$res$conf
     if (is.null(c0)) return(adv_info_dt(tr("advi_conf_none")))
-    known <- unlist(rv$base_labelmap, use.names = FALSE); olab <- rep(names(rv$base_labelmap), lengths(rv$base_labelmap))
+    xb <- xs_base(); known <- unlist(xb, use.names = FALSE); olab <- rep(names(xb), lengths(xb))   # v6.8 (K8)
     oid <- intersect(x$orig_ids, c0$SampleID)
     merge_conf_dt(merge_conf_frame(c0, unname(ext_names()[x$on]), list(ids = oid, lab = stats::setNames(olab[match(oid, known)], oid), name = tr("ext_keep_orig"))))
   }, server = TRUE)
@@ -7225,7 +9149,7 @@ server <- function(input, output, session) {
     if (is.null(c0) || !length(i)) { showNotification(tr("advi_pick_rows"), type = "warning"); return() }
     k <- input$ext_src_pick; if (is.null(k) || !(k %in% c(x$on, EXT_ORIG)) || !ext_guard()) return()
     ids <- c0$SampleID[i[i <= nrow(c0)]]
-    has <- if (identical(k, EXT_ORIG)) ids %in% unlist(rv$base_labelmap, use.names = FALSE) else ids %in% rv$ext_files[[k]]$df$SampleID
+    has <- if (identical(k, EXT_ORIG)) ids %in% unlist(xs_base(), use.names = FALSE) else ids %in% rv$ext_files[[k]]$df$SampleID   # v6.8 (K8)
     o <- rv$ext_ovr; o <- o[!names(o) %in% ids[has]]; o[ids[has]] <- k; rv$ext_ovr <- o; ext_after_change()
     showNotification(sprintf(tr("msg_advi_ovr"), sum(has), sum(!has)), type = "message", duration = 8)
     ext_log(sum(has), " row choice(s) -> ", if (identical(k, EXT_ORIG)) "keep original label" else rv$ext_files[[k]]$name)
@@ -7244,7 +9168,7 @@ server <- function(input, output, session) {
     rep <- rv$ext_rep; if (is.null(rep)) return(character(0))
     bad <- unique(rep$ExternalLabel[rep$Status == "CONFLICT" & label_bad(rep$ExternalLabel)])
     if (!length(bad)) return(character(0))
-    label_fix_unique(bad, setdiff(union(names(rv$base_labelmap), unique(rep$ExternalLabel)), bad))
+    label_fix_unique(bad, setdiff(union(names(xs_base()), unique(rep$ExternalLabel)), bad))   # v6.8 (K8)
   })
   observeEvent(input$ext_fix_labels, safe_run({
     fx <- ext_bad_fix(); if (!length(fx) || is.null(rv$ext_map)) return()
@@ -7253,7 +9177,7 @@ server <- function(input, output, session) {
       for (k in names(f)) { d <- f[[k]]$df; h <- d$Label %in% names(fx); d$Label[h] <- unname(fx[d$Label[h]]); f[[k]]$df <- d }
       rv$ext_files <- f; ext_after_change()
     } else { m <- rv$ext_map; h <- m$Label %in% names(fx); m$Label[h] <- unname(fx[m$Label[h]])
-      rv$ext_map <- m; rv$ext_rep <- ext_overlap_report(m, rv$base_labelmap) }
+      rv$ext_map <- m; rv$ext_rep <- ext_overlap_report(m, xs_base()) }   # v6.8 (K8)
     showNotification(sprintf(tr("ext_fixed"), length(fx)), type = "message", duration = 8)
   }, tr("op_extfam")))
   output$extfam_info <- renderUI({
@@ -7266,7 +9190,7 @@ server <- function(input, output, session) {
     n_c <- sum(rep$Status == "CONFLICT"); n_s <- sum(rep$Status == "SAME"); n_m <- sum(rep$Status == "MISSING")
     x <- rv$ext_res; n_b <- if (is.null(x) || is.null(x$res$conf)) 0L else nrow(x$res$conf)
     # (Ç7-a) bilgi kutusu
-    inf <- if (is.null(x)) ext_info(NULL, NULL, NULL) else ext_info(x$map, rep, rv$base_labelmap)
+    inf <- if (is.null(x)) ext_info(NULL, NULL, NULL) else ext_info(x$map, rep, xs_base())   # v6.8 (K8)
     lst <- function(v) paste0(paste(utils::head(v, 10), collapse = ", "), if (length(v) > 10) sprintf(" \u2026 (+%d)", length(v) - 10) else "")
     infobox <- if (length(inf$multi) || length(inf$existing)) div(class = "alert alert-info py-2 px-2 small mt-2",
       if (length(inf$multi)) div(sprintf(tr("ext_info_multi"), lst(inf$multi))),
@@ -7286,9 +9210,15 @@ server <- function(input, output, session) {
       if (is.null(rep)) { writeLines(tr("ext_none"), file); return() }
       if (!is.null(rep$File)) rep$File <- ext_file_tag(rep$File, rv$ext_order)
       write_overlap_txt(rep, file, rv$prefix %||% "", rv$ext_file %||% "", files = ext_files_frame(rv$ext_files, rv$ext_order),
-                        conf = ext_conf_en(rv$ext_res, rv$ext_files, rv$ext_order, rv$base_labelmap))
+                        conf = ext_conf_en(rv$ext_res, rv$ext_files, rv$ext_order, xs_base()))   # v6.8 (K8)
     })
 
+  # v6.8 (K11 a): harici dosyalarin onbellekte olmayan panel bireyleri bir sonraki taramaya bir kerelik sure ekler
+  k11_act_note <- function() { if (!length(xs_ok_sets())) return(invisible(NULL)); pan <- tryCatch(xs_panel(), error = function(e) NULL); if (is.null(pan) || !k11_snpmajor(pan)) return(invisible(NULL))
+    un <- k11_uncached(k11_extra_ids(), pan); if (!length(un)) return(invisible(NULL)); sec <- k11_rates(nrow(pan$snp))$c1 * length(un)
+    console_add(sprintf("[%s] individual cache: %d panel individual(s) of the external label files / virtual labels are not cached yet; the next panel scan adds ~%.0f s once", format(Sys.time(), "%H:%M:%S"), length(un), sec))
+    if (sec >= 60) showNotification(sprintf(tr("k11_act"), length(un), k11_dk(sec)), type = "message", duration = 12)
+    invisible(NULL) }
   # Aktiflestirince: harici eslemeyi sanal etiket kurallarina cevir
   observeEvent(input$ext_active, safe_run({
     if (isTRUE(ext_sw$skip)) { ext_sw$skip <- FALSE; return() }   # v6.2 (K4): vazgecme / programla geri cevirme
@@ -7312,7 +9242,10 @@ server <- function(input, output, session) {
       if (!"Source" %in% names(manual)) manual$Source <- if (nrow(manual)) "manual" else character(0)
       vfam_try(rbind(manual, add), notify = TRUE, done = function() {
         showNotification(sprintf(tr("ext_activated2"), nrow(add), nrow(use) - nrow(add)), type = "message", duration = 8)
-        console_add(sprintf("[%s] external labels activated: %d rule(s) from %s", format(Sys.time(), "%H:%M:%S"), nrow(add), rv$ext_file %||% "-")) },
+        miss <- setdiff(unique(rv$ext_map$SampleID), unlist(xs_base(), use.names = FALSE))   # v6.8 (K1)
+        console_add(sprintf("[%s] external labels activated: %d rule(s) from %s (%d sample ID(s) not in this set%s)", format(Sys.time(), "%H:%M:%S"), nrow(add), rv$ext_file %||% "-", length(miss),
+                            if (length(miss)) paste0(": ", paste(utils::head(miss, 5), collapse = ", "), if (length(miss) > 5) sprintf(" ... and %d more", length(miss) - 5) else "") else ""))
+        tryCatch(k11_act_note(), error = function(e) NULL) },   # v6.8 (K11)
         cancel = function() { ext_sw$skip <- TRUE; update_switch("ext_active", value = FALSE) })
     } else {
       frc <- isTRUE(ext_sw$force); ext_sw$force <- FALSE
@@ -7320,7 +9253,7 @@ server <- function(input, output, session) {
         newv <- rv$vfam[rv$vfam$Source != "ext", , drop = FALSE]
         done <- function() { showNotification(tr("ext_deactivated"), type = "message")
           console_add(sprintf("[%s] external labels deactivated", format(Sys.time(), "%H:%M:%S"))) }
-        if (frc) { eff <- vfam_effects(rv$labelmap, vfam_apply_labels(rv$base_labelmap, newv), k4_sel()); vfam_commit(newv, eff$rn, TRUE, eff); done() }
+        if (frc) { eff <- vfam_effects(rv$labelmap, vfam_lm_base(newv), k4_sel()); vfam_commit(newv, eff$rn, TRUE, eff); done() }
         else vfam_try(newv, notify = TRUE, done = done, cancel = function() { ext_sw$skip <- TRUE; update_switch("ext_active", value = TRUE) })
       }
     }
@@ -7684,7 +9617,7 @@ server <- function(input, output, session) {
   # ---- BAGIMSIZ MOD: dosya listesi, oncelik, referans ----
   shinyFileChoose(input, "advi_add", roots = volumes, session = session, filetypes = c("fam", "ind", "txt"))
   advi_known <- function() unique(c(unlist(lapply(rv$advi_files, function(f) if (f$ext %in% c("fam", "ind")) f$df$SampleID), use.names = FALSE),
-                                    unlist(rv$base_labelmap, use.names = FALSE)))
+                                    unlist(xs_base(), use.names = FALSE)))   # v6.8 (K8): ek set bireyleri de taninir
   advi_names <- function() { ord <- rv$advi_order
     stats::setNames(sprintf("#%d %s%s", seq_along(ord), vapply(rv$advi_files[ord], function(f) f$name, ""), ifelse(ord %in% rv$advi_ref, " [R]", "")), ord) }
   advi_ask_pref <- function(n) merge_pref_modal("advi_pref", "advi_pref_ok", rv$advi_order, advi_names(), sprintf(tr("advi_pref_body"), n))   # v6.0 Ç1-a ortak
@@ -7806,6 +9739,21 @@ server <- function(input, output, session) {
   console_add <- function(...) {
     rv$console_logs <- utils::tail(c(rv$console_logs, unlist(list(...))), 10000)   # v6.0 (K6)
   }
+  # v6.8 saha S9: ust gosterge metinleri (dil degisince) ve set acilisi zinciri: adimlar ust gostergede; bitince (flush sonu)
+  # Konsol'a adim sureleri (Ingilizce) + bildirim. Ardisik ayni adimlar (ilerleme) birlesir.
+  observe({ lang_rv(); session$sendCustomMessage("qps_busy_step", list(w = list(title = tr("bs_title"), sec = tr("bs_sec"), op = tr("bs_op")))) })
+  bs_sec <- function(x, lang = cur_lang()) sprintf(tr("bs_sec", lang), formatC(x, format = "f", digits = 1, decimal.mark = if (tr("k5_big", lang) %in% c(".", " ")) "," else "."))
+  step_chain <- function(name) {
+    QPS_STEPS$log <- list(); QPS_STEPS$t0 <- Sys.time(); QPS_STEPS$name <- name; QPS_STEPS$done <- FALSE
+    qps_step(NULL, head = sprintf(tr("bs_open"), name))
+    session$onFlushed(function() { lg <- QPS_STEPS$log; QPS_STEPS$log <- NULL; if (is.null(lg)) return(); t1 <- Sys.time()
+      tot <- as.numeric(difftime(t1, QPS_STEPS$t0, units = "secs")); st <- list()
+      for (k in seq_along(lg)) { e <- lg[[k]]; d <- as.numeric(difftime(if (k < length(lg)) lg[[k + 1L]]$t else t1, e$t, units = "secs"))
+        if (length(st) && identical(st[[length(st)]]$k, e$k)) { st[[length(st)]]$d <- st[[length(st)]]$d + d; st[[length(st)]]$a <- e$a } else st[[length(st) + 1L]] <- list(k = e$k, a = e$a, d = d) }
+      en <- function(z) tryCatch(do.call(sprintf, c(list(tr(z$k, "en")), qps_step_args(z$a, "en"))), error = function(e) z$k)
+      isolate(console_add(sprintf("[%s] set %s: %s - %.1f s", format(t1, "%H:%M:%S"), if (isTRUE(QPS_STEPS$done)) "opened" else "not opened", QPS_STEPS$name, tot),
+        vapply(st, function(z) sprintf("    %6.1f s  %s", z$d, en(z)), "")))
+      if (isTRUE(QPS_STEPS$done) && tot >= 2) showNotification(sprintf(tr("bs_done"), QPS_STEPS$name, bs_sec(tot)), type = "message", duration = 8) }, once = TRUE) }
   output$console_logs <- renderText({
     parts <- character(0)
     if (length(rv$console_logs)) parts <- c(parts, paste0("=== ", tr("session_manual"), " ==="), rv$console_logs, "")
@@ -7891,7 +9839,7 @@ server <- function(input, output, session) {
     pfx <- normalizePath(rv$prefix, mustWork = FALSE)
     vk0 <- paste0("#", labfile_fp(rv$prefix))   # sanal etiketsiz + setin bugunku etiket dosyasi
     # v6.2 (Ek): icerik ozetli havuzlar -- butun poplarinin icerigi bugunku etiketlerle (sanal kurallar dahil) ayniysa.
-    lm <- vfam_apply_labels(rv$base_labelmap, rv$vfam)
+    lm <- vfam_lm_base(rv$vfam)
     same_comp <- function(m) { mc <- unlist(m$comp); if (!length(mc) || !identical(m$orig, pfx)) return(FALSE)
       cc <- pool_comp(lm, m$pops); !is.null(cc) && all(m$pops %in% names(mc)) && identical(unname(mc[m$pops]), unname(cc[m$pops])) }
     ps <- Filter(function(m) (same_comp(m) || (identical(m$prefix, pfx) && identical(m$vfam %||% "", vk0))) && pool_sig_ok(m, pfx, pfx), pool_scan(CACHE_BASE))   # v6.6 (S1)
@@ -7912,8 +9860,33 @@ server <- function(input, output, session) {
   # remember = TRUE: klasor "son klasor" ve set gecmisi olarak DEF_FILE'a yazilir (acilistaki varsayilan yuklemede FALSE).
   # v6.2 (K8): etiketler HER ZAMAN setin kendi .fam/.ind'inden (rv$labfile = setin kendi dosyasi). Ayri etiket kaynagi
   # yok; baska bir dosyanin etiketleri harici etiket dosyasi olarak eklenir (sanal kural -> kosuya girer).
-  set_geno <- function(path, remember = TRUE) {
+  # v6.8 (K14): yeni panelle kullanilamayacak yuklu ek setler (baska panele hizali kitler; yeni panelin kendisi). Yalniz su an
+  # kullanilabilir (yesil/sari) setler sayilir. Kit karsilastirmasi panel SNP dosyasinin md5'iyle (xs_check_set kurali).
+  k14_affected <- function(newpfx) {
+    xs <- isolate(rv$xsets) %||% list(); if (!length(xs)) return(character(0))
+    np <- normalizePath(newpfx, mustWork = FALSE); fs <- geno_fileset(newpfx); if (is.null(fs)) return(character(0))
+    sf <- if (identical(fs$type, "plink")) fs$files[["bim"]] else fs$files[["snp"]]; md <- NULL; out <- character(0)
+    for (x in xs) { if (identical(x$prefix, np)) { out <- c(out, x$name); next }
+      if (!(x$status %in% c("green", "yellow"))) next
+      pb <- x$kit$panel_bim_md5 %||% ""; if (!nzchar(pb)) next
+      if (is.null(md)) md <- unname(tools::md5sum(sf))
+      if (!identical(pb, md)) out <- c(out, x$name) }
+    out }
+  k14 <- new.env(parent = emptyenv()); k14$p <- NULL
+  observeEvent(input$k14_go, { removeModal(); p <- k14$p; k14$p <- NULL; if (!is.null(p)) safe_run(set_geno(p$path, p$remember, confirmed = TRUE), tr("op_file_pick")) })
+  observeEvent(input$k14_cancel, { removeModal(); k14$p <- NULL; showNotification(tr("k14_cancelled"), type = "message", duration = 5) })
+  set_geno <- function(path, remember = TRUE, confirmed = FALSE) {
     pfx <- geno_prefix(path)
+    cur <- isolate(rv$prefix)
+    if (!isTRUE(confirmed) && !is.null(cur) && !identical(normalizePath(pfx, mustWork = FALSE), normalizePath(cur, mustWork = FALSE))) {   # v6.8 (K14)
+      aff <- tryCatch(k14_affected(pfx), error = function(e) character(0))
+      if (length(aff)) { k14$p <- list(path = path, remember = remember)
+        console_add(sprintf("[%s] panel change to %s asks for confirmation: %d extra set(s) cannot be used with it (%s)", format(Sys.time(), "%H:%M:%S"), basename(pfx), length(aff), paste(utils::head(aff, 8), collapse = ", ")))
+        showModal(modalDialog(title = tr("k14_title"), p(sprintf(tr("k14_text"), basename(pfx), length(aff))), tags$ul(lapply(utils::head(aff, 8), tags$li)),
+          if (length(aff) > 8) p(sprintf(tr("k14_more"), length(aff) - 8)), easyClose = FALSE,
+          footer = tagList(actionButton("k14_cancel", tr("k14_cancel")), actionButton("k14_go", tr("k14_go"), class = "btn-warning"))))
+        return(invisible(NULL)) } }
+    step_chain(basename(pfx))   # v6.8 saha S9: ust gostergede adim adim; bitince Konsol'da sureler
     if (geno_is_tgeno(pfx)) {   # v6.6 (K1, K4): TGENO kendi okuyucumuzla; once baslik, boyut ve kimlik ozeti (dosya imzasiyla onbellekte)
       chk <- withProgress(message = sprintf(tr("tg_checking"), basename(pfx)), value = 0.3, qps_tg_check_cached(pfx, file.path(CACHE_BASE, "tgeno_check.rds")))
       if (!isTRUE(chk$ok)) {
@@ -7922,15 +9895,19 @@ server <- function(input, output, session) {
         return(invisible(NULL)) }
       showNotification(sprintf(tr("tg_ok"), basename(pfx)), type = "message", duration = 10)
       console_add(sprintf("[INFO] %s: TGENO set, %s individuals x %s SNPs; identity hashes match .ind/.snp (%s / %s); read with qpAdm Studio's TGENO reader.", basename(pfx), chk$nind, chk$nsnp, chk$ihash, chk$shash)) }
-    rv$prefix <- pfx; rv$snp_total <- count_snps_file(rv$prefix)
+    rv$prefix <- pfx
+    sf <- c(paste0(pfx, ".bim"), paste0(pfx, ".snp")); sf <- sf[file.exists(sf)]   # v6.8 S9: TGENO'da SNP sayisi basliktan (denetimde .snp satir sayisiyla ayni cikti)
+    if (exists("chk", inherits = FALSE) && isTRUE(chk$ok) && is.finite(as.numeric(chk$nsnp %||% NA))) rv$snp_total <- as.numeric(chk$nsnp) else { if (length(sf)) qps_step("bs_snp_count", basename(sf[1]), qps_mb(sf[1])); rv$snp_total <- count_snps_file(rv$prefix) }
     fs <- geno_fileset(rv$prefix); own <- if (!is.null(fs)) unname(fs$labfile) else NULL
     if (is.null(own)) for (e in c("fam", "ind")) { cand <- paste0(rv$prefix, ".", e); if (file.exists(cand)) { own <- cand; break } }
-    rv$labfile <- own; if (!is.null(own)) load_labels(own)
+    rv$labfile <- own; if (!is.null(own)) { qps_step("bs_labels", basename(own)); load_labels(own) }
     # v6.4 test: ek setler bu panele gore yeniden denetlenir; liste bossa varsayilanlardaki onekler yuklenir
-    xd <- if (!length(isolate(rv$xsets))) as.character(isolate(rv$defx$xsets) %||% character(0)) else character(0)   # bulunamayan set kirmizi kartla kalir (inceleme 10)
-    if (length(isolate(rv$xsets)) || length(xd)) safe_run(xs_recheck(add = xd), tr("op_file_pick"))
-    restore_panel()
+    xd <- if (!length(isolate(rv$xsets))) as.character(isolate(rv$defx$xsets) %||% character(0)) else as.character(xs_env$skip %||% character(0))   # bulunamayan set kirmizi kartla kalir (inceleme 10)
+    xd <- xs_skip_other(xd)   # v6.8 S8: baska panele hizali kayitli kitler bu panelde yuklenmez (varsayilanlarda kalir)
+    if (length(isolate(rv$xsets)) || length(xd)) { qps_step("bs_xs", length(unique(c(names(isolate(rv$xsets)), xd)))); safe_run(xs_recheck(add = xd), tr("op_file_pick")) }
+    qps_step("bs_restore"); restore_panel()
     if (remember) { d <- rv$defx; d$dirs$geno <- dirname(rv$prefix); d$geno_hist <- hist_push(d$geno_hist, dirname(rv$prefix)); rv$defx <- d; save_defaults() }
+    QPS_STEPS$done <- TRUE; qps_step("bs_screen")   # v6.8 S9: ardindan flush'taki isler (kapsam, acilir listeler) kendi adimlariyla
     invisible(rv$prefix)
   }
   observeEvent(input$geno, {
@@ -7988,6 +9965,7 @@ server <- function(input, output, session) {
     if (!any(ok)) { showNotification(sprintf(tr("drop_geno_bad"), paste(nm, collapse = ", ")), type = "error", duration = 8); return() }
     i <- which(ok)[1]; pp <- as.character(unlist(x$p %||% list()))
     if (length(pp) >= i && nzchar(pp[i]) && file.exists(pp[i]) && identical(basename(pp[i]), nm[i])) { set_geno(pp[i]); return() }
+    qps_step("bs_drop_find", nm[i])   # v6.8 S9
     hit <- geno_drop_find(nm[i], sz[i], geno_drop_roots(rv$defx), lm[i]); pf <- geno_prefix(hit)
     if (!length(hit)) {   # v6.1 DUZELTME: genis arama ikinci turda (bildirim once gorunsun)
       showNotification(sprintf(tr("drop_geno_scan"), nm[i]), type = "message", duration = 6)
@@ -8000,6 +9978,7 @@ server <- function(input, output, session) {
   observeEvent(input$geno_drop_wide, safe_run({
     v <- input$geno_drop_wide$v; nm <- as.character(v$name %||% ""); sz <- as.numeric(v$size %||% NA); lm <- as.numeric(v$lm %||% NA)
     if (!nzchar(nm)) return()
+    qps_step("bs_drop_wide", nm)   # v6.8 S9
     hit <- geno_drop_search(nm, sz, getOption("qps.drop_roots") %||% geno_drop_wide_roots(), lm); pf <- geno_prefix(hit)
     if (length(unique(pf)) == 1) { set_geno(hit[1]); return() }
     if (length(hit)) { geno_drop_choose(hit); return() }
@@ -8019,9 +9998,20 @@ server <- function(input, output, session) {
   xs_env <- new.env(parent = emptyenv())
   XS_CACHE_DIR <- file.path(CACHE_BASE, "afs_cache")
   xs_ok_sets <- function() { xs <- isolate(rv$xsets) %||% list(); xs[vapply(xs, function(x) x$status %in% c("green", "yellow"), logical(1))] }
-  xs_labmap <- function() { xs <- xs_ok_sets(); if (!length(xs)) return(list()); do.call(c, unname(lapply(xs, function(x) x$lm))) }
+  xs_labmap <- function() { xs <- xs_ok_sets(); if (!length(xs)) return(list()); out <- list()   # v6.8 (K9): ayni ada cikan etiketler birlesir
+    for (x in xs) for (n in names(x$lm)) out[[n]] <- unique(c(out[[n]], x$lm[[n]])); out }
   xs_marks <- function() { xs <- xs_ok_sets(); if (!length(xs)) return(character(0)); unlist(unname(lapply(xs, function(x) x$mark))) }
-  xs_base <- function() { b <- rv$base_labelmap; xm <- xs_labmap(); if (length(xm)) c(b, xm) else b }   # rv$base_labelmap eskisi gibi reaktif okunur
+  xs_base <- function() { b <- rv$base_labelmap; xm <- xs_labmap(); if (!length(xm)) return(b)   # rv$base_labelmap eskisi gibi reaktif okunur
+    d <- intersect(names(xm), names(b)); if (length(d)) { for (n in d) b[[n]] <- unique(c(b[[n]], xm[[n]])); xm <- xm[setdiff(names(xm), d)] }   # v6.8 (K9): panel etiketine katilan ek set bireyleri (karisik pop)
+    c(b, xm) }
+  # v6.8 (K9): eslemi set listesine uygula (x$lm_orig = denetimin verdigi etiketler; x$ren = ozgun -> yeni)
+  xs_apply_ren <- function(out) { rn <- isolate(rv$defx$xs_ren) %||% character(0)
+    for (nm in names(out)) { x <- out[[nm]]; src <- x$lm_orig %||% x$lm; if (!length(src)) next; x$lm_orig <- src; ren <- character(0); nl <- list(); kid <- xs_kid(x)
+      for (L in names(src)) { ids <- src[[L]]; v <- unique(unname(rn[paste0(kid, "|", unname(x$raw[ids]))])); N <- if (length(v) == 1L && !is.na(v) && nzchar(v)) v else L
+        if (!identical(N, L)) ren[[L]] <- N; nl[[N]] <- unique(c(nl[[N]], ids)) }
+      x$lm <- nl; x$mark <- stats::setNames(rep(x$name, length(nl)), names(nl)); x$ren <- ren; out[[nm]] <- x }
+    out }
+  vfam_lm_base <- function(vf) vfam_apply_labels(rv$base_labelmap, vf, known = unlist(xs_base(), use.names = FALSE))   # v6.8 (K1): panel etiketleri, kural kimlikleri panel + ek setlerle kesisir
   xs_ekids <- function() unlist(lapply(xs_ok_sets(), function(x) names(x$raw)), use.names = FALSE)
   xs_why_text <- function(w) paste(vapply(w, function(z) { a <- lapply(z$args, function(v) if (is.numeric(v)) fs_fmt_n(v) else as.character(v))
     if (length(a)) do.call(sprintf, c(list(tr(z$key)), a)) else tr(z$key) }, ""), collapse = " ")
@@ -8030,6 +10020,7 @@ server <- function(input, output, session) {
     sf <- if (identical(fs$type, "plink")) fs$files[["bim"]] else fs$files[["snp"]]; gf <- if (identical(fs$type, "plink")) fs$files[["bed"]] else fs$files[["geno"]]
     k <- paste(normalizePath(p, mustWork = FALSE), file.size(sf), as.numeric(file.mtime(sf)), file.size(gf), as.numeric(file.mtime(gf)), file.size(fs$labfile), as.numeric(file.mtime(fs$labfile)))
     if (!identical(xs_env$pk, k)) {
+      qps_step("bs_panel_snp", basename(sf), qps_mb(sf))   # v6.8 S9
       showNotification(tr("xs_reading_panel"), type = "message", duration = 5)
       ids <- xs_read_ids(p); md <- unname(tools::md5sum(sf))
       xs_env$pan <- list(prefix = normalizePath(p, mustWork = FALSE), type = fs$type, snp = xs_read_snp(p), ids = ids, md5 = md,
@@ -8039,36 +10030,76 @@ server <- function(input, output, session) {
     pan$labels <- unique(c(names(isolate(rv$base_labelmap)), as.character(isolate(rv$vfam)$VirtualLabel), as.character(split_reg()$VirtualLabel)))
     pan
   }
+  # v6.8 S8: kayitli onekler arasinda baska panele hizali kitler (programin donusturdugu kit: _kit.txt panel_bim_md5) bu panelde
+  # yuklenmez. Ucuz: kitin kucuk yan dosyasi + panel SNP dosyasinin md5'i (panel SNP tablosu, kitin dosyalari okunmaz).
+  xs_skip_other <- function(pr) { prev <- xs_env$skip %||% character(0); xs_env$skip <- character(0); if (!length(pr)) return(pr)
+    p <- isolate(rv$prefix); fs <- if (is.null(p)) NULL else geno_fileset(p); if (is.null(fs)) return(pr)
+    sf <- if (identical(fs$type, "plink")) fs$files[["bim"]] else fs$files[["snp"]]; md <- tryCatch(unname(tools::md5sum(sf)), error = function(e) ""); if (!nzchar(md)) return(pr)
+    sd <- lapply(pr, function(x) tryCatch(rk_read_side(x), error = function(e) NULL))
+    oth <- vapply(sd, function(k) !is.null(k) && nzchar(k$panel_bim_md5 %||% "") && !identical(k$panel_bim_md5, md), logical(1)); if (!any(oth)) return(pr)
+    xs_env$skip <- pr[oth]; pn <- unique(vapply(sd[oth], function(k) basename(k$panel %||% "?"), ""))
+    if (!setequal(prev, pr[oth])) showNotification(sprintf(tr("xs_skip_other"), sum(oth), paste(pn, collapse = ", ")), type = "message", duration = 10)
+    console_add(sprintf("[%s] %d saved kit(s) aligned to another panel (%s) not loaded for this panel (kept for that panel): %s", format(Sys.time(), "%H:%M:%S"), sum(oth), paste(pn, collapse = ", "), paste(basename(pr[oth]), collapse = ", ")))
+    pr[!oth] }
   xs_name <- function(p, taken) { b <- xs_safe_name(basename(p)); n <- b; i <- 2L; while (n %in% taken) { n <- paste0(b, "_", i); i <- i + 1L }; n }
   # Butun setleri sirayla yeniden denetler (adlar, onekler, ic ID'ler onceki setlere gore); add = yeni onekler.
-  xs_recheck <- function(add = character(0)) {
+  xs_recheck <- function(add = character(0), prog = NULL) {   # v6.8 (K3): prog(j, n, ad) her setten once
     pan <- tryCatch(xs_panel(), error = function(e) { showNotification(paste0(tr("msg_error_prefix"), conditionMessage(e)), type = "error", duration = NULL); NULL })
     pr <- c(unname(vapply(isolate(rv$xsets) %||% list(), function(x) x$prefix, "")), add)
     pr <- pr[!duplicated(normalizePath(pr, mustWork = FALSE))]
     out <- list()
-    for (p in pr) { nm <- xs_name(p, names(out)); ok <- Filter(function(o) o$status %in% c("green", "yellow"), out)
+    for (p in pr) { nm <- xs_name(p, names(out)); ok <- Filter(function(o) o$status %in% c("green", "yellow"), out); if (is.function(prog)) prog(match(p, pr), length(pr), nm)
       x <- tryCatch(xs_check_set(p, pan, ok, nm), error = function(e) list(name = nm, prefix = normalizePath(p, mustWork = FALSE), status = "red",
              why = list(list(key = "xs_red_err", args = list(conditionMessage(e)))), n_ind = 0L, lm = list(), raw = character(0), mark = character(0), sig = ""))
       out[[nm]] <- x }
-    rv$xsets <- out
-    d <- isolate(rv$defx); nv <- unname(vapply(out, function(x) x$prefix, ""))
+    out <- xs_apply_ren(out); rv$xsets <- out   # v6.8 (K9)
+    d <- isolate(rv$defx); nv <- unique(c(unname(vapply(out, function(x) x$prefix, "")), as.character(xs_env$skip %||% character(0))))   # v6.8 S8: atlanan kitler listede kalir
     if (!identical(as.character(d$xsets %||% character(0)), nv)) { d$xsets <- nv; rv$defx <- d; save_defaults() }
     apply_vfam_to_ui(notify = FALSE)
     invisible(out)
   }
+  # v6.8 (K3): ad listesi kisaltma -- ilk 3 ad + "ve N daha"
+  names3 <- function(x, key = "n_more") if (length(x) <= 3L) paste(x, collapse = ", ") else paste0(paste(x[1:3], collapse = ", "), sprintf(tr(key), length(x) - 3L))
+  # v6.8 (K3): ilerleme kutusu durumu (kb$it: n = gorunen ad, s = durum, t = tek satir aciklama, p = set oneki)
+  kb <- new.env(parent = emptyenv()); kb$it <- NULL; kb$frac <- 0; kb$det <- ""; kb$last <- 0; kb$sum_kits <- NULL
+  kb_lab <- function() list(title = tr("kb_title"), wait = tr("kb_s_wait"), conv = tr("kb_s_conv"), reuse = tr("kb_s_reuse"), ok = tr("kb_s_ok"), check = tr("kb_s_check"),
+                            green = tr("kb_s_green"), yellow = tr("kb_s_yellow"), red = tr("kb_s_red"), drop = tr("kb_s_drop"), full = tr("kb_full"), compact = tr("kb_compact"), min = tr("kb_min"), close = tr("kb_close"))
+  kb_send <- function(force = TRUE, done = FALSE, sum = "", red = FALSE) { it <- kb$it; if (is.null(it)) return(invisible(NULL)); now <- as.numeric(Sys.time())
+    if (!force && now - kb$last < 0.25) return(invisible(NULL)); kb$last <- now
+    msg <- list(n = as.list(it$n), s = as.list(it$s), t = as.list(it$t), frac = kb$frac, det = kb$det, done = done, sum = sum, red = red, lab = kb_lab())
+    if (isTRUE(QPS_LIFE$test)) kb$log <- c(kb$log, list(msg))   # sinamalar icin
+    session$sendCustomMessage("qps_kitbox", msg); invisible(NULL) }
+  kb_start <- function(nm) { kb$it <- data.frame(n = as.character(nm), s = "wait", t = "", p = "", stringsAsFactors = FALSE); kb$frac <- 0.01; kb$det <- ""; kb$sum_kits <- NULL; kb_send() }
+  kb_set <- function(i, s = NULL, t = NULL, p = NULL) { if (is.null(kb$it) || is.na(i) || i < 1L || i > nrow(kb$it)) return(invisible(NULL))
+    if (!is.null(s)) kb$it$s[i] <- s; if (!is.null(t)) kb$it$t[i] <- t; if (!is.null(p)) kb$it$p[i] <- p; invisible(NULL) }
+  kb_finish <- function(sets = "") { if (is.null(kb$it)) return(invisible(NULL)); s <- kb$it$s; sm <- c(kb$sum_kits %||% "", sets); sm <- paste(sm[nzchar(sm)], collapse = " \u00b7 ")
+    kb$frac <- 1; kb$det <- ""; kb_send(done = TRUE, sum = sm, red = any(s %in% c("drop", "red"))); kb$it <- NULL; kb$sum_kits <- NULL; invisible(NULL) }
   xs_add <- function(paths, names = basename(as.character(paths))) {
     paths <- as.character(paths); kit <- tolower(tools::file_ext(paths)) %in% RK_EXT   # v6.4 test (adim 3): ham kit -> panele hizali set
+    kbon <- any(kit)   # v6.8 (K3): ham kit varsa uyumluluk denetimi de ilerleme kutusunda
     if (any(kit)) paths <- c(paths[!kit], rk_add(paths[kit], names[kit]))
-    pf <- unique(geno_prefix(paths)); pf <- pf[nzchar(pf)]; if (!length(pf)) return(invisible(NULL))
+    pf <- unique(geno_prefix(paths)); pf <- pf[nzchar(pf)]; if (!length(pf)) { if (kbon) kb_finish(); return(invisible(NULL)) }
     have <- normalizePath(unname(vapply(isolate(rv$xsets) %||% list(), function(x) x$prefix, "")), mustWork = FALSE)
     dup <- pf[normalizePath(pf, mustWork = FALSE) %in% have]; new <- setdiff(pf, dup)
-    if (length(dup)) showNotification(sprintf(tr("xs_dup"), paste(basename(dup), collapse = ", ")), type = "warning", duration = 6)
-    if (!length(new)) return(invisible(NULL))
+    if (length(dup)) { showNotification(sprintf(tr("xs_dup"), names3(basename(dup))), type = "warning", duration = 6)   # v6.8 (K3)
+      if (kbon) for (q in normalizePath(dup, mustWork = FALSE)) kb_set(match(q, kb$it$p), t = tr("kb_t_dup")) }
+    if (!length(new)) { if (kbon) kb_finish(); return(invisible(NULL)) }
     d <- isolate(rv$defx); d$dirs$xset <- dirname(new[1]); rv$defx <- d
-    withProgress(message = tr("xs_checking"), value = 0.3, { out <- xs_recheck(add = new) })   # v6.4 test (saha 1)
+    if (kbon) { np <- normalizePath(new, mustWork = FALSE)
+      for (k in seq_along(np)) { i <- match(np[k], kb$it$p); if (is.na(i)) kb$it <- rbind(kb$it, data.frame(n = basename(new[k]), s = "check", t = "", p = np[k], stringsAsFactors = FALSE)) else kb_set(i, "check") }
+      kb$frac <- 0.85; kb_send()
+      out <- xs_recheck(add = new, prog = function(j, m, nm) { kb$frac <- 0.85 + 0.15 * (j - 1) / max(1, m); kb$det <- sprintf(tr("kb_det_check"), j, m, nm); kb_send(force = j == 1L) })
+    } else withProgress(message = tr("xs_checking"), value = 0.3, { out <- xs_recheck(add = new) })   # v6.4 test (saha 1)
+    ng <- c(green = 0L, yellow = 0L, red = 0L); bad <- character(0); bulk <- length(new) > 3L
     for (p in new) { x <- Filter(function(o) identical(o$prefix, normalizePath(p, mustWork = FALSE)), out); if (!length(x)) next; x <- x[[1]]
-      showNotification(paste0(sprintf(tr("xs_added"), x$name), " — ", xs_why_text(x$why[1])),
+      st <- if (x$status %in% c("green", "yellow", "red")) x$status else "red"; ng[[st]] <- ng[[st]] + 1L; if (!identical(st, "green")) bad <- c(bad, x$name)
+      if (kbon) kb_set(match(x$prefix, kb$it$p), st, xs_why_text(x$why[1]))
+      console_add(sprintf("[%s] extra set added: %s (%s)", format(Sys.time(), "%H:%M:%S"), x$name, st))
+      if (!bulk) showNotification(paste0(sprintf(tr("xs_added"), x$name), " — ", xs_why_text(x$why[1])),
                        type = if (identical(x$status, "red")) "error" else if (identical(x$status, "yellow")) "warning" else "message", duration = 10) }
+    ssum <- sprintf(tr("kb_sum_sets"), length(new), ng[["green"]], ng[["yellow"]], ng[["red"]])
+    if (bulk) showNotification(paste0(ssum, if (length(bad)) paste0(" \u2014 ", names3(bad)) else ""), type = if (ng[["red"]] > 0L) "error" else if (ng[["yellow"]] > 0L) "warning" else "message", duration = if (ng[["red"]] > 0L) NULL else 10)
+    if (kbon) kb_finish(ssum)
     tryCatch(rk_same_check(new), error = function(e) console_add(sprintf("[ERROR] same-person check: %s", conditionMessage(e))))   # v6.7 (D1)
     invisible(out)
   }
@@ -8099,47 +10130,81 @@ server <- function(input, output, session) {
   # v6.4 test (adim 3): ham kitler -> panele hizali tek bireylik setler (program klasorunde kit_setleri/<panel>_<md5>/).
   # Doner: basarili setlerin onekleri (ek set olarak eklenecek). Uyumsuz kit tek basina duser, gerekce tek satir (karar 2(2)).
   KIT_BASE <- file.path(getwd(), "kit_setleri")
+  # v6.8 (K3): ilerleme ham kit kutusunda (withProgress yerine); n > 3 ise kit basina bildirim yok, satirlar konsolda, sonda ozet.
   rk_add <- function(paths, names = basename(paths)) {
     if (!length(paths)) return(character(0))
-    on.exit(removeNotification("rk_busy"), add = TRUE)   # v6.4 test (saha 1): birakma anindaki "yukleniyor" bildirimi
-    n <- length(paths); out <- character(0)
-    withProgress(message = tr("rk_converting"), value = 0.02, detail = tr("rk_st_panel"), {   # saha 1: cubuk panel hazirligindan once
+    removeNotification("rk_busy"); on.exit(removeNotification("rk_busy"), add = TRUE)   # v6.8 (K3): kutu acilinca kalkar
+    n <- length(paths); out <- character(0); bulk <- n > 3L; cnt <- c(conv = 0L, reuse = 0L, drop = 0L); dropn <- character(0)
+    kb_start(names); kb$det <- tr("rk_st_panel"); kb_send()
+    if (TRUE) {
       pan <- tryCatch(xs_panel(), error = function(e) NULL)
-      if (is.null(pan)) { showNotification(tr("xs_no_panel"), type = "error", duration = NULL); return(character(0)) }
+      if (is.null(pan)) { kb$it <- NULL; session$sendCustomMessage("qps_kitbox", list(close = TRUE)); showNotification(tr("xs_no_panel"), type = "error", duration = NULL); return(character(0)) }
       # v6.6 (K3): EIGENSTRAT / TGENO panel de olur (kit .bim'i panelin .snp'sinden yazilir)
       if (!identical(xs_env$key_pk, xs_env$pk)) { xs_env$key <- rk_key(pan$snp$CHR, pan$snp$POS)
         ch <- suppressWarnings(as.numeric(rk_chr(pan$snp$CHR))); xs_env$auto <- !is.na(ch) & ch >= 1 & ch <= 22; xs_env$key_pk <- xs_env$pk }
       pan$key <- xs_env$key; pan$auto <- xs_env$auto
       dir <- file.path(KIT_BASE, paste0(xs_safe_name(basename(pan$prefix)), "_", substr(pan$md5, 1, 8))); old <- rk_index(dir); taken <- character(0)
       gp <- suppressWarnings(as.numeric(isolate(input$xs_vcf_gp) %||% RK_VCF_GP)); if (length(gp) != 1L || !is.finite(gp) || gp < 0 || gp > 1) gp <- RK_VCF_GP   # v6.7 (C3)
+      pre <- function(i) if (n > 1L) sprintf("%d/%d - ", i, n) else ""   # v6.8 (K3): sira sayaci
       for (i in seq_along(paths)) { b <- (i - 1) / n
-        setProgress(0.05 + 0.9 * b, detail = sprintf(tr("rk_st_read"), names[i])); md <- unname(tools::md5sum(paths[i]))
+        kb_set(i, "conv", tr("kb_t_read")); kb$frac <- 0.02 + 0.83 * b; kb$det <- paste0(pre(i), sprintf(tr("rk_st_read"), names[i])); kb_send()
+        md <- unname(tools::md5sum(paths[i]))
         if (!is.na(md) && isTRUE(rk_is_vcf(paths[i]))) md <- rk_vcf_key(md, gp)   # v6.7 (C3)
-        if (!is.na(md) && !is.null(old[[md]])) { out <- c(out, old[[md]]); showNotification(sprintf(tr("rk_reused"), names[i]), type = "message", duration = 6); next }
+        if (!is.na(md) && !is.null(old[[md]])) { out <- c(out, old[[md]]); cnt[["reuse"]] <- cnt[["reuse"]] + 1L; kb_set(i, "reuse", "", normalizePath(old[[md]], mustWork = FALSE))
+          console_add(sprintf("[%s] raw kit reused (already converted for this panel): %s -> %s", format(Sys.time(), "%H:%M:%S"), names[i], old[[md]]))
+          if (!bulk) showNotification(sprintf(tr("rk_reused"), names[i]), type = "message", duration = 6); next }
         nm <- rk_name(names[i], dir, taken); taken <- c(taken, nm)
         st_f <- c(read = 0.05, align = 0.45, write = 0.85)
-        pcb <- function(st) setProgress(0.05 + 0.9 * (b + st_f[[st]] / n), detail = sprintf(tr(paste0("rk_st_", st)), names[i]))
-        tk <- function(nr) setProgress(detail = sprintf(tr("rk_st_vcf_rows"), names[i], fs_fmt_n(nr)))   # v6.7 (C3)
+        pcb <- function(st) { kb$frac <- 0.02 + 0.83 * (b + st_f[[st]] / n); kb$det <- paste0(pre(i), sprintf(tr(paste0("rk_st_", st)), names[i])); kb_set(i, t = tr(paste0("kb_t_", st))); kb_send(force = FALSE) }
+        tk <- function(nr) { kb$det <- paste0(pre(i), sprintf(tr("rk_st_vcf_rows"), names[i], fs_fmt_n(nr))); kb_send(force = FALSE) }   # v6.7 (C3)
         r <- tryCatch(rk_convert(paths[i], pan, dir, nm, names[i], sub("\\|gp.*$", "", md), prog = pcb, gp_min = gp, tick = tk), error = function(e) list(ok = FALSE, key = "rk_red_err", args = list(names[i], conditionMessage(e))))
-        if (isTRUE(r$ok)) { out <- c(out, r$prefix); if (!is.na(md)) old[[md]] <- r$prefix
+        if (isTRUE(r$ok)) { out <- c(out, r$prefix); if (!is.na(md)) old[[md]] <- r$prefix; cnt[["conv"]] <- cnt[["conv"]] + 1L; kb_set(i, "ok", "", normalizePath(r$prefix, mustWork = FALSE))
           fa <- unname(FIRMA_ADI[r$fmt]); if (is.na(fa)) fa <- r$fmt
-          showNotification(sprintf(tr("rk_done"), names[i], fs_fmt_n(r$called), fa), type = "message", duration = 10)
+          if (!bulk) showNotification(sprintf(tr("rk_done"), names[i], fs_fmt_n(r$called), fa), type = "message", duration = 10)
           console_add(sprintf("[%s] raw kit converted: %s -> %s (%s, build %s; %s rows, %s autosomal SNPs matched, %s called, %s dropped for alleles%s)", format(Sys.time(), "%H:%M:%S"),
                               names[i], r$prefix, fa, r$build, r$rows, r$matched, r$called, r$bad, paste0(if (isTRUE(r$pal > 0)) sprintf("; %d AncestryDNA palindromic calls dropped", r$pal) else "",
                               if (!is.null(r$vcf)) sprintf("; VCF: %d sample(s), GP %s, fake REF dropped at %s positions, %s conflicting, %s below GP", as.integer(r$vcf$samples), r$vcf$gp, fs_fmt_n(r$vcf$fake), fs_fmt_n(r$vcf$conflict), fs_fmt_n(r$vcf$below)) else "")))   # v6.7 (C3)
-          for (ii in r$iid) { dp <- rk_dups(ii, pan$ids); if (length(dp)) showNotification(sprintf(tr("rk_dup_panel"), ii, paste(utils::head(dp, 3), collapse = ", ")), type = "warning", duration = 15) }   # v6.7: cok ornekli VCF
-        } else showNotification(do.call(sprintf, c(list(tr(r$key)), lapply(r$args, as.character))), type = "error", duration = NULL) }
-      setProgress(1)
-    })
+          for (ii in r$iid) { dp <- rk_dups(ii, pan$ids); if (length(dp)) { dm <- sprintf(tr("rk_dup_panel"), ii, paste(utils::head(dp, 3), collapse = ", "))   # v6.7: cok ornekli VCF
+            console_add(sprintf("[%s] raw kit %s: sample ID %s may already be in the panel (%s)", format(Sys.time(), "%H:%M:%S"), names[i], ii, paste(utils::head(dp, 3), collapse = ", ")))
+            if (bulk) kb_set(i, t = dm) else showNotification(dm, type = "warning", duration = 15) } }
+        } else { dm <- do.call(sprintf, c(list(tr(r$key)), lapply(r$args, as.character))); cnt[["drop"]] <- cnt[["drop"]] + 1L; dropn <- c(dropn, names[i]); kb_set(i, "drop", dm)   # v6.8 (K3)
+          console_add(sprintf("[%s] raw kit dropped: %s -- %s", format(Sys.time(), "%H:%M:%S"), names[i], dm))
+          if (!bulk) showNotification(dm, type = "error", duration = NULL) }
+        kb_send() }
+    }
+    kb$frac <- 0.85; kb$det <- ""
+    kb$sum_kits <- sprintf(tr("kb_sum_kits"), n, cnt[["conv"]], cnt[["reuse"]], cnt[["drop"]]); kb_send()
+    console_add(sprintf("[%s] raw kits: %d file(s): %d converted, %d from saved sets, %d dropped", format(Sys.time(), "%H:%M:%S"), n, cnt[["conv"]], cnt[["reuse"]], cnt[["drop"]]))
+    if (bulk) { if (length(dropn)) showNotification(paste0(kb$sum_kits, " \u2014 ", sprintf(tr("kb_dropped"), names3(dropn))), type = "error", duration = NULL)
+                else showNotification(kb$sum_kits, type = "message", duration = 10) }
     out
   }
   observeEvent(input$xs_kit_busy, { nm <- as.character(unlist(input$xs_kit_busy$n %||% character(0)))   # v6.4 test (saha 1)
-    if (length(nm)) showNotification(sprintf(tr("rk_uploading"), paste(nm, collapse = ", ")), id = "rk_busy", type = "message", duration = NULL) })
+    if (length(nm)) showNotification(sprintf(tr("rk_uploading_n"), length(nm), names3(nm, "n_more_files")), id = "rk_busy", type = "message", duration = NULL) })   # v6.8 (K3)
   observeEvent(input$xs_kit_drop, safe_run({ d <- input$xs_kit_drop; if (is.null(d) || !nrow(d)) return()
     ok <- tolower(tools::file_ext(d$name)) %in% RK_EXT
-    if (any(!ok)) showNotification(sprintf(tr("xs_drop_bad"), paste(d$name[!ok], collapse = ", ")), type = "error", duration = 8)
+    if (any(!ok)) showNotification(sprintf(tr("xs_drop_bad"), names3(d$name[!ok])), type = "error", duration = 8)   # v6.8 (K3)
     if (any(ok)) xs_add(d$datapath[ok], d$name[ok]) else removeNotification("rk_busy") }, tr("op_file_pick")))
   observeEvent(input$xs_win, safe_run(pick_native("xset", multi = TRUE, cb = function(p) xs_add(p)), tr("op_file_pick")))
+  # v6.8 (K9): ek set etiketi yeniden adlandirma. v = "" ya da ozgun ad -> eslem silinir.
+  k9 <- new.env(parent = emptyenv()); k9$p <- NULL
+  k9_modal <- function(txt) showModal(modalDialog(title = tr("k9_title"), txt, easyClose = FALSE, footer = tagList(actionButton("k9_no", tr("k14_cancel")), actionButton("k9_yes", tr("k9_join_btn"), class = "btn-warning"))))
+  k9_apply <- function(p) { x <- isolate(rv$xsets)[[p$set]]; if (is.null(x)) return(invisible(NULL)); kid <- xs_kid(x); ids <- (x$lm_orig %||% x$lm)[[p$orig]]; ks <- paste0(kid, "|", unname(x$raw[ids]))
+    rn <- isolate(rv$defx$xs_ren) %||% character(0); if (identical(p$new, p$orig)) rn <- rn[setdiff(names(rn), ks)] else rn[ks] <- p$new
+    def_store(xs_ren = rn); rv$xsets <- xs_apply_ren(isolate(rv$xsets)); apply_vfam_to_ui(notify = FALSE, rename = stats::setNames(p$new, p$cur))
+    console_add(sprintf("[%s] extra set label renamed: %s -> %s (set %s)", format(Sys.time(), "%H:%M:%S"), p$cur, p$new, p$set)); invisible(NULL) }
+  observeEvent(input$xs_ren, safe_run({ v <- input$xs_ren; set <- as.character(v$set %||% ""); cur <- as.character(v$lab %||% ""); x <- rv$xsets[[set]]; if (is.null(x) || !(cur %in% names(x$lm))) return()
+    o <- names(x$ren)[x$ren == cur]; orig <- if (length(o)) o[1] else cur; new <- trimws(as.character(v$v %||% "")); if (!nzchar(new)) new <- orig
+    if (identical(new, cur)) return()
+    if (grepl("[[:space:]]", new) || grepl("[\\/:*?\"<>|]", new)) { showNotification(sprintf(tr("k9_bad"), new), type = "error", duration = 8); return() }
+    p <- list(set = set, cur = cur, orig = orig, new = new)
+    if (!identical(new, orig) && new %in% names(rv$base_labelmap)) { k9$p <- p
+      k9_modal(sprintf(tr("k9_join_panel"), cur, new)); return() }
+    if (!identical(new, orig) && new %in% setdiff(names(xs_labmap()), cur)) { k9$p <- p
+      k9_modal(sprintf(tr("k9_join_xs"), cur, new)); return() }
+    k9_apply(p) }, tr("op_file_pick")))
+  observeEvent(input$k9_yes, { removeModal(); p <- k9$p; k9$p <- NULL; if (!is.null(p)) safe_run(k9_apply(p), tr("op_file_pick")) })
+  observeEvent(input$k9_no, { removeModal(); k9$p <- NULL })
   observeEvent(input$xs_sf, { fp <- shinyFiles::parseFilePaths(volumes, input$xs_sf); if (nrow(fp)) safe_run(xs_add(as.character(fp$datapath)), tr("op_file_pick")) })
   observeEvent(input$xs_rm, safe_run({ nm <- as.character(input$xs_rm %||% ""); xs <- rv$xsets; if (!nzchar(nm) || !(nm %in% names(xs))) return()
     rv$xsets <- xs[setdiff(names(xs), nm)]; xs_recheck(); showNotification(sprintf(tr("xs_removed"), nm), type = "message", duration = 5) }, tr("op_file_pick")))
@@ -8154,7 +10219,7 @@ server <- function(input, output, session) {
     x <- input$xs_drop; nm <- as.character(unlist(x$name)); sz <- as.numeric(unlist(x$size)); lm <- as.numeric(unlist(x$lm)); pp <- as.character(unlist(x$p %||% list()))
     if (!length(nm)) return()
     ok <- tolower(tools::file_ext(nm)) %in% c("bed", "bim", "fam", "geno", "snp", "ind")   # v6.6 (K3)
-    if (!any(ok)) { showNotification(sprintf(tr("xs_drop_bad"), paste(nm, collapse = ", ")), type = "error", duration = 8); return() }
+    if (!any(ok)) { showNotification(sprintf(tr("xs_drop_bad"), names3(nm)), type = "error", duration = 8); return() }   # v6.8 (K3)
     roots <- unique(c(geno_drop_roots(rv$defx), rv$defx$dirs$xset %||% character(0), dirname(unname(vapply(rv$xsets %||% list(), function(z) z$prefix, "")))))
     roots <- roots[!is.na(roots) & nzchar(roots) & dir.exists(roots)]
     got <- character(0); amb <- NULL; wide <- NULL
@@ -8180,8 +10245,24 @@ server <- function(input, output, session) {
   }, tr("op_file_pick")))
   observeEvent(input$xs_drop_ok, { p <- input$xs_drop_pick; removeModal(); if (length(p) == 1 && nzchar(p) && file.exists(p)) safe_run(xs_add(p), tr("op_file_pick")) })
   observeEvent(input$xs_win_name, safe_run(pick_native("xset", multi = TRUE, title = paste0(tr("xs_pick_cap"), ": ", input$xs_win_name$v %||% ""), cb = function(p) xs_add(p)), tr("op_file_pick")))
+  # v6.8 (K9): etiket yongalari -- kalem satir ici duzenleme (Enter kaydet, Esc vazgec, "ozgun ada don")
+  xs_lab_tags <- function(x) { if (!length(x$lm) || !(x$status %in% c("green", "yellow"))) return(NULL); orig <- function(N) { o <- names(x$ren)[x$ren == N]; if (length(o)) o[1] else N }
+    lapply(names(x$lm), function(N) span(class = "qps-xl", `data-set` = x$name, `data-lab` = N, `data-orig` = orig(N), title = if (!identical(orig(N), N)) sprintf(tr("k9_orig"), orig(N)) else NULL,
+      span(class = "qps-xl-n", N), tags$a(href = "#", class = "qps-xl-ed ms-1", title = tr("k9_edit"), icon("pen")))) }
+  output$xs_k4_dt <- renderDT({ lang_rv(); xs <- rv$xsets; if (length(xs) <= 3L) return(NULL)   # v6.8 (K4): kompakt tablo
+    df <- data.frame(set = names(xs), labels = vapply(xs, function(x) paste(vapply(xs_lab_tags(x) %||% list(), as.character, ""), collapse = " "), ""),
+      status = vapply(xs, function(x) x$status, ""), ind = vapply(xs, function(x) as.integer(x$n_ind %||% 0L), 0L),
+      snp = vapply(xs, function(x) suppressWarnings(as.numeric(x$kit$called_auto %||% NA)), 0), file = vapply(xs, function(x) as.character(x$kit$raw_name %||% basename(x$prefix)), ""),
+      note = vapply(xs, function(x) xs_why_text(x$why[1]), ""), stringsAsFactors = FALSE)
+    dt <- datatable(df, rownames = FALSE, escape = setdiff(names(df), "labels"), filter = "top", selection = "multiple", class = "compact stripe hover",
+      colnames = c(tr("k4_c_set"), tr("k4_c_labels"), tr("k4_c_status"), tr("xs_ind"), "SNP", tr("k4_c_file"), tr("k4_c_note")), options = list(pageLength = 10, scrollX = TRUE, dom = "ftip"))
+    DT::formatStyle(dt, "status", backgroundColor = DT::styleEqual(c("green", "yellow", "red"), c("#d4edda", "#fff3cd", "#f8d7da")))
+  }, server = TRUE)
+  observeEvent(input$xs_rm_sel, safe_run({ i <- input$xs_k4_dt_rows_selected; xs <- rv$xsets; if (!length(i) || length(xs) <= 3L) return()
+    nm <- names(xs)[i]; rv$xsets <- xs[setdiff(names(xs), nm)]; xs_recheck(); showNotification(sprintf(tr("xs_removed"), paste(utils::head(nm, 3), collapse = ", ")), type = "message", duration = 5) }, tr("op_file_pick")))
   output$xs_cards <- renderUI({ lang_rv(); xs <- rv$xsets
     if (!length(xs)) return(div(class = "small text-muted mb-2", tr("xs_none")))
+    if (length(xs) > 3L) return(tagList(DTOutput("xs_k4_dt"), div(class = "mt-1 mb-2", actionButton("xs_rm_sel", tr("k4_rm_sel"), class = "btn-sm btn-outline-danger", icon = icon("xmark")))))   # v6.8 (K4)
     tagList(lapply(xs, function(x) { col <- switch(x$status, green = "#2e9d4f", yellow = "#d39e00", red = "#c0392b", "#8a8a8a")
       div(class = "small border rounded p-1 mb-1", style = sprintf("border-left:4px solid %s !important;", col),
         div(class = "d-flex justify-content-between align-items-start",
@@ -8191,16 +10272,17 @@ server <- function(input, output, session) {
         div(class = "text-muted", style = "word-break:break-all;", x$prefix),
         if (!is.null(x$kit)) div(class = "text-muted", sprintf(tr("xs_kit_line"), x$kit$raw_name %||% "?", x$kit$format %||% "?",
           fs_fmt_n(suppressWarnings(as.numeric(x$kit$called_auto %||% NA))), fs_fmt_n(suppressWarnings(as.numeric(x$kit$dropped_allele %||% NA))))),
+        if (length(x$lm) && x$status %in% c("green", "yellow")) div(class = "mt-1", span(class = "text-muted me-1", paste0(tr("k4_c_labels"), ":")), xs_lab_tags(x)),   # v6.8 (K9)
         div(xs_why_text(x$why))) })) })
   # Kosu baglami. pops: modelin (havuzun) poplari; vf: kosunun sanal kurallari. Ek set bireyi yoksa NULL (olagan yol);
   # karisik / bulunamayan pop ya da panel yoksa FALSE (bildirildi). Doner: bg (arka plana giden bilgi), vsuf (havuz
   # anahtarina eklenen set bilesimi imzasi -- T3), lm (gosterim/Excel icin pop -> ic ID), lm_key (havuz icerik ozeti
   # icin: ek set poplarina set imzasi eklenir), xpops (ek set poplari), used (kullanilan setler).
-  xs_ctx <- function(pops, vf) {
+  xs_ctx <- function(pops, vf, quiet = FALSE) {   # v6.8 (K4): quiet -> bildirim yok, set yeniden denetlenmez (canli satir)
     sets <- xs_ok_sets(); if (!length(sets)) return(NULL)
     pops <- unique(as.character(pops))
     chg <- names(sets)[vapply(sets, function(x) !identical(x$stamp %||% "", xs_stamp(x$prefix)), logical(1))]   # inceleme 3: diskte degisen set
-    if (length(chg) && length(xs_uses(pops))) { xs_recheck(); showNotification(sprintf(tr("xs_changed"), paste(chg, collapse = ", ")), type = "warning", duration = NULL); return(FALSE) }
+    if (length(chg) && length(xs_uses(pops))) { if (quiet) return(FALSE); xs_recheck(); showNotification(sprintf(tr("xs_changed"), paste(chg, collapse = ", ")), type = "warning", duration = NULL); return(FALSE) }
     m <- vfam_apply_labels(xs_base(), vf)
     pan_ids <- unlist(isolate(rv$base_labelmap), use.names = FALSE)
     src_of <- function(ids) { s <- rep(NA_character_, length(ids)); s[ids %in% pan_ids] <- "."
@@ -8209,23 +10291,360 @@ server <- function(input, output, session) {
     # kaynagi bilinmeyen ID (ne panelde ne bir ek sette; eski bir sanal kural) yok sayilir -- olagan yolda da sette yoktur
     for (p in pops) { ids <- unique(as.character(m[[p]] %||% character(0))); s <- src_of(ids); ids <- ids[!is.na(s)]; s <- s[!is.na(s)]
       if (!length(ids)) { nop <- c(nop, p); next }
-      us <- unique(s); if (length(us) != 1) { bad <- c(bad, p); next }
-      if (identical(us, ".")) pm[[p]] <- ids else xm[[us]][[p]] <- ids }
+      for (u in unique(s)) { iu <- ids[s == u]; if (identical(u, ".")) pm[[p]] <- iu else xm[[u]][[p]] <- iu } }   # v6.8 (K8): karisik pop (panel + ek set) sayim agirlikli
     if (!length(xm) && !length(bad)) return(NULL)
-    if (length(bad)) { showNotification(sprintf(tr("xs_mixed"), paste(bad, collapse = ", ")), type = "error", duration = NULL); return(FALSE) }
-    if (length(nop)) { showNotification(sprintf(tr("xs_nopop"), paste(nop, collapse = ", ")), type = "error", duration = NULL); return(FALSE) }
+    if (length(nop)) { if (!quiet) showNotification(sprintf(tr("xs_nopop"), paste(nop, collapse = ", ")), type = "error", duration = NULL); return(FALSE) }
     pan <- tryCatch(xs_panel(), error = function(e) NULL)
-    if (is.null(pan)) { showNotification(tr("xs_no_panel"), type = "error", duration = NULL); return(FALSE) }
+    if (is.null(pan)) { if (!quiet) showNotification(tr("xs_no_panel"), type = "error", duration = NULL); return(FALSE) }
     dd <- intersect(unlist(pm, use.names = FALSE), pan$ids[duplicated(pan$ids)])   # inceleme 6: plink_to_afs(inds) ayni IID'li butun satirlari alir
-    if (length(dd)) { showNotification(sprintf(tr("xs_pan_dupiid"), paste(utils::head(dd, 3), collapse = ", ")), type = "error", duration = NULL); return(FALSE) }
+    if (length(dd)) { if (quiet) return(FALSE); showNotification(sprintf(tr("xs_pan_dupiid"), paste(utils::head(dd, 3), collapse = ", ")), type = "error", duration = NULL); return(FALSE) }
     us <- names(xm)
-    bs <- lapply(us, function(n) { x <- sets[[n]]; list(name = x$name, prefix = x$prefix, sig = x$sig, type = x$type %||% "plink", ploidy = x$ploidy, vcf_gp = if (identical(x$kit$format_code, "vcf")) (x$kit$vcf_gp %||% "?") else NULL, merged = identical(x$kit$format_code, "merged"), map = lapply(xm[[n]], function(ids) unname(x$raw[ids]))) })   # v6.6: type, ploidy
+    bs <- lapply(us, function(n) { x <- sets[[n]]; list(name = x$name, prefix = x$prefix, sig = x$sig, type = x$type %||% "plink", ploidy = x$ploidy, vcf_gp = if (identical(x$kit$format_code, "vcf")) (x$kit$vcf_gp %||% "?") else NULL, merged = identical(x$kit$format_code, "merged"), map = lapply(xm[[n]], function(ids) unname(x$raw[ids])), ren = x$ren) })   # v6.6: type, ploidy; v6.8 (K9): ren
     lmk <- m[pops]; for (n in us) for (p in names(xm[[n]])) lmk[[p]] <- c(lmk[[p]], paste0("\u0002xset:", sets[[n]]$sig))
-    list(bg = list(panel = pan$prefix, panel_type = pan$type, panel_sig = pan$sig, pmap = pm, sets = bs),
+    list(bg = list(panel = pan$prefix, panel_type = pan$type, panel_sig = pan$sig, pmap = pm, sets = bs, ind_extra = k11_extra_ids(setdiff(unlist(pm, use.names = FALSE), character(0)))),   # v6.8 (K11)
          vsuf = xs_vsuf(vapply(us, function(n) sets[[n]]$sig, ""), unlist(lapply(xm, names), use.names = FALSE), lmk),   # v6.4 (madde 2)
          lm = m[intersect(pops, names(m))], lm_key = lmk, xpops = unlist(lapply(xm, names), use.names = FALSE), used = us)
   }
-  xs_note <- function(xc) if (is.null(xc) || isFALSE(xc)) "" else paste(vapply(xc$bg$sets, function(s) { pl <- s$ploidy; sprintf("%s (%s; %s diploid, %s pseudo-haploid)", s$name, if (!is.null(s$vcf_gp)) paste0("VCF, GP >= ", s$vcf_gp) else if (isTRUE(s$merged)) "merged kits" else toupper(s$type %||% "plink"), if (is.null(pl)) "?" else pl[["dip"]], if (is.null(pl)) "?" else pl[["hap"]]) }, ""), collapse = "; ")   # v6.6 (C4)
+  # v6.8 (K11): etkin harici etiket dosyalarinin ve sanal etiketlerin panel bireyleri (modeldekiler haric)
+  k11_extra_ids <- function(skip = character(0)) { pid <- unlist(isolate(rv$base_labelmap), use.names = FALSE)
+    e <- c(if (isTRUE(isolate(input$ext_active)) && !is.null(isolate(rv$ext_map))) as.character(isolate(rv$ext_map)$SampleID), as.character(isolate(rv$vfam)$SampleID %||% character(0)))
+    setdiff(intersect(unique(e), pid), skip) }
+  # v6.8 (K11, K12): birey onbellegi dosyalari (arka plandaki ad kuraliyla ayni) ve tarama suresi kestirimi
+  k11_adx <- function() tryCatch({ d <- suppressWarnings(utils::packageDescription("admixtools")); paste(as.character(d$Version), if (is.null(d$RemoteSha)) "" else as.character(d$RemoteSha)) }, error = function(e) "")
+  k11_meas <- reactiveVal(NULL)   # oturumda olculen tarama: list(n, t, nsnp)
+  k11_rates <- function(nsnp) { f <- nsnp / 2142271; c1 <- K11_C1_2M * f; c0 <- K11_C0_2M * f; m <- k11_meas()
+    if (!is.null(m) && isTRUE(m$n > 0) && isTRUE(m$nsnp > 0)) { c1 <- K11_C1_2M * m$nsnp / 2142271 * nsnp / m$nsnp; c0 <- max(0, m$t - c1 * m$n) * nsnp / m$nsnp }
+    list(c0 = c0, c1 = c1) }
+  k11_uncached <- function(ids, pan) { if (!length(ids) || is.null(pan)) return(ids); if (!k11_snpmajor(pan)) return(character(0))
+    ids[!file.exists(k12_ind_file(XS_CACHE_DIR, k12_ind_prefix(pan$sig, k11_adx()), ids))] }
+  k11_snpmajor <- function(pan) identical(pan$type, "plink") || (identical(pan$type, "eigenstrat") && identical(xs_geno_kind(paste0(pan$prefix, ".geno")), "packed") && !isTRUE(geno_is_tgeno(pan$prefix)))
+  k11_parse <- function(txt) { d <- grep("^QPS_XS_SCAN_DONE ", txt, value = TRUE); if (!length(d)) return(invisible(NULL)); z <- strsplit(d[length(d)], " ")[[1]]
+    n <- suppressWarnings(as.numeric(z[2])); t <- suppressWarnings(as.numeric(z[3])); ns <- suppressWarnings(as.numeric(isolate(rv$snp_total)))
+    if (isTRUE(n > 0) && isTRUE(t >= 0) && !identical(isolate(k11_meas()), list(n = n, t = t, nsnp = ns))) k11_meas(list(n = n, t = t, nsnp = ns)); invisible(NULL) }
+  k11_dk <- function(sec) if (!isTRUE(is.finite(sec))) "?" else if (sec < 60) tr("k11_lt1") else sprintf(tr("k11_min"), as.integer(round(sec / 60)))
+  # Target altindaki canli satir: siradaki kosu ek set etiketi iceriyor ve panelin taranmasini gerektiriyorsa
+  k11_info <- reactive({ pops <- unique(c(input$target, input$left, input$right)); input$ext_active; rv$ext_map; rv$done; rv$rot_done; length(rv$runs)   # dosya varligi reaktif degil: kosu bitince yeniden
+    if (!length(pops) || !length(xs_ok_sets())) return(NULL)
+    if (!length(xs_uses(pops))) return(NULL)
+    pan <- tryCatch(xs_panel(), error = function(e) NULL); if (is.null(pan) || !k11_snpmajor(pan)) return(NULL)
+    m <- vfam_apply_labels(xs_base(), rv$vfam); pid <- unlist(rv$base_labelmap, use.names = FALSE)
+    pp <- pops[vapply(pops, function(p) { v <- m[[p]] %||% character(0); length(v) > 0 && all(v %in% pid) }, logical(1))]; if (!length(pp)) return(NULL)
+    adx <- k11_adx(); aj <- isTRUE(panel_args()$adjph)
+    kf <- function(p) file.path(XS_CACHE_DIR, paste0("afs_", digest::digest(list(v = 2L, sig = pan$sig, ids = sort(as.character(m[[p]])), adjph = aj, adx = adx), algo = "xxhash64"), ".rds"))
+    miss <- pp[!file.exists(vapply(pp, kf, ""))]; if (!length(miss)) return(NULL)
+    need <- unique(unlist(m[miss], use.names = FALSE)); un <- k11_uncached(need, pan); if (!length(un)) return(NULL)
+    xu <- k11_uncached(k11_extra_ids(need), pan); r <- k11_rates(nrow(pan$snp))
+    list(a = r$c0 + r$c1 * length(un), b = r$c1 * length(xu), nb = length(xu)) })
+  # v6.8 (K4): Target'ta birden cok ek kit hedefi -> kit basina havuz satiri (allsnps=FALSE); sure oturumda kurulan kit havuzlarindan
+  k4_meas <- reactiveVal(numeric(0))
+  k4_parse <- function(txt) { d <- grep("^QPS_KPOOL_DONE ", txt, value = TRUE); if (!length(d)) return(invisible(NULL)); v <- suppressWarnings(as.numeric(vapply(strsplit(d, " ", fixed = TRUE), function(z) z[3], "")))
+    v <- v[is.finite(v)]; if (length(v) && !identical(isolate(k4_meas()), v)) k4_meas(v); invisible(NULL) }
+  k4_info <- reactive({ tg <- input$target; rv$done; length(rv$runs); if (length(tg) < 2L || !length(xs_ok_sets())) return(NULL)
+    m <- vfam_apply_labels(xs_base(), rv$vfam); ek <- xs_ekids()
+    kt <- tg[vapply(tg, function(p) { v <- m[[p]] %||% character(0); length(v) > 0 && all(v %in% ek) }, logical(1))]; if (length(kt) < 2L) return(NULL)
+    L <- input$left; R <- input$right; if (!length(L) || !length(R)) return(list(n = length(kt), nb = NA_integer_, sec = NA_real_))
+    pa <- panel_args(); pfx <- normalizePath(rv$prefix %||% "", mustWork = FALSE); vf <- rv$vfam; nb <- 0L
+    for (k in kt) { kpops <- unique(c(k, L, R)); xk <- xs_ctx(kpops, vf, quiet = TRUE); if (!is.list(xk)) next
+      ck <- pool_ctx(vf); dir <- f2_cache_dir(CACHE_BASE, pfx, kpops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, paste0(pool_vkey(), xk$vsuf), orig = ck$orig, comp = pool_comp(xk$lm_key, kpops))
+      if (!pool_ok(dir)) nb <- nb + 1L }
+    mv <- k4_meas(); per <- if (length(mv)) mean(mv) else 7 * as.numeric(rv$snp_total %||% 584131) / 584131
+    list(n = length(kt), nb = nb, sec = nb * per) })
+  output$run_info_ui <- renderUI({ k <- k11_info(); q <- k4_info(); if (is.null(k) && is.null(q)) return(NULL)
+    tagList(if (!is.null(q)) div(class = "small text-muted mb-1", icon("layer-group"), " ",
+              if (is.na(q$nb)) sprintf(tr("k4_info0"), q$n) else if (q$nb == 0L) sprintf(tr("k4_info_none"), q$n) else sprintf(tr("k4_info"), q$n, q$n - q$nb, q$nb, k11_dk(q$sec))),
+            if (!is.null(k)) div(class = "small text-muted mb-2", icon("clock"), " ", sprintf(tr("k11_info"), k11_dk(k$a)), if (k$nb > 0) sprintf(tr("k11_info_x"), k11_dk(k$b)) else "")) })
+  # v6.8 (K4): ek kit secici (yalniz ham kitler; panel bireyleri ve sanal etiketler girmez; kirmizilar yok)
+  k4_kit_df <- reactive({ xs <- Filter(function(x) !is.null(x$kit) && x$status %in% c("green", "yellow") && length(x$lm), rv$xsets %||% list()); if (!length(xs)) return(NULL)
+    do.call(rbind, lapply(xs, function(x) data.frame(label = names(x$lm), firm = as.character(x$kit$format %||% "?"), snp = suppressWarnings(as.numeric(x$kit$called_auto %||% NA)),
+      status = x$status, file = as.character(x$kit$raw_name %||% basename(x$prefix)), stringsAsFactors = FALSE))) })
+  observeEvent(input$k4_kits, { df <- k4_kit_df(); if (is.null(df)) { showNotification(tr("k4_none"), type = "message", duration = 6); return() }
+    showModal(modalDialog(title = tr("k4_kits_btn"), size = "xl", easyClose = TRUE, DTOutput("k4_kit_dt"), hint(tr("k4_kits_hint")),
+      footer = tagList(actionButton("k4_add_f", tr("k4_add_f"), class = "btn-sm btn-primary"), actionButton("k4_add_t", tr("k4_add_t"), class = "btn-sm btn-outline-primary"),
+        actionButton("k4_add_l", tr("k4_add_l"), class = "btn-sm btn-outline-secondary"), actionButton("k4_add_r", tr("k4_add_r"), class = "btn-sm btn-outline-secondary"),
+        actionButton("k4_rm_t", tr("k4_rm_t"), class = "btn-sm btn-outline-danger"), modalButton(tr("kb_close"))))) })
+  output$k4_kit_dt <- renderDT({ df <- k4_kit_df(); if (is.null(df)) return(NULL)
+    dt <- datatable(df, rownames = FALSE, filter = "top", selection = "multiple", class = "compact stripe hover", colnames = c(tr("k4_c_labels"), tr("k4_c_firm"), "SNP", tr("k4_c_status"), tr("k4_c_file")),
+      options = list(pageLength = 15, scrollX = TRUE))
+    DT::formatStyle(DT::formatRound(dt, "snp", digits = 0, mark = ","), "status", backgroundColor = DT::styleEqual(c("green", "yellow"), c("#d4edda", "#fff3cd"))) }, server = TRUE)
+  k4_put <- function(box, labs) { if (!length(labs)) return(invisible(NULL)); cur <- as.character(input[[box]] %||% character(0)); set_sel(box, unique(c(cur, labs)))
+    console_add(sprintf("[%s] kit picker: %d label(s) added to %s", format(Sys.time(), "%H:%M:%S"), length(setdiff(labs, cur)), box)); invisible(NULL) }
+  observeEvent(input$k4_add_f, { df <- k4_kit_df(); i <- input$k4_kit_dt_rows_all; if (!is.null(df) && length(i)) k4_put("target", df$label[i]) })
+  observeEvent(input$k4_add_t, { df <- k4_kit_df(); i <- input$k4_kit_dt_rows_selected; if (!is.null(df) && length(i)) k4_put("target", df$label[i]) })
+  observeEvent(input$k4_add_l, { df <- k4_kit_df(); i <- input$k4_kit_dt_rows_selected; if (!is.null(df) && length(i)) k4_put("left", df$label[i]) })
+  observeEvent(input$k4_add_r, { df <- k4_kit_df(); i <- input$k4_kit_dt_rows_selected; if (!is.null(df) && length(i)) k4_put("right", df$label[i]) })
+  observeEvent(input$k4_rm_t, { df <- k4_kit_df(); if (is.null(df)) return(); cur <- as.character(input$target %||% character(0)); set_sel("target", setdiff(cur, df$label)) })
+  # ===========================================================================================================
+  # v6.8 (K6, K5, K17, K19): ORNEK BILGI PENCERESI, KAPSAM (SNP SAYISI), HARITA
+  # Birey / etiket adi gecen her yerde "i" (tarayicida tek belge duzeyi dinleyici -> input$qps_info). .anno (panel klasoru,
+  # klasordeki zip'lerin ici, harici etiket olarak yuklenen .anno; secim panel kimlikleriyle en cok eslesen) ve .janno (Poseidon)
+  # oturumda bir kez okunur. Kapsam: AADR panelinde .anno'nun panelin SNP setine denk dusen sutunundan; yoksa ilk gecis
+  # (arka plan, panel imzasiyla onbellek); ham kitte _kit.txt called_auto; ek PLINK / GENO setinde panelde olan SNP'lerden ilk gecis.
+  # ===========================================================================================================
+  k6 <- new.env(parent = emptyenv()); k6$jn <- list(); k6$jobs <- list(); k6$failed <- character(0)
+  # v6.8 S3: harita verisi pencereyle birlikte gelir (ayri cikti yok); tarayici Leaflet ile cizer
+  k6_map_box <- function(md, h) { d <- isolate(rv$defx); div(class = "qps-k6map", style = paste0("height:", h), `data-qps-map` = qps_k6_mapjson(md, k6_bm(), tr("bm_ref"), base = as.character(d$map_base %||% "dg"), ref_on = isTRUE(d$map_ref))) }
+  k6_pdm_anno <- function() { an <- tryCatch(k6_anno(), error = function(e) NULL); if (is.null(an) || is.na(an$cols$person)) return(NULL)   # v6.8 (K7 sorun 3): zip icindeki .anno da
+    sn <- anno_snp_col(an$df, suppressWarnings(as.numeric(isolate(rv$snp_total) %||% NA)))
+    data.frame(id = an$df[[an$cols$id]], master = trimws(an$df[[an$cols$person]]), snps = if (is.na(sn)) rep(NA_real_, nrow(an$df)) else suppressWarnings(as.numeric(gsub("[^0-9.]", "", an$df[[sn]]))), stringsAsFactors = FALSE) }
+  K6_CACHE <- file.path(CACHE_BASE, "anno_cache")
+  K5_DROP_LAB <- "__qps_coverage_drop__"
+  k6_bm <- function() stats::setNames(as.list(c(tr("bm_dg"), tr("bm_lg"), tr("bm_hs"), tr("bm_topo"), tr("bm_natgeo"), tr("bm_img"))), QPS_BASEMAPS$key)
+  k6_nauto <- function() { pan <- tryCatch(xs_panel(), error = function(e) NULL); if (is.null(pan)) return(NA_real_)
+    ch <- suppressWarnings(as.numeric(sub("^chr", "", pan$snp$CHR, ignore.case = TRUE))); sum(!is.na(ch) & ch >= 1 & ch <= 22) }
+  # .anno: adaylarin her biri okunur (rds onbellek); panel kimlikleriyle en cok eslesen secilir. SNP sutunu yalniz panel o AADR
+  # setine denk dusuyorsa kullanilir (sutunun en buyuk degeri panelin otozomal SNP sayisinin %99,5-%100,1'i; K5 tanima kurali).
+  k6_anno <- function() { pfx <- isolate(rv$prefix); if (is.null(pfx)) return(NULL); pick <- isolate(rv$defx$anno_pick) %||% ""; bl <- isolate(rv$base_labelmap)
+    cands <- qps_anno_cands(pfx, c(if (nzchar(pick)) pick, tryCatch(pdm_ext_paths(), error = function(e) character(0))))   # anahtar aday dosyalarin degisim zamaniyla
+    key <- paste(pfx, pick, length(bl), length(unlist(bl, use.names = FALSE)), paste(vapply(cands, function(cd) paste(cd$file, cd$member, as.numeric(file.mtime(cd$file))), ""), collapse = "|"))
+    if (identical(k6$akey, key)) return(k6$anno)
+    ids <- unique(unlist(bl, use.names = FALSE)); best <- NULL
+    for (cd in cands) {
+      df <- tryCatch(qps_anno_load(cd, K6_CACHE, on_miss = function(z) { qps_step("bs_anno", basename(if (nzchar(z$member)) z$member else z$file), qps_mb(z$file)); showNotification(sprintf(tr("info_anno_load"), basename(if (nzchar(z$member)) z$member else z$file)), id = "k6anno", duration = 10, type = "message") }), error = function(e) NULL); if (is.null(df)) next; cl <- qps_anno_cols(names(df)); if (is.na(cl$id)) next
+      n <- sum(trimws(df[[cl$id]]) %in% ids); if (is.null(best) || n > best$n) best <- list(df = df, cols = cl, file = cd$file, member = cd$member, n = n) }
+    if (!is.null(best) && best$n == 0L) best <- NULL
+    if (!is.null(best)) { best$df[[best$cols$id]] <- trimws(best$df[[best$cols$id]]); r <- stats::setNames(seq_len(nrow(best$df)), best$df[[best$cols$id]]); best$row <- r[!duplicated(names(r))]
+      na <- k6_nauto(); sc <- anno_snp_col(best$df, na); best$snpcol <- NA_integer_
+      if (!is.na(sc) && isTRUE(is.finite(na))) { v <- suppressWarnings(as.numeric(gsub("[^0-9.]", "", best$df[[sc]]))); mx <- suppressWarnings(max(v, na.rm = TRUE))
+        if (isTRUE(mx >= 0.995 * na && mx <= 1.001 * na)) { best$snpcol <- sc; best$snp <- stats::setNames(v, best$df[[best$cols$id]]) } } }
+    k6$akey <- key; k6$anno <- best; best }
+  k6_janno <- function(prefix) { f <- qps_janno_path(prefix); if (is.null(f)) return(NULL); key <- paste(f, as.numeric(file.mtime(f))); if (!is.null(k6$jn[[key]])) return(k6$jn[[key]])
+    d <- qps_janno_read(f); if (is.null(d)) return(NULL); r <- list(df = d, file = f, row = stats::setNames(seq_len(nrow(d)), d$Poseidon_ID)); k6$jn[[key]] <- r; r }
+  k6_src <- function(id) { for (x in xs_ok_sets()) if (id %in% unlist(x$lm, use.names = FALSE)) { raw <- if (!is.null(x$raw) && id %in% names(x$raw)) unname(x$raw[[id]]) else id
+      return(list(kind = if (is.null(x$kit)) "xs" else "kit", x = x, raw = raw, prefix = x$prefix)) }
+    list(kind = "panel", raw = id, prefix = isolate(rv$prefix)) }
+  k6_na <- function(x) { x[is.na(x) | trimws(x) %in% c("..", "n/a", "NA", "na", "N/A")] <- ""; x }   # AADR'de eksik deger ".."
+  k6_panel_lab <- function(id) { b <- xs_base(); h <- names(b)[vapply(b, function(v) id %in% v, logical(1))]; if (length(h)) h[1] else "" }
+  # ---- kapsam (K5) ----
+  k5_cov <- reactiveVal(stats::setNames(numeric(0), character(0))); k5_pend <- reactiveVal(FALSE); k5_tick <- reactiveVal(0)
+  k5_cov_file <- function(prefix, extra = "") { fs <- tryCatch(geno_fileset(prefix), error = function(e) NULL); if (is.null(fs)) return(NULL)
+    gf <- if (identical(fs$type, "plink")) fs$files[["bed"]] else fs$files[["geno"]]
+    file.path(CACHE_BASE, paste0("cov_", digest::digest(list(normalizePath(gf, mustWork = FALSE), file.size(gf), as.numeric(file.mtime(gf)), file.size(fs$labfile), as.numeric(file.mtime(fs$labfile)), extra), algo = "xxhash64"), ".rds")) }
+  k5_panel_snp <- function() { fs <- tryCatch(geno_fileset(isolate(rv$prefix)), error = function(e) NULL); if (is.null(fs)) return(NULL); if (identical(fs$type, "plink")) fs$files[["bim"]] else fs$files[["snp"]] }
+  k5_job <- function(prefix, cf, want, panel_snp, name) { if (!is.null(k6$jobs[[cf]]) || cf %in% k6$failed || isTRUE(getOption("qps.cov_off"))) return(invisible(FALSE))
+    out <- paste0(cf, ".part"); logf <- tempfile(fileext = ".log")
+    p <- tryCatch(qps_r_bg(func = qps_cov_bg, args = list(prefix = prefix, out = out, panel_snp = panel_snp, want = want), stdout = logf, stderr = "2>&1"), error = function(e) NULL)
+    if (is.null(p)) { k6$failed <- c(k6$failed, cf); return(invisible(FALSE)) }
+    QPS_PROCS$l <- lapply(QPS_PROCS$l, function(z) { if (identical(z$p, p)) z$kind <- "aux"; z })   # onbellek isi: kapanisi bekletmez
+    k6$jobs[[cf]] <- list(p = p, out = out, cf = cf, log = logf, name = name); k5_pend(TRUE); k5_tick(isolate(k5_tick()) + 1); invisible(TRUE) }
+  k5_refresh <- function() { pfx <- isolate(rv$prefix); if (is.null(pfx)) { k5_cov(stats::setNames(numeric(0), character(0))); return(invisible()) }
+    ids <- unique(unlist(isolate(rv$base_labelmap), use.names = FALSE)); cov <- stats::setNames(rep(NA_real_, length(ids)), ids); miss <- ids
+    qps_step("bs_cov", length(ids))   # v6.8 S9
+    an <- tryCatch(k6_anno(), error = function(e) NULL)
+    if (!is.null(an$snp)) { h <- ids %in% names(an$snp); cov[ids[h]] <- an$snp[ids[h]]; miss <- ids[!is.finite(cov)] }
+    if (length(miss)) { cf <- k5_cov_file(pfx); r <- if (!is.null(cf) && file.exists(cf)) tryCatch(readRDS(cf), error = function(e) NULL) else NULL
+      if (!is.null(r)) { h <- miss %in% names(r); cov[miss[h]] <- r[miss[h]]; miss <- miss[!h] }
+      if (length(miss) && !is.null(cf)) k5_job(pfx, cf, if (length(miss) < length(ids)) miss else NULL, NULL, basename(pfx)) }
+    for (x in xs_ok_sets()) { ix <- unique(unlist(x$lm, use.names = FALSE)); if (!length(ix)) next
+      if (!is.null(x$kit)) { cov[ix] <- suppressWarnings(as.numeric(x$kit$called_auto %||% NA)); next }
+      raw <- vapply(ix, function(i) if (!is.null(x$raw) && i %in% names(x$raw)) unname(x$raw[[i]]) else i, ""); cf <- k5_cov_file(x$prefix, extra = normalizePath(pfx, mustWork = FALSE)); if (is.null(cf)) next
+      r <- if (file.exists(cf)) tryCatch(readRDS(cf), error = function(e) NULL) else NULL
+      if (!is.null(r)) cov[ix] <- unname(r[raw]) else k5_job(x$prefix, cf, NULL, k5_panel_snp(), x$name) }
+    k5_cov(cov); k5_pend(length(k6$jobs) > 0L); invisible() }
+  observeEvent(list(rv$base_labelmap, rv$xsets, rv$defx$anno_pick), safe_run(k5_refresh(), tr("k5_min")), ignoreNULL = FALSE)
+  observe({ k5_tick(); if (!length(k6$jobs)) return(); invalidateLater(1000)
+    for (cf in names(k6$jobs)) { j <- k6$jobs[[cf]]; alive <- qps_alive(j$p); txt <- tryCatch(readLines(j$log, warn = FALSE), error = function(e) character(0))
+      pl <- utils::tail(grep("^QPS_COV ", txt, value = TRUE), 1)
+      if (alive && length(pl)) { z <- strsplit(pl, " ", fixed = TRUE)[[1]]; showNotification(sprintf(tr("k5_cov_run"), j$name, sprintf("%s/%s", z[2], z[3]), fmt_dur(as.numeric(z[4]))), id = "k5cov", duration = NULL, type = "message") }
+      if (alive) next
+      k6$jobs[[cf]] <- NULL; r <- if (file.exists(j$out)) tryCatch(readRDS(j$out), error = function(e) NULL) else NULL
+      if (!is.null(r)) { old <- if (file.exists(cf)) tryCatch(readRDS(cf), error = function(e) NULL) else NULL; if (!is.null(old)) r <- c(old[setdiff(names(old), names(r))], r)
+        tmp <- paste0(cf, ".tmp"); saveRDS(r, tmp); if (file.exists(cf)) unlink(cf); file.rename(tmp, cf); unlink(j$out)
+        dn <- grep("^QPS_COV_DONE ", txt, value = TRUE); sec <- if (length(dn)) strsplit(dn[1], " ", fixed = TRUE)[[1]][3] else "?"
+        console_add(sprintf("[%s] coverage (first pass): %s - %d individual(s), %s s", format(Sys.time(), "%H:%M:%S"), j$name, length(r), sec))
+        showNotification(sprintf(tr("k5_cov_done"), j$name, length(r), sec), type = "message", duration = 6)
+      } else { k6$failed <- c(k6$failed, cf); console_add(sprintf("[%s] coverage (first pass): %s - not computed: %s", format(Sys.time(), "%H:%M:%S"), j$name, paste(utils::tail(txt, 2), collapse = " | "))) }
+      unlink(j$log) }
+    if (!length(k6$jobs)) { removeNotification("k5cov"); isolate(k5_refresh()) } })
+  k5_thr <- reactive({ v <- suppressWarnings(as.numeric(input$cov_min %||% 0)); if (length(v) != 1L || !is.finite(v) || v < 0) 0 else v })
+  k5_thr_d <- debounce(k5_thr, 700)   # yazarken her tusta ad listesi / Varsayilanlar yazilmasin
+  k5_exc <- reactive(as.character(rv$defx$cov_exc %||% character(0)))
+  k5_n <- function(x) { x <- suppressWarnings(as.numeric(x)); ifelse(is.finite(x), paste(qps_fmt_int(x, tr("k5_big")), tr("k5_snp")), "\u2014") }   # v6.8 S1: tam sayi + birim, kisaltma yok
+  k5_fmt_thr <- function(t) k5_n(t)
+  # Etiket / girdi -> bireyler (bireysel girdi "etiket\u0001ID", bolunmus etiket, olagan etiket)
+  k5_members <- function(L, lm) { if (grepl("\u0001", L, fixed = TRUE)) return(sub("^.*\u0001", "", L)); sp <- split_reg(); if (L %in% sp$VirtualLabel && !(L %in% names(lm))) return(sp$SampleID[sp$VirtualLabel == L]); lm[[L]] %||% character(0) }
+  k5_plan <- function(targets, lr, lm, thr = k5_thr(), exc = k5_exc(), cov = k5_cov()) {
+    low <- list(); tl <- list(); lowf <- function(m) { v <- unname(cov[m]); m[is.finite(v) & v < thr] }
+    if (thr > 0) { for (L in unique(lr)) { x <- lowf(k5_members(L, lm)); if (length(x)) low[[L]] <- x }; for (t in unique(targets)) { x <- lowf(k5_members(t, lm)); if (length(x)) tl[[t]] <- x } }
+    dr <- lapply(low, function(z) setdiff(z, exc)); ex <- lapply(low, function(z) intersect(z, exc)); dr <- dr[lengths(dr) > 0]; ex <- ex[lengths(ex) > 0]
+    full <- names(dr)[vapply(names(dr), function(L) length(dr[[L]]) >= length(k5_members(L, lm)), logical(1))]
+    list(thr = thr, drop = dr, exc = ex, tlow = tl, full = full, cov = cov[unique(c(unlist(low), unlist(tl)))]) }
+  k5_note_en <- function(pl) { if (is.null(pl)) return(""); cv <- function(ids) paste(sprintf("%s (%s)", ids, qps_fmt_int(unname(pl$cov[ids]), ",")), collapse = ", ")
+    out <- c(sprintf("coverage threshold %s SNPs: %d individual(s) excluded from Left/Right, %d exception(s)", format(pl$thr, big.mark = ",", scientific = FALSE), length(unlist(pl$drop)), length(unlist(pl$exc))),
+      unlist(lapply(names(pl$drop), function(L) sprintf("  excluded %s: %s", L, cv(pl$drop[[L]])))), unlist(lapply(names(pl$exc), function(L) sprintf("  exception %s: %s", L, cv(pl$exc[[L]])))),
+      unlist(lapply(names(pl$tlow), function(L) sprintf("  target below threshold %s: %s", L, cv(pl$tlow[[L]])))))
+    paste(out, collapse = "\n") }
+  output$k5_live <- renderUI({ lang_rv(); thr <- k5_thr(); if (thr <= 0) return(NULL)
+    if (isTRUE(k5_pend())) return(div(class = "small text-muted", icon("hourglass-half"), " ", tr("k5_pending")))
+    pl <- k5_plan(input$target %||% character(0), c(input$left %||% character(0), input$right %||% character(0)), rv$labelmap); nd <- length(unlist(pl$drop)); ne <- length(unlist(pl$exc)); nt <- length(unlist(pl$tlow))
+    if (!isTRUE(input$cov_drop)) return(if (nd + ne + nt) div(class = "small text-muted", sprintf(tr("k5_live_off"), k5_fmt_thr(thr), nd + ne + nt)) else NULL)
+    div(class = "small", if (nd + ne) tagList(sprintf(tr("k5_live"), k5_fmt_thr(thr), nd, length(unique(c(names(pl$drop), names(pl$exc))))), if (ne) sprintf(tr("k5_live_exc"), ne) else "", " - ", actionLink("k5_show", tr("k5_show"))) else sprintf(tr("k5_live_none"), k5_fmt_thr(thr)),
+      if (length(pl$full)) div(class = "text-danger", sprintf(tr("k5_all_out"), paste(pl$full, collapse = ", "))), if (nt) div(class = "text-warning", sprintf(tr("k5_live_tgt"), nt))) })
+  k5_list_ui <- function(pl, editable = TRUE) { rows <- list(); for (L in unique(c(names(pl$drop), names(pl$exc)))) for (i in c(pl$drop[[L]], pl$exc[[L]])) rows[[length(rows) + 1L]] <- list(L = L, i = i)
+    if (!length(rows)) return(p(class = "text-muted", tr("k5_list_none")))
+    nm <- lapply(rows, function(r) tags$span(tags$span(class = "text-muted", r$L), " \u00b7 ", tags$span(`data-qps-k` = r$i, `data-qps-ctx` = r$L, r$i), " - ", k5_n(unname(pl$cov[r$i]))))
+    vals <- vapply(rows, function(r) r$i, "")
+    tagList(p(class = "small text-muted", tr("k5_keep_hint")), div(class = "qps-k5list", checkboxGroupInput("k5_exc_pick", tr("k5_keep"), choiceNames = nm, choiceValues = vals, selected = intersect(vals, k5_exc()))),
+      NULL) }
+  k5_show_list <- function(pl) showModal(modalDialog(title = sprintf(tr("k5_list_title"), k5_fmt_thr(pl$thr)), size = "l", easyClose = TRUE, k5_list_ui(pl),
+    footer = tagList(modalButton(tr("info_close")), actionButton("k5_exc_save", tr("k5_save"), class = "btn-primary"))))
+  k5_list_cur <- reactiveVal(NULL)
+  observeEvent(input$k5_show, { pl <- k5_plan(input$target %||% character(0), c(input$left %||% character(0), input$right %||% character(0)), rv$labelmap); k5_list_cur(pl); k5_show_list(pl) })
+  observeEvent(input$k5_card_list, { r <- shown_run(); pl <- r$meta$k5; if (is.null(pl)) return(); k5_list_cur(pl); k5_show_list(pl) })
+  observeEvent(input$k5_exc_save, { pl <- k5_list_cur(); if (is.null(pl)) return(); all <- unique(c(unlist(pl$drop), unlist(pl$exc))); pk <- as.character(input$k5_exc_pick %||% character(0))
+    ex <- unique(c(setdiff(k5_exc(), all), intersect(pk, all))); def_store(cov_exc = ex); removeModal()
+    console_add(sprintf("[%s] coverage exceptions saved: %d individual(s)", format(Sys.time(), "%H:%M:%S"), length(ex))) })
+  if (!is.null(defs$def_cov_min) && isTRUE(defs$def_cov_min > 0)) session$onFlushed(function() updateNumericInput(session, "cov_min", value = defs$def_cov_min), once = TRUE)
+  if (isTRUE(defs$def_cov_drop)) session$onFlushed(function() update_switch("cov_drop", value = TRUE), once = TRUE)
+  observeEvent(k5_thr_d(), { v <- k5_thr_d(); if (!identical(v, as.numeric(rv$defx$def_cov_min %||% 0))) def_store(def_cov_min = v) }, ignoreInit = TRUE)
+  observeEvent(input$cov_drop, { v <- isTRUE(input$cov_drop); if (!identical(v, isTRUE(rv$defx$def_cov_drop))) def_store(def_cov_drop = v) }, ignoreInit = TRUE)
+  output$k5_note_ui <- renderUI({ lang_rv(); r <- shown_run(); pl <- r$meta$k5; if (is.null(pl)) return(NULL)
+    div(class = "small border rounded p-2 mt-2", icon("filter"), " ", actionLink("k5_card_list", sprintf(tr("k5_card"), k5_fmt_thr(pl$thr), length(unlist(pl$drop)), length(unlist(pl$exc)))),
+      if (length(pl$tlow)) div(class = "text-warning", sprintf(tr("k5_tgt_low"), paste(unlist(lapply(names(pl$tlow), function(L) paste0(L, ": ", paste(pl$tlow[[L]], collapse = ", ")))), collapse = "; ")))) })
+  # ---- tarayiciya ad listeleri ve acilir liste bilgileri ----
+  k6_ass_map <- function(ids) { an <- tryCatch(k6_anno(), error = function(e) NULL); if (is.null(an) || is.na(an$cols$ass)) return(list())
+    h <- ids[ids %in% names(an$row)]; if (!length(h)) return(list()); g <- qps_ass_grp(an$df[[an$cols$ass]][an$row[h]]); k <- nzchar(g); stats::setNames(as.list(g[k]), h[k]) }
+  observe({ lm <- rv$labelmap; cov <- k5_cov(); pend <- k5_pend(); lang_rv(); thr <- k5_thr_d(); sp <- split_reg()
+    ids <- unique(c(unlist(lm, use.names = FALSE), sp$SampleID)); labs <- unique(c(names(lm), sp$VirtualLabel)); qps_step("bs_keys", length(labs), length(ids))   # v6.8 S9
+    v <- cov[intersect(names(cov), ids)]; v <- v[is.finite(v)]; ic <- if (length(v)) stats::setNames(as.list(k5_n(v)), names(v)) else list()
+    cv <- unname(cov[match(unlist(lm, use.names = FALSE), names(cov))]); gr <- factor(rep.int(seq_along(lm), lengths(lm)), levels = seq_along(lm))   # v6.8 S9: ad eslemesi bir kez (eskisi etiket basina 23 bin adlik arama)
+    mm <- vapply(split(cv, gr), function(x) { x <- x[is.finite(x)]; if (length(x)) mean(x) else NA_real_ }, 0, USE.NAMES = FALSE)
+    lc <- if (length(lm)) as.list(stats::setNames(sprintf(tr("k5_lab_fmt"), lengths(lm), k5_n(mm)), names(lm))) else list()
+    low <- if (thr > 0 && length(v)) names(v)[v < thr] else character(0)
+    w <- list(rr = tr("info_w_rr"), ld = tr("info_w_ld"), pd = tr("info_w_pd"), busy = tr("busy_ind"), mload = tr("map_loading"), nolib = tr("map_nolib"), tfb = tr("map_tile_fb"), tnone = tr("map_tile_none"))   # v6.8 S2-S4
+    session$sendCustomMessage("qps_info_keys", list(l = as.list(labs), i = as.list(ids), ic = ic, lc = lc, pend = if (isTRUE(pend)) tr("k5_pending") else "", low = as.list(low), ass = k6_ass_map(ids), tip = tr("info_tip"), w = w)) })
+  # ---- pencere ----
+  k6_cur <- reactiveVal(NULL)
+  observeEvent(input$qps_info, safe_run({ session$sendCustomMessage("qps_k6_ack", 1); m <- input$qps_info; k <- as.character(m$k %||% ""); ctx <- as.character(m$ctx %||% ""); if (!length(k) || !nzchar(k)) return()
+    if (grepl("\u0001", k, fixed = TRUE)) { ctx <- sub("\u0001.*$", "", k); k <- sub("^.*\u0001", "", k) }
+    lm <- rv$labelmap; sp <- split_reg()
+    if (k %in% names(lm)) { if (length(lm[[k]]) == 1L) k6_open("ind", lm[[k]][1], k) else k6_open("lab", k); return() }
+    if (k %in% sp$VirtualLabel) { k6_open("ind", sp$SampleID[match(k, sp$VirtualLabel)], k); return() }
+    if (k %in% unlist(lm, use.names = FALSE)) { k6_open("ind", k, if (nzchar(ctx) && ctx %in% names(lm)) ctx else k6_panel_lab(k)); return() }
+    showNotification(sprintf(tr("info_unknown"), k), type = "warning", duration = 6) }, tr("info_tip")))
+  # v6.8 S3/S6: pencere Shiny'nin tek penceresinden bagimsiz (#qps-k6m): acik bir onay penceresinin yerine gecmez, ustunde
+  # acilir. Icerik insertUI ile; birey -> etiket gecisinde ayni kabukta degisir.
+  k6_open <- function(kind, k, ctx = "", filt = NULL) { k6$n <- (k6$n %||% 0L) + 1L; n <- k6$n
+    k6_cur(list(kind = kind, k = k, ctx = ctx, filt = filt, t = as.numeric(Sys.time()), n = n))
+    ui <- if (identical(kind, "lab")) k6_lab_modal(k, filt) else k6_ind_modal(k, ctx)
+    removeUI("#qps-k6-body > .qps-k6c", multiple = TRUE, immediate = TRUE)
+    insertUI("#qps-k6-body", "beforeEnd", ui = div(class = "qps-k6c", `data-n` = n, ui), immediate = TRUE) }
+  k6_dialog <- function(title, ...) tagList(div(class = "qps-k6c-ttl", title), div(class = "qps-k6c-main", ...), div(class = "qps-k6c-foot", k6_foot()))
+  k6_foot <- function() tagList(tags$button(type = "button", class = "btn btn-outline-secondary", onclick = "qpsInfoFull(this)", icon("expand"), " ", tr("info_full")), modalButton(tr("info_close")))
+  k6_ind_md <- function(id, ctx) { mates <- if (nzchar(ctx)) k5_members(ctx, isolate(rv$labelmap)) else character(0); rw <- k6_rows(unique(c(id, mates))); md <- k6_map_df(rw, hl = id); if (!is.null(md)) md$faded <- md$faded | !md$hl; md }
+  # Bir bireyin satiri (birlesik bilgi): kimlik, kisi anahtari, tarih, yer, ASSESSMENT, SNP, konum, kaynak
+  k6_rows <- function(ids) { an <- tryCatch(k6_anno(), error = function(e) NULL); cov <- isolate(k5_cov()); n <- length(ids)
+    out <- data.frame(id = ids, person = ids, full = "", mean = NA_real_, method = "", place = "", ass = "", assg = "", snp = unname(cov[ids]), lat = NA_real_, lon = NA_real_, src = "", stringsAsFactors = FALSE)
+    if (!is.null(an)) { h <- which(ids %in% names(an$row)); r <- an$row[ids[h]]; d <- an$df; cl <- an$cols; g <- function(j) if (is.na(j)) rep("", length(r)) else k6_na(as.character(d[[j]][r]))
+      out$person[h] <- ifelse(nzchar(g(cl$person)), g(cl$person), ids[h]); out$full[h] <- g(cl$full); out$mean[h] <- suppressWarnings(as.numeric(g(cl$mean))); out$method[h] <- g(cl$method)
+      out$place[h] <- trimws(paste0(g(cl$loc), ifelse(nzchar(g(cl$loc)) & nzchar(g(cl$pol)), ", ", ""), g(cl$pol))); out$ass[h] <- g(cl$ass); out$assg[h] <- qps_ass_grp(g(cl$ass))
+      la <- suppressWarnings(as.numeric(g(cl$lat))); lo <- suppressWarnings(as.numeric(g(cl$lon))); out$lat[h] <- la; out$lon[h] <- lo; out$src[h] <- "anno" }
+    for (i in which(!nzchar(out$src))) { s <- k6_src(ids[i]); if (identical(s$kind, "panel") && is.null(s$prefix)) next; jn <- k6_janno(s$prefix); if (is.null(jn)) { out$src[i] <- s$kind; next }
+      j <- jn$row[s$raw]; if (is.na(j)) { out$src[i] <- s$kind; next }; z <- jn$df[j, ]; gz <- function(c) if (c %in% names(z)) as.character(z[[c]]) else ""
+      out$lat[i] <- suppressWarnings(as.numeric(gz("Latitude"))); out$lon[i] <- suppressWarnings(as.numeric(gz("Longitude"))); out$place[i] <- trimws(paste(gz("Location"), gz("Country"), sep = if (nzchar(gz("Location")) && nzchar(gz("Country"))) ", " else ""))
+      a <- suppressWarnings(as.numeric(gz("Date_BC_AD_Start"))); b <- suppressWarnings(as.numeric(gz("Date_BC_AD_Stop"))); if (isTRUE(is.finite(a) && is.finite(b))) { out$full[i] <- k6_bcad(a, b); out$mean[i] <- 1950 - (a + b) / 2 }
+      out$method[i] <- gz("Date_Type"); out$src[i] <- "janno" }
+    ok <- is.finite(out$lat) & is.finite(out$lon) & abs(out$lat) <= 90 & abs(out$lon) <= 180; out$lat[!ok] <- NA_real_; out$lon[!ok] <- NA_real_; out }
+  k6_bcad <- function(a, b) { f <- function(y) if (y < 0) sprintf("%d BCE", -y) else sprintf("%d CE", y); if (a < 0 && b < 0) sprintf("%d-%d BCE", -a, -b) else if (a >= 0 && b >= 0) sprintf("%d-%d CE", a, b) else paste(f(a), "-", f(b)) }
+  # Tarih hucresi (K6 tarih gosterimi): metin; dogrudan 14C kalin + "14C"; yontem kucuk; notlar notr
+  k6_date_tag <- function(full, mean, method, short = FALSE, sd = "") { di <- qps_date_info(full, mean, method); if (!nzchar(di$txt) && !is.finite(di$mean)) return(tags$span(class = "text-muted", "\u2014"))
+    tg <- switch(di$tag, "14C" = tags$span(class = "qps-tag14", "14C"), ctx = tags$span(class = "qps-tagx", tr("info_tag_ctx")), tether = tags$span(class = "qps-tagx", tr("info_tag_tether")), modern = tags$span(class = "qps-tagx", tr("info_tag_modern")), NULL)
+    nt <- list(mismatch = tr("info_n_mismatch"), era_rev = tr("info_n_era"), cal = if (!is.null(di$cal)) sprintf(tr("info_n_cal"), di$cal) else NULL, calbp = tr("info_n_calbp"))
+    tagList(tags$span(class = if (di$direct) "qps-date-d" else NULL, if (nzchar(di$txt)) di$txt else sprintf("%s BP", qps_fmt_int(di$mean, ","))), tg,
+      if (!short && isTRUE(is.finite(di$mean))) tags$span(class = "text-muted small ms-1", paste0(sprintf(tr("info_mean_bp"), qps_fmt_int(di$mean, tr("k5_big"))), if (isTRUE(suppressWarnings(as.numeric(sd)) > 0)) paste0(" \u00b1 ", sd) else "")),
+      if (!short && nzchar(di$method)) div(class = "small text-muted", di$method),
+      if (length(di$notes)) div(class = "small qps-dnote", if (short) "\u26a0" else lapply(di$notes, function(n) div(nt[[n]])))) }
+  k6_snp_tag <- function(v) { thr <- isolate(k5_thr()); if (!isTRUE(is.finite(v))) return(if (isTRUE(isolate(k5_pend()))) tags$span(class = "text-muted", tr("k5_pending")) else tags$span(class = "text-muted", "\u2014"))
+    tags$span(class = if (thr > 0 && v < thr) "qps-low" else NULL, k5_n(v)) }
+  k6_ass_tag <- function(a) { g <- qps_ass_grp(a); if (!nzchar(a)) return(tags$span(class = "text-muted", "\u2014")); tags$span(class = paste0("qps-ass-", if (nzchar(g)) g else "n"), a) }
+  # Harita verisi: kisi basina tek nokta (kopyalar Individual / Master ID'de birlesir); renk kopyalarin en iyisi.
+  k6_map_df <- function(rw, hl = NULL, sel = NULL) { rw <- rw[is.finite(rw$lat), , drop = FALSE]; if (!nrow(rw)) return(NULL); thr <- isolate(k5_thr())
+    key <- paste(rw$person, round(rw$lat, 4), round(rw$lon, 4)); rk <- match(rw$assg, c("p", "q", "c", "")); rk[is.na(rk)] <- 4L
+    o <- order(key, rk, -ifelse(is.finite(rw$snp), rw$snp, -1)); rw <- rw[o, , drop = FALSE]; key <- key[o]; u <- !duplicated(key)
+    pop <- vapply(split(seq_len(nrow(rw)), factor(key, levels = unique(key))), function(ii) paste(vapply(ii, function(i) paste0("<div class='qps-pp'><b>", htmltools::htmlEscape(rw$id[i]), "</b> <span class='qps-info' data-qps-k='", htmltools::htmlEscape(rw$id[i], TRUE), "'>i</span><br>",
+      htmltools::htmlEscape(paste(c(if (nzchar(rw$full[i])) rw$full[i] else if (is.finite(rw$mean[i])) paste(rw$mean[i], "BP"), if (nzchar(rw$place[i])) rw$place[i], if (nzchar(rw$ass[i])) rw$ass[i], if (is.finite(rw$snp[i])) k5_n(rw$snp[i])), collapse = " \u00b7 ")), "</div>"), ""), collapse = ""), "")
+    d <- rw[u, , drop = FALSE]; n <- as.integer(table(factor(key, levels = unique(key))))
+    data.frame(key = unique(key), lat = d$lat, lon = d$lon, col = unname(QPS_ASS_COL[ifelse(nzchar(d$assg), d$assg, "n")]), n = n, label = d$id, popup = unname(pop),
+      faded = (thr > 0 & is.finite(d$snp) & d$snp < thr) | (if (is.null(sel)) FALSE else !(d$person %in% rw$person[rw$id %in% sel])), hl = if (is.null(hl)) FALSE else d$person %in% rw$person[rw$id %in% hl], person = d$person, stringsAsFactors = FALSE) }
+  k6_legend <- function(rw) { nl <- sum(!is.finite(rw$lat))
+    div(class = "small qps-mapleg mt-1", lapply(c("p", "q", "c", "n"), function(g) tags$span(class = "me-2", tags$i(style = paste0("background:", QPS_ASS_COL[[g]])), tr(paste0("map_leg_", g)))),
+      if (isolate(k5_thr()) > 0) tags$span(class = "me-2 text-muted", tr("map_lowcov")), if (nl) tags$span(class = "text-muted", sprintf(tr("map_noloc"), nl))) }
+  observeEvent(input$k6_map_pref, { m <- input$k6_map_pref; b <- as.character(m$base %||% ""); ref <- isTRUE(m$ref)   # v6.8 S3: altlik secimi tarayicidan
+    if (length(b) == 1L && b %in% QPS_BASEMAPS$key && (!identical(b, rv$defx$map_base %||% "dg") || !identical(ref, isTRUE(rv$defx$map_ref)))) def_store(map_base = b, map_ref = ref) })
+  observeEvent(input$qps_lf_src, { x <- as.character(input$qps_lf_src$src %||% ""); if (identical(x, k6$lf)) return(); k6$lf <- x
+    console_add(sprintf("[%s] map library: %s", format(Sys.time(), "%H:%M:%S"), if (nzchar(x)) paste("loaded from", x) else "could not be loaded (built-in copy, cdnjs and jsDelivr tried)")) })
+  k6_lab_ids <- function(lab) k5_members(lab, isolate(rv$labelmap))
+  # ---- birey penceresi ----
+  k6_ind_modal <- function(id, ctx) { s <- k6_src(id); an <- if (identical(s$kind, "panel")) tryCatch(k6_anno(), error = function(e) NULL) else NULL; r <- if (!is.null(an)) an$row[id] else NA
+    cov <- isolate(k5_cov())[id]; rows <- list(); add <- function(lab, val) if (!is.null(val) && length(val) && !(is.character(val) && !any(nzchar(val)))) rows[[length(rows) + 1L]] <<- tags$tr(tags$th(class = "pe-3 text-nowrap align-top", lab), tags$td(val))
+    pl <- k6_panel_lab(id); rw <- k6_rows(id)
+    add(tr("info_f_id"), id)
+    if (!is.null(an) && !is.na(r)) { d <- an$df[r, , drop = FALSE]; cl <- an$cols; g <- function(j) if (is.na(j)) "" else k6_na(as.character(d[[j]])); grp <- g(cl$group)
+      add(tr("info_f_date"), k6_date_tag(g(cl$full), g(cl$mean), g(cl$method), sd = g(cl$sd)))
+      add(tr("info_f_label"), tagList(pl, if (nzchar(grp) && !identical(grp, pl)) tags$span(class = "text-muted ms-2", paste0("(.anno Group ID: ", grp, ")"))))
+      add(tr("info_f_place"), paste(c(g(cl$loc), g(cl$pol))[nzchar(c(g(cl$loc), g(cl$pol)))], collapse = ", "))
+      add(tr("info_f_data"), paste(c(g(cl$dtype), g(cl$libt))[nzchar(c(g(cl$dtype), g(cl$libt)))], collapse = " \u00b7 "))
+      add(tr("info_f_ass"), tagList(k6_ass_tag(g(cl$ass)), if (nzchar(g(cl$assw)) && !g(cl$assw) %in% c("..", "n/a")) div(class = "small text-muted", g(cl$assw))))
+      hv <- function(x) nzchar(x); add(tr("info_f_sex"), g(cl$sex))
+      add(tr("info_f_hap"), paste(c(if (hv(g(cl$yh))) paste0("Y: ", g(cl$yh), if (hv(g(cl$yi)) && !identical(g(cl$yi), g(cl$yh))) paste0(" (", g(cl$yi), ")")), if (hv(g(cl$mt))) paste0("mt: ", g(cl$mt))), collapse = " \u00b7 "))
+      add(tr("info_f_dam"), paste(c(if (nzchar(g(cl$dam))) paste0("damage ", g(cl$dam)), if (nzchar(g(cl$ang))) paste0("ANGSD ", g(cl$ang)), if (nzchar(g(cl$hcx))) paste0("hapConX ", g(cl$hcx))), collapse = " \u00b7 "))
+      if (nzchar(g(cl$pub)) || nzchar(g(cl$doi))) add(tr("info_f_pub"), tagList(g(cl$pub), if (nzchar(g(cl$doi)) && !g(cl$doi) %in% c("..", "n/a")) tags$span(class = "ms-2", tags$a(href = if (grepl("^http", g(cl$doi))) g(cl$doi) else paste0("https://doi.org/", g(cl$doi)), target = "_blank", g(cl$doi)))))
+    } else { add(tr("info_f_label"), pl); if (!identical(s$kind, "panel")) add(tr("info_f_src"), sprintf(tr("info_extra"), s$x$name)) }
+    add(tr("info_f_snp"), k6_snp_tag(unname(cov)))
+    kit <- if (identical(s$kind, "kit")) { kv <- s$x$kit; tagList(tags$h6(class = "mt-3", tr("info_kit")), tags$table(class = "table table-sm small mb-1", tags$tbody(lapply(intersect(c("raw_name", "format", "build", "build_verified", "matched_auto", "called_auto", "dropped_allele", "allele_mismatch_rate", "panel"), names(kv)), function(k) tags$tr(tags$th(class = "pe-3", k), tags$td(as.character(kv[[k]]))))))) }
+    jn <- k6_janno(s$prefix); jr <- if (!is.null(jn)) jn$row[s$raw] else NA
+    jt <- if (!is.null(jn) && !is.na(jr)) { z <- jn$df[jr, , drop = FALSE]; f <- c("Date_Type", "Date_C14_Labnr", "Date_C14_Uncal_BP", "Date_C14_Uncal_BP_Err", "Date_BC_AD_Start", "Date_BC_AD_Median", "Date_BC_AD_Stop", "Location", "Site", "Country", "Latitude", "Longitude", "Genotype_Ploidy", "Nr_SNPs", "Genetic_Sex", "Y_Haplogroup", "MT_Haplogroup", "Relation_Degree", "Relation_To", "Relation_Type", "Publication", "Note"); f <- intersect(f, names(z)); f <- f[nzchar(as.character(unlist(z[1, f])))]
+      dn <- NULL; if (!is.null(an) && !is.na(r)) { a <- suppressWarnings(as.numeric(z$Date_BC_AD_Start %||% NA)); b <- suppressWarnings(as.numeric(z$Date_BC_AD_Stop %||% NA)); pd <- qps_date_parse(as.character(an$df[[an$cols$full]][r] %||% ""))
+        if (isTRUE(is.finite(a) && is.finite(b) && is.finite(pd$lo)) && (abs((1950 - min(a, b)) - pd$hi) > 5 || abs((1950 - max(a, b)) - pd$lo) > 5)) dn <- div(class = "small qps-dnote", tr("info_janno_diff")) }
+      tagList(tags$h6(class = "mt-3", sprintf(tr("info_janno"), basename(jn$file))), tags$table(class = "table table-sm small mb-1", tags$tbody(lapply(f, function(k) tags$tr(tags$th(class = "pe-3", k), tags$td(as.character(z[[k]])))))), dn) }
+    allc <- if (!is.null(an) && !is.na(r)) tags$details(class = "mt-2", tags$summary(tr("info_allcols")), div(style = "max-height:40vh;overflow:auto", tags$table(class = "table table-sm small", tags$tbody(lapply(names(an$df), function(k) tags$tr(tags$th(class = "pe-3", k), tags$td(as.character(an$df[[k]][r]))))))))
+    noanno <- if (identical(s$kind, "panel") && is.null(an)) div(class = "small text-muted mt-2", tr("info_no_anno"), " ", actionLink("k6_pick_anno", tr("info_pick_anno")))
+    ll <- rw[is.finite(rw$lat), , drop = FALSE]
+    osm <- if (nrow(ll)) tags$a(href = sprintf("https://www.openstreetmap.org/?mlat=%.5f&mlon=%.5f#map=9/%.5f/%.5f", ll$lat[1], ll$lon[1], ll$lat[1], ll$lon[1]), target = "_blank", class = "small", icon("up-right-from-square"), " ", tr("info_osm"))
+    k6_dialog(tagList(icon("user"), " ", sprintf(tr("info_title_ind"), id)),
+      div(class = "row qps-k6", `data-qps-ctxlab` = ctx,
+        div(class = "col-lg-7", tags$table(class = "table table-sm qps-k6t", tags$tbody(rows)), kit, jt, noanno,
+          div(class = "d-flex gap-3 flex-wrap mt-1", if (nzchar(ctx) && ctx %in% c(names(isolate(rv$labelmap)), split_reg()$VirtualLabel) && length(k6_lab_ids(ctx)) > 1L) actionLink("k6_to_lab", tagList(icon("tags"), " ", sprintf(tr("info_to_lab"), ctx))), osm), allc),
+        div(class = "col-lg-5", if (nrow(ll)) k6_map_box(k6_ind_md(id, ctx), "340px") else div(class = "text-muted small", tr("map_none")), k6_legend(k6_rows(unique(c(id, if (nzchar(ctx)) k6_lab_ids(ctx))))))) ) }
+  observeEvent(input$k6_to_lab, { cu <- k6_cur(); if (is.null(cu) || !nzchar(cu$ctx)) return(); k6_open("lab", cu$ctx) })
+  observeEvent(input$k6_pick_anno, pick_native("anno", fallback = FALSE, cb = function(p) { p <- p[1]; if (!file.exists(p)) return(); def_store(anno_pick = normalizePath(p, mustWork = FALSE)); k6$akey <- NULL
+    console_add(sprintf("[%s] .anno for the info window: %s", format(Sys.time(), "%H:%M:%S"), p)); cu <- k6_cur(); if (!is.null(cu)) k6_open(cu$kind, cu$k, cu$ctx) }, op = tr("info_pick_anno")))
+  # ---- etiket penceresi (K19: harita ustte, tablo altta; K5 "Kapsama gore suz") ----
+  k6_fsel <- function(rw, thr, top) { thr <- suppressWarnings(as.numeric(thr %||% 0)); top <- suppressWarnings(as.integer(top %||% 0)); v <- ifelse(is.finite(rw$snp), rw$snp, -1)
+    if (isTRUE(top > 0)) rw$id[order(-v)][seq_len(min(top, nrow(rw)))] else if (isTRUE(thr > 0)) rw$id[v >= thr] else rw$id }
+  k6_lab_modal <- function(lab, filt = NULL) { ids <- k6_lab_ids(lab); rw <- k6_rows(ids); hasll <- any(is.finite(rw$lat))
+    fl <- if (!is.null(filt)) div(class = "d-flex flex-wrap gap-3 align-items-end mb-2 p-2 border rounded",
+      numericInput("k6_f_thr", tr("k5_f_thr"), value = if (isTRUE(isolate(k5_thr()) > 0)) isolate(k5_thr()) else 200000, min = 0, step = 10000, width = "180px"),
+      numericInput("k6_f_top", tr("k5_f_top"), value = NA, min = 1, step = 1, width = "180px"), div(class = "pb-2", uiOutput("k6_f_info", inline = TRUE)), div(class = "pb-1", actionButton("k6_f_make", tr("k5_f_make_btn"), class = "btn-primary btn-sm")))
+    k6_dialog(tagList(icon("tags"), " ", sprintf(tr("info_title_lab"), lab, length(ids))),
+      div(class = "qps-k6", `data-qps-ctxlab` = lab, fl, if (hasll) k6_map_box(k6_map_df(rw), "40vh") else div(class = "text-muted small mb-2", tr("map_none")), k6_legend(rw), div(class = "mt-2 qps-k6tw", k6_tbl_html(rw)))) }
+  # v6.8 S3: etiket tablosu pencereyle birlikte (duz HTML); siralama, satir <-> harita baglantisi tarayicida
+  k6_tbl_html <- function(rw) { rw$o <- seq_len(nrow(rw)); rw <- rw[order(-ifelse(is.finite(rw$mean), rw$mean, -Inf)), , drop = FALSE]; thr <- isolate(k5_thr()); big <- tr("k5_big")   # v6.8 S10: o = k6_fsel'in sirasi (esitlik)
+    key <- paste(rw$person, round(rw$lat, 4), round(rw$lon, 4)); nv <- function(x) if (is.finite(x)) format(x, scientific = FALSE, trim = TRUE) else ""
+    th <- function(lab, t = "s", d = NULL) tags$th(`data-t` = t, `data-d` = d, lab)
+    rows <- lapply(seq_len(nrow(rw)), function(i) { sn <- rw$snp[i]; la <- rw$lat[i]; lo <- rw$lon[i]; bp <- rw$mean[i]
+      tags$tr(class = if (thr > 0 && is.finite(sn) && sn < thr) "qps-low" else NULL, `data-id` = rw$id[i], `data-o` = rw$o[i], `data-person` = rw$person[i], `data-snp` = nv(sn), `data-key` = if (is.finite(la)) key[i] else "",
+        tags$td(`data-v` = rw$id[i], rw$id[i]), tags$td(`data-v` = nv(bp), k6_date_tag(rw$full[i], bp, rw$method[i], short = TRUE)),
+        tags$td(class = "qps-n", `data-v` = nv(bp), if (is.finite(bp)) qps_fmt_int(bp, big) else ""), tags$td(`data-v` = rw$place[i], rw$place[i]), tags$td(`data-v` = rw$ass[i], k6_ass_tag(rw$ass[i])),
+        tags$td(class = "qps-n", `data-v` = nv(sn), if (is.finite(sn)) qps_fmt_int(sn, big) else ""),
+        tags$td(class = "qps-n", `data-v` = nv(la), if (is.finite(la)) sprintf("%.4f", la) else tr("map_noloc_cell")), tags$td(class = "qps-n", `data-v` = nv(lo), if (is.finite(lo)) sprintf("%.4f", lo) else "")) })
+    tags$table(class = "table table-sm table-hover qps-k6tbl", `data-fin` = tr("k6_f_in"), `data-fout` = tr("k6_f_out"), tags$thead(tags$tr(th(tr("info_f_id")), th(tr("info_f_date"), "n"), th(tr("info_c_bp"), "n", "d"), th(tr("info_c_place")), th("ASSESSMENT"), th("SNP", "n"), th(tr("info_c_lat"), "n"), th(tr("info_c_lon"), "n"))), tags$tbody(rows)) }
+  output$k6_f_info <- renderUI({ cu <- k6_cur(); req(cu, !is.null(cu$filt)); rw <- k6_rows(k6_lab_ids(cu$k)); s <- k6_fsel(rw, input$k6_f_thr, input$k6_f_top)
+    tags$span(class = "small", sprintf(tr("k5_f_sel"), length(s), nrow(rw)), tags$b(class = "ms-2", k6_fname(cu$k, input$k6_f_thr, input$k6_f_top))) })
+  k6_fname <- function(lab, thr, top) { thr <- suppressWarnings(as.numeric(thr %||% 0)); top <- suppressWarnings(as.integer(top %||% 0))
+    b <- if (isTRUE(top > 0)) paste0(lab, "_top", top) else paste0(lab, "_min", format(round(thr), scientific = FALSE, trim = TRUE)); n <- b; i <- 2L; taken <- c(names(isolate(rv$labelmap)), split_reg()$VirtualLabel); while (n %in% taken) { n <- paste0(b, "_", i); i <- i + 1L }; n }
+  # Sag tik "Kapsama gore suz...": etiket penceresi suzme bolumuyle; sonuc kalici sanal etiket, o kutuda asil etiketin yerine
+  observeEvent(input$qps_sel_covf, { m <- input$qps_sel_covf; id <- as.character(m$id %||% ""); L <- as.character(unlist(m$v))[1]; if (!length(L) || is.na(L) || !(L %in% names(rv$labelmap))) { showNotification(tr("msg_split_none"), type = "warning"); return() }
+    k6_open("lab", L, filt = list(box = id)) })
+  observeEvent(input$k6_f_make, safe_run({ cu <- k6_cur(); req(cu, !is.null(cu$filt)); L <- cu$k; rw <- k6_rows(k6_lab_ids(L)); s <- k6_fsel(rw, input$k6_f_thr, input$k6_f_top)
+    if (!length(s)) { showNotification(tr("k5_f_none"), type = "warning"); return() }
+    nm <- k6_fname(L, input$k6_f_thr, input$k6_f_top); cur <- rv$vfam; cur <- cur[!cur$SampleID %in% s, , drop = FALSE]
+    newv <- rbind(cur, data.frame(SampleID = s, VirtualLabel = nm, OriginalLabel = vapply(s, k6_panel_lab, ""), Source = "manual", stringsAsFactors = FALSE))
+    box <- cu$filt$box %||% ""; vfam_commit(newv, notify = FALSE)
+    if (nzchar(box) && box %in% names(K4_BOXES)) { v <- as.character(isolate(input[[box]]) %||% character(0)); pos <- match(L, v); v <- setdiff(v, c(L, nm)); v <- if (is.na(pos)) c(v, nm) else append(v, nm, after = pos - 1L)
+      sel_snap$v[[box]] <- v; set_sel(box, v, base = as.character(isolate(input[[box]]) %||% character(0))) }   # v6.8 S7
+    session$sendCustomMessage("qps_k6_hide", 1); showNotification(sprintf(tr("k5_f_done"), nm, length(s)), type = "message", duration = 8)
+    console_add(sprintf("[%s] virtual label (coverage filter): %d sample(s) of '%s' -> '%s'", format(Sys.time(), "%H:%M:%S"), length(s), L, nm)) }, tr("k5_covf")))
+  xs_note <- function(xc) if (is.null(xc) || isFALSE(xc)) "" else paste(vapply(xc$bg$sets, function(s) { pl <- s$ploidy; sprintf("%s (%s; %s diploid, %s pseudo-haploid)", s$name, if (!is.null(s$vcf_gp)) paste0("VCF, GP >= ", s$vcf_gp) else if (isTRUE(s$merged)) "merged kits" else toupper(s$type %||% "plink"), if (is.null(pl)) "?" else pl[["dip"]], if (is.null(pl)) "?" else pl[["hap"]]) |> paste0(if (length(s$ren)) paste0(" [renamed: ", paste(names(s$ren), unname(s$ren), sep = " -> ", collapse = ", "), "]") else "") }, ""), collapse = "; ")   # v6.6 (C4); v6.8 (K9)
   xs_console <- function(xc) c(vapply(xc$bg$sets, function(s) sprintf("  extra  : %s (%s) -> %s", s$name, s$prefix, paste(names(s$map), collapse = ", ")), ""),
                                "  f2     : virtual merge (panel + extra sets; no files merged on disk)")
   xs_bg_funs <- function() { fl <- list(aft = xs_bg_aftable, pool = xs_build_pool, f4 = xs_vf4, qtrue = xs_qpadm_true, zfix = xs_zero_fix)   # v6.4: zfix
@@ -8233,8 +10652,8 @@ server <- function(input, output, session) {
   # T7: ek setle calismayan analizlerin kapisi. TRUE -> bildirildi, analiz baslamaz.
   xs_uses <- function(pops, vf = NULL) { e <- xs_ekids(); pops <- unique(as.character(pops)); if (!length(e) || !length(pops)) return(character(0))
     m <- vfam_apply_labels(xs_base(), vf %||% split_vfam(isolate(rv$vfam), split_reg())); pops[vapply(pops, function(p) any((m[[p]] %||% character(0)) %in% e), logical(1))] }
-  xs_block <- function(pops) { u <- xs_uses(pops); if (!length(u)) return(FALSE)
-    showNotification(sprintf(tr("xs_not_here"), paste(utils::head(u, 4), collapse = ", ")), type = "warning", duration = 12); TRUE }
+  # v6.8 (K8): genotip kipli analizin sanal genotip seti argumani (arka planda data$fun(data) onegi dondurur)
+  vgeno_arg <- function(xc) { f <- qps_vgeno_bg; environment(f) <- globalenv(); list(qps_vg = TRUE, fun = f, xi = xc$bg) }
 
   # ---- v6.1 ADIM 1: VARSAYILANLAR (Set Yonetimi > Varsayilanlar) ----
   def_store <- function(...) { d <- rv$defx; v <- list(...); for (k in names(v)) d[k] <- list(v[[k]]); rv$defx <- d; save_defaults() }
@@ -8297,7 +10716,7 @@ server <- function(input, output, session) {
   })
 
   # v6.2 (K2): sag tik menusunun metinleri (dil degisince), bireylere ayrilabilen kutular ve bireysel girdiler.
-  observe({ lang_rv(); session$sendCustomMessage("qps_ctx_cfg", list(lab = list(copy = tr("ctx_copy"), remove = tr("ctx_remove"), split = tr("ctx_split")), split = as.list(setdiff(names(K4_BOXES), K3_SINGLE)))) })
+  observe({ lang_rv(); session$sendCustomMessage("qps_ctx_cfg", list(lab = list(copy = tr("ctx_copy"), remove = tr("ctx_remove"), split = tr("ctx_split"), covf = tr("k5_covf")), split = as.list(setdiff(names(K4_BOXES), K3_SINGLE)))) })
   observe({ e <- rv$split_ent %||% SPLIT_EMPTY; session$sendCustomMessage("qps_ctx_cfg", list(ind = as.list(e$VirtualLabel))) })
   # Menuden "Bireylere ayir": yalniz tiklanan etiket(ler) kutuda yerinde bireysel girdilere acilir (anahtar gerekmez).
   observeEvent(input$qps_sel_split, safe_run({
@@ -8305,9 +10724,9 @@ server <- function(input, output, session) {
     if (!id %in% setdiff(names(K4_BOXES), K3_SINGLE)) return()   # v6.2 (K3): butun coklu kutular
     grp <- setdiff(intersect(vals, rv$labels), split_reg()$VirtualLabel)
     if (!length(grp)) { showNotification(tr("msg_split_none"), type = "warning"); return() }
-    r <- split_expand(isolate(input[[id]]) %||% character(0), grp, rv$labelmap, split_reg(), unique(c(rv$labels, split_reg()$VirtualLabel)))
+    b0 <- as.character(isolate(input[[id]]) %||% character(0)); r <- split_expand(b0, grp, rv$labelmap, split_reg(), unique(c(rv$labels, split_reg()$VirtualLabel)))
     rv$split_ent <- r$reg
-    updateSelectizeInput(session, id, choices = rv$labels, selected = r$value, server = TRUE)
+    updateSelectizeInput(session, id, choices = rv$labels, selected = r$value, server = TRUE, merge = list(base = b0))   # v6.8 S7
     nw <- utils::tail(r$reg, r$added); rn <- nw$VirtualLabel[nw$Renamed]
     if (length(rn)) showNotification(sprintf(tr("split_renamed"), length(rn), paste(utils::head(rn, 3), collapse = ", ")), type = "warning", duration = 10)
   }, tr("ctx_split")))
@@ -8323,10 +10742,12 @@ server <- function(input, output, session) {
     if (!length(toks)) { showNotification(tr("msg_paste_fail"), type = "warning"); return() }
     sv <- sel_check(toks); present <- sv$ok; missing <- sv$miss; tgt <- input$paste_target
     cur <- if (tgt == "left") input$left else input$right
-    set_sel(tgt, if (isTRUE(replace)) present else union(cur, present))
+    set_sel(tgt, if (isTRUE(replace)) present else union(cur, present), base = if (!isTRUE(replace)) as.character(cur %||% character(0)))   # v6.8 S7
     msg <- sprintf(tr("msg_paste_added"), length(present))
-    if (length(missing)) msg <- paste0(msg, sprintf(tr("msg_paste_missing"), paste(head(missing, 8), collapse = ", ")))
-    showNotification(msg, type = if (length(missing)) "warning" else "message", duration = 8)
+    unap <- intersect(missing, unique(c(as.character(rv$ext_map$Label %||% character(0)), as.character(k4_pend()$v$VirtualLabel %||% character(0)))))   # v6.8 S6
+    if (length(setdiff(missing, unap))) msg <- paste0(msg, sprintf(tr("msg_paste_missing"), paste(head(setdiff(missing, unap), 8), collapse = ", ")))
+    if (length(unap)) msg <- paste0(msg, sprintf(tr("msg_paste_unap"), paste(head(unap, 8), collapse = ", ")))
+    showNotification(msg, type = if (length(missing)) "warning" else "message", duration = if (length(unap)) 12 else 8)
   }
   observeEvent(input$paste_add, paste_apply(FALSE))
   observeEvent(input$paste_replace, paste_apply(TRUE))
@@ -8336,18 +10757,18 @@ server <- function(input, output, session) {
   observeEvent(input$quick_add, {
     q <- input$quick_add; lab <- as.character(q$lab %||% ""); to <- as.character(q$to %||% "")
     if (!to %in% c("target", "left", "right") || !lab %in% rv$labels) return()
-    set_sel(to, union(input[[to]], lab)); pop_done(union(pop_done(), to))
+    set_sel(to, union(input[[to]], lab), base = as.character(input[[to]] %||% character(0))); pop_done(union(pop_done(), to))   # v6.8 S7
     showNotification(sprintf(tr("msg_quick_added"), lab, switch(to, target = "Target", left = "Left", right = "Right")), type = "message", duration = 4)
   })
 
   # ---- Ara ve seç: etiket + sample ID (tek kutu, ind+fam) ----
   # v6.2 (K3): ID satiri yalniz o bireyi (bireysel girdi), etiket satiri etiketi ekler.
   observeEvent(input$s3_target, { sel <- sel_valid(input$s3_pick)
-    if (length(sel)) updateSelectizeInput(session, "target", choices = rv$labels, selected = union(input$target, sel), server = TRUE) })
+    if (length(sel)) updateSelectizeInput(session, "target", choices = rv$labels, selected = union(input$target, sel), server = TRUE, merge = list(base = as.character(input$target %||% character(0)))) })
   observeEvent(input$s3_left,  { sel <- sel_valid(input$s3_pick)
-    if (length(sel)) set_sel("left",  union(input$left, sel)) })
+    if (length(sel)) set_sel("left",  union(input$left, sel), base = as.character(input$left %||% character(0))) })
   observeEvent(input$s3_right, { sel <- sel_valid(input$s3_pick)
-    if (length(sel)) set_sel("right", union(input$right, sel)) })
+    if (length(sel)) set_sel("right", union(input$right, sel), base = as.character(input$right %||% character(0))) })
 
   # ---- Set yonetimi ----
   observeEvent(input$rset_edit, { s <- rv$right_sets[[input$rset_edit]] %||% character(0)
@@ -8412,7 +10833,7 @@ server <- function(input, output, session) {
     r <- split_expand(v, rv$labels, rv$labelmap, split_reg(), unique(c(rv$labels, isolate(input$left), isolate(input$right))))
     if (identical(r$value, as.character(v %||% character(0)))) return(invisible(FALSE))
     rv$split_ent <- r$reg
-    updateSelectizeInput(session, "target", choices = tgt_choices(rv$labels), selected = r$value, server = TRUE)
+    updateSelectizeInput(session, "target", choices = tgt_choices(rv$labels), selected = r$value, server = TRUE, merge = list(base = as.character(v %||% character(0))))   # v6.8 S7
     nw <- utils::tail(r$reg, r$added); rn <- nw$VirtualLabel[nw$Renamed]
     if (length(rn)) showNotification(sprintf(tr("split_renamed"), length(rn), paste(utils::head(rn, 3), collapse = ", ")), type = "warning", duration = 10)
     invisible(TRUE)
@@ -8520,9 +10941,11 @@ server <- function(input, output, session) {
       if (!isTRUE(k1$tdone) && t %in% (pend$tsnp_need %||% character(0)) && !isTRUE(is.finite(si$target))) si$pending <- TRUE
       si
     } else {
-      if (is.null(k1$pst)) k1$pst <- if (!is.null(pend$f2dir)) pool_stats(pend$f2dir) else list(nsnp = NA_real_)
-      if (is.null(k1$ptgt[[t]])) k1$ptgt[[t]] <- pool_target_snps(pend$f2dir, t)
-      list(basis = if (isTRUE((pend$maxmiss %||% 0) > 0)) "pool_le" else "pool", used = as.numeric(k1$pst$nsnp %||% NA_real_),
+      dd <- pend$kdirs[[t]] %||% pend$f2dir   # v6.8 (K4): kit hedefi kendi havuzunda
+      if (is.null(k1$pst)) k1$pst <- list(); ky <- dd %||% ""
+      if (is.null(k1$pst[[ky]])) k1$pst[[ky]] <- if (!is.null(dd)) pool_stats(dd) else list(nsnp = NA_real_)
+      if (is.null(k1$ptgt[[t]])) k1$ptgt[[t]] <- pool_target_snps(dd, t)
+      list(basis = if (isTRUE((pend$maxmiss %||% 0) > 0)) "pool_le" else "pool", used = as.numeric(k1$pst[[ky]]$nsnp %||% NA_real_),
            used_min = NA_real_, used_max = NA_real_, n_f4 = NA_integer_, target = k1$ptgt[[t]])
     }
   }
@@ -8536,7 +10959,7 @@ server <- function(input, output, session) {
       lm <- pend$lm %||% c(rv$labelmap %||% list(), pend$split$map); labs_b <- unique(c(vapply(k1$jobs, function(j) j$t, character(1)), unlist(lapply(k1$jobs, function(j) j$left)), pend$left, pend$right))   # v6.3 test2 (S2): + butun islerin Left'leri
       rv$batches[[k1$bid]] <- list(batch = list(), right = pend$right, left = pend$left, kind = k1$kind, sets = k1$sets, rcond = character(0), log = character(0),
         vfam = pend$vfam %||% rv$vfam, labelmap = lm[intersect(labs_b, names(lm))], ext = pend$ext,
-        meta = list(mode = md, maxmiss = pend$maxmiss, prefix = pend$prefix, time = format(now, "%Y-%m-%d %H:%M:%S"), n = length(k1$jobs), pdm = pend$pdm, pool_note = isolate(rv$pool_note) %||% "", xs_note = isolate(rv$xs_note) %||% "", kin_note = isolate(rv$kin_note) %||% ""))
+        meta = list(mode = md, maxmiss = pend$maxmiss, prefix = pend$prefix, time = format(now, "%Y-%m-%d %H:%M:%S"), n = length(k1$jobs), pdm = pend$pdm, pool_note = isolate(rv$pool_note) %||% "", xs_note = isolate(rv$xs_note) %||% "", kin_note = isolate(rv$kin_note) %||% "", k5_note = isolate(rv$k5_note) %||% "", k5 = isolate(rv$k5_info)))   # v6.8 (K5)
     }
     bid <- k1$bid; k1$seen[k] <- TRUE
     if (inherits(r, "error")) {
@@ -8553,7 +10976,7 @@ server <- function(input, output, session) {
       idx <- max(c(0L, vapply(rv$runs, function(z) as.integer(z$meta$no %||% 0L), 1L))) + 1L   # v6.3 test
       nm <- if (is.null(jb$model)) sprintf("%02d_%s_%s", idx, t, if (md == "TRUE") "T" else "F") else sprintf("%02d_%s_%s_%s", idx, t, jb$model, if (md == "TRUE") "T" else "F")
       rv$runs[[nm]] <- list(res = r, right = pend$right, left = jb$left, rcond = rc_t, batch = bid, snp = si, meta = list(
-        no = idx, target = t, model = jb$model, mode = md, pool_note = isolate(rv$pool_note) %||% "", xs_note = isolate(rv$xs_note) %||% "", kin_note = isolate(rv$kin_note) %||% "",   # v6.6 (S2, C4); v6.7 (D2)
+        no = idx, target = t, model = jb$model, mode = md, pool_note = isolate(rv$pool_note) %||% "", xs_note = isolate(rv$xs_note) %||% "", kin_note = isolate(rv$kin_note) %||% "", k5_note = isolate(rv$k5_note) %||% "", k5 = isolate(rv$k5_info),   # v6.6 (S2, C4); v6.7 (D2); v6.8 (K5)
         p = s$p, feasible = s$feasible, chisq = s$chisq, dof = s$dof, maxmiss = pend$maxmiss,
         time = format(now, "%H:%M:%S"), stamp = format(now, "%Y%m%d_%H%M%S"), pdm = pend$pdm))
       k1$nm[k] <- nm
@@ -8650,26 +11073,45 @@ server <- function(input, output, session) {
     # v6.1 ADIM 2b / DUZELTME: bireysel girdilerin kurallari yalniz bu kosunun sanal setine girer (rv$vfam degismez).
     run_vfam <- ic$vfam
     if (!is.null(ov$rules) && nrow(ov$rules)) { run_vfam <- split_vfam(run_vfam, ov$rules); ic$vfam <- run_vfam; ic$pdm <- TRUE }   # v6.3 test
+    # v6.8 (K5): anahtar acikken Left / Right'taki esik alti bireyler (istisnalar haric) bu kosuda cikarilir: kosu sanal kurallariyla
+    # ayri bir etikete tasinirlar (havuz anahtari etkilenir). Target bireyleri cikarilmaz, isaretlenir. Bir etiketin hepsi cikarsa kosu yok.
+    k5i <- NULL
+    if (isTRUE(input$cov_drop) && k5_thr() > 0) { k5i <- k5_plan(targets, unique(c(lall, right)), vfam_lm_base(run_vfam))
+      if (length(k5i$full)) { showNotification(sprintf(tr("k5_all_out"), paste(k5i$full, collapse = ", ")), type = "error", duration = NULL); return() }
+      if (length(k5i$drop)) { kr <- data.frame(SampleID = unlist(k5i$drop, use.names = FALSE), VirtualLabel = K5_DROP_LAB, OriginalLabel = rep(names(k5i$drop), lengths(k5i$drop)), Source = "coverage", stringsAsFactors = FALSE)
+        run_vfam <- split_vfam(run_vfam, kr); ic$vfam <- run_vfam; ic$pdm <- TRUE } }
     pops <- unique(c(targets, lall, right))
     if (seqm && !isTRUE(confirmed)) { seq_confirm(mode, length(sets), pops); return() }
     if (!seqm && !is.null(sp) && !isTRUE(confirmed)) { split_confirm(mode, sp, left, right, length(targets)); return() }
     pfx <- run_prefix(ic); if (is.null(pfx)) return()
     vkey <- run_vkey(ic)
-    rlm <- vfam_apply_labels(rv$base_labelmap, run_vfam)   # v6.2 (K3): kosudaki pop icerikleri
+    rlm <- vfam_lm_base(run_vfam)   # v6.2 (K3): kosudaki pop icerikleri
     # v5.5: S3 -- aktif panel ya da diskteki bir UST KUME kapsiyorsa yeniden
     # hesap yapilmaz; her okuma TEK ve tutarli bir klasorden yapilir.
     pa <- panel_args()
     for (k in intersect(names(ov$params), c("maxmiss", "blgsize"))) if (isTRUE(is.finite(ov$params[[k]]))) pa[[k]] <- ov$params[[k]]   # v6.3 test
-    ppops <- if (identical(mode, "allsnps_true")) pops else unique(c(pops, intersect(ov$pool_pops, names(vfam_apply_labels(rv$base_labelmap, run_vfam)))))   # v6.3 test (O1)
+    ppops <- if (identical(mode, "allsnps_true")) pops else unique(c(pops, intersect(ov$pool_pops, names(vfam_lm_base(run_vfam)))))   # v6.3 test (O1)
     # v6.4 test (adim 1): ek set bireyi iceren model -> sanal havuz (allsnps=FALSE); anahtar set bilesimiyle (T3)
     xc <- xs_ctx(ppops, run_vfam); if (isFALSE(xc)) return()
+    # v6.8 (K4): allsnps=FALSE ve Target'ta birden cok ek set hedefi -> her biri kendi havuzunda (Left + Right + o hedef); panel
+    # hedefleri ortak havuzda. Sanal frekans tablosu panel poplari icin etiket / birey onbelleginden; havuz anahtari kit imzasi + Left + Right.
+    xc_all <- xc; kp <- list(); kmsg <- NULL
+    if (identical(mode, "allsnps_false") && !seqm && !is.null(xc)) { kt <- targets[targets %in% xc$xpops & !(targets %in% names(xc$bg$pmap))]
+      if (length(kt) >= 2L) { for (k in kt) { kpops <- unique(c(k, lall, right)); xk <- xs_ctx(kpops, run_vfam); if (isFALSE(xk)) return(); if (is.null(xk)) next
+          ck <- pool_ctx(run_vfam); vkk <- paste0(run_vkey(ic), xk$vsuf); ck$lm <- xk$lm_key
+          frk <- resolve_f2(CACHE_BASE, pfx, kpops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, vkk, active_panel(), ck$orig, ck$lm)
+          kp[[k]] <- list(dir = frk$dir, need = isTRUE(frk$need) && !pool_ok(frk$dir), pops = kpops, xinfo = xk$bg, orig = frk$orig, comp = frk$comp, vkey = vkk) }
+        if (length(kp)) { ppops <- setdiff(ppops, names(kp)); xc <- xs_ctx(ppops, run_vfam); if (isFALSE(xc)) return()
+          nb <- sum(vapply(kp, function(z) isTRUE(z$need), TRUE)); kmsg <- sprintf("  kit pools: %d target(s), each in its own f2 pool (Left + Right + target): %d cached, %d to build", length(kp), length(kp) - nb, nb) } } }
+    cneed <- !length(kp) || any(!(targets %in% names(kp)))
     cx <- pool_ctx(run_vfam)
     if (!is.null(xc)) { vkey <- paste0(vkey, xc$vsuf); cx$lm <- xc$lm_key; rlm <- xc$lm }
+    if (!is.null(xc_all)) rlm <- xc_all$lm
     fr <- resolve_f2(CACHE_BASE, pfx, ppops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, vkey, active_panel(), cx$orig, cx$lm)
     rv$pool_note <- fr$note %||% ""; if (nzchar(rv$pool_note)) console_add(rv$pool_note)   # v6.6 (S2)
-    rv$xs_note <- xs_note(xc)   # v6.6 (C4)
-    f2dir <- fr$dir; need <- isTRUE(fr$need) && !pool_ok(f2dir)
-    if (need && !identical(mode, "allsnps_true") && !pops_disk_ok(ppops)) return()
+    rv$xs_note <- xs_note(xc_all)   # v6.6 (C4)
+    f2dir <- fr$dir; need <- isTRUE(fr$need) && !pool_ok(f2dir) && cneed   # v6.8 (K4): yalniz kit hedefleri varsa ortak havuz kurulmaz
+    if ((need || length(kp)) && !identical(mode, "allsnps_true") && !pops_disk_ok(unique(c(ppops, names(kp))))) return()
     if (identical(fr$src, "superset") && isTRUE(fr$wider)) { if (is.null(ov$pdm)) showNotification(tr("panel_super_note"), type = "message", duration = 10) else ov$pdm$super <- TRUE }   # v6.3 test: kuyrukta not sonuca yazilir
     logf <- tempfile(fileext = ".log")
     md <- if (identical(mode, "allsnps_true")) "TRUE" else "FALSE"
@@ -8684,11 +11126,13 @@ server <- function(input, output, session) {
     k1_init(jobs, kind = if (seqm) "seq" else "batch", sets = if (seqm) stats::setNames(sets, vapply(jobs, function(j) j$key, character(1))) else NULL,
             resdir = resdir, tcache = tcache)
     if (!is.null(ov) && !isTRUE(ov$nav %||% TRUE)) k1$opened <- TRUE   # v6.3 test: kuyrukta yalniz ilk is Sonuclar'a gecer
-    rv$logf <- logf; rv$done <- FALSE; rv$progress <- 0; rv$progmsg <- tr("msg_starting"); rv$rcond <- character(0); rv$kin_note <- ""   # v6.7 (D2)
+    rv$logf <- logf; rv$done <- FALSE; rv$progress <- 0; rv$progmsg <- tr("msg_starting"); rv$rcond <- character(0); kin_on <- isTRUE(isolate(input$kin_on)); rv$kin_note <- if (kin_on) "" else "kinship check: off"   # v6.7 (D2); v6.8 (K10)
+    rv$k5_info <- k5i; rv$k5_note <- k5_note_en(k5i); if (nzchar(rv$k5_note)) do.call(console_add, as.list(strsplit(rv$k5_note, "\n", fixed = TRUE)[[1]]))   # v6.8 (K5)
     rv$pending <- list(targets = targets, left = left, right = right, mode = mode, maxmiss = pa$maxmiss, prefix = pfx, vfam = run_vfam,
                        f2dir = if (identical(mode, "allsnps_true")) NULL else f2dir, tsnp_keys = tkeys, tsnp_need = tneed, ext = ext_snapshot(),
                        split = if (is.null(sp)) NULL else list(n = nrow(sp), from = unique(sp$OriginalLabel), map = stats::setNames(as.list(sp$SampleID), sp$VirtualLabel)),
-                       lm = rlm[intersect(pops, names(rlm))], kind = if (seqm) "seq" else "batch", pdm = ov$pdm)
+                       lm = rlm[intersect(pops, names(rlm))], kind = if (seqm) "seq" else "batch", pdm = ov$pdm,
+                       kdirs = if (length(kp)) lapply(kp, function(z) z$dir) else NULL)   # v6.8 (K4)
     rv$t_start <- Sys.time(); rv$t_end <- NULL; rv$eta <- NULL; rv$blk_t0 <- NULL; rv$blk_k0 <- NULL; rv$blk_last <- 0
     console_add("", strrep("-", 60),
       sprintf("[%s] qpAdm started (allsnps=%s)%s", format(Sys.time(), "%H:%M:%S"), md, if (seqm) sprintf(", sequential models: %d", length(jobs)) else ""),
@@ -8701,16 +11145,18 @@ server <- function(input, output, session) {
       sprintf("  target : %s", paste(targets, collapse = ", ")),
       if (seqm) vapply(jobs, function(j) sprintf("  left %s: %s", j$key, paste(j$left, collapse = ", ")), character(1)) else sprintf("  left   : %s", paste(left, collapse = ", ")),
       sprintf("  right  : %s", paste(right, collapse = ", ")))
-    if (!is.null(xc)) console_add(xs_console(xc))   # v6.4 test
+    if (!is.null(xc_all)) console_add(xs_console(xc_all))   # v6.4 test
+    if (!is.null(kmsg)) console_add(kmsg)   # v6.8 (K4)
     for (jb in jobs) console_add(paste0("  code: ", qpadm_code_line(jb$t, jb$left, right, md)))
+    if (!kin_on) console_add("  kinship check: off")   # v6.8 (K10)
     # DIKKAT: arka plan surecinde tr()/I18N YOKTUR. Cevrilmis hata metinleri
     # REAKTIF BAGLAMDA (burada) duz veriye cevrilip argüman olarak gonderilir.
     msgs <- list(f2_head = tr("err_extract_f2_head"), f2_maxmiss = tr("err_extract_f2_maxmiss"), f2_log = tr("err_extract_f2_log"), f2_precomp = tr("err_f2_precomp"))
     rv$proc <- qps_r_bg(
-      func = function(mode, prefix, f2dir, need, pops, jobs, right, maxmiss, blgsize, adjph, auto_only, msgs, tsnp_need, resdir, pool_pops = pops, xinfo = NULL, xfun = NULL, xcache = NULL, gp = NULL, kin = NULL) {
+      func = function(mode, prefix, f2dir, need, pops, jobs, right, maxmiss, blgsize, adjph, auto_only, msgs, tsnp_need, resdir, pool_pops = pops, xinfo = NULL, xfun = NULL, xcache = NULL, gp = NULL, kin = NULL, kpools = NULL, common = TRUE, kxinfo = NULL) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
         cat(sprintf("QPS_MODE %s\n", if (identical(mode, "allsnps_true")) "TRUE" else "FALSE"))
-        if (!is.null(kin)) tryCatch(kin$fun(prefix, pops, xinfo, kin), error = function(e) cat(sprintf("QPS_KIN_ERR %s\n", conditionMessage(e))))   # v6.7 (D2)
+        if (!is.null(kin)) tryCatch(kin$fun(prefix, pops, if (is.null(kxinfo)) xinfo else kxinfo, kin), error = function(e) cat(sprintf("QPS_KIN_ERR %s\n", conditionMessage(e))))   # v6.7 (D2); v6.8 (K4)
         f2 <- NULL
         if (!identical(mode, "allsnps_true")) {
           cat("QPS_STAGE f2 onbellegi kontrol ediliyor\n")
@@ -8723,9 +11169,16 @@ server <- function(input, output, session) {
             if (!ok) stop(paste0(msgs$f2_head, if (isTRUE(maxmiss == 0)) msgs$f2_maxmiss else msgs$f2_log))
             writeLines(format(Sys.time()), file.path(f2dir, ".f2_done"))
           }
-          cat("QPS_STAGE f2 okunuyor (onceden hesaplanmis)\n")
-          f2 <- tryCatch(f2_from_precomp(f2dir, pops = pops, afprod = TRUE, verbose = FALSE),
-            error = function(e) stop(paste0(msgs$f2_precomp, conditionMessage(e))))
+          # v6.8 (K4): kit basina havuzlar (Left + Right + kit); QPS_KPOOL i n kalan_sn ad -> ilerleme cubugu
+          if (length(kpools)) { nb <- sum(vapply(kpools, function(z) isTRUE(z$need), TRUE)); bi <- 0L; tk0 <- Sys.time()
+            for (kn in names(kpools)) { kq <- kpools[[kn]]; if (!isTRUE(kq$need)) next; bi <- bi + 1L; el <- as.numeric(difftime(Sys.time(), tk0, units = "secs"))
+              cat(sprintf("QPS_KPOOL %d %d %.0f %s\n", bi, nb, if (bi > 1L) el / (bi - 1L) * (nb - bi + 1L) else -1, kn)); t1 <- Sys.time()
+              okk <- tryCatch({ xfun$pool(kq$xinfo, kq$dir, kq$pops, maxmiss, blgsize, adjph, auto_only, xcache, xfun$aft, xfun$zfix); TRUE }, error = function(e) { cat(sprintf("QPS_STAGE_ERR kit pool %s: %s\n", kn, conditionMessage(e))); FALSE })
+              if (okk) { writeLines(format(Sys.time()), file.path(kq$dir, ".f2_done")); cat(sprintf("QPS_KPOOL_DONE %d %.1f %s\n", bi, as.numeric(difftime(Sys.time(), t1, units = "secs")), kn)) } }
+            cat("QPS_KPOOLS_DONE\n") }
+          if (isTRUE(common)) { cat("QPS_STAGE f2 okunuyor (onceden hesaplanmis)\n")
+            f2 <- tryCatch(f2_from_precomp(f2dir, pops = setdiff(pops, names(kpools)), afprod = TRUE, verbose = FALSE),
+              error = function(e) stop(paste0(msgs$f2_precomp, conditionMessage(e)))) }
         }
         N <- length(jobs); out <- list()
         # v6.4 test (adim 2): ek setli allsnps=TRUE -- frekans matrisi bir kez (panel SNP sirasi, ploidi duzeltmesiz)
@@ -8753,7 +11206,7 @@ server <- function(input, output, session) {
             # zaten allsnps=FALSE davranisidir; bu yuzden argumani GONDERMIYORUZ.
             if (identical(mode, "allsnps_true")) { if (!is.null(GP)) gp$fit(GP$fd, t, left, right, TRUE) else if (is.null(AFx)) qpadm(prefix, left = left, right = right, target = t, allsnps = TRUE, verbose = TRUE)
                                                    else xfun$qtrue(AFx$afs, AFx$snpfile, t, left, right, 0.05, TRUE, xfun$f4, AFx$zero, xfun$zfix) }   # v6.4 test (M1)
-            else qpadm(f2, left = left, right = right, target = t, verbose = TRUE)
+            else qpadm(if (!is.null(kpools[[t]])) f2_from_precomp(kpools[[t]]$dir, pops = kpools[[t]]$pops, afprod = TRUE, verbose = FALSE) else f2, left = left, right = right, target = t, verbose = TRUE)   # v6.8 (K4)
           },
             warning = function(w) { m <- conditionMessage(w)
               cat(sprintf("QPS_RCOND [%s] WARNING: %s\n", tag, m)); rcbuf <<- c(rcbuf, m); invokeRestart("muffleWarning") },
@@ -8793,17 +11246,21 @@ server <- function(input, output, session) {
       # v6.0 (D11): stderr = "2>&1" -- ayni dosyaya iki tutamak stdout satirlarini eziyordu (K1 tablosu, QPS_*).
       args = list(mode = mode, prefix = pfx, f2dir = f2dir, need = need, pops = pops, jobs = jobs, right = right,
                   maxmiss = pa$maxmiss, blgsize = pa$blgsize, adjph = pa$adjph, auto_only = pa$auto_only, msgs = msgs, tsnp_need = tneed, resdir = resdir, pool_pops = ppops,
-                  xinfo = if (is.null(xc)) NULL else xc$bg, xfun = if (is.null(xc)) NULL else xs_bg_funs(), xcache = XS_CACHE_DIR,
+                  xinfo = if (is.null(xc)) NULL else xc$bg, xfun = if (is.null(xc) && !length(kp)) NULL else xs_bg_funs(), xcache = XS_CACHE_DIR,   # v6.8 (K4): kit havuzlari xfun ister
                   gp = if (identical(mode, "allsnps_true") && is.null(xc)) qps_gp_funs() else NULL,   # v6.5 ADIM 1
-                  kin = if (isTRUE(getOption("qps.kin", TRUE))) { kf <- qps_kin_bg; environment(kf) <- globalenv(); list(fun = kf, cache = file.path(CACHE_BASE, "kin_cache.rds"), nsnp = QPS_KIN_SNP, maxind = QPS_KIN_MAXIND, psig = tryCatch(qps_panel_sig(pool_psig_src(pfx, cx$orig)), error = function(e) "")) } else NULL),   # v6.7 (D2)
+                  kin = if (kin_on) kin_arg(pfx, cx$orig) else NULL,   # v6.7 (D2); v6.8 (K10): anahtar
+                  kpools = if (length(kp)) lapply(kp, function(z) z[c("dir", "need", "pops", "xinfo")]) else NULL, common = cneed, kxinfo = if (is.null(xc_all)) NULL else xc_all$bg),   # v6.8 (K4)
       stdout = logf, stderr = "2>&1")
     # Havuz yan dosyasi: v5.5 ust-kume aramasi bu dosyaya bakacak.
-    if (need) rv$pool_pending <- list(dir = f2dir, prefix = pfx, pops = ppops, maxmiss = pa$maxmiss, vfam = vkey,
-                                      blgsize = pa$blgsize, adjph = pa$adjph, auto_only = pa$auto_only, orig = fr$orig, comp = fr$comp)
+    pq <- if (need) list(dir = f2dir, prefix = pfx, pops = ppops, maxmiss = pa$maxmiss, vfam = vkey,
+                         blgsize = pa$blgsize, adjph = pa$adjph, auto_only = pa$auto_only, orig = fr$orig, comp = fr$comp) else list(dir = NULL)
+    kq <- Filter(function(z) isTRUE(z$need), kp)   # v6.8 (K4): kit havuzlarinin yan dosyalari da
+    if (length(kq)) pq$more <- unname(lapply(kq, function(z) list(dir = z$dir, prefix = pfx, pops = z$pops, maxmiss = pa$maxmiss, vfam = z$vkey, blgsize = pa$blgsize, adjph = pa$adjph, auto_only = pa$auto_only, orig = z$orig, comp = z$comp)))
+    if (need || length(kq)) rv$pool_pending <- pq
   }
   # Gozlemci icindeki bir hata Shiny oturumunu dusurur; sarmalayip bildirime ceviriyoruz.
   safe_run <- function(expr, what = NULL) {
-    what <- what %||% tr("op_generic")
+    what <- what %||% tr("op_generic"); qps_step_f(what)   # v6.8 S9: aciklamasi olmayan islerde ust gostergede islemin adi
     tryCatch(expr, error = function(e) {
       if (inherits(e, "shiny.silent.error")) return(NULL)   # v6.4 test (saha 1): req()'in sessiz hatasi hata degildir
       showNotification(sprintf(tr("msg_op_error"), what, conditionMessage(e)), type = "error", duration = NULL)
@@ -8823,8 +11280,9 @@ server <- function(input, output, session) {
   pdm_ac <- new.env(parent = emptyenv())
   pdm_ext_paths <- function() unlist(lapply(isolate(rv$ext_files) %||% list(), function(f) f$path), use.names = FALSE)
   pdm_anno <- function() {
-    a <- pdm_find_anno(isolate(rv$prefix), pdm_ext_paths()); if (!length(a)) return(NULL)
-    key <- paste(a[1], file.mtime(a[1])); if (!identical(pdm_ac$key, key)) { pdm_ac$key <- key; pdm_ac$df <- pdm_anno_read(a[1]); pdm_ac$path <- a[1] }
+    a <- pdm_find_anno(isolate(rv$prefix), pdm_ext_paths()); if (!length(a)) return(k6_pdm_anno())   # v6.8 (K6, K7 sorun 3): yoksa bilgi penceresinin .anno'su (zip ici dahil)
+    ns <- suppressWarnings(as.numeric(isolate(rv$snp_total) %||% NA)); key <- paste(a[1], file.mtime(a[1]), ns)   # v6.8 (K7): SNP sutunu panele gore
+    if (!identical(pdm_ac$key, key)) { pdm_ac$key <- key; pdm_ac$df <- pdm_anno_read(a[1], ns); pdm_ac$path <- a[1] }
     pdm_ac$df
   }
   pdm_lab_of <- function(lm = rv$labelmap) if (!length(lm)) character(0) else stats::setNames(rep(names(lm), lengths(lm)), unlist(lm, use.names = FALSE))
@@ -9262,7 +11720,7 @@ server <- function(input, output, session) {
     if (is.null(rv$prefix) || !identical(normalizePath(rv$prefix, mustWork = FALSE), normalizePath(st$prefix %||% "", mustWork = FALSE))) {
       fs <- geno_fileset(st$prefix %||% "")
       if (is.null(fs)) { showNotification(sprintf(tr("pdm_rec_nogeno"), st$prefix %||% "?"), type = "error", duration = NULL); return(invisible(NULL)) }
-      set_geno(unname(fs$files[1]), remember = FALSE) }
+      set_geno(unname(fs$files[1]), remember = FALSE, confirmed = TRUE) }   # v6.8 (K14): kuyrugun kaldigi yerden devami soru sormaz
     q <- st$q; q$inflight <- FALSE; q$state <- "running"; q$prefix <- rv$prefix; rv$pdmq <- q
     session$sendCustomMessage("qps_input", list(id = "pdm_go", value = -q$pos))
   }
@@ -9293,7 +11751,7 @@ server <- function(input, output, session) {
     pr <- pdm_active_rules(); if (!is.null(pr) && nrow(pr)) vf <- split_vfam(vf, pr)
     sel <- unique(c(input$left, input$right, if (isTRUE(input$pdm_add_tgt)) input$target)); e2 <- ent[ent$VirtualLabel %in% sel, , drop = FALSE]
     if (nrow(e2)) vf <- split_vfam(vf, e2[, cols])
-    lm2 <- vfam_apply_labels(rv$base_labelmap, vf)
+    lm2 <- vfam_apply_labels(xs_base(), vf)   # v6.8 (K8): ek set etiketlerinin sample_id'leri de disa aktarilir
     pa <- panel_args(); as <- input$pdm_add_as %||% "TRUE"
     prm <- list(blgsize = pa$blgsize); if (!identical(as, "TRUE")) prm$maxmiss <- pa$maxmiss
     an <- tryCatch(pdm_anno(), error = function(e) NULL)
@@ -9346,8 +11804,9 @@ server <- function(input, output, session) {
   # cache_metadata.json'i prefix'i KAYDETMEZ ve eski surumlerde hic yazilmaz.
   flush_pool_meta <- function() {
     pp <- rv$pool_pending
-    if (is.null(pp) || !pool_ok(pp$dir)) return(invisible(NULL))
-    pool_write_meta(pp$dir, pp$prefix, pp$pops, pp$maxmiss, pp$blgsize %||% F2_BLGSIZE, pp$adjph %||% F2_ADJPH, pp$auto_only %||% F2_AUTOONLY, pp$vfam, pp$orig, pp$comp)
+    if (is.null(pp)) return(invisible(NULL))
+    qq <- c(if (!is.null(pp$dir)) list(pp), pp$more %||% list()); if (!any(vapply(qq, function(q) pool_ok(q$dir), TRUE))) return(invisible(NULL))   # v6.8 (K4): kit havuzlari
+    for (q in qq) if (pool_ok(q$dir)) pool_write_meta(q$dir, q$prefix, q$pops, q$maxmiss, q$blgsize %||% F2_BLGSIZE, q$adjph %||% F2_ADJPH, q$auto_only %||% F2_AUTOONLY, q$vfam, q$orig, q$comp)
     rv$pool_pending <- NULL
     rv$panel_tick <- rv$panel_tick + 1
     invisible(NULL)
@@ -9403,8 +11862,9 @@ server <- function(input, output, session) {
       rcx <- unique(c(txt[grepl("^QPS_RCOND ", txt)], pr$rcond))
       if (length(rcx)) rv$rcond <- unique(c(rv$rcond, rcx))
       if (length(txt)) rv$bg_log <- utils::tail(log_view(txt), 4000)   # v6.0 (D1/D2)
+      if (length(txt)) { k11_parse(txt); k4_parse(txt) }   # v6.8 (K11): oturumda olculen tarama hizi; (K4) kit havuzu suresi
       if (is.null(k1$kin) && length(txt)) { kp <- tryCatch(qps_kin_parse(txt), error = function(e) NULL)   # v6.7 (D2): uyari ilk sonuctan once
-        if (!is.null(kp)) { k1$kin <- kp; rv$kin_note <- kp$line; console_add(kp$line); if (length(kp$pairs)) showNotification(paste(tr("kin_warn"), kp$line), type = "warning", duration = NULL) } }
+        if (!is.null(kp)) { k1$kin <- kp; rv$kin_note <- kp$line; do.call(console_add, as.list(strsplit(kp$line, "\n", fixed = TRUE)[[1]])); if (length(kp$pairs)) showNotification(paste(tr("kin_warn"), kp$main %||% kp$line), type = "warning", duration = NULL) } }   # v6.8 (K2)
       tryCatch(k1_poll(txt), error = function(e) console_add(sprintf("[ERROR] partial results: %s", conditionMessage(e))))   # v6.2 (K1)
       if (!p$is_alive()) {
         out <- tryCatch(p$get_result(), error = function(e) {
@@ -9756,8 +12216,9 @@ server <- function(input, output, session) {
   # ==========================================================================
   observeEvent(input$fst_run, safe_run({
     if (is.null(rv$prefix)) { showNotification(tr("msg_pick_geno"), type = "error"); return() }
-    p1 <- input$fst_pop1; p2 <- input$fst_pop2; if (xs_block(c(p1, p2))) return()   # v6.4 test (T7)
+    p1 <- input$fst_pop1; p2 <- input$fst_pop2
     ic <- ind_check(list(pop1 = p1, pop2 = p2)); if (is.null(ic)) return(); p1 <- ic$roles$pop1; p2 <- ic$roles$pop2   # v6.2 (K3)
+    xc <- xs_ctx(unique(c(p1, p2)), ic$vfam); if (isFALSE(xc)) return()   # v6.8 (K8): ek set -> sanal genotip seti
     if (!length(p1) || !length(p2)) { showNotification(tr("msg_fst_pick_pops"), type = "error"); return() }
     if (!is.null(rv$fst_proc) && rv$fst_proc$is_alive()) { showNotification(tr("msg_fst_running"), type = "warning"); return() }
     pfx <- run_prefix(ic); if (is.null(pfx)) return()
@@ -9768,14 +12229,16 @@ server <- function(input, output, session) {
     rv$fst_t0 <- Sys.time(); rv$fst_t1 <- NULL
     console_add("", strrep("-", 60), sprintf("[%s] FST started: %d x %d pops", format(Sys.time(), "%H:%M:%S"), length(p1), length(p2)),
       sprintf("  prefix : %s", pfx), paste0("  code: ", fst_code_line(rv$fst_run_params)))
+    if (!is.null(xc)) console_add(xs_console(xc))   # v6.8 (K8)
     rv$fst_proc <- qps_r_bg(
       func = function(prefix, pop1, pop2, adjph, autoonly, maxmiss, blgsize) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
+        if (is.list(prefix) && isTRUE(prefix$qps_vg)) prefix <- prefix$fun(prefix)   # v6.8 (K8)
         res <- fst(prefix, pop1 = pop1, pop2 = pop2, adjust_pseudohaploid = adjph,
                    auto_only = autoonly, maxmiss = maxmiss, blgsize = blgsize, verbose = TRUE)
         res <- as.data.frame(res); res <- res[order(res$est), , drop = FALSE]; rownames(res) <- NULL; res
       },
-      args = list(prefix = pfx, pop1 = p1, pop2 = p2, adjph = isTRUE(input$fst_adjph),
+      args = list(prefix = if (is.null(xc)) pfx else vgeno_arg(xc), pop1 = p1, pop2 = p2, adjph = isTRUE(input$fst_adjph),
                   autoonly = isTRUE(input$fst_autoonly), maxmiss = input$fst_maxmiss %||% 0, blgsize = input$fst_blgsize %||% 0.05),
       stdout = logf, stderr = "2>&1")
   }, "FST"))
@@ -9836,17 +12299,17 @@ server <- function(input, output, session) {
   # ROTASYON
   # ==========================================================================
   observeEvent(input$rot_lr_fill, updateSelectizeInput(session, "rot_lr", choices = rv$labels,
-    selected = union(input$rot_lr, sel_valid(rv$left_sets[[input$rot_lr_set]])), server = TRUE))
+    selected = union(input$rot_lr, sel_valid(rv$left_sets[[input$rot_lr_set]])), server = TRUE, merge = list(base = as.character(input$rot_lr %||% character(0)))))   # v6.8 S7
   observeEvent(input$rot_lr_clear, updateSelectizeInput(session, "rot_lr", choices = rv$labels, selected = character(0), server = TRUE))
   observeEvent(input$rot_lr_add, { toks <- parse_pops(input$rot_lr_paste); sv <- sel_check(toks); pres <- sv$ok; miss <- sv$miss
-    if (length(pres)) updateSelectizeInput(session, "rot_lr", choices = rv$labels, selected = union(input$rot_lr, pres), server = TRUE)
+    if (length(pres)) updateSelectizeInput(session, "rot_lr", choices = rv$labels, selected = union(input$rot_lr, pres), server = TRUE, merge = list(base = as.character(input$rot_lr %||% character(0))))   # v6.8 S7
     showNotification(paste0(sprintf(tr("msg_paste_added"), length(pres)), if (length(miss)) sprintf(tr("msg_paste_missing"), paste(head(miss, 6), collapse = ", ")) else ""),
       type = if (length(miss)) "warning" else "message", duration = 6) })
   observeEvent(input$rot_rf_fill, updateSelectizeInput(session, "rot_rf", choices = rv$labels,
-    selected = union(input$rot_rf, sel_valid(rv$right_sets[[input$rot_rf_set]])), server = TRUE))
+    selected = union(input$rot_rf, sel_valid(rv$right_sets[[input$rot_rf_set]])), server = TRUE, merge = list(base = as.character(input$rot_rf %||% character(0)))))   # v6.8 S7
   observeEvent(input$rot_rf_clear, updateSelectizeInput(session, "rot_rf", choices = rv$labels, selected = character(0), server = TRUE))
   observeEvent(input$rot_rf_add, { toks <- parse_pops(input$rot_rf_paste); sv <- sel_check(toks); pres <- sv$ok; miss <- sv$miss
-    if (length(pres)) updateSelectizeInput(session, "rot_rf", choices = rv$labels, selected = union(input$rot_rf, pres), server = TRUE)
+    if (length(pres)) updateSelectizeInput(session, "rot_rf", choices = rv$labels, selected = union(input$rot_rf, pres), server = TRUE, merge = list(base = as.character(input$rot_rf %||% character(0))))   # v6.8 S7
     showNotification(paste0(sprintf(tr("msg_paste_added"), length(pres)), if (length(miss)) sprintf(tr("msg_paste_missing"), paste(head(miss, 6), collapse = ", ")) else ""),
       type = if (length(miss)) "warning" else "message", duration = 6) })
 
@@ -9862,7 +12325,7 @@ server <- function(input, output, session) {
     if (tg %in% c(lr, rf)) { showNotification(tr("msg_rot_target_in_sets"), type = "error"); return() }
     dupp <- intersect(lr, rf); if (length(dupp)) { showNotification(sprintf(tr("msg_rot_lr_rf_overlap"), paste(dupp, collapse = ", ")), type = "error", duration = NULL); return() }
     if (!is.null(rv$rot_proc) && rv$rot_proc$is_alive()) { showNotification(tr("msg_rot_running"), type = "warning"); return() }
-    allsnps <- isTRUE(input$rot_allsnps); pops <- unique(c(lr, rf, tg))
+    allsnps <- isTRUE(input$rot_allsnps); pops <- unique(c(lr, rf, tg)); kin_on <- isTRUE(input$kin_on)   # v6.8 (K10)
     pfx <- run_prefix(ic); if (is.null(pfx)) return()
     pa <- panel_args()
     cx <- pool_ctx(ic$vfam); rvk <- run_vkey(ic)
@@ -9875,19 +12338,23 @@ server <- function(input, output, session) {
     if (identical(fr$src, "superset") && isTRUE(fr$wider)) showNotification(tr("panel_super_note"), type = "message", duration = 10)
     logf <- tempfile(fileext = ".log"); rv$rot_logf <- logf; rv$rot_done <- FALSE; rv$rot_prog <- 0; rv$rot_msg <- tr("prog_starting"); rv$rot_all <- NULL; rv$rot_target <- tg; rv$rot_plot <- NULL
     rdir <- tempfile("qps_rot_"); dir.create(rdir, recursive = TRUE, showWarnings = FALSE); rk$dir <- rdir; rk$seen <- character(0); rk$buf <- NULL; rk$t <- Sys.time()
+    rk$kin <- NULL; rv$rot_kin_note <- if (kin_on) "" else "kinship check: off"   # v6.8 (K10)
+    rv$rot_snp_basis <- if (allsnps) "f4" else if (isTRUE((pa$maxmiss %||% 0) > 0)) "pool_le" else "pool"   # v6.8 (K15)
     rot_view(NULL)   # v6.2 (K1): yeni kosuda otomatik kurala don
     if (allsnps) showNotification(tr("msg_rot_allsnps_warn"), type = "message", duration = 8)
     rv$rot_t0 <- Sys.time(); rv$rot_t1 <- NULL
     console_add("", strrep("-", 60), sprintf("[%s] rotation started: target = %s, minsize = %d, maxsize = %d, allsnps = %s", format(Sys.time(), "%H:%M:%S"), tg, mn, mx, if (allsnps) "TRUE" else "FALSE"),
       sprintf("  leftright : %s", paste(lr, collapse = ", ")), sprintf("  rightfix  : %s", paste(rf, collapse = ", ")), sprintf("  admixtools: %s%s", qps_adx_str(), qps_adx_note()))   # v6.4 (madde 3)
+    if (!kin_on) console_add("  kinship check: off")   # v6.8 (K10)
     if (!is.null(xc)) console_add(xs_console(xc))   # v6.4 test
     msgs <- list(f2_head = tr("err_extract_f2_head"), f2_maxmiss = tr("err_extract_f2_maxmiss"), f2_log = tr("err_extract_f2_log"), f2_precomp = tr("err_f2_precomp"))
     rv$rot_proc <- qps_r_bg(
-      func = function(prefix, target, leftright, rightfix, minsize, maxsize, allsnps, maxmiss, need_f2, f2dir, pops, blgsize, adjph, auto_only, msgs, resdir, xinfo = NULL, xfun = NULL, xcache = NULL, gp = NULL) {
+      func = function(prefix, target, leftright, rightfix, minsize, maxsize, allsnps, maxmiss, need_f2, f2dir, pops, blgsize, adjph, auto_only, msgs, resdir, xinfo = NULL, xfun = NULL, xcache = NULL, gp = NULL, kin = NULL) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
         models <- rotate_models(leftright, target, rightfix)
         nleft <- lengths(models$left); models <- models[nleft >= minsize & nleft <= maxsize, , drop = FALSE]
         N <- nrow(models); cat(sprintf("QPS_ROT_TOTAL %d\n", N))
+        if (!is.null(kin)) tryCatch(kin$fun(prefix, pops, xinfo, kin), error = function(e) cat(sprintf("QPS_KIN_ERR %s\n", conditionMessage(e))))   # v6.8 (K10)
         f2 <- NULL
         if (!allsnps) {
           if (need_f2) {
@@ -9916,7 +12383,7 @@ server <- function(input, output, session) {
           fp <- pd$p[pd$pat == full_pat]; fp <- if (length(fp)) fp[1] else NA
           nn <- pd$p[pd$pat != full_pat & !grepl("^0+$", pd$pat)]; list(full = fp, nested = nn[is.finite(nn)])
         }
-        parse_one <- function(i, res) {
+        parse_one <- function(i, res, snp = NA_real_) {
           if (is.null(res) || !is.list(res) || is.null(res$weights)) return(NULL)
           w <- as.data.frame(res$weights)
           if (!("weight" %in% names(w)) && "est" %in% names(w)) names(w)[names(w) == "est"] <- "weight"
@@ -9930,17 +12397,24 @@ server <- function(input, output, session) {
                      p_min_nested = if (length(np$nested)) min(np$nested) else NA,
                      p_max_nested = if (length(np$nested)) max(np$nested) else NA,
                      eaf_ok = all(low > 0 & up < 1, na.rm = TRUE),
-                     sum_weights = sum(w$weight, na.rm = TRUE), n_src = nrow(w), stringsAsFactors = FALSE)
+                     sum_weights = sum(w$weight, na.rm = TRUE), n_src = nrow(w), snp_used = as.numeric(snp), stringsAsFactors = FALSE)   # v6.8 (K15)
         }
+        # v6.8 (K15): model basina SNP Used. allsnps=FALSE: havuzun SNP sayisi; allsnps=TRUE: f4 basina SNP sayilarinin ortalamasi
+        # (tek geciste f4blockdat'tan; oteki yollarda qpadm'in bastigi tablodan, cikti yakalanarak).
+        psnp <- if (!allsnps) tryCatch(sum(readRDS(file.path(f2dir, "block_lengths_f2.rds"))), error = function(e) NA_real_) else NA_real_
+        snp_cap <- function(o) { k <- grep("^\\s*[0-9]+\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+\\s+[0-9.eE+]+\\s*$", o, value = TRUE); v <- suppressWarnings(as.numeric(sub("^.*\\s(\\S+)\\s*$", "\\1", k))); v <- v[is.finite(v)]; if (length(v)) mean(v) else NA_real_ }
+        snp_fd <- function(fd, L, R) { s <- fd[fd$pop1 == target & fd$pop2 %in% setdiff(L, target) & fd$pop3 == R[1] & fd$pop4 %in% R[-1], , drop = FALSE]; if (!nrow(s)) return(NA_real_); mean(tapply(s$n, paste(s$pop2, s$pop4), sum)) }
         rows <- list()
         for (i in seq_len(N)) {
           L <- models$left[[i]]; R <- models$right[[i]]
           cat(sprintf("QPS_ROT %d %d %s\n", i, N, paste(L, collapse = " + ")))   # v6.0 (K11)
-          res <- tryCatch({ if (allsnps) { if (!is.null(GP)) gp$fit(GP$fd, target, L, R, FALSE) else if (is.null(AFx)) qpadm(prefix, left = L, right = R, target = target, allsnps = TRUE, verbose = FALSE)
-                                           else xfun$qtrue(AFx$afs, AFx$snpfile, target, L, R, 0.05, FALSE, xfun$f4, AFx$zero, xfun$zfix) }
+          sn <- psnp
+          res <- tryCatch({ if (allsnps) { if (!is.null(GP)) { sn <- snp_fd(GP$fd, L, R); gp$fit(GP$fd, target, L, R, FALSE) }
+                                           else { o <- utils::capture.output(r0 <- suppressMessages(if (is.null(AFx)) qpadm(prefix, left = L, right = R, target = target, allsnps = TRUE, verbose = TRUE)
+                                                    else xfun$qtrue(AFx$afs, AFx$snpfile, target, L, R, 0.05, TRUE, xfun$f4, AFx$zero, xfun$zfix))); sn <- snp_cap(o); r0 } }
                             else qpadm(f2, left = L, right = R, target = target, verbose = FALSE) },
                           error = function(e) { cat(sprintf("QPS_ROT_ERR %d %s\n", i, gsub("[\r\n]+", " ", conditionMessage(e)))); NULL })   # v6.0 (K7)
-          pr <- tryCatch(parse_one(i, res), error = function(e) NULL)
+          pr <- tryCatch(parse_one(i, res, sn), error = function(e) NULL)
           if (!is.null(pr)) { rows[[length(rows) + 1]] <- pr
             # v6.2 (K1): satir diske (gecici ad -> yeniden adlandirma); arayuz tabloya ekler
             tryCatch({ tmp <- file.path(resdir, sprintf(".%05d.tmp", i)); saveRDS(pr, tmp); file.rename(tmp, file.path(resdir, sprintf("%05d.rds", i))) }, error = function(e) NULL) }
@@ -9952,7 +12426,7 @@ server <- function(input, output, session) {
                   allsnps = allsnps, maxmiss = pa$maxmiss, need_f2 = need, f2dir = f2dir, pops = pops,
                   blgsize = pa$blgsize, adjph = pa$adjph, auto_only = pa$auto_only, msgs = msgs, resdir = rdir,
                   xinfo = if (is.null(xc)) NULL else xc$bg, xfun = if (is.null(xc)) NULL else xs_bg_funs(), xcache = XS_CACHE_DIR,
-                  gp = if (allsnps && is.null(xc)) qps_gp_funs() else NULL),   # v6.5 ADIM 2
+                  gp = if (allsnps && is.null(xc)) qps_gp_funs() else NULL, kin = if (kin_on) kin_arg(pfx, cx$orig) else NULL),   # v6.5 ADIM 2; v6.8 (K10)
       stdout = logf, stderr = "2>&1")
     if (need) rv$pool_pending <- list(dir = f2dir, prefix = pfx, pops = pops, maxmiss = pa$maxmiss, vfam = rvk,
                                       blgsize = pa$blgsize, adjph = pa$adjph, auto_only = pa$auto_only, orig = fr$orig, comp = fr$comp)
@@ -9984,6 +12458,9 @@ server <- function(input, output, session) {
       txt <- if (!is.null(rv$rot_logf) && file.exists(rv$rot_logf)) tryCatch(readLines(rv$rot_logf, warn = FALSE), error = function(e) character(0)) else character(0)
       pr <- parse_rot_progress(txt, rv$snp_total); rv$rot_prog <- pr$frac; rv$rot_msg <- pr$msg; rv$rot_eta <- eta_upd("rot", txt, rv$snp_total)   # v6.4 ADIM 4
       if (length(txt)) rv$bg_log <- utils::tail(log_view(txt), 4000)   # v6.0 (D1)
+      if (length(txt)) k11_parse(txt)   # v6.8 (K11)
+      if (is.null(rk$kin) && length(txt)) { kp <- tryCatch(qps_kin_parse(txt), error = function(e) NULL)   # v6.8 (K10): rotasyonda da
+        if (!is.null(kp)) { rk$kin <- kp; rv$rot_kin_note <- kp$line; do.call(console_add, as.list(strsplit(kp$line, "\n", fixed = TRUE)[[1]])); if (length(kp$pairs)) showNotification(paste(tr("kin_warn"), kp$main %||% kp$line), type = "warning", duration = NULL) } }
       if (p$is_alive()) tryCatch(rot_poll(), error = function(e) NULL)   # v6.2 (K1)
       if (!p$is_alive()) {
         out <- tryCatch(p$get_result(), error = function(e) {
@@ -10012,7 +12489,7 @@ server <- function(input, output, session) {
 
   rot_valid <- reactive({
     d <- rv$rot_all; if (is.null(d) || !nrow(d)) return(data.frame())
-    cols <- c("model_index", "sources", "p_full", "proportions", "se_values", "p_min_nested")
+    cols <- intersect(c("model_index", "sources", "p_full", "proportions", "se_values", "p_min_nested", "snp_used"), names(d))   # v6.8 (K15)
     if (!isTRUE(input$rot_fleg)) { v <- d[order(-d$p_full), , drop = FALSE]; return(v[, cols, drop = FALSE]) }
     pf <- input$rot_pfull %||% 0.01; pn <- input$rot_pnested %||% 0.01
     keep <- rot_keep(d, pf, pn)   # v6.0 (D6-b)
@@ -10027,7 +12504,7 @@ server <- function(input, output, session) {
     reason <- ifelse(is.na(f$p_full) | f$p_full < pf, tr("fail_p_full"),
               ifelse(!(f$eaf_ok | rot_nsrc(f) == 1), tr("fail_eaf"),
               ifelse(is.na(f$p_max_nested) | f$p_max_nested >= pn, tr("fail_nested"), tr("fail_other"))))
-    cbind(f[, c("model_index", "sources", "p_full", "proportions", "se_values", "p_min_nested")], fail_reason = reason)
+    cbind(f[, intersect(c("model_index", "sources", "p_full", "proportions", "se_values", "p_min_nested", "snp_used"), names(f))], fail_reason = reason)   # v6.8 (K15)
   })
   # --- Rotasyon sonuclari: TEK tablo + iki dugme (ayni anda yalniz biri) ---
   rot_view <- reactiveVal(NULL)   # "valid" | "failed" | NULL(=otomatik)
@@ -10043,6 +12520,17 @@ server <- function(input, output, session) {
       if (!is.null(st$rot_view)) rot_view(st$rot_view) })
     dk <- isTRUE(st$from_disk); console_add(sprintf("[%s] %s (session closed at %s%s)", format(Sys.time(), "%H:%M:%S"), if (dk) "restored the results of a task that finished while the program window was closed" else "took over the task that was running when the page closed", st$t, if (dk) sprintf("; saved %s", st$saved %||% "?") else ""))
     showNotification(tr(if (dk) "s4_restored" else "s4_resumed"), type = "message", duration = 15) })
+  # v6.8 (K16): onceki oturumda kaydedilen biriken kosular (bir kez; dosya .restored adini alir). Ayni adli kosu varsa eklenmez.
+  k16_done <- FALSE
+  observe({ if (!isTRUE(def_boot()) || k16_done) return(); k16_done <<- TRUE
+    f <- K16_FILE; if (!file.exists(f)) return()
+    st <- tryCatch(readRDS(f), error = function(e) NULL); g <- paste0(f, ".restored"); unlink(g); try(file.rename(f, g), silent = TRUE)
+    if (is.null(st) || !is.list(st$runs) || !length(st$runs)) return()
+    n <- isolate({ cur <- rv$runs %||% list(); add <- st$runs[setdiff(names(st$runs), names(cur))]; if (length(add)) rv$runs <- c(add, cur)
+      bt <- rv$batches %||% list(); ba <- st$batches %||% list(); ba <- ba[setdiff(names(ba), names(bt))]; if (length(ba)) rv$batches <- c(ba, bt); length(add) })
+    if (n < 1L) return()
+    console_add(sprintf("[%s] restored %d accumulated run(s) saved at %s (%s)", format(Sys.time(), "%H:%M:%S"), n, st$t %||% "?", st$v %||% "?"))
+    showNotification(sprintf(tr("k16_restored"), n), type = "message", duration = 12) })
 
   rot_view_eff <- reactive({
     nv <- nrow(rot_valid()); nf <- nrow(rot_failed())
@@ -10081,11 +12569,13 @@ server <- function(input, output, session) {
       colnames = tr("info"), options = list(dom = "t"), rownames = FALSE))
     cn <- c(model_index = tr("col_model_index"), sources = tr("col_sources"), p_full = "p_full",
             proportions = tr("col_proportions"), se_values = tr("col_se_values"),
-            p_min_nested = "p_min_nested", fail_reason = tr("col_fail_reason"))
+            p_min_nested = "p_min_nested", fail_reason = tr("col_fail_reason"), snp_used = tr("used_snps"))   # v6.8 (K15)
     dt <- datatable(d, filter = "top", rownames = FALSE, class = "compact stripe hover",
       colnames = unname(ifelse(names(d) %in% names(cn), cn[names(d)], names(d))),
       options = list(scrollX = TRUE, autoWidth = FALSE, pageLength = 15))
-    DT::formatSignif(dt, columns = intersect(c("p_full", "p_min_nested"), names(d)), digits = 4)
+    dt <- DT::formatSignif(dt, columns = intersect(c("p_full", "p_min_nested"), names(d)), digits = 4)
+    if ("snp_used" %in% names(d)) dt <- DT::formatRound(dt, "snp_used", digits = 0, mark = ",")   # v6.8 (K15)
+    dt
   }, server = FALSE)
 
   rot_plot_obj <- eventReactive(input$rot_plot, {
@@ -10112,7 +12602,8 @@ server <- function(input, output, session) {
   output$rot_export <- downloadHandler(
     filename = function() sprintf("qpadm_rotation_%s.%s", format(Sys.time(), "%Y%m%d_%H%M%S"), input$rot_export_fmt %||% "xlsx"),
     content = function(file) { v <- rot_valid(); f <- rot_failed()
-      if (identical(input$rot_export_fmt, "csv")) write_rot_csv(v, f, file) else write_rot_excel(v, f, file) })
+      info <- c("SNP basis" = snp_basis_en(rv$rot_snp_basis %||% ""), "Kinship check" = sub("^kinship check: ", "", gsub("\n", " | ", rv$rot_kin_note %||% "")))   # v6.8 (K10, K15)
+      if (identical(input$rot_export_fmt, "csv")) write_rot_csv(v, f, file, info) else write_rot_excel(v, f, file, info) })
 
   # Model sekmesindeki maxmiss ARTIK Panel'den gelir; burada yalnizca gosterilir.
   output$maxmiss_show <- renderText(as.character(input$panel_maxmiss %||% 0))
@@ -10136,14 +12627,14 @@ server <- function(input, output, session) {
   start_pool_build <- function(pops, set_panel = TRUE, resume = NULL) {
     if (is.null(rv$prefix)) { showNotification(tr("msg_pick_geno"), type = "error"); return(invisible(FALSE)) }
     pops <- unique(pops)
-    if (xs_block(pops)) return(invisible(FALSE))   # v6.4 test (T7)
     ic <- ind_check(list(pops = pops)); if (is.null(ic)) return(invisible(FALSE)); pops <- ic$roles$pops   # v6.2 (K3)
+    xc <- xs_ctx(pops, ic$vfam); if (isFALSE(xc)) return(invisible(FALSE))   # v6.8 (K8): ek set etiketli panel sanal havuzla
     if (length(pops) < 2) { showNotification(tr("panel_need_pops"), type = "error"); return(invisible(FALSE)) }
     if (!pops_disk_ok(pops)) return(invisible(FALSE))
     if (!is.null(rv$panel_proc) && rv$panel_proc$is_alive()) { showNotification(tr("panel_running"), type = "warning"); return(invisible(FALSE)) }
     pa <- panel_args()
     pfx <- run_prefix(ic); if (is.null(pfx)) return(invisible(FALSE))
-    vk <- run_vkey(ic); cx <- pool_ctx(ic$vfam); cmp <- pool_comp(cx$lm, pops)
+    vk <- run_vkey(ic); cx <- pool_ctx(ic$vfam); if (!is.null(xc)) { vk <- paste0(vk, xc$vsuf); cx$lm <- xc$lm_key }; cmp <- pool_comp(cx$lm, pops)
     dir <- f2_cache_dir(CACHE_BASE, pfx, pops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, vk, orig = cx$orig, comp = cmp)
     # Panel kutusu gercegi yansitsin: kullanici Panel sekmesine gectiginde
     # kurulan havuzun popülasyonlarini gorsun.
@@ -10165,20 +12656,23 @@ server <- function(input, output, session) {
     msgs <- list(f2_head = tr("err_extract_f2_head"), f2_maxmiss = tr("err_extract_f2_maxmiss"), f2_log = tr("err_extract_f2_log"))
     console_add("", strrep("-", 60), sprintf("[%s] f2 pool build: %d pops, maxmiss=%s, blgsize=%s",
       format(Sys.time(), "%H:%M:%S"), length(pops), pa$maxmiss, pa$blgsize), sprintf("  dir: %s", dir))
+    if (!is.null(xc)) console_add(xs_console(xc))   # v6.8 (K8)
     rv$panel_proc <- qps_r_bg(
-      func = function(prefix, dir, pops, maxmiss, blgsize, adjph, auto_only, msgs) {
+      func = function(prefix, dir, pops, maxmiss, blgsize, adjph, auto_only, msgs, xinfo = NULL, xfun = NULL, xcache = NULL) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
         cat("QPS_FS_STAGE extract\n")
-        ok <- tryCatch({ extract_f2(prefix, dir, pops = pops, maxmiss = maxmiss, blgsize = blgsize,
+        ok <- tryCatch({ if (is.null(xinfo)) extract_f2(prefix, dir, pops = pops, maxmiss = maxmiss, blgsize = blgsize,
                                     adjust_pseudohaploid = adjph, auto_only = auto_only,
-                                    overwrite = TRUE, verbose = TRUE); TRUE },
+                                    overwrite = TRUE, verbose = TRUE)
+                         else xfun$pool(xinfo, dir, pops, maxmiss, blgsize, adjph, auto_only, xcache, xfun$aft, xfun$zfix); TRUE },   # v6.8 (K8): sanal havuz
           error = function(e) { cat(sprintf("QPS_FS_ERR %s\n", conditionMessage(e))); FALSE })
         if (!ok) stop(paste0(msgs$f2_head, if (isTRUE(maxmiss == 0)) msgs$f2_maxmiss else msgs$f2_log))
         writeLines(format(Sys.time()), file.path(dir, ".f2_done"))
         TRUE
       },
       args = list(prefix = pfx, dir = dir, pops = pops, maxmiss = pa$maxmiss, blgsize = pa$blgsize,
-                  adjph = pa$adjph, auto_only = pa$auto_only, msgs = msgs),
+                  adjph = pa$adjph, auto_only = pa$auto_only, msgs = msgs,
+                  xinfo = if (is.null(xc)) NULL else xc$bg, xfun = if (is.null(xc)) NULL else xs_bg_funs(), xcache = XS_CACHE_DIR),   # v6.8 (K8)
       stdout = logf, stderr = "2>&1")
     invisible(TRUE)
   }
@@ -10270,14 +12764,15 @@ server <- function(input, output, session) {
 
   # Kaynak cozumleme: havuz mu genotip prefix'i mi.
   fs_resolve <- function(pops, use_geno = FALSE, kind = NULL) {
-    if (xs_block(pops)) return(NULL)   # v6.4 test (T7)
     ic <- ind_check(list(pops = unique(pops)), block_empty = TRUE); if (is.null(ic)) return(NULL)   # v6.2 (K3)
     pfx <- run_prefix(ic); if (is.null(pfx)) return(NULL)
-    if (isTRUE(use_geno)) return(list(data = pfx, need = FALSE, src = "geno", dir = NULL))
+    xc <- xs_ctx(unique(pops), ic$vfam); if (isFALSE(xc)) return(NULL)   # v6.8 (K8): ek set etiketi -> sanal yol (kapi yok)
+    if (!is.null(xc)) console_add(xs_console(xc))
+    if (isTRUE(use_geno)) return(list(data = if (is.null(xc)) pfx else vgeno_arg(xc), need = FALSE, src = if (is.null(xc)) "geno" else "geno (virtual merge)", dir = NULL))
     pl <- active_panel()
     pa <- panel_args()
-    cx <- pool_ctx(ic$vfam)
-    r <- resolve_f2(CACHE_BASE, pfx, pops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, run_vkey(ic), pl, cx$orig, cx$lm)
+    cx <- pool_ctx(ic$vfam); rvk <- run_vkey(ic); if (!is.null(xc)) { rvk <- paste0(rvk, xc$vsuf); cx$lm <- xc$lm_key }   # v6.8 (K8): sanal havuz anahtari (qpAdm ile ayni)
+    r <- resolve_f2(CACHE_BASE, pfx, pops, pa$maxmiss, pa$blgsize, pa$adjph, pa$auto_only, rvk, pl, cx$orig, cx$lm)
     if (!is.null(r$note)) console_add(r$note)   # v6.6 (S2)
     if (isTRUE(r$need)) {
       pl_ok <- !is.null(pl) && pool_ok(pl$dir %||% "")
@@ -10438,6 +12933,7 @@ server <- function(input, output, session) {
       function(data, p1, p2, p3, uniq, admix) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
         cat("QPS_FS_STAGE compute\n")
+        if (is.list(data) && isTRUE(data$qps_vg)) data <- data$fun(data)   # v6.8 (K8)
         if (!admix && is.character(data) && dir.exists(data)) data <- f2_from_precomp(data, pops = unique(c(p1, p2, p3)), afprod = FALSE, apply_corr = TRUE, verbose = FALSE)
         if (admix) qp3pop(data, pop1 = p1, pop2 = p2, pop3 = p3, unique_only = uniq, outgroupmode = FALSE, verbose = TRUE)
         else qp3pop(data, pop1 = p1, pop2 = p2, pop3 = p3, unique_only = uniq, verbose = TRUE)
@@ -10481,6 +12977,7 @@ server <- function(input, output, session) {
         function(data, q, f4mode) {
           options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
           cat("QPS_FS_STAGE compute\n")
+          if (is.list(data) && isTRUE(data$qps_vg)) data <- data$fun(data)   # v6.8 (K8)
           if (is.character(data) && dir.exists(data)) data <- f2_from_precomp(data, pops = unique(c(q$pop1, q$pop2, q$pop3, q$pop4)), afprod = TRUE, apply_corr = TRUE, verbose = FALSE)
           qpdstat(data, pop1 = q$pop1, pop2 = q$pop2, pop3 = q$pop3, pop4 = q$pop4, comb = FALSE, f4mode = f4mode, verbose = TRUE)
         },
@@ -10497,6 +12994,7 @@ server <- function(input, output, session) {
       function(data, p1, p2, p3, p4, uniq, f4mode) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
         cat("QPS_FS_STAGE compute\n")
+        if (is.list(data) && isTRUE(data$qps_vg)) data <- data$fun(data)   # v6.8 (K8)
         if (is.character(data) && dir.exists(data)) data <- f2_from_precomp(data, pops = unique(c(p1, p2, p3, p4)), afprod = TRUE, apply_corr = TRUE, verbose = FALSE)
         qpdstat(data, pop1 = p1, pop2 = p2, pop3 = p3, pop4 = p4, unique_only = uniq, f4mode = f4mode, verbose = TRUE)
       },
@@ -10571,6 +13069,7 @@ server <- function(input, output, session) {
         # DIKKAT: qpf4ratio 'pops' icin MATRIS ister. data.frame verilirse
         # is.matrix FALSE doner, t() uygulanir ve ncol != 5 olup hata verir.
         m <- as.matrix(q[, c("pop1", "pop2", "pop3", "pop4", "pop5")])
+        if (is.list(data) && isTRUE(data$qps_vg)) data <- data$fun(data)   # v6.8 (K8)
         # Oran modu: qpf4ratio ve payda qpdstat ikisi de afprod = TRUE kullanir -> tek dizi.
         # Fark modu: qpf4diff afprod = FALSE ve apply_corr = FALSE kullanir.
         if (is.character(data) && dir.exists(data)) data <- f2_from_precomp(data, pops = unique(c(m)), afprod = ratio, apply_corr = ratio, verbose = FALSE)
@@ -10694,6 +13193,7 @@ server <- function(input, output, session) {
     ed <- qg_parsed()$df
     use_geno <- identical(input$qg_src, "geno")
     fr <- fs_resolve(chk$leaves, use_geno = use_geno, kind = "qg"); if (is.null(fr)) return()
+    qsn <- if (is.null(fr$dir)) NA_real_ else tryCatch(as.numeric(pool_stats(fr$dir)$nsnp), error = function(e) NA_real_); qle <- isTRUE((panel_args()$maxmiss %||% 0) > 0)   # v6.8 (K15)
     sd <- suppressWarnings(as.integer(trimws(input$qg_seed %||% "")))
     if (!is.finite(sd)) sd <- NULL
     logf <- tempfile(fileext = ".log")
@@ -10705,15 +13205,18 @@ server <- function(input, output, session) {
       numstart = input$qg_numstart %||% 10, seed = if (is.null(sd)) "NOT SET" else sd,
       lsqmode = isTRUE(input$qg_lsqmode), diag_f3 = input$qg_diagf3 %||% 1e-5,
       constrained = isTRUE(input$qg_constrained), return_pvalue = isTRUE(input$qg_pvalue),
+      snp_used = if (isTRUE(is.finite(qsn))) paste0(if (qle) "<= " else "", format(qsn, big.mark = ",", scientific = FALSE)) else if (use_geno) "not computed (genotype source)" else "NA",   # v6.8 (K15)
+      snp_basis = if (isTRUE(is.finite(qsn))) snp_basis_en(if (qle) "pool_le" else "pool") else "",
       time = format(Sys.time(), "%Y-%m-%d %H:%M:%S"))
     console_add("", strrep("-", 60),
-      sprintf("[%s] qpgraph: %d leaves, %d admix, %d edges (source=%s, seed=%s)",
+      sprintf("[%s] qpgraph: %d leaves, %d admix, %d edges (source=%s, seed=%s, SNPs used=%s)",
         format(Sys.time(), "%H:%M:%S"), length(chk$leaves), chk$nadmix, chk$nedge, fr$src,
-        if (is.null(sd)) "NOT SET" else sd))
+        if (is.null(sd)) "NOT SET" else sd, rv$qg_meta$snp_used))
     rv$qg_proc <- qps_r_bg(
       func = function(data, edges, use_geno, allsnps, numstart, seed, lsqmode, diag_f3, constrained, want_p) {
         options(cli.width = 10000, width = 10000, cli.num_colors = 1, crayon.enabled = FALSE); Sys.setenv(COLUMNS = "10000", NO_COLOR = "1"); library(admixtools)
         cat("QPS_QG_STAGE read\n")
+        if (is.list(data) && isTRUE(data$qps_vg)) data <- data$fun(data)   # v6.8 (K8)
         g <- as.matrix(edges[, 1:2])
         cat("QPS_QG_STAGE fit\n")
         # DIKKAT (Ders 1'in qpgraph karsiligi): allsnps SADECE data bir genotip
@@ -10736,8 +13239,8 @@ server <- function(input, output, session) {
             if (grepl("rcond|singular|ill-condition", m, ignore.case = TRUE)) { cat(sprintf("QPS_RCOND [qpgraph] MESAJ: %s\n", m)); rc <<- c(rc, m) } })
         cat("QPS_QG_STAGE fstats\n")
         out <- list(edges = as.data.frame(fit$edges), score = fit$score,
-                    worst_residual = fit$worst_residual %||% NA_real_,
-                    p.value = fit$p.value %||% NA_real_,
+                    worst_residual = if (is.null(fit$worst_residual)) NA_real_ else fit$worst_residual,   # v6.8: arka planda %||% yok (R < 4.4; Ders 108)
+                    p.value = if (is.null(fit$p.value)) NA_real_ else fit$p.value,
                     f3 = as.data.frame(fit$f3), f4 = if (is.null(fit$f4)) NULL else as.data.frame(fit$f4),
                     rcond = unique(rc))
         out
@@ -10794,8 +13297,9 @@ server <- function(input, output, session) {
       stats <- c(stats, list(div(class = "qps-stat qps-b-amber", div(class = "lbl", tr("qg_pvalue")), div(class = "val", fmt(f$p.value)))))
     m <- rv$qg_meta %||% list()
     tagList(div(class = "qps-stats my-2", stats),
-      div(class = "small text-muted", sprintf("seed = %s  |  numstart = %s  |  %s = %s",
-        m$seed %||% "-", m$numstart %||% "-", tr("panel_source"), m$source %||% "-")),
+      div(class = "small text-muted", sprintf("seed = %s  |  numstart = %s  |  %s = %s  |  %s: %s",
+        m$seed %||% "-", m$numstart %||% "-", tr("panel_source"), m$source %||% "-", tr("used_snps"),
+        if (grepl("^(<= )?[0-9]", m$snp_used %||% "")) sub("^<= ", "\u2264 ", m$snp_used) else "\u2014")),   # v6.8 (K15)
       hint(tr("qg_score_note")),
       if (length(f$rcond)) div(class = "alert alert-warning py-2 px-3 small mt-2", icon("triangle-exclamation"), " ",
         sprintf("%s (%d)", tr("rcond_warn_title"), length(f$rcond))) else NULL)

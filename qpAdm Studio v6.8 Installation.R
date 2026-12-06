@@ -1,4 +1,4 @@
-# qpAdm Studio v6.7 -- arayuz paketleri kurulumu / interface package installer (RUN ONCE)
+# qpAdm Studio v6.8 -- arayuz paketleri kurulumu / interface package installer (RUN ONCE)
 # TR: Bu dosyayi RStudio'da acip 'Source' de.  |  EN: Open in RStudio and click 'Source'.
 # RStudio'da: bu dosyayi ac, sag ustteki "Source" dugmesine bas
 # (ya da asagidaki satirlari Console'a yapistir).
@@ -31,6 +31,7 @@ if (!requireNamespace("rlang", quietly = TRUE) || utils::packageVersion("rlang")
 # v6.5: yeni paket YOK.
 # v6.6: yeni paket YOK.
 # v6.7: yeni paket YOK.
+# v6.8: yeni paket YOK (bilgi penceresindeki haritanin kutuphanesi -- Leaflet -- programin icinde; leaflet R paketi gerekmez).
 pkgs <- c("shiny","bslib","DT","shinyFiles","openxlsx","digest",
           "callr","ggplot2","ggpubr","patchwork","scales","ragg","cowplot","jsonlite",
           "plotly","htmlwidgets")
@@ -51,7 +52,7 @@ if (!requireNamespace("admixtools", quietly = TRUE)) {
   message("\nadmixtools: TAMAM.")
   message("Simdi programi calistirabilirsin:")
   message('  Session > Set Working Directory > Choose Directory  (program klasoru)')
-  message('  app <- source("qpAdm Studio v6.7.R", encoding = "UTF-8")$value')
+  message('  app <- source("qpAdm Studio v6.8.R", encoding = "UTF-8")$value')
   message('  shiny::runApp(app)   # tarayicida; port 7654, doluysa 7655-7699')
   message('  ASLA: runApp("dosya_yolu.R")')
 }

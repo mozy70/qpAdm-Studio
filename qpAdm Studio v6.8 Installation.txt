@@ -1,5 +1,5 @@
 ================================================================================
-  qpAdm Studio v6.7 by mozy70
+  qpAdm Studio v6.8 by mozy70
   KURULUM VE KULLANIM KILAVUZU  /  INSTALLATION AND USER GUIDE
   (Türkçe: bölüm A  |  English: section B)
 ================================================================================
@@ -9,10 +9,11 @@
 #  A) TÜRKÇE
 ################################################################################
 
-Klasordeki 3 dosya:
-  - qpAdm Studio v6.7.R         -> programin kendisi (tek dosya)
-  - qpAdm Studio v6.7 Installation.R -> arayuz paketlerini kuran betik
-  - qpAdm Studio v6.7 Installation.txt -> bu kilavuz
+Klasordeki dosyalar (v6.8'den itibaren intcal20.14c de):
+  - qpAdm Studio v6.8.R         -> programin kendisi (tek dosya)
+  - qpAdm Studio v6.8 Installation.R -> arayuz paketlerini kuran betik
+  - qpAdm Studio v6.8 Installation.txt -> bu kilavuz
+  - intcal20.14c                 -> radyokarbon kalibrasyon egrisi (IntCal20; bilgi penceresi)
 
 --------------------------------------------------------------------------------
   KOLAY KURULUM VE BASLATMA: "qpAdm Studio BASLAT.bat" (v6.4 test'ten itibaren)
@@ -20,7 +21,7 @@ Klasordeki 3 dosya:
   "qpAdm Studio BASLAT.bat" paylasim zip'inin icindedir; ayrica bir sey
   indirmeniz gerekmez.
   1) Zip'i bir klasore cikarin (sag tik > Tumunu ayikla). "qpAdm Studio
-     BASLAT.bat", "qpAdm Studio v6.7.R" dosyasinin yaninda durmali (zip'ten
+     BASLAT.bat", "qpAdm Studio v6.8.R" dosyasinin yaninda durmali (zip'ten
      cikinca oyledir).
   2) "qpAdm Studio BASLAT.bat" dosyasina cift tiklayin. Windows bir guvenlik
      uyarisi gosterirse "Calistir" (ya da "Ek bilgi" > "Yine de calistir").
@@ -82,7 +83,7 @@ ADIM 5 -- Program klasoru
   Temiz bir klasor ac (orn. C:\qpadm\) ve 3 dosyayi oraya kopyala.
 
 ADIM 6 -- Arayuz paketleri
-  RStudio'da "qpAdm Studio v6.7 Installation.R" dosyasini ac ve "Source" tusuna bas.
+  RStudio'da "qpAdm Studio v6.8 Installation.R" dosyasini ac ve "Source" tusuna bas.
   Kurulanlar: shiny, bslib, DT, shinyFiles, openxlsx, digest, callr, ggplot2,
   ggpubr, patchwork, scales, ragg, cowplot
   (rlang guncellemesi istenirse bunu RStudio'da DEGIL, duz Rgui'de yap.)
@@ -90,7 +91,7 @@ ADIM 6 -- Arayuz paketleri
 ADIM 7 -- Calistirma
   Session > Set Working Directory > Choose Directory... (program klasorunu sec)
   Console'a:
-      app <- source("qpAdm Studio v6.7.R", encoding = "UTF-8")$value
+      app <- source("qpAdm Studio v6.8.R", encoding = "UTF-8")$value
       shiny::runApp(app)
   Program varsayilan olarak tarayicida acilir: port 7654; o port baska bir
   programca kullaniliyorsa 7655-7699 arasindaki ilk bos port (v6.4). Programi
@@ -126,9 +127,9 @@ SIK KARSILASILAN SORUNLAR
       dosya penceresini acar. Bir pencere zaten aciksa ikincisi acilmaz
       ("zaten acik" uyarisi); acik pencereyi kapatin.
   * ONEMLI -- ZIP ICINDEN CALISTIRMA: Dosyayi ZIP'ten CIKARMADAN calistirma.
-      Yanlis:  C:/qpadm/qpAdm Studio v6.7.zip/qpAdm Studio v6.7.R
+      Yanlis:  C:/qpadm/qpAdm Studio v6.8.zip/qpAdm Studio v6.8.R
       Dogru :  ZIP'i sag tik > "Tumunu ayikla" ile C:/qpadm/ icine cikar, sonra
-               C:/qpadm/qpAdm Studio v6.7.R dosyasini calistir.
+               C:/qpadm/qpAdm Studio v6.8.R dosyasini calistir.
       ZIP icinden calistirinca R dosyayi dogru kodlamayla okuyamaz ve
       "invalid UTF-8" uyarilari ile Turkce karakterler bozulur.
   * ONEMLI -- RSTUDIO KODLAMASI (UTF-8) VE DOSYANIN BOZULMASI
@@ -151,6 +152,86 @@ SIK KARSILASILAN SORUNLAR
       calismasini etkilemez. Asil risk bozuk gorunumun KAYDEDILMESIDIR; dosya
       kisalir ve program acilmaz. Boyle olursa dosyayi ZIP'ten yeniden cikar.
 
+
+--------------------------------------------------------------------------------
+  v6.8 NOTLARI
+--------------------------------------------------------------------------------
+  - Yeni paket yok. Bilgi penceresindeki haritanin kutuphanesi (Leaflet 1.9.4
+    ve kumeleme eklentisi; BSD-2 / MIT lisansli) programin icinde gelir; ayri
+    bir R paketi gerekmez. Programin icindeki kopya yuklenemezse sirayla
+    cdnjs ve jsDelivr denenir (ayni anda tek kaynak). Yeni dosya: intcal20.14c (IntCal20 kalibrasyon egrisi; Reimer ve
+    ark. 2020). Programin yaninda durmali; yoksa yalniz kalibrasyon satiri
+    yazilmaz.
+  - ORNEK BILGI PENCERESI: birey ya da etiket adi gecen her yerde (acilir
+    listeler, cipsler, sonuc kartlari, tablolar, Set Yonetimi, Ek setler
+    karti) adin yaninda kucuk bir "i". Tiklamak secim yapmaz; pencere acilir.
+    Acilir listede vurgulu satirda Alt+I. Pencere ayri bir katmanda acilir:
+    acik bir onay penceresinin yerine gecmez (ustunde acilir); harita ve
+    tablo pencereyle birlikte gelir. Liste imlecin altinda yeni yenilendiyse
+    ya da onceki pencere henuz aciliyorsa tiklama yok sayilir ve kisa bir
+    uyari nedenini soyler. Birey penceresi: tarih, panel
+    etiketi, yer, veri turu, ASSESSMENT, cinsiyet, haplogruplar, hasar,
+    yayin, SNP sayisi, kucuk harita, OpenStreetMap baglantisi, butun
+    sutunlar. Veri: panelin .anno'su (ayni klasorde, klasordeki zip'lerin
+    icinde ya da harici etiket olarak yuklenmis; bulunamazsa pencereden
+    secilir), Poseidon .janno (<onek>.janno ya da POSEIDON.yml), ham kitte
+    _kit.txt. Etiket penceresi: ustte harita, altta bireyler tablosu (tarihe
+    gore sirali); satira tiklayinca harita oraya gider, noktaya tiklayinca
+    satir secilir.
+  - TARIH GOSTERIMI: .anno'daki Full Date metni oldugu gibi; lab kodu
+    eksikse yerine "-". Dogrudan radyokarbon tarihi kalin ve "14C" isaretli.
+    Full Date ile ortalama BP 5 yildan fazla uyusmuyorsa notr not; dogrudan
+    14C'de CRA'nin IntCal20 ile kalibrasyonu da yazilir. Hicbir alan "yanlis"
+    diye isaretlenmez.
+  - HARITA: alti Esri altligi (koyu gri varsayilan, acik gri, golgeli
+    kabartma, topografik, National Geographic, uydu) ve "adlar ve sinirlar"
+    katmani; secim Varsayilanlar'a yazilir. Ust uste binen noktalar
+    kumelenir, yakinlasinca acilir. Ayni kisinin kopyalari tek nokta (uzerinde
+    kopya sayisi). Renkler ASSESSMENT'a gore (PASS yesil, QUESTIONABLE sari,
+    CRITICAL kirmizi, yoksa gri). Altlik internetten gelir: Esri ilk
+    saniyelerde yanit vermezse CARTO altligina gecilir; internet yoksa
+    noktalar bos zemin uzerinde gosterilir ve haritada not yazar. Altlik
+    secim kutusu acik zemin, koyu yazi.
+  - KAPSAM (SNP SAYISI): acilir listede bireyin yaninda SNP sayisi, etiketin
+    yaninda birey sayisi ve ortalama; sayilar kisaltmasiz ve birimli
+    (ornegin "ort. 1.817.634 SNP"). AADR panelinde .anno'dan; .anno'su
+    olmayan panelde ilk acilista arka planda bir kez sayilir (sonuc
+    f2cache'te saklanir; o sirada "kapsam hesaplaniyor"). Model sekmesinde
+    "Bireyde en az SNP" esigi ve "Esigin altindaki bireyleri modelden cikar"
+    anahtari (kapali gelir): aciksa Left ve Right'taki esik alti bireyler o
+    kosuda cikarilir, Target isaretlenir; liste penceresinden "yine de dahil
+    et" ile istisna. Sonuc kartinda, RAW'da ve Excel'de satiri var. Etiketin
+    sag tik menusunde "Kapsama gore suz...": esik ya da en yuksek N birey ile
+    kalici sanal etiket. Penceredeki tabloda sanal etikete girecek bireyler
+    ustte (yesil), disarida kalanlar altta (kirmizi, soluk); sayilar grup
+    basliklarinda, esik ya da N yazildikca guncellenir.
+  - EK SETLER PANELLE ESIT: f2, f3 (iki kip), f4/D, f4-orani / f4-farki,
+    qpGraph, FST ve Panel ek set etiketleriyle de calisir. Panel ve ek set
+    bireylerinden olusan etiket (karisik pop) kullanilabilir. Ek set
+    etiketleri Ek setler kartinda kalemle yeniden adlandirilir (Varsayilanlar'a
+    yazilir). Birden cok kit hedefinde (allsnps=FALSE) her kit kendi
+    havuzunda kosar; Model'de "Ek kitler" secici.
+  - HIZ: PLINK / paketli GENO panellerde ek set kosulari icin birey basina
+    onbellek (ikinci kosu taramasiz); TGENO okuyucusu hizlandi. Panel
+    taranacaksa Model'de sure kestirimi.
+  - SECIM KUTULARI: coklu secim kutusunda bir ad secilince liste kapanir
+    (alttaki kutulari ve dugmeleri ortmez); yazilan arama metni kutuda secili
+    kalir, yeni yazilan onun yerine gecer. Sanal etiket onay penceresi
+    yanitsiz kapanirsa degisiklik uygulanmaz (harici etiket anahtari kapali
+    konuma doner). Metinden yapistirmada, tanimli ama uygulanmamis sanal
+    etiketler ayrica yazilir. Program 1 saniyeden uzun mesgulse ustte
+    "Program calisiyor" gostergesi: hareketli uc nokta, gecen sure ve o an
+    calisan is (ornegin set acilirken "TGENO denetimi: SNP listesi (.snp)
+    okunuyor", kimlik ozeti ilerlemesi, .anno okuma); set acilinca bildirim,
+    adimlar ve sureleri Konsol'da. Program mesgulken (ornegin sanal etiket
+    onayi) kutuya eklenen ad, programin sonradan gelen kutu guncellemesiyle
+    silinmez; yeniden adlandirilan etiket kutuda yerinde kalir.
+  - DIGER: akrabalik denetimi Model'de anahtarla (Varsayilanlar'a yazilir;
+    rotasyonda da); pop ici ayni kisi kopyalari ayri satirda. Rotasyon ve
+    qpGraph sonuclarinda kullanilan SNP sayisi. Panel degistirilirken kit
+    donusumu etkilenecekse onay. "Programi kapat" biriken kosulari saklamayi
+    sorar (sonraki acilista geri gelir). Toplu kit yuklemede sol altta
+    ilerleme kutusu. v66 .anno ile on tanimli model kimlik eslemesi duzeldi.
 
 --------------------------------------------------------------------------------
   v6.7 NOTLARI
@@ -775,10 +856,11 @@ SIK KARSILASILAN SORUNLAR
 #  B) ENGLISH
 ################################################################################
 
-Three files in the folder:
-  - qpAdm Studio v6.7.R         -> the program itself (single file)
-  - qpAdm Studio v6.7 Installation.R -> script that installs the interface packages
-  - qpAdm Studio v6.7 Installation.txt -> this guide
+Files in the folder (intcal20.14c too since v6.8):
+  - qpAdm Studio v6.8.R         -> the program itself (single file)
+  - qpAdm Studio v6.8 Installation.R -> script that installs the interface packages
+  - qpAdm Studio v6.8 Installation.txt -> this guide
+  - intcal20.14c                 -> radiocarbon calibration curve (IntCal20; info window)
 
 --------------------------------------------------------------------------------
   EASY INSTALL AND START: "qpAdm Studio BASLAT.bat" (from v6.4 test on)
@@ -786,7 +868,7 @@ Three files in the folder:
   "qpAdm Studio BASLAT.bat" is inside the share zip; nothing else needs to
   be downloaded.
   1) Extract the zip into a folder (right-click > Extract All).
-     "qpAdm Studio BASLAT.bat" must sit next to "qpAdm Studio v6.7.R" (it does
+     "qpAdm Studio BASLAT.bat" must sit next to "qpAdm Studio v6.8.R" (it does
      after extraction).
   2) Double-click "qpAdm Studio BASLAT.bat". If Windows shows a security
      warning, choose "Run" (or "More info" > "Run anyway").
@@ -852,7 +934,7 @@ STEP 5 -- Program folder
   Create a clean folder (e.g. C:\qpadm\) and copy all three files into it.
 
 STEP 6 -- Interface packages
-  Open "qpAdm Studio v6.7 Installation.R" in RStudio and press "Source".
+  Open "qpAdm Studio v6.8 Installation.R" in RStudio and press "Source".
   It installs: shiny, bslib, DT, shinyFiles, openxlsx, digest, callr, ggplot2,
   ggpubr, patchwork, scales, ragg, cowplot
   (If it asks you to update rlang, do that in plain Rgui, NOT in RStudio.)
@@ -860,7 +942,7 @@ STEP 6 -- Interface packages
 STEP 7 -- Running the app
   Session > Set Working Directory > Choose Directory... (pick the program folder)
   Then in the Console:
-      app <- source("qpAdm Studio v6.7.R", encoding = "UTF-8")$value
+      app <- source("qpAdm Studio v6.8.R", encoding = "UTF-8")$value
       shiny::runApp(app)
   The program opens in the browser by default: port 7654; if another program
   uses that port, the first free port between 7655 and 7699 (v6.4). To stop
@@ -896,9 +978,9 @@ COMMON PROBLEMS
       own file dialog. If a dialog is already open a second one is not opened
       ("already open" warning); close the open dialog.
   * IMPORTANT -- DO NOT RUN FROM INSIDE THE ZIP. Extract it first.
-      Wrong:  C:/qpadm/qpAdm Studio v6.7.zip/qpAdm Studio v6.7.R
+      Wrong:  C:/qpadm/qpAdm Studio v6.8.zip/qpAdm Studio v6.8.R
       Right:  right-click the ZIP > "Extract All" into C:/qpadm/, then run
-              C:/qpadm/qpAdm Studio v6.7.R
+              C:/qpadm/qpAdm Studio v6.8.R
       Running from inside the ZIP prevents R from reading the file with the
       correct encoding ("invalid UTF-8" warnings, broken characters).
   * IMPORTANT -- RSTUDIO ENCODING (UTF-8) AND FILE CORRUPTION
@@ -921,6 +1003,93 @@ COMMON PROBLEMS
       affect the program. The real risk is SAVING the garbled view; the file
       gets truncated and the program no longer starts. If that happens,
       extract the file again from the ZIP.
+
+--------------------------------------------------------------------------------
+  v6.8 NOTES
+--------------------------------------------------------------------------------
+  - No new package. The library for the map in the info window (Leaflet
+    1.9.4 and its clustering plugin; BSD-2 / MIT licensed) ships inside the
+    program; no separate R package is needed. If the built-in copy cannot be
+    loaded, cdnjs and then jsDelivr are tried (one source at a time). New
+    file: intcal20.14c (IntCal20 calibration
+    curve; Reimer et al. 2020). Keep it next to the program; without it only
+    the calibration line is omitted.
+  - SAMPLE INFO WINDOW: wherever an individual or label name appears
+    (dropdowns, chips, result cards, tables, Set Management, the Extra sets
+    card) a small "i" sits next to it. Clicking it does not select; the
+    window opens. In a dropdown, Alt+I on the highlighted row. The window
+    opens on its own layer: it never replaces an open confirmation window
+    (it opens on top of it), and its map and table arrive with it. If the
+    list has just been redrawn under the pointer, or an earlier window is
+    still opening, the click is ignored and a short note says why. Individual
+    window: date, panel label, locality, data type, ASSESSMENT, sex,
+    haplogroups, damage, publication, SNP count, small map, OpenStreetMap
+    link, all columns. Data: the panel's .anno (same folder, inside zips in
+    that folder, or loaded as an external label file; otherwise chosen from
+    the window), Poseidon .janno (<prefix>.janno or POSEIDON.yml), _kit.txt
+    for raw kits. Label window: map on top, individuals table below (sorted
+    by date); clicking a row moves the map there, clicking a point selects
+    the row.
+  - DATE DISPLAY: the Full Date text of the .anno as it is; a missing lab
+    code is shown as "-". Direct radiocarbon dates are bold and marked
+    "14C". If Full Date and mean BP differ by more than 5 years a neutral
+    note appears; for direct 14C dates the IntCal20 calibration of the CRA
+    is also shown. No field is marked as wrong.
+  - MAP: six Esri basemaps (dark gray by default, light gray, hillshade,
+    topographic, National Geographic, imagery) and a "names and borders"
+    layer; the choice is saved to the defaults. Overlapping points cluster
+    and open when zoomed in. Copies of the same person are one point
+    (labelled with the copy count). Colours follow ASSESSMENT (PASS green,
+    QUESTIONABLE yellow, CRITICAL red, otherwise gray). Basemaps come from
+    the internet: if Esri does not answer within the first seconds the map
+    switches to the CARTO basemap; offline, the points are drawn on a blank
+    background and the map shows a note. The basemap chooser has a light
+    background and dark text.
+  - COVERAGE (SNP COUNT): dropdowns show the SNP count next to an individual
+    and the individual count and average next to a label, in full with the
+    unit (e.g. "avg. 1,817,634 SNPs"). On AADR panels it
+    comes from the .anno; on panels without one it is counted once in the
+    background at first use (kept in f2cache; "coverage being computed"
+    meanwhile). On the Model tab a "Minimum SNPs per individual" threshold
+    and an "Exclude individuals below the threshold from the model" switch
+    (off by default): when on, individuals below it in Left and Right are
+    left out of that run, the target is flagged; "include anyway" in the
+    list window makes exceptions. The result card, RAW and Excel carry a
+    line. "Filter by coverage..." in a label's right-click menu: a permanent
+    virtual label by threshold or top N individuals. In that window's table
+    the individuals that will go into the virtual label are on top (green)
+    and the ones left out below (red, faded); the group headers carry the
+    counts and update as the threshold or N is typed.
+  - EXTRA SETS EQUAL TO THE PANEL: f2, f3 (both modes), f4/D, f4-ratio /
+    f4-difference, qpGraph, FST and Panel also work with extra-set labels.
+    A label mixing panel and extra-set individuals (mixed population) can be
+    used. Extra-set labels are renamed with the pen on the Extra sets card
+    (saved to the defaults). With several kit targets (allsnps=FALSE) each
+    kit runs in its own pool; "Extra kits" picker on the Model tab.
+  - SPEED: per-individual cache for extra-set runs on PLINK / packed GENO
+    panels (the second run needs no scan); faster TGENO reader. If the panel
+    has to be scanned, the Model tab estimates the time.
+  - SELECTION BOXES: in a multi-select box the list closes after a pick (it
+    no longer covers the boxes and buttons below); the typed search text
+    stays selected in the box and new typing replaces it. If a virtual-label
+    confirmation window closes without an answer, nothing is applied (the
+    external-labels switch returns to off). Paste-from-text lists virtual
+    labels that are defined but not applied separately. If the program is
+    busy for more than a second, a "The program is working" indicator shows
+    at the top: moving dots, elapsed time and the job running at that moment
+    (for example, while a set opens, "TGENO check: reading the SNP list
+    (.snp)", the identity-hash progress, reading the .anno); when the set is
+    open a notification, and the steps with their durations in the Console.
+    A name added to a box while the program is busy (for
+    example during a virtual-label confirmation) is no longer removed by the
+    program's late box update; a renamed label stays in place in the box.
+  - OTHER: kinship check by a switch on the Model tab (saved to the defaults;
+    also in rotation); within-population copies on their own line. SNPs used
+    in rotation and qpGraph results. Confirmation when changing the panel
+    would affect kit conversions. "Close the program" offers to keep the
+    accumulated runs (restored at the next start). Bulk kit upload shows a
+    progress box at the bottom left. Predefined-model ID matching works with
+    v66 .anno files.
 
 --------------------------------------------------------------------------------
   v6.7 NOTES
