@@ -1,5 +1,5 @@
 # ============================================================================
-# qpAdm Studio v6.8 by mozy70  -- tek dosya (RStudio icin)
+# qpAdm Studio v6.9 by mozy70  -- tek dosya (RStudio icin)
 # v6.6 (2026-11-27; oneriler claude/qpAdm_Studio_v6.6_oneriler.md; ilerleme claude/qpAdm_Studio_v6.6_ilerleme.md):
 #   v6.6 ADIM 1 (yama_v66_1.py): TGENO paneli (AADR v66 .geno). qps_tg_install: admixtools'un format_info ve
 #   packedancestrymap_to_afs islevleri TGENO'yu taniyan sarmalayicilarla degisir (TGENO olmayan dosyada ozgun islev);
@@ -74,6 +74,48 @@
 #   o an calisan is ve neyi bekledigi (set acilisi adim adim; bitince bildirim + Konsol'da adim sureleri). yama_v68_12.py
 #   S10: "Kapsama gore suz" tablosunda suzgeci gecenler ustte (yesil), kalanlar altta (kirmizi, soluk), grup basliklari sayili;
 #   S11: harita altligi secim kutusu acik zemin + koyu yazi.
+# v6.9 (2026-12-07; kararlar claude/qpAdm_Studio_v6.9_kararlari.md; olcumler claude/qpAdm_Studio_v6.9_olcumler.md):
+#   v6.9 ADIM 1 (yama_v69_1.py): F -- ek sette yinelenen SNP kimliginin butun satirlari iki kipte de kullanilmaz (kart
+#   satiri + sari; "." ve bos kimlik sayilmaz; panele uygulanmaz). E -- genotip kipinde "0" alleli frekans kipinin
+#   kuraliyla (birim = analizin poplari; allel varligi set x pop parcasinda; celiskide yeni allel tasiyan popun butun
+#   bireyleri eksik; 0/0'da alfabetik yon, her set kendi yonuyle); xs_zero_fix de set x pop parcalarini kullanir (karisik
+#   popta setlerin yonu ayri); "allele reconciliation (genotype mode)" satiri her zaman. D -- sanal genotip setinde ek
+#   setler SNP dilimleriyle okunur (kopyasiz), XR bastan ve 2 bit (birey onbellegi bicimi); bellek kestirimi butceyi
+#   asarsa uyari, analiz denenir. G1 -- qps_mem_budget (Otomatik: bos bellegin %40'i, 512 MB - 4 GB).
+#   v6.9 ADIM 2 (yama_v69_2.py): B -- birey onbellegi taramasi akisla: panel bir kez taranir (50.000 SNP'lik dilimler;
+#   dilim icinde birey gruplari bellek butcesiyle), satirlar tek gecici dosyaya konumla yazilir, sonra birey dosyalarina
+#   bolunur (M yok). PLINK panelde genotipler .bed baytlarindan cift-bayt arama tablosuyla paketlenir (ayni sonuc, olcumde
+#   2,4-3,6 kat hizli); paketli GENO'da admixtools okuyucusu + tek gecisli paketleme. Ek bireyler (sanal etiketler, sonra
+#   harici dosya etiketleri kucukten buyuge; etiket butun olarak) onbellek toplami disk sinirinin %75'ini asmadikca; bos
+#   disk de denetlenir. Etiket frekanslari birey dosyalarindan ~8 MB'lik parcalarla. Panel sekmesinde bellek butcesi
+#   (Otomatik / Elle) ve onbellek disk siniri; ikisi de kaydedilir (qps_mem_budget, qps_cache_max).
+#   v6.9 ADIM 2 eki (yama_v69_5.py): B3 (c) olcumu (1.481 birey 144 sn; okuma ~26 sn, birey basina ~80 ms) hedefin
+#   ustunde -> taramada ek bireyler icin sure siniri (varsayilan 5 dk; Panel sekmesinde, kaydedilir; qps_scan_min).
+#   Kestirim sabitleri olcumden (sabit ~30 sn, birey basina 80 ms; 2M SNP), oturumda >= 200 bireylik taramadan guncellenir.
+#   v6.9 ADIM 3a (yama_v69_3.py): C9 -- alt kume etiketleri (Source = "subset": kapsama gore suz, bireyleri cikar) kopya:
+#   asil etiket bireylerini korur, birey birden cok alt kume etiketinde olabilir; kosuda yalniz o analizin alt kume
+#   etiketleri tasima kuralina cevrilir (vfam_run; kosunun sanal .fam'i). Genel onek ve havuz anahtari alt kume
+#   satirlarini saymaz. Tasima kurallari (Set Yonetimi, harici dosya, gelismis duzenleyici) alt kume satirlarini silmez.
+#   C8 -- ayni birey bir analizde birden cok popta: butun analizlerde (qpAdm, rotasyon, f2 / f3 / f4 / f4-orani /
+#   f4-farki, qpGraph, FST, panel havuzu) kosu baslamaz; denetim bireysel girdiler ve (qpAdm) kapsam suzmesi
+#   uygulandiktan sonra; ileti birey -> etiketler (rol) + akrabalik notu; on tanimli kuyrukta ihlalli modeller kuyruk
+#   basinda listelenip atlanir.
+#   v6.9 ADIM 3b/3c (yama_v69_4.py): C7 -- "bireyleri cikar": Target altindaki kapsam satirinda ve sonuc kartinda
+#   baglanti; pencerede Left/Right etiketlerinin esik alti ve kapsami bilinmeyen bireyleri; Uygula -> etiket basina
+#   <etiket>_selected (alt kume, C9) kutuda etiketin yerine. Etiket penceresinde "Modelde" kutucuklari + "Secimi
+#   uygula" (pencere bir kutudan acildiysa o kutuda yerine gecer). Ad _selected, _selected2...; ayni bireylerle varsa o.
+#   C1 -- kapsam hesabi (qps_cov_bg) ~10 sn'de bir yarim dosyaya yazar ve oradan surer (program yeniden acilinca da);
+#   herhangi bir analiz isi ya da ön tanimli kuyruk surerken durdurulur, bitince yeniden baslar. C1 (iv) -- suzme acik ve
+#   Left/Right'ta kapsami bilinmeyen birey varken hesap suruyorsa bildirim. C5 -- kuyruk basinda esik, anahtar, istisnalar
+#   ve kapsam degerleri sabitlenir. C6 -- kapsami bilinmeyen bireyler RAW, Excel Parameters ve sonuc kartinda.
+#   v6.9 ADIM 4 (yama_v69_6.py): surum adi v6.9.
+#   v6.9 duzeltme (yama_v69_7.py): 4+ ek sette kompakt set tablosu (K4) DT escape hatasi -- escape sira numarasiyla.
+#   v6.9 H1-H5 (yama_v69_8.py; bagimsiz inceleme 2): H1 ek set kapsami analizin kabul kuraliyla (xs_align; CHR:POS kalkti),
+#   kapsam onbellek anahtarinda .bim / .snp imzasi + kural surumu. H2 kapsamin tanimi (k5_def). H3 bos disk / bellek
+#   olculemezse konsol satiri. H4 kapsami bilinmeyen birey uyari renginde. H5 panelin "0" yuvasinda cagrili genotip:
+#   uzlasmanin allel atadigi yuvayi tasiyan panel degeri iki kipte de eksik (xs_zero_fix $pm, qps_vgeno_bg panel ortusu).
+#   v6.9 duzeltme (yama_v69_9.py; H7 saha): Windows'ta genotip kipi ek setle "Unexpected bed file size!" (v6.8'den beri) --
+#   sanal set oneki ayractan bagimsiz taninir (qps_vgeno_bg vk).
 # v6.5 (2026-11-15; kararlar claude/qpAdm_Studio_v6.5_kararlari.md; olcum C:\qpAdm\Qpadm studio\olcum_v65):
 #   v6.5 ADIM 1 (yama_v65_1.py): allsnps=TRUE ek setsiz toplu / sirali / on tanimli kosuda TEK GENOTIP GECISI
 #   (qps_geno_pass: 2f6957a f4blockdat_from_geno dongusunun kopyasi; olcumde 3 modelde weights / popdrop / rankdrop /
@@ -425,7 +467,7 @@
 #   "digest","callr","ggplot2","ggpubr","patchwork","scales","ragg"))
 # Calistirma: "qpAdm Studio BASLAT.bat" (cift tik) ya da RStudio'da Session > Set Working Directory > Choose
 #   Directory (program klasoru), sonra
-#   app <- source("qpAdm Studio v6.8.R", encoding = "UTF-8")$value
+#   app <- source("qpAdm Studio v6.9.R", encoding = "UTF-8")$value
 #   shiny::runApp(app)   # tarayicida; port 7654, doluysa 7655-7699 (dosyanin sonundaki options; v6.4)
 # ASLA: runApp("dosya_yolu.R")  -- bkz. DEVIR NOTU Ders 6.
 # ============================================================================
@@ -679,7 +721,9 @@ defs_extra <- function(d) list(dirs = as.list(d$dirs %||% list()), def_geno = d$
                                def_kin = isTRUE(d$def_kin),   # v6.8 (K10): akrabalik denetimi anahtari (kaydedilmemisse kapali)
                                xs_ren = { r <- d$xs_ren; if (is.null(r) || !length(r)) stats::setNames(character(0), character(0)) else stats::setNames(as.character(r), names(r)) },   # v6.8 (K9): ek set etiket eslemi
                                anno_pick = as.character(d$anno_pick %||% ""), map_base = as.character(d$map_base %||% "dg"), map_ref = isTRUE(d$map_ref),   # v6.8 (K6, K17)
-                               def_cov_min = suppressWarnings(as.numeric(d$def_cov_min %||% 0)), def_cov_drop = isTRUE(d$def_cov_drop), cov_exc = as.character(d$cov_exc %||% character(0)))   # v6.8 (K5)
+                               def_cov_min = suppressWarnings(as.numeric(d$def_cov_min %||% 0)), def_cov_drop = isTRUE(d$def_cov_drop), cov_exc = as.character(d$cov_exc %||% character(0)),   # v6.8 (K5)
+                               mem_mode = if (identical(as.character(d$mem_mode %||% ""), "manual")) "manual" else "auto", mem_gb = suppressWarnings(as.numeric(d$mem_gb %||% NA)), cache_gb = suppressWarnings(as.numeric(d$cache_gb %||% NA)),   # v6.9 (B1, B7)
+                               scan_min = suppressWarnings(as.numeric(d$scan_min %||% NA)))   # v6.9 (B3 c)
 def_name <- function(sets, nm) if (length(nm) == 1 && !is.na(nm) && nm %in% names(sets)) nm else names(sets)[1]
 # Surukle-birak (set): tarayici disk yolunu vermez -> ad + boyut hatirlanan klasorlerde aranir. Kokler: son set
 # klasoru, varsayilan setin klasoru, onceki setlerin klasorleri ve UST klasorleri. Her kokun kendisi ve BIR alt
@@ -1342,8 +1386,11 @@ QPS_KIN_SNP <- 20000L
 # model 426 birey 65,7 sn, ek birey basina ~45 ms -> sabit ~47 sn + 45 ms / birey; panelin SNP sayisiyla orantili)
 k12_ind_prefix <- function(panel_sig, adx) paste0("ind_", digest::digest(list(v = 1L, sig = panel_sig, adx = adx), algo = "xxhash64"), "_")
 k12_ind_file <- function(dir, pfx, id) if (!length(id)) character(0) else file.path(dir, paste0(pfx, vapply(as.character(id), function(z) digest::digest(z, algo = "xxhash64"), ""), ".bin"))
-K11_C1_2M <- 0.045
-K11_C0_2M <- 47
+# v6.9 (B3 c, olcum d, 07.12.2026): v6.9 taramasi 1.481 birey 144,0 sn, yalniz okuma ~26 sn -> sabit ~30 sn + ~80 ms / birey
+K11_C1_2M <- 0.08
+K11_C0_2M <- 30
+# v6.9 (B3 c): taramada ek bireyler icin sure siniri (dakika); varsayilan 5. Web portu tek noktadan degistirir.
+qps_scan_min <- function(m = NA_real_) { m <- suppressWarnings(as.numeric(m)); if (length(m) == 1L && isTRUE(is.finite(m) && m >= 0)) m else 5 }
 QPS_KIN_MAXIND <- 300L
 qps_kin_bg <- function(prefix, pops, xinfo, kin) {
   t0 <- Sys.time(); nsel <- if (is.null(kin$nsnp)) 20000L else kin$nsnp; maxind <- if (is.null(kin$maxind)) 300L else kin$maxind
@@ -1612,7 +1659,10 @@ xs_read_fam <- function(prefix) {
 # eksik allel. same: ayni yon; flip: ters (frekans 1 - p); ok degilse SNP ek sette eksik sayilir.
 xs_align <- function(k, p) {
   ix <- if (identical(k$SNP, p$SNP)) seq_len(nrow(k)) else match(k$SNP, p$SNP)
-  z <- c("0", "."); a1 <- p$A1[ix]; a2 <- p$A2[ix]; h0 <- !is.na(ix)
+  z <- c("0", "."); a1 <- p$A1[ix]; a2 <- p$A2[ix]
+  # v6.9 (F1-F3): ek sette yinelenen SNP kimliginin butun satirlari kullanilmaz (hangi satirin dogru oldugu bilinemez);
+  # sayaca yalniz panelle eslesen ve "." / bos olmayan kimlikler girer. Panelin kendi kimliklerine bakilmaz (F2).
+  dk <- duplicated(k$SNP) | duplicated(k$SNP, fromLast = TRUE); hd <- !is.na(ix) & dk & !(k$SNP %in% c(".", "")); h0 <- !is.na(ix) & !dk
   # v6.4 (madde 8): ayni SNP kimligi baska kromozomdaysa farkli varyant -- kullanilmaz (xs_bg_aftable'da ayni kural)
   nc <- function(x) { x <- toupper(sub("^chr", "", trimws(as.character(x)), ignore.case = TRUE)); x[x == "X"] <- "23"; x[x == "Y"] <- "24"; x[x == "XY"] <- "25"; x[x %in% c("M", "MT")] <- "26"; x }
   hc <- if (is.null(k$CHR) || is.null(p$CHR)) rep(FALSE, nrow(k)) else h0 & nc(k$CHR) != nc(p$CHR[ix]); hc[is.na(hc)] <- FALSE
@@ -1626,7 +1676,8 @@ xs_align <- function(k, p) {
   pl <- sum(ok & paste0(k$A1, k$A2) %in% c("AT", "TA", "CG", "GC"))
   ib <- identical(k$SNP, p$SNP) && identical(k$A1, p$A1) && identical(k$A2, p$A2) && identical(k$CHR, p$CHR) && identical(k$POS, p$POS)   # .bim panelinkiyle ayni (kit setleri)
   list(ix = ix, same = same, flip = flip, ok = ok,
-       n = c(rows = nrow(k), common = sum(h0), same = sum(same), flip = sum(flip), bad = sum(h0 & !(same | flip)), absent = sum(!h0), chr = sum(hc), pos = pd, pal = pl, ident = as.integer(ib)))
+       n = c(rows = nrow(k), common = sum(h0), same = sum(same), flip = sum(flip), bad = sum(h0 & !(same | flip)), absent = sum(is.na(ix)), chr = sum(hc), pos = pd, pal = pl, ident = as.integer(ib),
+             dup = sum(hd), dupid = length(unique(k$SNP[hd]))))   # v6.9 (F1)
 }
 # Ploidi (yalniz kart bilgisi): admixtools cpp_plink_ploidy ile ayni kural -- ilk ntest SNP'de heterozigot cagri (PLINK
 # kodu 2 = ikili 10) varsa 2, yoksa 1 (pseudohaploid sayilir).
@@ -1669,6 +1720,18 @@ xs_posmap_n <- function(kb, ps) {
   pw <- which(!(ps$SNP %in% kb$SNP) & !(ps$A1 %in% c("0", ".")) & !(ps$A2 %in% c("0", "."))); kw <- ab[!(kb$A1[ab] %in% c("0", ".")) & !(kb$A2[ab] %in% c("0", "."))]
   as.integer(sum(ky(kb, kw) %in% ky(ps, pw)))
 }
+# v6.9 (G1, B1): bellek butcesi (bayt). Otomatik: bos fiziksel bellegin %40'i, en az 512 MB, en cok 4 GB; olculemezse 1 GB.
+# Elle: verilen GB. Web portu bu islevi kendi sabit degeriyle degistirir (tek nokta).
+# v6.9 (H3): bos fiziksel bellek (bayt); olculemezse NA (qps_mem_budget 1 GB kullanir, sunucu konsola yazar).
+qps_mem_avail <- function() { av <- tryCatch(if (requireNamespace("ps", quietly = TRUE)) as.numeric(ps::ps_system_memory()[["avail"]]) else NA_real_, error = function(e) NA_real_); if (length(av) == 1L && isTRUE(is.finite(av) && av > 0)) av else NA_real_ }
+qps_mem_budget <- function(mode = "auto", gb = NA_real_) { gb <- suppressWarnings(as.numeric(gb))
+  if (identical(mode, "manual") && length(gb) == 1L && isTRUE(is.finite(gb) && gb > 0)) return(gb * 1e9)
+  av <- qps_mem_avail()
+  if (length(av) != 1L || !isTRUE(is.finite(av) && av > 0)) return(1e9)
+  max(512 * 2^20, min(4e9, 0.4 * av)) }
+# v6.9 (G1, B7): birey onbellegi + etiket frekanslari icin disk siniri (bayt); varsayilan 8 GB. Web portu tek noktadan degistirir.
+qps_cache_max <- function(gb = NA_real_) { gb <- suppressWarnings(as.numeric(gb)); if (length(gb) == 1L && isTRUE(is.finite(gb) && gb > 0)) gb * 1e9 else 8e9 }
+qps_mem_total <- function() tryCatch(if (requireNamespace("ps", quietly = TRUE)) as.numeric(ps::ps_system_memory()[["total"]]) else NA_real_, error = function(e) NA_real_)
 xs_safe_name <- function(x) { x <- gsub("[^A-Za-z0-9_.-]+", "_", x); if (!nzchar(x)) "set" else x }
 # Ek set denetimi (saf; sunucu ve sinamalar). pan = list(prefix, snp, ids, labels) ya da NULL (panel yok -> "wait");
 # others = onceki kabul edilmis setler (etiket ve ic ID cakismasi icin). Doner: kart + kosu icin her sey --
@@ -1748,10 +1811,11 @@ xs_check_set <- function(prefix, pan, others = list(), name = NULL) {
   if (length(ren)) why <- c(why, list(list(key = "xs_st_ren", args = list(length(ren), paste(utils::head(unname(fin[ren]), 3), collapse = ", ")))))
   if (length(inp)) why <- c(why, list(list(key = "xs_st_inpanel", args = list(length(inp), paste(utils::head(inp, 3), collapse = ", ")))))
   if (al$n[["absent"]] > 0) why <- c(why, list(list(key = "xs_st_absent", args = list(al$n[["absent"]]))))
+  if (isTRUE(al$n[["dup"]] > 0)) why <- c(why, list(list(key = "xs_st_dupsnp", args = list(al$n[["dupid"]], al$n[["dup"]]))))   # v6.9 (F1-F4)
   pmn <- if (al$n[["absent"]] > 0 && !isTRUE(al$n[["ident"]] == 1)) tryCatch(xs_posmap_n(kb, pan$snp), error = function(e) 0L) else 0L   # v6.6 (C1)
   x$posmap <- pmn; if (pmn > 0) why <- c(why, list(list(key = "xs_st_posmap", args = list(pmn))))
   why <- c(why, list(list(key = "xs_st_ploidy", args = list(x$ploidy[["dip"]], x$ploidy[["hap"]]))))
-  x$why <- why; x$status <- if (al$n[["bad"]] > 0 || length(ren) || length(inp) || kyel || pmn > 0) "yellow" else "green"
+  x$why <- why; x$status <- if (al$n[["bad"]] > 0 || length(ren) || length(inp) || kyel || pmn > 0 || isTRUE(al$n[["dup"]] > 0)) "yellow" else "green"   # v6.9 (F4): yinelenen kimlik sari
   x
 }
 
@@ -1765,6 +1829,9 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   rtab <- function(f, nam) { fn <- if (exists("read_table2", envir = asNamespace("readr"), inherits = FALSE)) get("read_table2", envir = asNamespace("readr")) else readr::read_table
     suppressWarnings(fn(f, col_names = nam, col_types = "ccddcc", progress = FALSE)) }
   pl <- is.null(xi$panel_type) || identical(xi$panel_type, "plink")   # v6.6: tur yoksa PLINK (v6.5 davranisi)
+  # v6.9 (G1, B1, B7): disk siniri ve bellek butcesi baglamdan (Panel sekmesindeki ayarlar)
+  if (is.numeric(xi$cache_max) && length(xi$cache_max) == 1L && isTRUE(xi$cache_max > 0)) cache_max <- xi$cache_max
+  bud <- suppressWarnings(as.numeric(xi$mem_budget)); if (length(bud) != 1L || !isTRUE(is.finite(bud) && bud > 0)) bud <- 1e9
   gk <- function(f) { h <- tryCatch(readBin(f, "raw", 5L), error = function(e) raw(0)); t <- if (length(h)) rawToChar(h[h != as.raw(0)]) else ""; if (startsWith(t, "TGENO") || startsWith(t, "GENO")) "packed" else "text" }   # v6.6
   rdr <- if (pl) admixtools::plink_to_afs else if (identical(gk(paste0(xi$panel, ".geno")), "text")) admixtools::eigenstrat_to_afs else admixtools::packedancestrymap_to_afs
   pm <- xi$pmap[intersect(pops, names(xi$pmap))]
@@ -1791,7 +1858,14 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   # dilimler) ve okunan butun bireylerin satirlari yazilir. K11: tarama yapilirken xi$ind_extra (etkin harici etiket
   # dosyalari ve sanal etiketlerdeki panel bireyleri) icinden onbellekte olmayanlar da okunur (etiket frekanslari kurulmaz).
   # Hata olursa eski yol (plink_to_afs). Kabul: plink_to_afs (TRUE / FALSE) ile birebir (M7).
-  icok <- FALSE; ikeep <- character(0)
+  # v6.9 (B): tarama akisla -- satirlar tek gecici dosyaya (birey sirasi x satir; konumla yazma), tarama bitince birey
+  # dosyalarina bolunur; M yok. Dilim 50.000 SNP (PLINK'te dilimin baytlari butcenin 1/3'unu asarsa kuculur); dilim icinde
+  # birey gruplari butceyle. PLINK: .bed baytlari okunur, iki SNP'lik bayt cifti 65.536 x 4'luk tabloyla dort bitlik yarim
+  # bayta cevrilir (00 = 2, 01 = eksik, 10 = 1, 11 = 0; admixtools okuyucusuyla birebir). Paketli GENO: admixtools okuyucusu +
+  # tek gecis (pmin + crossprod). (B3, B4, B7) ek bireyler etiket butun olarak, onbellek toplami disk sinirinin %75'ini
+  # asmadikca (modelin bireyleri her zaman); bos disk gecici dosya + birey dosyalari icin denetlenir. (B6) etiket frekanslari
+  # birey dosyalarindan ~8 MB'lik parcalarla (bellekte birey listesi tutulmaz).
+  icok <- FALSE; ikeep <- character(0); tf <- ""; fr <- environment()
   if (length(miss) && ck && !tgp && (pl || identical(gk(paste0(xi$panel, ".geno")), "packed"))) {
     rdp <- get0(if (pl) "cpp_read_plink" else "cpp_read_packedancestrymap", envir = asNamespace("admixtools"), inherits = FALSE)
     if (is.function(rdp)) icok <- isTRUE(tryCatch({
@@ -1804,39 +1878,68 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
       idf <- function(id) if (!length(id)) character(0) else file.path(cache_dir, paste0(ipx, vapply(id, function(z) digest::digest(z, algo = "xxhash64"), ""), ".bin"))
       need <- unique(as.character(unlist(pm[miss], use.names = FALSE))); if (!all(need %in% ids)) stop("model individuals not found in the panel")
       if (anyDuplicated(ids[ids %in% need])) stop("duplicate sample IDs in the panel")
-      have <- need[file.exists(idf(need))]
-      xtra <- setdiff(unique(as.character(xi$ind_extra)), need); xtra <- xtra[xtra %in% ids & !duplicated(xtra)]
-      scan <- if (length(have) < length(need)) c(setdiff(need, have), xtra[!file.exists(idf(xtra))]) else character(0)
-      R <- list()
+      have <- need[file.exists(idf(need))]; scan <- character(0)
+      if (length(have) < length(need)) {
+        nn <- setdiff(need, have)
+        old <- list.files(cache_dir, "^ind_.*_scan_[0-9]+\\.tmp$", full.names = TRUE); old <- old[difftime(Sys.time(), file.mtime(old), units = "hours") > 24]; if (length(old)) unlink(old)   # yarim kalmis taramalar
+        fl0 <- list.files(cache_dir, "^((afs|snp)_.*\\.rds|ind_.*\\.bin)$", full.names = TRUE); tot0 <- sum(file.size(fl0), na.rm = TRUE)
+        avail <- 0.75 * cache_max - tot0 - as.numeric(rl) * length(nn)
+        dfree <- tryCatch(if (requireNamespace("ps", quietly = TRUE)) as.numeric(ps::ps_disk_usage(cache_dir)$available[1]) else NA_real_, error = function(e) NA_real_)
+        if (!isTRUE(is.finite(dfree))) say("individual cache: free disk space could not be measured (package ps); only the cache size limit applies")   # v6.9 (H3)
+        if (isTRUE(is.finite(dfree))) { if (dfree - 2e8 < 2 * as.numeric(rl) * length(nn)) stop(sprintf("not enough free disk space for the scan (%.2f GB free)", dfree / 1e9)); avail <- min(avail, (dfree - 2e8) / 2 - as.numeric(rl) * length(nn)) }
+        xg <- if (is.list(xi$ind_extra)) xi$ind_extra else list(xi$ind_extra); xs <- character(0); yy <- character(0)
+        tsec <- suppressWarnings(as.numeric(xi$scan_sec)); trt <- suppressWarnings(as.numeric(xi$scan_rate))   # v6.9 (B3 c): sure siniri
+        ncap <- if (length(tsec) == 1L && length(trt) == 1L && isTRUE(is.finite(tsec) && tsec >= 0 && is.finite(trt) && trt > 0)) floor(tsec / trt) else Inf
+        for (g in xg) { u <- unique(as.character(g)); u <- u[u %in% ids & !(u %in% need) & !(u %in% xs)]; u <- u[!file.exists(idf(u))]; if (!length(u)) next; yy <- union(yy, u)
+          if (as.numeric(rl) * length(u) <= avail && length(xs) + length(u) <= ncap) { xs <- c(xs, u); avail <- avail - as.numeric(rl) * length(u) } }
+        if (length(xs) < length(yy)) say(sprintf("individual cache: %d of %d extra individuals added this scan (disk budget %.1f GB, time limit %s min); the rest in later scans", length(xs), length(yy), cache_max / 1e9, if (is.finite(ncap)) format(round(tsec / 60, 1)) else "-"))
+        scan <- c(nn, xs) }
       if (length(scan)) {
         say("QPS_XS_READ panel"); say(basename(xi$panel), " has ", nind, " samples and ", nsnp, " SNPs")
         say("individual cache: reading ", length(scan), " individual(s) from the panel (", sum(scan %in% need), " for this model, ", sum(!(scan %in% need)), " from external label files / virtual labels)")
-        qi <- sort(match(scan, ids)); iv <- integer(nind); iv[qi] <- 1L; M <- matrix(as.raw(0), rl, length(qi)); CH <- 50000L; ts <- Sys.time()
-        for (s0 in seq(0L, nsnp - 1L, by = CH)) { e0 <- min(nsnp, s0 + CH); G <- rdp(gf, nsnp, nind, iv, s0, e0, FALSE, FALSE)
-          if (!is.matrix(G) || nrow(G) != e0 - s0 || ncol(G) != length(qi)) stop("unexpected genotype block from the panel reader")
-          G[is.na(G)] <- 3; storage.mode(G) <- "integer"; n0 <- nrow(G); if (n0 %% 4L) G <- rbind(G, matrix(3L, 4L - n0 %% 4L, ncol(G)))
-          q <- seq(1L, nrow(G), by = 4L); M[s0 %/% 4L + seq_along(q), ] <- as.raw(G[q, , drop = FALSE] * 64L + G[q + 1L, , drop = FALSE] * 16L + G[q + 2L, , drop = FALSE] * 4L + G[q + 3L, , drop = FALSE])
+        qi <- sort(match(scan, ids)); nq <- length(qi); ts <- Sys.time()
+        rb <- pl && identical(readBin(gf, "raw", 3L), as.raw(c(0x6c, 0x1b, 0x01))); bpr <- ceiling(nind / 4)
+        CH <- 50000L; if (rb && CH * bpr > bud / 3) CH <- as.integer(max(4000, floor(bud / 3 / bpr / 4) * 4))
+        gs <- as.integer(max(1, min(nq, floor((bud - if (rb) CH * bpr else 0) / (CH * if (rb) 10 else 24)))))
+        say(sprintf("individual cache: %d SNP(s) per block, %d individual(s) per group (memory budget %.2f GB)", CH, gs, bud / 1e9))
+        tf <- file.path(cache_dir, paste0(ipx, "scan_", Sys.getpid(), ".tmp")); con <- file(tf, "w+b"); seek(con, as.numeric(nq) * rl - 1, rw = "write"); writeBin(as.raw(0), con)
+        if (rb) { pc <- c(2L, 3L, 1L, 0L); b1 <- rep(0:255, each = 256L); b2 <- rep(0:255, times = 256L)
+          NT <- as.integer(unlist(lapply(0:3, function(r) pc[bitwAnd(bitwShiftR(b1, 2L * r), 3L) + 1L] * 4L + pc[bitwAnd(bitwShiftR(b2, 2L * r), 3L) + 1L]))); rm(b1, b2); bc <- file(gf, "rb") }
+        for (s0 in seq(0L, nsnp - 1L, by = CH)) { e0 <- min(nsnp, s0 + CH); n <- e0 - s0; m <- ceiling(n / 4)
+          if (rb) { seek(bc, 3 + as.numeric(s0) * bpr); B <- readBin(bc, "raw", as.numeric(n) * bpr); if (length(B) != n * bpr) stop("unexpected end of the panel .bed file"); dim(B) <- c(bpr, n); q <- seq.int(1L, 4L * m, by = 4L) }
+          for (g0 in seq(1L, nq, by = gs)) { gi <- g0:min(nq, g0 + gs - 1L); sel <- qi[gi]; k <- length(gi)
+            if (rb) { by <- (sel - 1L) %/% 4L + 1L; ub <- unique(by); X <- B[ub, , drop = FALSE]; if (n %% 4L) X <- cbind(X, matrix(as.raw(85L), nrow(X), 4L - n %% 4L))
+              p12 <- as.integer(X[, q, drop = FALSE]) * 256L + as.integer(X[, q + 1L, drop = FALSE]) + 1L; p34 <- as.integer(X[, q + 2L, drop = FALSE]) * 256L + as.integer(X[, q + 3L, drop = FALSE]) + 1L; rm(X); dim(p12) <- dim(p34) <- c(length(ub), m)
+              ui <- match(by, ub); ro <- 65536L * ((sel - 1L) %% 4L); O <- as.raw(NT[p12[ui, , drop = FALSE] + ro] * 16L + NT[p34[ui, , drop = FALSE] + ro]); rm(p12, p34); dim(O) <- c(k, m); O <- t(O) }
+            else { iv <- integer(nind); iv[sel] <- 1L; G <- rdp(gf, nsnp, nind, iv, s0, e0, FALSE, FALSE)
+              if (!is.matrix(G) || nrow(G) != n || ncol(G) != k) stop("unexpected genotype block from the panel reader")
+              if (n %% 4L) G <- rbind(G, matrix(NA_real_, 4L - n %% 4L, k)); G <- pmin(G, 3, na.rm = TRUE); dim(G) <- c(4L, length(G) %/% 4L); O <- as.raw(crossprod(c(64, 16, 4, 1), G)); rm(G); dim(O) <- c(m, k) }
+            for (j in seq_len(k)) { seek(con, as.numeric(gi[j] - 1L) * rl + s0 %/% 4L, rw = "write"); writeBin(O[, j], con) }
+            rm(O) }
+          if (rb) rm(B)
           el <- as.numeric(difftime(Sys.time(), ts, units = "secs")); say(sprintf("QPS_XS_SCAN %d %d %.0f", e0, nsnp, el / e0 * (nsnp - e0))); say(e0 %/% 1000, "k SNPs read") }
-        rm(G)
-        for (j in seq_along(qi)) { f <- idf(ids[qi[j]]); tmp <- paste0(f, ".tmp"); con <- file(tmp, "wb"); writeBin(M[, j], con); close(con); file.rename(tmp, f); if (ids[qi[j]] %in% need) R[[ids[qi[j]]]] <- M[, j] }
-        rm(M); say(sprintf("QPS_XS_SCAN_DONE %d %.1f", length(scan), as.numeric(difftime(Sys.time(), ts, units = "secs")))) }
-      for (id in setdiff(need, names(R))) { f <- idf(id); con <- file(f, "rb"); R[[id]] <- readBin(con, "raw", rl); close(con)
-        if (length(R[[id]]) != rl) stop("individual cache entry has the wrong size"); try(Sys.setFileTime(f, Sys.time()), silent = TRUE) }
+        if (rb) close(bc); close(con)
+        con <- file(tf, "rb"); for (j in seq_len(nq)) { x <- readBin(con, "raw", rl); if (length(x) != rl) stop("individual cache: scan file truncated"); f <- idf(ids[qi[j]]); tmp <- paste0(f, ".tmp"); cw <- file(tmp, "wb"); writeBin(x, cw); close(cw); file.rename(tmp, f) }
+        close(con); unlink(tf); tf <- ""
+        say(sprintf("QPS_XS_SCAN_DONE %d %.1f", nq, as.numeric(difftime(Sys.time(), ts, units = "secs")))) }
+      rd1 <- function(id) { f <- idf(id); cn <- file(f, "rb"); v <- readBin(cn, "raw", rl + 1L); close(cn); if (length(v) != rl) { unlink(f); stop("individual cache entry has the wrong size") }; v }
+      for (id in need) try(Sys.setFileTime(idf(id), Sys.time()), silent = TRUE)
       ikeep <- idf(unique(c(need, scan)))
       b <- 0:255; C4 <- lapply(1:4, function(k) as.integer((b %/% 4^(4 - k)) %% 4)); CM <- rbind(C4[[1]], C4[[2]], C4[[3]], C4[[4]])
       GP <- Reduce(`+`, lapply(1:4, function(k) ifelse(C4[[k]] < 3, C4[[k]], 0) * 256^(k - 1))); HP <- Reduce(`+`, lapply(1:4, function(k) (C4[[k]] < 3) * 256^(k - 1)))
       unp <- function(v) { r <- matrix(0, 4, length(v)); for (k in 1:4) { r[k, ] <- v %% 256; v <- v %/% 256 }; as.vector(r) }
       nt <- min(1000L, nsnp); nb0 <- ceiling(nt / 4); plo <- function(x) if (any(as.vector(CM[, as.integer(x[seq_len(nb0)]) + 1L, drop = FALSE])[seq_len(nt)] == 1L)) 2 else 1
       mm <- max(1L, min(127L, floor(8e6 / rl)))
-      for (p in miss) { X <- R[as.character(pm[[p]])]; pv <- vapply(X, plo, 0); S2 <- H2 <- S1 <- H1 <- numeric(4 * rl)
-        for (s1 in seq(1L, length(X), by = mm)) { ix <- s1:min(length(X), s1 + mm - 1L); x <- as.integer(unlist(X[ix], use.names = FALSE)) + 1L; dim(x) <- c(rl, length(ix))
-          W <- cbind(as.numeric(pv[ix] == 2), as.numeric(pv[ix] != 2)); g <- GP[x]; dim(g) <- dim(x); sg <- g %*% W; rm(g); h <- HP[x]; dim(h) <- dim(x); sh <- h %*% W; rm(h, x)
+      for (p in miss) { pid <- as.character(pm[[p]]); S2 <- H2 <- S1 <- H1 <- numeric(4 * rl)
+        for (s1 in seq(1L, length(pid), by = mm)) { ix <- s1:min(length(pid), s1 + mm - 1L); Xr <- lapply(pid[ix], rd1); pv <- vapply(Xr, plo, 0); x <- as.integer(unlist(Xr, use.names = FALSE)) + 1L; rm(Xr); dim(x) <- c(rl, length(ix))
+          W <- cbind(as.numeric(pv == 2), as.numeric(pv != 2)); g <- GP[x]; dim(g) <- dim(x); sg <- g %*% W; rm(g); h <- HP[x]; dim(h) <- dim(x); sh <- h %*% W; rm(h, x)
           S2 <- S2 + unp(sg[, 1]); S1 <- S1 + unp(sg[, 2]); H2 <- H2 + unp(sh[, 1]); H1 <- H1 + unp(sh[, 2]) }
         k <- seq_len(nsnp); o <- 2 * H2[k] + H1[k]; o0 <- 2 * (H2[k] + H1[k])
         ea <- list(afs = ifelse(o > 0, (S2[k] + S1[k] / 2) / o, NA_real_), counts = as.integer(o)); er <- list(afs = ifelse(o0 > 0, (S2[k] + S1[k]) / o0, NA_real_), counts = as.integer(o0))
         got[[p]] <- if (isTRUE(adjph)) ea else er; put(ea, file.path(cache_dir, paste0("afs_", key(p, TRUE), ".rds"))); put(er, file.path(cache_dir, paste0("afs_", key(p, FALSE), ".rds"))) }
-      rm(R); say("frequency cache: ", length(miss), " label(s) built from the individual cache, ", length(scan), " individual(s) read from the panel", if (!length(scan)) " (panel not scanned)" else "", "; both ploidy settings stored")
-      TRUE }, error = function(e) { say("individual cache: not used (", conditionMessage(e), "); reading the panel"); FALSE }))
+      say("frequency cache: ", length(miss), " label(s) built from the individual cache, ", length(scan), " individual(s) read from the panel", if (!length(scan)) " (panel not scanned)" else "", "; both ploidy settings stored")
+      TRUE }, error = function(e) { for (cn in c("con", "bc", "cw", "cn")) if (exists(cn, envir = fr, inherits = FALSE)) try(close(get(cn, envir = fr)), silent = TRUE)
+        if (nzchar(get("tf", envir = fr))) unlink(get("tf", envir = fr)); say("individual cache: not used (", conditionMessage(e), "); reading the panel"); FALSE }))
   }
   if (length(miss) && !icok) {
     say("QPS_XS_READ panel")   # v6.4 test (saha 1): ilerleme isareti
@@ -1853,17 +1956,21 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
   N <- nrow(snp)
   xsn <- unlist(lapply(xi$sets, function(s) names(s$map)), use.names = FALSE); mixp <- unique(c(intersect(names(pm), xsn), xsn[duplicated(xsn)]))   # v6.8 (K8): karisik poplar
   kc_on <- counts || length(mixp) > 0L
+  if (as.numeric(N) * length(pops) * (if (kc_on) 16 else 8) > bud) say(sprintf("memory: allele frequency table ~%.2f GB, above the memory budget %.2f GB; continuing", as.numeric(N) * length(pops) * (if (kc_on) 16 else 8) / 1e9, bud / 1e9))   # v6.9 (B2)
   afs <- matrix(NA_real_, N, length(pops), dimnames = list(snp$SNP, pops)); cnt <- if (kc_on) matrix(0, N, length(pops), dimnames = list(snp$SNP, pops)) else NULL
   for (p in names(got)) { afs[, p] <- got[[p]]$afs; if (kc_on) cnt[, p] <- as.numeric(got[[p]]$counts) }
   filled <- names(got)
   got <- NULL; invisible(gc())
   # v6.4 (madde 5): panelde "0" alleli olan satirlar; ek setlerin hizalanmis allel yuvalari seyrek tabloya (xs_zero_fix)
   z0 <- which(snp$A1 %in% c("0", ".") | snp$A2 %in% c("0", ".")); zt <- list(); zc <- list()
+  # v6.9 (E): "0" satirlarinda birlestirmeden onceki degerler (set x pop parcasi; karisik popta panel parcasi set = "")
+  zp <- list(); if (length(z0) && length(xi$sets)) for (cc in intersect(filled, xsn)) zp[[length(zp) + 1L]] <- data.frame(row = z0, set = "", pop = cc, af = afs[z0, cc], cnt = if (kc_on) cnt[z0, cc] else NA_real_, stringsAsFactors = FALSE)
   for (s in xi$sets) {
     sp <- is.null(s$type) || identical(s$type, "plink")   # v6.6 (K3): EIGENSTRAT / TGENO ek set (arka plan: %||% yok -- R < 4.4)
     kb <- if (sp) rtab(paste0(s$prefix, ".bim"), c("CHR", "SNP", "cm", "POS", "A1", "A2")) else rtab(paste0(s$prefix, ".snp"), c("SNP", "CHR", "cm", "POS", "A1", "A2"))
     ix <- if (identical(kb$SNP, snp$SNP)) seq_len(nrow(kb)) else match(kb$SNP, snp$SNP)
-    z <- c("0", "."); a1 <- snp$A1[ix]; a2 <- snp$A2[ix]; h <- !is.na(ix)
+    z <- c("0", "."); a1 <- snp$A1[ix]; a2 <- snp$A2[ix]
+    dk <- duplicated(kb$SNP) | duplicated(kb$SNP, fromLast = TRUE); h <- !is.na(ix) & !dk   # v6.9 (F1): yinelenen kimligin butun satirlari kullanilmaz
     nc <- function(x) { x <- toupper(sub("^chr", "", trimws(as.character(x)), ignore.case = TRUE)); x[x == "X"] <- "23"; x[x == "Y"] <- "24"; x[x == "XY"] <- "25"; x[x %in% c("M", "MT")] <- "26"; x }   # v6.4 (madde 8): xs_align ile ayni
     hc <- h & nc(kb$CHR) != nc(snp$CHR[ix]); hc[is.na(hc)] <- FALSE; h <- h & !hc
     cm <- function(x, y) x == y | x %in% z | y %in% z   # xs_align ile ayni kural
@@ -1879,13 +1986,14 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
     cp <- intersect(colnames(kaf), pops)
     # v6.8 (K8): ayni etikette panel (ya da baska set) bireyleri de varsa frekans sayim agirlikli birlesir (birlesik setteki frekans)
     for (cc in cp) { r <- ix[ok]; ka <- kaf[ok, cc]; kc <- as.numeric(k$counts[ok, cc])
+      if (length(z0)) { w0 <- which(r %in% z0); if (length(w0)) zp[[length(zp) + 1L]] <- data.frame(row = r[w0], set = s$name, pop = cc, af = ka[w0], cnt = kc[w0], stringsAsFactors = FALSE) }   # v6.9 (E)
       if (kc_on && cc %in% filled) { oa <- afs[r, cc]; oc <- cnt[r, cc]; tc <- oc + kc; afs[r, cc] <- ifelse(tc > 0, (ifelse(oc > 0, oa * oc, 0) + ifelse(kc > 0, ka * kc, 0)) / tc, NA_real_); cnt[r, cc] <- tc }
       else { afs[r, cc] <- ka; if (kc_on) cnt[r, cc] <- kc } }
     filled <- union(filled, cp)
     zc[[s$name]] <- cp
     if (length(z0)) { w <- which(ok & ix %in% z0)   # v6.4: degerler kb$A1'in (flip'te kb$A2'nin) frekansi -> yuva allelleri
       if (length(w)) zt[[length(zt) + 1L]] <- data.frame(row = ix[w], set = s$name, a1 = ifelse(flip[w], kb$A2[w], kb$A1[w]), a2 = ifelse(flip[w], kb$A1[w], kb$A2[w]), stringsAsFactors = FALSE) }
-    say("extra set ", s$name, ": ", length(cp), " population(s) | SNPs same allele ", sum(same), ", flipped ", sum(flip), ", dropped (allele mismatch) ", sum(h & !ok), if (any(hc)) paste0(", dropped (other chromosome) ", sum(hc)) else "", ", not in panel ", sum(is.na(ix)), if (length(s$ploidy) == 2L) paste0(" | ploidy: ", s$ploidy[[1]], " diploid, ", s$ploidy[[2]], " pseudo-haploid") else "")   # v6.6 (C4)
+    say("extra set ", s$name, ": ", length(cp), " population(s) | SNPs same allele ", sum(same), ", flipped ", sum(flip), ", dropped (allele mismatch) ", sum(h & !ok), if (any(hc)) paste0(", dropped (other chromosome) ", sum(hc)) else "", if (any(dk & !is.na(ix))) paste0(", dropped (duplicate SNP ID) ", sum(dk & !is.na(ix))) else "", ", not in panel ", sum(is.na(ix)), if (length(s$ploidy) == 2L) paste0(" | ploidy: ", s$ploidy[[1]], " diploid, ", s$ploidy[[2]], " pseudo-haploid") else "")   # v6.6 (C4)
     rm(k, kaf, kb); invisible(gc())
   }
   if (ck) tryCatch({   # kalici onbellek siniri: en eski kullanilanlar silinir (bu kosunun dosyalari korunur)
@@ -1895,7 +2003,7 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
         if (isTRUE(file.remove(f))) tot <- tot - inf$size[i] }
       say("frequency cache: trimmed to ", round(tot / 1e9, 2), " GB") }
   }, error = function(e) NULL)
-  zero <- list(tab = if (length(zt)) do.call(rbind, zt) else NULL, cols = zc)
+  zero <- list(tab = if (length(zt)) do.call(rbind, zt) else NULL, cols = zc, parts = if (length(zp)) do.call(rbind, zp) else NULL)   # v6.9 (E): parts
   if (!is.null(zero$tab)) say("allele reconciliation: ", nrow(zero$tab), " extra-set value row(s) on ", length(unique(zero$tab$row)), " panel SNP(s) with an unknown allele")
   else if (length(xi$sets)) say("allele reconciliation: 0 extra-set value rows (no panel SNP with an unknown allele among the matched extra-set SNPs)")   # v6.6 (S3)
   say("QPS_XS_AF_DONE")   # v6.4 test (saha 1)
@@ -1908,8 +2016,14 @@ xs_bg_aftable <- function(xi, pops, adjph, cache_dir = NULL, cache_max = 8e9, co
 # allelde 2 - g; uyumsuzda eksik) okunur, ploidi birlesik genotiplerin ilk ntest SNP'sinden, frekanslar admixtools'un
 # formuluyle (diploid g, pseudo-haploid g / 2). Sonuc diskte birlestirilmis setle (plink --bmerge) ayni girdidir; analizler
 # admixtools'un kendi kodunu kullanir. Kendi kendine yeter (arka plan): %||% yok, uygulama islevi cagirmaz.
+# v6.9 (D1-D3): ek set genotipleri SNP dilimleriyle okunur (kopyasiz) ve bastan ayrilan 2 bitlik matrise (XR; birey onbellegi
+# bicimi: SNP basina 2 bit, ilk SNP en yuksek bitlerde, 3 = eksik) yazilir; dilim boyu vg$budget'a gore. (F1) yinelenen
+# kimligin butun satirlari kullanilmaz. (E1, E3) panelde "0" alleli olan satirlarda frekans kipinin kurali (xs_zero_fix):
+# birim = analizin poplari; allel varligi set x pop parcasinda (hizali kod 1-2 yuva allelini, 0-1 oteki alleli tasir);
+# |K| + |N| > 2 ise yeni allel tasiyan popun butun bireyleri (panel dahil) o satirda eksik; 0/0 satirinda alfabetik ilk yeni
+# allel, her setin bireyleri kendi yonuyle. (D4) bellek kestirimi satiri.
 qps_vgeno_bg <- function(vg) {
-  xi <- vg$xi; ns <- asNamespace("admixtools")
+  xi <- vg$xi; ns <- asNamespace("admixtools"); bud <- suppressWarnings(as.numeric(vg$budget)); if (length(bud) != 1L || !is.finite(bud) || bud <= 0) bud <- 2e9
   rt <- function(f, nam) { fn <- if (exists("read_table2", envir = asNamespace("readr"), inherits = FALSE)) get("read_table2", envir = asNamespace("readr")) else readr::read_table; suppressWarnings(fn(f, col_names = nam, col_types = "ccddcc", progress = FALSE)) }
   rid <- function(p, plk) { x <- readr::read_table(paste0(p, if (plk) ".fam" else ".ind"), col_names = FALSE, col_types = readr::cols(.default = readr::col_character()), progress = FALSE); as.character(x[[if (plk) 2L else 1L]]) }
   ppl <- is.null(xi$panel_type) || identical(xi$panel_type, "plink"); P <- normalizePath(xi$panel, mustWork = FALSE)
@@ -1918,31 +2032,87 @@ qps_vgeno_bg <- function(vg) {
   pv <- as.character(unlist(xi$pmap, use.names = FALSE)); pp <- rep(names(xi$pmap), lengths(xi$pmap)); pr <- match(pv, pid)
   if (anyNA(pr)) stop("virtual genotype set: panel individuals not found: ", paste(utils::head(pv[is.na(pr)], 3), collapse = ", "))
   o <- order(pr); pv <- pv[o]; pp <- pp[o]; pr <- pr[o]
-  z <- c("0", "."); XR <- NULL; xv <- character(0); xp <- character(0); nal <- rep(NA_character_, N)
-  for (s in xi$sets) { sp <- is.null(s$type) || identical(s$type, "plink")
+  z <- c("0", "."); z0 <- which(snp$A1 %in% z | snp$A2 %in% z)
+  nc <- function(x) { x <- toupper(sub("^chr", "", trimws(as.character(x)), ignore.case = TRUE)); x[x == "X"] <- "23"; x[x == "Y"] <- "24"; x[x == "XY"] <- "25"; x[x %in% c("M", "MT")] <- "26"; x }
+  cm <- function(x, y) x == y | x %in% z | y %in% z
+  sets <- xi$sets; nX <- as.integer(sum(vapply(sets, function(s) length(unlist(s$map, use.names = FALSE)), 0))); rlx <- ceiling(N / 4)
+  XR <- matrix(as.raw(255L), rlx, nX); xv <- character(nX); xp <- character(nX); xs <- integer(nX); c0 <- 0L
+  b <- 0:255; CM <- rbind((b %/% 64L) %% 4L, (b %/% 16L) %% 4L, (b %/% 4L) %% 4L, b %% 4L)
+  wr <- function(rows, cols, codes) { codes <- matrix(as.integer(codes), length(rows)); for (k in 0:3) { w <- which((rows - 1L) %% 4L == k); if (!length(w)) next; sh <- 6L - 2L * k
+      idx <- cbind(rep((rows[w] - 1L) %/% 4L + 1L, length(cols)), rep(cols, each = length(w))); x <- as.integer(XR[idx])
+      XR[idx] <<- as.raw(bitwOr(bitwAnd(x, bitwXor(255L, bitwShiftL(3L, sh))), bitwShiftL(as.vector(codes[w, , drop = FALSE]), sh))) } }
+  rdc <- function(rows, cols) { x <- as.integer(XR[cbind(rep((rows - 1L) %/% 4L + 1L, length(cols)), rep(cols, each = length(rows)))]); matrix(bitwAnd(bitwShiftR(x, rep(6L - 2L * ((rows - 1L) %% 4L), length(cols))), 3L), length(rows)) }
+  zt <- list()
+  for (si in seq_along(sets)) { s <- sets[[si]]; sp <- is.null(s$type) || identical(s$type, "plink")
     kb <- if (sp) rt(paste0(s$prefix, ".bim"), c("CHR", "SNP", "cm", "POS", "A1", "A2")) else rt(paste0(s$prefix, ".snp"), c("SNP", "CHR", "cm", "POS", "A1", "A2"))
     ix <- if (identical(kb$SNP, snp$SNP)) seq_len(nrow(kb)) else match(kb$SNP, snp$SNP)
-    a1 <- snp$A1[ix]; a2 <- snp$A2[ix]; h <- !is.na(ix)
-    nc <- function(x) { x <- toupper(sub("^chr", "", trimws(as.character(x)), ignore.case = TRUE)); x[x == "X"] <- "23"; x[x == "Y"] <- "24"; x[x == "XY"] <- "25"; x[x %in% c("M", "MT")] <- "26"; x }
+    a1 <- snp$A1[ix]; a2 <- snp$A2[ix]
+    dk <- duplicated(kb$SNP) | duplicated(kb$SNP, fromLast = TRUE); h <- !is.na(ix) & !dk
     hc <- h & nc(kb$CHR) != nc(snp$CHR[ix]); hc[is.na(hc)] <- FALSE; h <- h & !hc
-    cm <- function(x, y) x == y | x %in% z | y %in% z
     cf <- (!(kb$A1 %in% z) & kb$A1 == a2 & a1 != kb$A1) | (!(kb$A2 %in% z) & kb$A2 == a1 & a2 != kb$A2)
     same <- h & cm(kb$A1, a1) & cm(kb$A2, a2) & !cf; same[is.na(same)] <- FALSE
     flip <- h & !same & cm(kb$A1, a2) & cm(kb$A2, a1); flip[is.na(flip)] <- FALSE
-    # panelde bilinmeyen allel ("0"): ilk ek setin getirdigi allel kalir; baska allel getiren sonraki setin degeri eksik
-    nw <- ifelse(same & a1 %in% z & !(kb$A1 %in% z), kb$A1, ifelse(flip & a1 %in% z & !(kb$A2 %in% z), kb$A2, NA_character_)); w <- which(!is.na(nw))
-    if (length(w)) { r0 <- ix[w]; cx <- !is.na(nal[r0]) & nal[r0] != nw[w]; same[w[cx]] <- FALSE; flip[w[cx]] <- FALSE; nal[r0[!cx & is.na(nal[r0])]] <- nw[w[!cx & is.na(nal[r0])]] }
     ids <- as.character(unlist(s$map, use.names = FALSE)); pops <- rep(names(s$map), lengths(s$map)); sid <- rid(s$prefix, sp); sr <- match(ids, sid)
     if (anyNA(sr)) stop("virtual genotype set: individuals not found in extra set ", s$name)
-    ls <- ns$format_info(s$prefix); iv <- integer(length(sid)); iv[sr] <- 1L
-    G <- ls$cpp_read_geno(paste0(normalizePath(s$prefix, mustWork = FALSE), ls$genoend), nrow(kb), length(sid), iv, 0, nrow(kb), FALSE, FALSE)
-    G <- G[, match(sr, sort(sr)), drop = FALSE]
-    M <- matrix(as.raw(3L), N, length(ids)); Gi <- G; Gi[is.na(Gi)] <- 3
-    if (any(same)) M[ix[same], ] <- as.raw(Gi[same, , drop = FALSE])
-    if (any(flip)) { Gf <- 2 - G[flip, , drop = FALSE]; Gf[is.na(Gf)] <- 3; M[ix[flip], ] <- as.raw(Gf) }
-    rm(G, Gi); XR <- if (is.null(XR)) M else cbind(XR, M); xv <- c(xv, ids); xp <- c(xp, pops) }
-  nX <- length(xv); nV <- length(pv) + nX
-  D <- tempfile("qps_vg_"); dir.create(D, recursive = TRUE); V <- file.path(normalizePath(D, mustWork = FALSE), "v")
+    cols <- c0 + seq_along(ids); xv[cols] <- ids; xp[cols] <- pops; xs[cols] <- si; c0 <- c0 + length(ids)
+    if (length(z0)) { w <- which((same | flip) & ix %in% z0); if (length(w)) zt[[length(zt) + 1L]] <- data.frame(row = ix[w], set = si, a1 = ifelse(flip[w], kb$A2[w], kb$A1[w]), a2 = ifelse(flip[w], kb$A1[w], kb$A2[w]), stringsAsFactors = FALSE) }
+    if (length(ids)) { ls <- ns$format_info(s$prefix); iv <- integer(length(sid)); iv[sr] <- 1L; gx <- paste0(normalizePath(s$prefix, mustWork = FALSE), ls$genoend); K <- nrow(kb); om <- match(sr, sort(sr))
+      CH <- as.integer(max(2000, min(200000, floor(bud / (64 * max(1, length(sr)))))))   # dilim: okunan matris ve kopyalari ~ butce
+      for (s0 in seq(0L, K - 1L, by = CH)) { e0 <- min(K, s0 + CH); r <- (s0 + 1L):e0; sm <- same[r]; fl <- flip[r]; if (!any(sm | fl)) next
+        G <- ls$cpp_read_geno(gx, K, length(sid), iv, s0, e0, FALSE, FALSE)[, om, drop = FALSE]
+        if (any(sm)) { g <- G[sm, , drop = FALSE]; g[is.na(g)] <- 3; wr(ix[r][sm], cols, g) }
+        if (any(fl)) { g <- G[fl, , drop = FALSE]; kk <- !is.na(g); g[kk] <- 2 - g[kk]; g[!kk] <- 3; wr(ix[r][fl], cols, g) }
+        rm(G) } }
+    cat(sprintf("virtual merge (genotype mode): extra set %s: %d individual(s) | SNPs same allele %d, flipped %d, dropped (allele mismatch) %d%s%s, not in panel %d\n", s$name, length(ids), sum(same), sum(flip), sum(h & !(same | flip)),
+        if (any(hc)) paste0(", dropped (other chromosome) ", sum(hc)) else "", if (any(dk & !is.na(ix))) paste0(", dropped (duplicate SNP ID) ", sum(dk & !is.na(ix))) else "", sum(is.na(ix)))) }
+  nt0 <- min(1000L, N); XR0 <- XR[seq_len(ceiling(nt0 / 4)), , drop = FALSE]   # ploidi uzlasmadan once (birlesik setin ilk SNP'leri)
+  zn <- c(rows = 0, newallele = 0, completed = 0, conflict = 0, masked = 0, reoriented = 0); ov <- list(); npm <- 0L
+  if (length(zt) && nX > 0L) { tab <- do.call(rbind, zt); kn <- function(a) !is.na(a) & !(a %in% z); rows <- sort(unique(tab$row))
+    rb <- function(nc) as.integer(max(256, floor(bud / (32 * max(1L, nc)))))   # satir dilimi (rdc / wr gecici bellegi butceyle sinirli)
+    pt <- do.call(rbind, lapply(seq_along(sets), function(si) { ti <- which(tab$set == si); cs <- which(xs == si); if (!length(ti) || !length(cs)) return(NULL); up <- unique(xp[cs]); H1 <- H2 <- matrix(FALSE, length(ti), length(up)); RB <- rb(length(cs))
+      for (b0 in seq(1L, length(ti), by = RB)) { bi <- b0:min(length(ti), b0 + RB - 1L); v <- rdc(tab$row[ti[bi]], cs)
+        for (j in seq_along(up)) { w <- xp[cs] == up[j]; vj <- v[, w, drop = FALSE]; H1[bi, j] <- rowSums(vj == 1L | vj == 2L) > 0; H2[bi, j] <- rowSums(vj <= 1L) > 0 } }
+      data.frame(t = rep(ti, length(up)), pop = rep(up, each = length(ti)), h1 = as.vector(H1), h2 = as.vector(H2), stringsAsFactors = FALSE) }))
+    ft <- factor(pt$t, levels = seq_len(nrow(tab))); p1 <- as.vector(tapply(pt$h1, ft, any)); p2 <- as.vector(tapply(pt$h2, ft, any)); p1[is.na(p1)] <- FALSE; p2[is.na(p2)] <- FALSE
+    K1 <- snp$A1[tab$row]; K2 <- snp$A2[tab$row]
+    new1 <- p1 & kn(tab$a1) & tab$a1 != ifelse(kn(K1), K1, "") & tab$a1 != ifelse(kn(K2), K2, "")
+    new2 <- p2 & kn(tab$a2) & tab$a2 != ifelse(kn(K1), K1, "") & tab$a2 != ifelse(kn(K2), K2, "")
+    nl <- unique(rbind(data.frame(row = tab$row[new1], al = tab$a1[new1], stringsAsFactors = FALSE), data.frame(row = tab$row[new2], al = tab$a2[new2], stringsAsFactors = FALSE)))
+    nk <- kn(snp$A1[rows]) + kn(snp$A2[rows]); nn <- if (nrow(nl)) as.integer(table(factor(nl$row, levels = rows))) else integer(length(rows)); bad <- rows[nk + nn > 2]
+    c1 <- if (nrow(nl)) vapply(split(nl$al, nl$row), function(a) sort(unique(a))[1], "") else character(0)
+    mt <- pt[tab$row[pt$t] %in% bad & ((new1[pt$t] & pt$h1) | (new2[pt$t] & pt$h2)), , drop = FALSE]
+    mk <- unique(data.frame(row = tab$row[mt$t], pop = mt$pop, stringsAsFactors = FALSE))
+    od <- list(); for (q in unique(mk$pop)) { rq <- mk$row[mk$pop == q]; cx <- which(xp == q)
+      if (length(cx)) { RB <- rb(length(cx)); for (b0 in seq(1L, length(rq), by = RB)) { bi <- b0:min(length(rq), b0 + RB - 1L); wr(rq[bi], cx, matrix(3L, length(bi), length(cx))) } }
+      cp <- which(pp == q); if (length(cp)) od[[length(od) + 1L]] <- data.frame(row = rep(rq, each = length(cp)), k = rep(cp, length(rq))) }
+    # v6.9 (H5): panelin "0" yuvasinda cagrili genotip -- frekans kipiyle ayni kural (xs_zero_fix): tamamlanan satirda (0/0'da
+    # yon) o yuvayi tasiyan panel popunun bireyleri o SNP'de eksik (panel ortusu). Panel genotipleri yalniz bu satirlar icin okunur.
+    cmp <- rows[nn > 0 & nk + nn <= 2]
+    if (length(cmp) && length(pv)) { lp <- ns$format_info(P); ivp <- integer(nP); ivp[pr] <- 1L; gp <- paste0(P, lp$genoend); upq <- unique(pp)
+      WW <- as.integer(max(256, min(200000, floor(bud / (16 * length(pv)))))); ii <- 1L
+      while (ii <= length(cmp)) { ff <- cmp[ii]; jj <- max(ii, findInterval(ff + WW - 1L, cmp)); rr <- cmp[ii:jj]
+        GP <- lp$cpp_read_geno(gp, N, nP, ivp, ff - 1L, rr[length(rr)], FALSE, FALSE)[rr - ff + 1L, , drop = FALSE]
+        u1 <- !kn(snp$A1[rr]); u2 <- !kn(snp$A2[rr])
+        for (q in upq) { cp <- which(pp == q); gq <- GP[, cp, drop = FALSE]
+          hh <- (u1 & u2 & rowSums(!is.na(gq)) > 0) | (u1 & !u2 & rowSums(gq >= 1, na.rm = TRUE) > 0) | (!u1 & u2 & rowSums(gq <= 1, na.rm = TRUE) > 0)
+          if (any(hh)) { npm <- npm + sum(hh); od[[length(od) + 1L]] <- data.frame(row = rep(rr[hh], each = length(cp)), k = rep(cp, sum(hh))) } }
+        rm(GP); ii <- jj + 1L } }
+    if (length(od)) { od <- do.call(rbind, od); ov <- lapply(split(od$k, od$row), unique) }
+    zr <- setdiff(rows[!kn(snp$A1[rows]) & !kn(snp$A2[rows])], bad); zr <- zr[as.character(zr) %in% names(c1)]; ro <- integer(0)
+    if (length(zr)) for (si in seq_along(sets)) { ti <- which(tab$set == si & tab$row %in% zr); cs <- which(xs == si); if (!length(ti) || !length(cs)) next
+      crs <- unname(c1[as.character(tab$row[ti])]); kp <- is.na(tab$a1[ti]) | tab$a1[ti] != crs; ti <- ti[kp]; crs <- crs[kp]; if (!length(ti)) next
+      fl <- !is.na(tab$a2[ti]) & tab$a2[ti] == crs; RB <- rb(length(cs))
+      for (b0 in seq(1L, length(ti), by = RB)) { bi <- b0:min(length(ti), b0 + RB - 1L); rr <- tab$row[ti[bi]]; v <- rdc(rr, cs); fm <- matrix(fl[bi], length(bi), length(cs)); m <- v != 3L
+        nv <- v; nv[m & fm] <- 2L - v[m & fm]; nv[m & !fm] <- 0L; wr(rr, cs, nv) }
+      ro <- c(ro, tab$row[ti]) }
+    zn[["rows"]] <- length(rows); zn[["newallele"]] <- sum(nn > 0); zn[["completed"]] <- sum(nn > 0 & nk + nn <= 2); zn[["conflict"]] <- length(bad); zn[["masked"]] <- nrow(mk); zn[["reoriented"]] <- length(unique(ro)) }
+  if (length(zt)) cat(sprintf("allele reconciliation (genotype mode): %d panel SNP(s) with an unknown allele: completed %d, conflict %d (masked %d population value(s)), reoriented %d, panel values set missing (unknown allele called) %d\n", as.integer(zn[["rows"]]), as.integer(zn[["completed"]]), as.integer(zn[["conflict"]]), as.integer(zn[["masked"]]), as.integer(zn[["reoriented"]]), as.integer(npm)))
+  else cat("allele reconciliation (genotype mode): 0 (no panel SNP with an unknown allele among the matched extra-set SNPs)\n")
+  xrb <- as.numeric(rlx) * nX
+  cat(sprintf("virtual merge (genotype mode): extra-set genotype matrix %.2f GB (2 bits per genotype); memory budget %.2f GB%s\n", xrb / 1e9, bud / 1e9, if (xrb > bud) " -- above the budget, continuing" else ""))
+  nV <- length(pv) + nX
+  D <- tempfile("qps_vg_"); dir.create(D, recursive = TRUE); vk <- function(x) { if (!is.character(x) || length(x) != 1L || is.na(x)) return(""); x <- gsub("\\\\", "/", normalizePath(x, winslash = "/", mustWork = FALSE)); if (identical(.Platform$OS.type, "windows")) tolower(x) else x }   # v6.9 (H7 saha): onek anahtari -- ayractan (Windows'ta harf buyuklugunden) bagimsiz; Windows normalizePath olmayan yolu "\\" ile dondurur
+  V <- paste0(gsub("\\\\", "/", normalizePath(D, winslash = "/", mustWork = FALSE)), "/v"); VK <- vk(V)
   readr::write_tsv(data.frame(snp$CHR, snp$SNP, snp$cm, snp$POS, snp$A1, snp$A2), paste0(V, ".bim"), col_names = FALSE, progress = FALSE)
   writeLines(paste(c(pp, xp), c(pv, xv), 0, 0, 0, -9), paste0(V, ".fam"))
   con <- file(paste0(V, ".bed"), "wb"); writeBin(as.raw(c(0x6c, 0x1b, 0x01)), con); close(con)
@@ -1950,19 +2120,22 @@ qps_vgeno_bg <- function(vg) {
   vread <- function(genofile, nsnp, nind, indvec, first, last, transpose = FALSE, verbose = TRUE) {
     sel <- which(indvec != 0); sp <- sel[sel <= length(pv)]; sx <- sel[sel > length(pv)] - length(pv); n <- last - first
     out <- matrix(NA_real_, n, length(sel))
-    if (length(sp)) { iv0 <- integer(nP); iv0[pr[sp]] <- 1L; G <- rd0(g0, N, nP, iv0, first, last, FALSE, FALSE); out[, seq_along(sp)] <- G }
-    if (length(sx)) { x <- as.integer(XR[first + seq_len(n), sx, drop = FALSE]); x[x == 3L] <- NA_integer_; out[, length(sp) + seq_along(sx)] <- x }
+    if (length(sp)) { iv0 <- integer(nP); iv0[pr[sp]] <- 1L; G <- rd0(g0, N, nP, iv0, first, last, FALSE, FALSE); out[, seq_along(sp)] <- G
+      if (length(ov)) { orr <- as.integer(names(ov)); for (w in which(orr > first & orr <= last)) { k <- match(ov[[w]], sp); k <- k[!is.na(k)]; if (length(k)) out[orr[w] - first, k] <- NA_real_ } } }
+    if (length(sx) && n > 0) { b1 <- first %/% 4 + 1; b2 <- (last - 1) %/% 4 + 1; x <- matrix(CM[, as.integer(XR[b1:b2, sx, drop = FALSE]) + 1L], 4 * (b2 - b1 + 1), length(sx))
+      x <- x[(first - 4 * (b1 - 1)) + seq_len(n), , drop = FALSE]; x[x == 3L] <- NA_integer_; out[, length(sp) + seq_along(sx)] <- x }
     if (transpose) t(out) else out }
   vploidy <- function(genofile, nsnp, nind, indvec, ntest = 1000L) {
     pl <- rep(1, nind); inc <- which(indvec != -1); nt <- min(as.integer(ntest), N); if (!length(inc) || nt < 1) return(pl)
     ip <- inc[inc <= length(pv)]; ixx <- inc[inc > length(pv)] - length(pv)
     if (length(ip)) { iv0 <- rep(-1L, nP); iv0[pr[ip]] <- 0L; q <- pl0(g0, N, nP, iv0, nt); pl[ip] <- q[pr[ip]] }
-    if (length(ixx)) pl[length(pv) + ixx] <- ifelse(colSums(matrix(as.integer(XR[seq_len(nt), ixx, drop = FALSE]), nt) == 1L) > 0, 2, 1)
+    if (length(ixx)) { XS <- if (nt <= nt0) XR0 else XR; bb <- ceiling(nt / 4); x <- matrix(CM[, as.integer(XS[seq_len(bb), ixx, drop = FALSE]) + 1L], 4 * bb, length(ixx))[seq_len(nt), , drop = FALSE]
+      pl[length(pv) + ixx] <- ifelse(colSums(x == 1L) > 0, 2, 1) }
     pl }
   fi0 <- get("format_info", envir = ns); pa0 <- get("plink_to_afs", envir = ns)
-  fi <- function(pref, format = NULL) { if (identical(normalizePath(pref, mustWork = FALSE), V)) { l <- fi0(pref, "plink"); l$cpp_read_geno <- vread; l$cpp_geno_ploidy <- vploidy; l$qps_vgeno <- TRUE; return(l) }; fi0(pref, format) }
+  fi <- function(pref, format = NULL) { if (identical(vk(pref), VK)) { l <- fi0(pref, "plink"); l$cpp_read_geno <- vread; l$cpp_geno_ploidy <- vploidy; l$qps_vgeno <- TRUE; return(l) }; fi0(pref, format) }
   pa <- function(pref, inds = NULL, pops = NULL, adjust_pseudohaploid = TRUE, first = 1, last = NULL, verbose = TRUE) {
-    if (!identical(normalizePath(pref, mustWork = FALSE), V)) return(pa0(pref, inds = inds, pops = pops, adjust_pseudohaploid = adjust_pseudohaploid, first = first, last = last, verbose = verbose))
+    if (!identical(vk(pref), VK)) return(pa0(pref, inds = inds, pops = pops, adjust_pseudohaploid = adjust_pseudohaploid, first = first, last = last, verbose = verbose))
     if (verbose) ns$alert_info("Reading allele frequencies from the virtual merge (panel + extra sets)...\n")
     ip <- ns$match_samples(c(pv, xv), c(pp, xp), inds, pops); indvec <- ip$indvec - 1; upops <- ip$upops
     first <- max(1, first); last <- if (is.null(last)) N else min(last, N)
@@ -1970,7 +2143,7 @@ qps_vgeno_bg <- function(vg) {
     ploidy <- if (!isFALSE(adjust_pseudohaploid)) vploidy(paste0(V, ".bed"), N, nV, indvec, ntest) else rep(2, nV)
     sel <- which(indvec >= 0); np <- length(upops); A <- C1 <- matrix(NA_real_, last - first + 1, np)
     W2 <- W1 <- matrix(0, length(sel), np); W2[cbind(seq_along(sel), indvec[sel] + 1)] <- as.numeric(ploidy[sel] == 2); W1[cbind(seq_along(sel), indvec[sel] + 1)] <- as.numeric(ploidy[sel] != 2)
-    ivs <- integer(nV); ivs[sel] <- 1L; CH <- 100000L
+    ivs <- integer(nV); ivs[sel] <- 1L; CH <- as.integer(max(2000, min(100000, floor(bud / (40 * max(1L, length(sel)))))))   # v6.9 (D1): dilim butceyle
     for (s0 in seq(first - 1, last - 1, by = CH)) { e0 <- min(last, s0 + CH); G <- vread(NULL, N, nV, ivs, s0, e0, FALSE, FALSE); O <- !is.na(G); G[!O] <- 0
       num <- G %*% W2 + (G %*% W1) / 2; den <- O %*% (2 * W2 + W1); r <- (s0 - first + 1) + seq_len(e0 - s0)
       A[r, ] <- ifelse(den > 0, num / den, NA_real_); C1[r, ] <- den
@@ -1990,16 +2163,23 @@ qps_vgeno_bg <- function(vg) {
 # yeter (arka plan): yalniz base. tab: row (panel satiri), set, a1/a2 (degerin yuvasi: deger = a1'in frekansi).
 # Panelin bilinen allelleri K, birimde frekansi > 0 olan yeni alleller N: |K| + |N| <= 2 -> tamamlanir (0/0'da alfabetik
 # ilk allelin frekansina cevrilir); > 2 -> yeni allel tasiyan poplar o satirda NA (counts 0). Sira bagimsiz.
+# v6.9 (E): zero$parts (row, set, pop, af, cnt) birlestirmeden onceki set x pop degerleri (panel parcasi set = ""). Allel
+# varligi parcada (karisik popta oteki setin alleli sayilmaz), celiskide yeni allel tasiyan parcanin popu eksik, 0/0'da pop
+# degeri parcalardan her setin kendi yonuyle (sayim agirlikli) yeniden kurulur. parts yoksa birlesik sutun tek parca.
 xs_zero_fix <- function(afs, counts, snp, zero) {
-  n <- c(rows = 0, newallele = 0, completed = 0, conflict = 0, masked = 0, reoriented = 0); out <- list(afs = afs, counts = counts, n = n); ro <- integer(0)
+  n <- c(rows = 0, newallele = 0, completed = 0, conflict = 0, masked = 0, reoriented = 0); pm <- 0L; out <- list(afs = afs, counts = counts, n = n, pm = 0L)
   tab <- zero$tab; if (is.null(tab) || !nrow(tab)) return(out)
   cols <- lapply(zero$cols, function(cc) intersect(as.character(cc), colnames(afs))); cols <- cols[lengths(cols) > 0]
   tab <- tab[tab$set %in% names(cols), , drop = FALSE]; if (!nrow(tab)) return(out)
   z <- c("0", "."); kn <- function(a) !is.na(a) & !(a %in% z)
+  pt <- zero$parts
+  if (is.null(pt) || !nrow(pt)) pt <- do.call(rbind, lapply(names(cols), function(st) { i <- which(tab$set == st); if (!length(i)) return(NULL); cc <- cols[[st]]
+    data.frame(row = rep(tab$row[i], length(cc)), set = st, pop = rep(cc, each = length(i)), af = as.vector(afs[tab$row[i], cc, drop = FALSE]), cnt = if (is.null(counts)) NA_real_ else as.vector(counts[tab$row[i], cc, drop = FALSE]), stringsAsFactors = FALSE) }))
+  pt <- pt[pt$pop %in% colnames(afs) & pt$row %in% tab$row & (pt$set == "" | pt$set %in% names(cols)), , drop = FALSE]
+  pt <- pt[pt$set == "" | paste(pt$set, pt$pop, sep = "\u0001") %in% unlist(lapply(names(cols), function(st) paste(st, cols[[st]], sep = "\u0001"))), , drop = FALSE]
+  ti <- match(paste(pt$row, pt$set, sep = "\u0001"), paste(tab$row, tab$set, sep = "\u0001")); ok <- !is.na(pt$af) & !is.na(ti)
+  p1 <- p2 <- logical(nrow(tab)); p1[unique(ti[ok & pt$af > 0])] <- TRUE; p2[unique(ti[ok & pt$af < 1])] <- TRUE
   K1 <- snp$A1[tab$row]; K2 <- snp$A2[tab$row]
-  p1 <- p2 <- logical(nrow(tab))
-  for (st in names(cols)) { i <- which(tab$set == st); if (!length(i)) next
-    V <- afs[tab$row[i], cols[[st]], drop = FALSE]; p1[i] <- rowSums(V > 0, na.rm = TRUE) > 0; p2[i] <- rowSums(V < 1, na.rm = TRUE) > 0 }
   new1 <- p1 & kn(tab$a1) & tab$a1 != ifelse(kn(K1), K1, "") & tab$a1 != ifelse(kn(K2), K2, "")
   new2 <- p2 & kn(tab$a2) & tab$a2 != ifelse(kn(K1), K1, "") & tab$a2 != ifelse(kn(K2), K2, "")
   nl <- unique(rbind(data.frame(row = tab$row[new1], al = tab$a1[new1], stringsAsFactors = FALSE), data.frame(row = tab$row[new2], al = tab$a2[new2], stringsAsFactors = FALSE)))
@@ -2007,21 +2187,40 @@ xs_zero_fix <- function(afs, counts, snp, zero) {
   nn <- if (nrow(nl)) as.integer(table(factor(nl$row, levels = rows))) else integer(length(rows))
   bad <- rows[nk + nn > 2]
   c1 <- if (nrow(nl)) vapply(split(nl$al, nl$row), function(a) sort(unique(a))[1], "") else character(0)
-  ci <- function(st) match(cols[[st]], colnames(afs))
-  for (st in names(cols)) { i <- which(tab$set == st); if (!length(i)) next; cc <- ci(st); R <- tab$row[i]
-    V <- afs[R, cc, drop = FALSE]
-    cf <- R %in% bad
-    if (any(cf)) { M <- (matrix(new1[i], nrow(V), ncol(V)) & !is.na(V) & V > 0) | (matrix(new2[i], nrow(V), ncol(V)) & !is.na(V) & V < 1); M[!cf, ] <- FALSE
-      if (any(M)) { w <- which(M, arr.ind = TRUE); afs[cbind(R[w[, 1]], cc[w[, 2]])] <- NA_real_; if (!is.null(counts)) counts[cbind(R[w[, 1]], cc[w[, 2]])] <- 0; n[["masked"]] <- n[["masked"]] + nrow(w) } }
-    zz <- !cf & !kn(snp$A1[R]) & !kn(snp$A2[R]) & as.character(R) %in% names(c1)   # 0/0 satiri, celiski yok, en az bir allel var
-    if (any(zz)) { j <- which(zz); cr <- unname(c1[as.character(R[j])]); a1 <- tab$a1[i][j]; a2 <- tab$a2[i][j]
-      Vj <- afs[R[j], cc, drop = FALSE]
-      NV <- ifelse(matrix(a1 == cr, length(j), ncol(Vj)), Vj, ifelse(matrix(a2 == cr, length(j), ncol(Vj)), 1 - Vj, 0 * Vj))
-      ch <- which(!(a1 == cr)); ro <- c(ro, R[j][ch])
-      afs[R[j], cc] <- NV } }
+  cr <- ok & pt$row %in% bad; cr[cr] <- (new1[ti[cr]] & pt$af[cr] > 0) | (new2[ti[cr]] & pt$af[cr] < 1)
+  mp <- unique(pt[cr, c("row", "pop"), drop = FALSE])
+  if (nrow(mp)) { ci <- cbind(mp$row, match(mp$pop, colnames(afs))); afs[ci] <- NA_real_; if (!is.null(counts)) counts[ci] <- 0; n[["masked"]] <- nrow(mp) }
+  zr <- setdiff(rows[!kn(snp$A1[rows]) & !kn(snp$A2[rows])], bad); zr <- zr[as.character(zr) %in% names(c1)]; ro <- integer(0)
+  # v6.9 (H5): panelin "0" yuvasinda CAGRILI genotip. Uzlasma o yuvaya allel atiyorsa (tamamlanan satir; 0/0'da yon) panelin
+  # bilinmeyen alleli o allelle esitlenemez: yuvayi tasiyan PANEL degeri (saf panel popu ya da karisik popun panel parcasi,
+  # set = "") o satirda eksik sayilir; karisik popun degeri ve sayimi kalan set parcalarindan yeniden kurulur. Olcut pop
+  # duzeyinde genotiple ayni: af > 0 <=> cagrili en az bir genotip A1 yuvasini tasir, af < 1 <=> A2 yuvasini; 0/0'da her cagri.
+  # Yeni allel gelmeyen ve celiskili satirlara dokunulmaz (orada panelin bilinmeyen alleli hicbir allelle esitlenmiyor).
+  cmp <- rows[nn > 0 & nk + nn <= 2]; rbk <- character(0)
+  if (length(cmp)) { u1 <- !kn(snp$A1[cmp]); u2 <- !kn(snp$A2[cmp])
+    hit <- function(v, i) !is.na(v) & ((u1[i] & u2[i]) | (u1[i] & !u2[i] & v > 0) | (!u1[i] & u2[i] & v < 1))
+    pq0 <- setdiff(colnames(afs), unique(as.character(unlist(zero$cols, use.names = FALSE))))
+    if (length(pq0)) { w <- which(hit(as.vector(afs[cmp, pq0, drop = FALSE]), rep(seq_along(cmp), length(pq0))))
+      if (length(w)) { ci <- cbind(cmp[(w - 1L) %% length(cmp) + 1L], match(pq0[(w - 1L) %/% length(cmp) + 1L], colnames(afs))); afs[ci] <- NA_real_; if (!is.null(counts)) counts[ci] <- 0; pm <- pm + length(w) } }
+    ip <- which(pt$set == "" & pt$row %in% cmp); if (length(ip)) ip <- ip[hit(pt$af[ip], match(pt$row[ip], cmp))]
+    if (length(ip)) { pm <- pm + length(ip); pt$af[ip] <- NA_real_; pt$cnt[ip] <- 0; gk <- paste(pt$row, pt$pop, sep = "\u0001"); rbk <- unique(gk[ip])
+      sel <- which(gk %in% rbk & !(pt$row %in% zr))
+      if (length(sel)) { q <- pt[sel, , drop = FALSE]; g <- gk[sel]; w <- ifelse(is.na(q$cnt), 1, q$cnt); w[is.na(q$af)] <- 0
+        num <- tapply(ifelse(is.na(q$af), 0, q$af) * w, g, sum); den <- tapply(w, g, sum); gg <- strsplit(names(num), "\u0001", fixed = TRUE)
+        ci <- cbind(as.integer(vapply(gg, `[`, "", 1L)), match(vapply(gg, `[`, "", 2L), colnames(afs)))
+        afs[ci] <- ifelse(den > 0, num / den, NA_real_); if (!is.null(counts)) counts[ci] <- as.numeric(den) } } }
+  if (length(zr)) { q <- pt[pt$row %in% zr, , drop = FALSE]; tq <- ti[pt$row %in% zr]; crr <- unname(c1[as.character(q$row)])
+    a1 <- ifelse(is.na(tq), NA_character_, tab$a1[tq]); a2 <- ifelse(is.na(tq), NA_character_, tab$a2[tq])
+    nv <- ifelse(is.na(tq), q$af, ifelse(a1 == crr, q$af, ifelse(a2 == crr, 1 - q$af, 0 * q$af)))
+    ro <- unique(q$row[!is.na(tq) & a1 != crr])
+    g <- paste(q$row, q$pop, sep = "\u0001"); w <- ifelse(is.na(q$cnt), 1, q$cnt); w[is.na(nv)] <- 0
+    num <- tapply(ifelse(is.na(nv), 0, nv) * w, g, sum); den <- tapply(w, g, sum)
+    gg <- strsplit(names(num), "\u0001", fixed = TRUE); rr <- as.integer(vapply(gg, `[`, "", 1L)); pq <- vapply(gg, `[`, "", 2L)
+    afs[cbind(rr, match(pq, colnames(afs)))] <- ifelse(den > 0, num / den, NA_real_)
+    if (!is.null(counts) && length(rbk)) { m <- names(num) %in% rbk; if (any(m)) counts[cbind(rr[m], match(pq[m], colnames(afs)))] <- as.numeric(den[m]) } }   # v6.9 (H5): panel parcasi eksik sayilan karisik popun sayimi
   # sayaclar (bagimsiz inceleme 5): satir sayilari -- panelde "0", yeni allel getiren, tamamlanan, celiskili, yonu cevrilen
-  n[["rows"]] <- length(rows); n[["newallele"]] <- sum(nn > 0); n[["completed"]] <- sum(nn > 0 & nk + nn <= 2); n[["conflict"]] <- length(bad); n[["reoriented"]] <- length(unique(ro))
-  list(afs = afs, counts = counts, n = n)
+  n[["rows"]] <- length(rows); n[["newallele"]] <- sum(nn > 0); n[["completed"]] <- sum(nn > 0 & nk + nn <= 2); n[["conflict"]] <- length(bad); n[["reoriented"]] <- length(ro)
+  list(afs = afs, counts = counts, n = n, pm = pm)   # v6.9 (H5): pm = eksik sayilan panel degeri
 }
 # allsnps=TRUE sanal f4 blok tablosu (olcum M1'deki vf4; talimat Ek B): f4blockdat_from_geno(allsnps = TRUE) dongusunun
 # aynisi -- otozomal SNP'lerde get_block_lengths, blok blok cpp_aftable_to_dstatnum(at, p1..p4, 0, matrix(0), TRUE, FALSE),
@@ -2040,7 +2239,7 @@ xs_vf4 <- function(A, snp, left, right, blgsize = 0.05, prog = FALSE, zero = NUL
   A <- A[, pops, drop = FALSE]; numer <- cnt <- matrix(NA, nb, nrow(pc))
   if (isTRUE(prog) && is.function(zf) && is.null(zero$tab)) cat("allele reconciliation (model): 0 panel SNP(s) with an unknown allele among the extra-set SNPs\n")   # v6.6 (S3)
   if (is.function(zf) && !is.null(zero$tab)) { zr <- zf(A, NULL, snp, zero); A <- zr$afs   # v6.4 (madde 5): birim = bu modelin poplari
-    if (isTRUE(prog)) cat(sprintf("allele reconciliation (model): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]))) }
+    if (isTRUE(prog)) cat(sprintf("allele reconciliation (model): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented; %d panel value(s) set missing (unknown allele called)\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]), as.integer(if (is.null(zr$pm)) 0L else zr$pm))) }
   for (i in seq_len(nb)) { at <- t(A[(st[i] + 1):en[i], , drop = FALSE][si[[i]], , drop = FALSE])
     num <- ns$cpp_aftable_to_dstatnum(at, p1, p2, p3, p4, 0, matrix(0), TRUE, FALSE)
     numer[i, ] <- unname(rowMeans(num$num, na.rm = TRUE)); cnt[i, ] <- c(num$cnt)
@@ -2128,7 +2327,7 @@ xs_build_pool <- function(xi, outdir, pops, maxmiss, blgsize, adjph, auto_only, 
   afd <- aft(xi, pops, adjph, cache_dir)
   if (is.function(zf) && is.null(afd$zero$tab) && length(xi$sets)) cat("allele reconciliation (pool): 0 panel SNP(s) with an unknown allele among the extra-set SNPs\n")   # v6.6 (S3)
   if (is.function(zf) && !is.null(afd$zero$tab)) { zr <- zf(afd$afs, afd$counts, afd$snpfile, afd$zero); afd$afs <- zr$afs; afd$counts <- zr$counts   # v6.4 (madde 5): birim = havuzun poplari
-    cat(sprintf("allele reconciliation (pool): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]))) }
+    cat(sprintf("allele reconciliation (pool): %d panel SNP(s) with an unknown allele; %d bring a new allele: %d completed, %d conflicting (%d value(s) set missing); %d reoriented; %d panel value(s) set missing (unknown allele called)\n", as.integer(zr$n[["rows"]]), as.integer(zr$n[["newallele"]]), as.integer(zr$n[["completed"]]), as.integer(zr$n[["conflict"]]), as.integer(zr$n[["masked"]]), as.integer(zr$n[["reoriented"]]), as.integer(if (is.null(zr$pm)) 0L else zr$pm))) }
   afd$zero <- NULL
   afd <- ns$discard_from_aftable(afd, maxmiss = maxmiss, minmaf = 0, maxmaf = 0.5, minac2 = FALSE, outpop = NULL, auto_only = auto_only,
                                  poly_only = FALSE, transitions = TRUE, transversions = TRUE, keepsnps = NULL)
@@ -3445,6 +3644,7 @@ dir_size_gb <- function(path) {
 
 # vfam: data.frame(SampleID, VirtualLabel). Yeni prefix dondurur (veya orijinali).
 build_vfam_prefix <- function(prefix, vfam, base_dir, allow_copy = FALSE) {
+  if (!is.null(vfam) && nrow(vfam) && "Source" %in% names(vfam)) vfam <- vfam[!(vfam$Source %in% "subset"), , drop = FALSE]   # v6.9 (C9): cozulmemis alt kume satirlari onege girmez (kosu vfam_run ile cozer)
   if (is.null(vfam) || !nrow(vfam)) return(prefix)
   fs <- geno_fileset(prefix)
   if (is.null(fs)) stop(tr("err_geno_missing"))
@@ -3491,14 +3691,31 @@ build_vfam_prefix <- function(prefix, vfam, base_dir, allow_copy = FALSE) {
 vfam_apply_labels <- function(labelmap, vfam, known = NULL) {
   if (is.null(vfam) || !nrow(vfam)) return(labelmap)
   if (is.null(known)) known <- unlist(labelmap, use.names = FALSE)
+  isb <- if ("Source" %in% names(vfam)) vfam$Source %in% "subset" else rep(FALSE, nrow(vfam)); sb <- vfam[isb, , drop = FALSE]; vfam <- vfam[!isb, , drop = FALSE]   # v6.9 (C9): alt kume satirlari kopya (yardimci islev yok: sinamalar bu islevi tek basina alir)
   m <- labelmap
   # once bireyleri eski gruplarindan cikar
   m <- lapply(m, function(ids) setdiff(ids, vfam$SampleID))
   m <- m[lengths(m) > 0]
   # sonra sanal gruplara ekle
   for (g in unique(vfam$VirtualLabel)) { ids <- vfam$SampleID[vfam$VirtualLabel == g & vfam$SampleID %in% known]; if (length(ids)) m[[g]] <- unique(c(m[[g]], ids)) }
+  for (g in unique(sb$VirtualLabel)) { ids <- sb$SampleID[sb$VirtualLabel == g & sb$SampleID %in% known]; if (length(ids)) m[[g]] <- unique(c(m[[g]], ids)) }   # v6.9 (C9): asil etiketten birey almaz
   m
 }
+# v6.9 (C9): alt kume etiketi satirlari (Source = "subset"). vfam_mv: yalniz tasima kurallari (genel onek, havuz anahtari).
+# vfam_run: kosuda o analizin poplarindaki alt kume etiketleri tasima kuralina cevrilir (ayni birey icin onlar kazanir);
+# obur alt kume satirlari duser -> her birey tek etikette (kosunun sanal .fam'i). C8'den gecmis kosuda cakisma yoktur.
+vfam_is_sub <- function(vf) if (is.null(vf) || !nrow(vf) || !("Source" %in% names(vf))) rep(FALSE, if (is.null(vf)) 0L else nrow(vf)) else vf$Source %in% "subset"
+vfam_mv <- function(vf) if (is.null(vf) || !nrow(vf)) vf else vf[!vfam_is_sub(vf), , drop = FALSE]
+vfam_run <- function(vf, pops) { if (is.null(vf) || !nrow(vf)) return(vf); s <- vfam_is_sub(vf); if (!any(s)) return(vf)
+  act <- vf[s & vf$VirtualLabel %in% pops, , drop = FALSE]; act <- act[!duplicated(act$SampleID), , drop = FALSE]; if (nrow(act)) act$Source <- "subset_run"
+  rbind(vf[!s & !(vf$SampleID %in% act$SampleID), , drop = FALSE], act) }
+# v6.9 (C8): ayni birey birden cok popta. roles: rol -> etiketler; lm: etiket -> kimlikler (son uyelik); drop: bu kosuda
+# cikarilan bireyler (kapsam suzmesi). Doner NULL ya da data.frame(ID, Label, Role) (yalniz cakisan bireyler).
+vfam_overlap <- function(roles, lm, drop = character(0)) {
+  r <- do.call(rbind, lapply(names(roles), function(ro) do.call(rbind, lapply(unique(as.character(roles[[ro]] %||% character(0))), function(L) { m <- setdiff(unique(as.character(lm[[L]] %||% character(0))), drop)
+    if (length(m)) data.frame(ID = m, Label = L, Role = ro, stringsAsFactors = FALSE) else NULL }))))
+  if (is.null(r) || !nrow(r)) return(NULL); r <- r[!duplicated(paste(r$ID, r$Label, sep = "\u0001")), , drop = FALSE]
+  k <- r$ID %in% r$ID[duplicated(r$ID)]; if (!any(k)) NULL else r[k, , drop = FALSE] }
 
 
 # ---------------------------------------------------------------------------
@@ -3627,7 +3844,7 @@ label_fix_unique <- function(bad, taken) {
   stats::setNames(out, bad)
 }
 
-QPS_VERSION <- "qpAdm Studio v6.8"
+QPS_VERSION <- "qpAdm Studio v6.9"
 # v6.4 (madde 3): kurulu admixtools'un surumu ve commit'i (remotes::install_github RemoteSha yazar). Sonuclar 2f6957a ile
 # dogrulandi (olcumler M0-M4); baska commit'te ciktilara tek satir not.
 QPS_ADX_REF <- "2f6957a"
@@ -3982,24 +4199,32 @@ qps_janno_read <- function(path) { df <- tryCatch(utils::read.delim(path, header
 # v6.8 (K5): ARKA PLAN -- birey basina cagrili otozomal SNP sayisi (ilk gecis; panel ya da ek set). Kendi kendine yeter.
 # admixtools okuyucusu (format_info; TGENO qps_r_bg kancasiyla). PLINK / paketli GENO SNP-oncelikli: SNP dilimleri, butun
 # bireyler birlikte (dosya bir kez okunur). TGENO birey-oncelikli: birey dilimleri. panel_snp verilirse (ek set) yalniz panelde
-# CHR:POS'u olan SNP'ler sayilir. want: yalniz bu kimlikler (ornegin .anno'yla eslesmeyenler). Ilerleme: "QPS_COV k n kalan_sn".
-qps_cov_bg <- function(prefix, out, panel_snp = NULL, want = NULL) {
+# analizin kabul kuralini gecen SNP'ler sayilir (v6.9 H1: align = xs_align -- kimlik + ayni kromozom + allel same / flip,
+# yinelenen kimlik disi; v6.8'de CHR:POS'tu). want: yalniz bu kimlikler (ornegin .anno'yla eslesmeyenler). Ilerleme: "QPS_COV k n kalan_sn".
+qps_cov_bg <- function(prefix, out, panel_snp = NULL, want = NULL, align = NULL) {
   suppressPackageStartupMessages(library(admixtools)); ax <- asNamespace("admixtools"); l <- ax$format_info(prefix)
   rd <- function(f, nam) { x <- utils::read.table(f, header = FALSE, colClasses = "character", comment.char = "", quote = "", fill = TRUE); k <- seq_len(min(ncol(x), length(nam))); names(x)[k] <- nam[k]; x }
   snp <- rd(paste0(prefix, l$snpend), l$snpnam); ind <- rd(paste0(prefix, l$indend), l$indnam); nsnp <- nrow(snp); nind <- nrow(ind)
   chr <- sub("^chr", "", snp$CHR, ignore.case = TRUE); ch <- suppressWarnings(as.numeric(chr)); au <- !is.na(ch) & ch >= 1 & ch <= 22
   if (!is.null(panel_snp) && file.exists(panel_snp)) { ps <- rd(panel_snp, if (grepl("\\.bim$", panel_snp, ignore.case = TRUE)) c("CHR", "SNP", "cm", "POS", "A1", "A2") else c("SNP", "CHR", "cm", "POS", "A1", "A2"))
-    au <- au & paste(chr, as.numeric(snp$POS)) %in% paste(sub("^chr", "", ps$CHR, ignore.case = TRUE), as.numeric(ps$POS)) }
+    if (!is.function(align)) stop("coverage: the SNP alignment function is missing")   # v6.9 (H1): tek kural = analizin kabul kurali
+    kk <- function(x) data.frame(SNP = as.character(x$SNP), A1 = as.character(x$A1), A2 = as.character(x$A2), CHR = as.character(x$CHR), POS = suppressWarnings(as.numeric(x$POS)), stringsAsFactors = FALSE)
+    au <- au & align(kk(snp), kk(ps))$ok }
   gf <- paste0(normalizePath(prefix, mustWork = FALSE), l$genoend); ids <- as.character(ind$ind); wi <- if (is.null(want)) seq_len(nind) else which(ids %in% want); cnt <- numeric(nind)
   tg <- identical(tryCatch(rawToChar(readBin(gf, "raw", 5L)), error = function(e) ""), "TGENO"); t0 <- Sys.time()
-  prog <- function(k, nb) if (k %% 25L == 0L || k == nb) { el <- as.numeric(difftime(Sys.time(), t0, units = "secs")); cat(sprintf("QPS_COV %d %d %.0f\n", k, nb, el / k * (nb - k))) }
+  # v6.9 (C1): ~10 sn'de bir yarim dosya (dilim sirasi + sayaclar); ayni girdiyle yeniden baslarsa oradan surer
+  ck <- paste0(out, ".ckpt"); sig <- list(v = 1L, nsnp = nsnp, nind = nind, wi = wi, tg = tg, au = sum(au), ids = c(utils::head(ids, 3), utils::tail(ids, 3))); st0 <- 1L
+  if (file.exists(ck)) { z <- tryCatch(readRDS(ck), error = function(e) NULL); if (is.list(z) && identical(z$sig, sig) && length(z$cnt) == nind) { cnt <- z$cnt; st0 <- as.integer(z$k) + 1L; cat(sprintf("QPS_COV_RESUME %d\n", z$k)) } }
+  k0 <- st0 - 1L; tl <- Sys.time()
+  ckw <- function(k) if (as.numeric(difftime(Sys.time(), tl, units = "secs")) >= 10) { tmp <- paste0(ck, ".tmp"); saveRDS(list(sig = sig, k = k, cnt = cnt), tmp); if (file.exists(ck)) unlink(ck); file.rename(tmp, ck); tl <<- Sys.time() }
+  prog <- function(k, nb) if (k %% 25L == 0L || k == nb) { el <- as.numeric(difftime(Sys.time(), t0, units = "secs")); cat(sprintf("QPS_COV %d %d %.0f\n", k, nb, el / max(1L, k - k0) * (nb - k))) }
   if (length(wi) && any(au)) {
     if (tg) { IB <- max(1L, floor(1.25e7 / nsnp)); grp <- split(wi, ceiling(seq_along(wi) / IB))
-      for (k in seq_along(grp)) { iv <- integer(nind); iv[grp[[k]]] <- 1L; G <- l$cpp_read_geno(gf, nsnp, nind, iv, 0, nsnp, FALSE, FALSE); cnt[grp[[k]]] <- colSums(!is.na(G[au, , drop = FALSE])); rm(G); prog(k, length(grp)) }
+      for (k in seq_along(grp)) { if (k < st0) next; iv <- integer(nind); iv[grp[[k]]] <- 1L; G <- l$cpp_read_geno(gf, nsnp, nind, iv, 0, nsnp, FALSE, FALSE); cnt[grp[[k]]] <- colSums(!is.na(G[au, , drop = FALSE])); rm(G); prog(k, length(grp)); ckw(k) }
     } else { iv <- integer(nind); iv[wi] <- 1L; SB <- max(100L, floor(1.25e7 / length(wi))); st <- seq(0L, nsnp - 1L, by = SB)
-      for (k in seq_along(st)) { s0 <- st[k]; e0 <- min(nsnp, s0 + SB); a <- au[(s0 + 1L):e0]
-        if (any(a)) { G <- l$cpp_read_geno(gf, nsnp, nind, iv, s0, e0, FALSE, FALSE); cnt[wi] <- cnt[wi] + colSums(!is.na(G[a, , drop = FALSE])); rm(G) }; prog(k, length(st)) } } }
-  r <- stats::setNames(cnt[wi], ids[wi]); tmp <- paste0(out, ".tmp"); saveRDS(r, tmp); file.rename(tmp, out); cat(sprintf("QPS_COV_DONE %d %.0f\n", length(r), as.numeric(difftime(Sys.time(), t0, units = "secs")))); invisible(length(r)) }
+      for (k in seq_along(st)) { if (k < st0) next; s0 <- st[k]; e0 <- min(nsnp, s0 + SB); a <- au[(s0 + 1L):e0]
+        if (any(a)) { G <- l$cpp_read_geno(gf, nsnp, nind, iv, s0, e0, FALSE, FALSE); cnt[wi] <- cnt[wi] + colSums(!is.na(G[a, , drop = FALSE])); rm(G) }; prog(k, length(st)); ckw(k) } } }
+  r <- stats::setNames(cnt[wi], ids[wi]); tmp <- paste0(out, ".tmp"); saveRDS(r, tmp); file.rename(tmp, out); unlink(ck); cat(sprintf("QPS_COV_DONE %d %.0f\n", length(r), as.numeric(difftime(Sys.time(), t0, units = "secs")))); invisible(length(r)) }
 # v6.8 (K17): harita altliklari -- Esri ArcGIS Online karolari; atif metinleri Esri'nin istedigi gibi. mz: karolarin en yuksek
 # yakinlastirma duzeyi (Canvas / Hillshade / NatGeo 16; Topo ve Imagery 19; ustu buyutulerek gosterilir).
 QPS_BASEMAPS <- data.frame(key = c("dg", "lg", "hs", "topo", "natgeo", "img"), svc = c("Canvas/World_Dark_Gray_Base", "Canvas/World_Light_Gray_Base", "Elevation/World_Hillshade_Dark", "World_Topo_Map", "NatGeo_World_Map", "World_Imagery"),
@@ -6675,6 +6900,8 @@ add_tr("xs_reading_panel", "Panel SNP tablosu okunuyor (ek set denetimi)...", "R
 add_tr("xs_st_ok", "Uyumlu: %s SNP ortak (ters çevrilen: %s).", "Compatible: %s SNPs shared (flipped: %s).", "兼容：共有 %s 个 SNP（翻转：%s）。", "संगत: %s SNP साझा (उलटे गए: %s)।", "Compatible: %s SNP compartidos (invertidos: %s).", "Compatible : %s SNP communs (inversés : %s).", "متوافق: %s SNP مشتركة (المعكوسة: %s).", "সামঞ্জস্যপূর্ণ: %s SNP অভিন্ন (উল্টানো: %s)।", "Compatível: %s SNPs em comum (invertidos: %s).", "Совместим: общих SNP %s (развёрнуто: %s).", "مطابق: %s مشترک SNP (الٹائے گئے: %s)۔", "Kompatibel: %s gemeinsame SNPs (gedreht: %s).", "互換: 共通 SNP %s（反転: %s）。", "호환: 공통 SNP %s개(뒤집음: %s).", "Kompatibel: %s SNP bersama (dibalik: %s).")
 add_tr("xs_st_drop", "Allel uyuşmayan %s SNP düşürüldü.", "%s SNPs with mismatching alleles were dropped.", "已丢弃 %s 个等位基因不匹配的 SNP。", "मेल न खाते एलील वाले %s SNP हटाए गए।", "Se descartaron %s SNP con alelos discordantes.", "%s SNP aux allèles discordants ont été écartés.", "أُسقطت %s SNP ذات أليلات غير متطابقة.", "অমিল অ্যালিলযুক্ত %s SNP বাদ দেওয়া হয়েছে।", "%s SNPs com alelos discordantes foram descartados.", "Отброшено SNP с несовпадающими аллелями: %s.", "غیر مطابق ایلیل والے %s SNP خارج کیے گئے۔", "%s SNPs mit abweichenden Allelen wurden verworfen.", "アレルが一致しない SNP %s 個を除外しました。", "대립유전자가 맞지 않는 SNP %s개를 제외했습니다.", "%s SNP dengan alel tidak cocok dibuang.")
 add_tr("xs_st_absent", "Panelde olmayan %s SNP kullanılmaz.", "%s SNPs not in the panel are not used.", "面板中没有的 %s 个 SNP 不会使用。", "पैनल में न होने वाले %s SNP उपयोग नहीं होते।", "No se usan %s SNP que no están en el panel.", "%s SNP absents du panel ne sont pas utilisés.", "لا تُستخدم %s SNP غير موجودة في اللوحة.", "প্যানেলে না থাকা %s SNP ব্যবহার হয় না।", "%s SNPs ausentes do painel não são usados.", "SNP вне панели не используются: %s.", "پینل میں موجود نہ ہونے والے %s SNP استعمال نہیں ہوتے۔", "%s SNPs außerhalb des Panels werden nicht verwendet.", "パネルにない SNP %s 個は使用しません。", "패널에 없는 SNP %s개는 사용하지 않습니다.", "%s SNP yang tidak ada di panel tidak dipakai.")
+add_tr("xs_st_dupsnp", "Yinelenen SNP kimliği: %s kimliğin %s satırı kullanılmaz (hangi satırın doğru olduğu bilinemez).", "Duplicate SNP IDs: %s ID(s) on %s row(s) are not used (it cannot be known which row is correct).", "重复的 SNP 编号：%s 个编号共 %s 行不使用（无法确定哪一行正确）。", "दोहराए गए SNP ID: %s ID की %s पंक्तियाँ उपयोग नहीं होतीं (कौन-सी पंक्ति सही है, यह पता नहीं चल सकता)।", "ID de SNP duplicados: no se usan %s ID en %s filas (no se puede saber qué fila es la correcta).", "Identifiants SNP en double : %s identifiant(s) sur %s ligne(s) ne sont pas utilisés (impossible de savoir quelle ligne est correcte).", "معرّفات SNP مكررة: لا تُستخدم %s معرّفات في %s صفوف (لا يمكن معرفة الصف الصحيح).", "পুনরাবৃত্ত SNP ID: %s ID-এর %s সারি ব্যবহার হয় না (কোন সারিটি সঠিক তা জানা যায় না)।", "IDs de SNP duplicados: %s ID em %s linhas não são usados (não é possível saber qual linha está correta).", "Повторяющиеся идентификаторы SNP: %s идентификаторов в %s строках не используются (неизвестно, какая строка верна).", "دہرائے گئے SNP ID: %s ID کی %s قطاریں استعمال نہیں ہوتیں (معلوم نہیں ہو سکتا کہ کون سی قطار درست ہے)۔", "Doppelte SNP-IDs: %s ID(s) in %s Zeile(n) werden nicht verwendet (welche Zeile richtig ist, lässt sich nicht feststellen).", "重複した SNP ID：%s 個の ID（%s 行）は使用しません（どの行が正しいか判断できないため）。", "중복 SNP ID: ID %s개(%s행)는 사용하지 않습니다(어느 행이 맞는지 알 수 없음).", "ID SNP ganda: %s ID pada %s baris tidak dipakai (tidak dapat diketahui baris mana yang benar).")
+add_tr("vg_mem_warn", "Ek setlerin genotipleri için ~%s bellek gerekebilir (bellek bütçesi %s). Analiz yine de deneniyor.", "The extra sets' genotypes may need ~%s of memory (memory budget %s). The analysis is being tried anyway.", "附加数据集的基因型可能需要约 %s 内存（内存预算 %s）。仍将尝试运行分析。", "अतिरिक्त सेटों के जीनोटाइप के लिए ~%s मेमोरी लग सकती है (मेमोरी बजट %s)। विश्लेषण फिर भी आज़माया जा रहा है।", "Los genotipos de los conjuntos adicionales pueden necesitar ~%s de memoria (presupuesto de memoria %s). Se intenta el análisis de todos modos.", "Les génotypes des jeux supplémentaires peuvent nécessiter ~%s de mémoire (budget mémoire %s). L'analyse est tout de même tentée.", "قد تحتاج الأنماط الجينية للمجموعات الإضافية إلى نحو %s من الذاكرة (ميزانية الذاكرة %s). يُجرى التحليل مع ذلك.", "অতিরিক্ত সেটগুলোর জিনোটাইপের জন্য ~%s মেমরি লাগতে পারে (মেমরি বাজেট %s)। তবুও বিশ্লেষণ চেষ্টা করা হচ্ছে।", "Os genótipos dos conjuntos extras podem precisar de ~%s de memória (orçamento de memória %s). A análise será tentada mesmo assim.", "Генотипам дополнительных наборов может понадобиться ~%s памяти (бюджет памяти %s). Анализ всё равно запускается.", "اضافی سیٹوں کے جینوٹائپس کے لیے ~%s میموری درکار ہو سکتی ہے (میموری بجٹ %s)۔ تجزیہ پھر بھی آزمایا جا رہا ہے۔", "Die Genotypen der zusätzlichen Sätze benötigen möglicherweise ~%s Arbeitsspeicher (Speicherbudget %s). Die Analyse wird trotzdem versucht.", "追加セットの遺伝子型には約 %s のメモリが必要になる可能性があります（メモリ予算 %s）。それでも解析を試みます。", "추가 세트의 유전자형에 약 %s의 메모리가 필요할 수 있습니다(메모리 예산 %s). 그래도 분석을 시도합니다.", "Genotipe set tambahan mungkin memerlukan ~%s memori (anggaran memori %s). Analisis tetap dicoba.")
 add_tr("xs_st_ren", "%s etiket panelde ya da başka bir sette de var; set adıyla önek verildi (%s).", "%s labels also exist in the panel or another set; prefixed with the set name (%s).", "%s 个标签在面板或其他数据集中也存在；已加上数据集名称前缀（%s）。", "%s लेबल पैनल या किसी अन्य सेट में भी हैं; सेट नाम का उपसर्ग जोड़ा गया (%s)।", "%s etiquetas también existen en el panel u otro conjunto; se les añadió el nombre del conjunto como prefijo (%s).", "%s étiquettes existent aussi dans le panel ou un autre jeu ; préfixées par le nom du jeu (%s).", "%s تسميات موجودة أيضًا في اللوحة أو مجموعة أخرى؛ أُضيف اسم المجموعة بادئةً (%s).", "%s লেবেল প্যানেলে বা অন্য সেটেও আছে; সেটের নাম উপসর্গ হিসেবে যোগ হয়েছে (%s)।", "%s rótulos também existem no painel ou em outro conjunto; receberam o nome do conjunto como prefixo (%s).", "Меток, которые есть и в панели или другом наборе: %s; к ним добавлен префикс с именем набора (%s).", "%s لیبل پینل یا کسی دوسرے سیٹ میں بھی ہیں؛ سیٹ کا نام بطور سابقہ لگایا گیا (%s)۔", "%s Labels gibt es auch im Panel oder einem anderen Set; mit dem Setnamen als Präfix versehen (%s).", "%s 個のラベルはパネルまたは他のセットにもあるため、セット名を接頭辞にしました（%s）。", "%s개 레이블이 패널이나 다른 세트에도 있어 세트 이름을 접두사로 붙였습니다(%s).", "%s label juga ada di panel atau set lain; diberi awalan nama set (%s).")
 add_tr("xs_st_inpanel", "%s birey panelde de var (%s); iki kopya ayrı etiketlerde durur.", "%s samples are also in the panel (%s); the two copies stay under separate labels.", "%s 个样本也在面板中（%s）；两份副本保留在不同标签下。", "%s नमूने पैनल में भी हैं (%s); दोनों प्रतियाँ अलग लेबलों में रहती हैं।", "%s muestras también están en el panel (%s); las dos copias quedan bajo etiquetas distintas.", "%s échantillons sont aussi dans le panel (%s) ; les deux copies restent sous des étiquettes distinctes.", "%s عينات موجودة أيضًا في اللوحة (%s)؛ تبقى النسختان تحت تسميتين منفصلتين.", "%s নমুনা প্যানেলেও আছে (%s); দুই কপি আলাদা লেবেলে থাকে।", "%s amostras também estão no painel (%s); as duas cópias ficam em rótulos separados.", "Образцов, которые есть и в панели: %s (%s); две копии остаются под разными метками.", "%s نمونے پینل میں بھی ہیں (%s)؛ دونوں نقول الگ لیبلوں میں رہتی ہیں۔", "%s Proben sind auch im Panel (%s); die beiden Kopien bleiben unter getrennten Labels.", "%s 個のサンプルはパネルにもあります（%s）。2 つのコピーは別ラベルのままです。", "%s개 샘플이 패널에도 있습니다(%s). 두 사본은 서로 다른 레이블에 남습니다.", "%s sampel juga ada di panel (%s); kedua salinan tetap di label terpisah.")
 add_tr("xs_st_ploidy", "Ploidi (ilk 1000 SNP): %s diploid, %s pseudohaploid.", "Ploidy (first 1000 SNPs): %s diploid, %s pseudohaploid.", "倍性（前 1000 个 SNP）：%s 个二倍体，%s 个假单倍体。", "प्लॉइडी (पहले 1000 SNP): %s डिप्लॉइड, %s स्यूडोहैप्लॉइड।", "Ploidía (primeros 1000 SNP): %s diploides, %s pseudohaploides.", "Ploïdie (1000 premiers SNP) : %s diploïdes, %s pseudohaploïdes.", "الصيغة الصبغية (أول 1000 SNP): %s ثنائية، %s شبه أحادية.", "প্লয়েডি (প্রথম 1000 SNP): %s ডিপ্লয়েড, %s সিউডোহ্যাপ্লয়েড।", "Ploidia (primeiros 1000 SNPs): %s diploides, %s pseudo-haploides.", "Плоидность (первые 1000 SNP): диплоидных %s, псевдогаплоидных %s.", "پلوئیڈی (پہلے 1000 SNP): %s ڈپلوئیڈ، %s سیوڈوہیپلوئیڈ۔", "Ploidie (erste 1000 SNPs): %s diploid, %s pseudohaploid.", "倍数性（最初の 1000 SNP）: 二倍体 %s、擬似一倍体 %s。", "배수성(처음 1000 SNP): 이배체 %s, 유사반수체 %s.", "Ploidi (1000 SNP pertama): %s diploid, %s pseudohaploid.")
@@ -6799,6 +7026,39 @@ add_tr("rk_uploading_n", "Ham kit yükleniyor: %d dosya - %s", "Uploading raw ki
 add_tr("k11_act", "Harici etiket dosyalarında / sanal etiketlerde birey önbelleğinde olmayan %d panel bireyi var; bir sonraki panel taramasına bir kerelik %s eklenecek.", "The external label files / virtual labels contain %d panel individuals not yet in the individual cache; the next panel scan will take %s longer, once.", "外部标签文件/虚拟标签中有 %d 个面板个体尚未进入个体缓存；下一次面板扫描将一次性增加约 %s。", "बाहरी लेबल फ़ाइलों / आभासी लेबलों में %d पैनल व्यक्ति हैं जो व्यक्ति कैश में नहीं हैं; अगला पैनल स्कैन एक बार %s अधिक लेगा।", "Los archivos de etiquetas externas / etiquetas virtuales contienen %d individuos del panel que aún no están en la caché de individuos; el próximo escaneo del panel tardará %s más, una sola vez.", "Les fichiers d'étiquettes externes / étiquettes virtuelles contiennent %d individus du panel absents du cache d'individus ; le prochain balayage du panel prendra %s de plus, une seule fois.", "تحتوي ملفات التسميات الخارجية / التسميات الافتراضية على %d فردًا من اللوحة غير موجودين بعد في ذاكرة الأفراد المؤقتة؛ سيستغرق المسح التالي للوحة %s إضافية مرة واحدة.", "বাহ্যিক লেবেল ফাইল / ভার্চুয়াল লেবেলে এমন %dজন প্যানেল ব্যক্তি আছেন যাঁরা ব্যক্তি ক্যাশে নেই; পরের প্যানেল স্ক্যানে একবার %s বেশি লাগবে।", "Os arquivos de rótulos externos / rótulos virtuais contêm %d indivíduos do painel que ainda não estão no cache de indivíduos; a próxima varredura do painel levará %s a mais, uma única vez.", "Во внешних файлах меток / виртуальных метках есть особи панели (%d), которых ещё нет в кэше особей; следующее сканирование панели один раз займёт на %s больше.", "بیرونی لیبل فائلوں / ورچوئل لیبلز میں %d پینل افراد ایسے ہیں جو انفرادی کیش میں نہیں؛ اگلا پینل اسکین ایک بار %s زیادہ لے گا۔", "Die externen Etikettdateien / virtuellen Etiketten enthalten %d Panel-Individuen, die noch nicht im Individuen-Cache sind; der nächste Panel-Scan dauert einmalig %s länger.", "外部ラベルファイル／仮想ラベルに個体キャッシュ未登録のパネル個体が %d 件あります。次回のパネル走査が一度だけ %s 長くなります。", "외부 라벨 파일/가상 라벨에 개체 캐시에 없는 패널 개체가 %d개 있습니다. 다음 패널 스캔이 한 번 %s 더 걸립니다.", "Berkas label eksternal / label virtual berisi %d individu panel yang belum ada di cache individu; pemindaian panel berikutnya akan memakan %s lebih lama, satu kali.")
 add_tr("k11_info", "Panel taranacak: model %s", "The panel will be scanned: model %s", "将扫描面板：模型 %s", "पैनल स्कैन होगा: मॉडल %s", "Se escaneará el panel: modelo %s", "Le panel sera balayé : modèle %s", "سيُمسح اللوحة: النموذج %s", "প্যানেল স্ক্যান হবে: মডেল %s", "O painel será varrido: modelo %s", "Панель будет просканирована: модель %s", "پینل اسکین ہوگا: ماڈل %s", "Das Panel wird gescannt: Modell %s", "パネルを走査します：モデル %s", "패널을 스캔합니다: 모델 %s", "Panel akan dipindai: model %s")
 add_tr("k11_info_x", " + harici dosya bireyleri %s (bir kerelik)", " + external file individuals %s (once)", " + 外部文件个体 %s（一次性）", " + बाहरी फ़ाइल के व्यक्ति %s (एक बार)", " + individuos de archivos externos %s (una vez)", " + individus des fichiers externes %s (une fois)", " + أفراد الملفات الخارجية %s (مرة واحدة)", " + বাহ্যিক ফাইলের ব্যক্তি %s (একবার)", " + indivíduos dos arquivos externos %s (uma vez)", " + особи из внешних файлов %s (один раз)", " + بیرونی فائل کے افراد %s (ایک بار)", " + Individuen der externen Dateien %s (einmalig)", " + 外部ファイルの個体 %s（初回のみ）", " + 외부 파일 개체 %s(한 번)", " + individu berkas eksternal %s (satu kali)")
+add_tr("mem_title", "Bellek ve önbellek", "Memory and cache", "内存与缓存", "मेमोरी और कैश", "Memoria y caché", "Mémoire et cache", "الذاكرة وذاكرة التخزين المؤقت", "মেমরি ও ক্যাশ", "Memória e cache", "Память и кэш", "میموری اور کیش", "Arbeitsspeicher und Cache", "メモリとキャッシュ", "메모리와 캐시", "Memori dan cache")
+add_tr("mem_mode", "Bellek bütçesi", "Memory budget", "内存预算", "मेमोरी बजट", "Presupuesto de memoria", "Budget mémoire", "ميزانية الذاكرة", "মেমরি বাজেট", "Orçamento de memória", "Бюджет памяти", "میموری بجٹ", "Speicherbudget", "メモリ予算", "메모리 예산", "Anggaran memori")
+add_tr("mem_auto", "Otomatik", "Automatic", "自动", "स्वचालित", "Automático", "Automatique", "تلقائي", "স্বয়ংক্রিয়", "Automático", "Автоматически", "خودکار", "Automatisch", "自動", "자동", "Otomatis")
+add_tr("mem_manual", "Elle", "Manual", "手动", "मैनुअल", "Manual", "Manuel", "يدوي", "ম্যানুয়াল", "Manual", "Вручную", "دستی", "Manuell", "手動", "수동", "Manual")
+add_tr("mem_gb", "Bellek bütçesi (GB)", "Memory budget (GB)", "内存预算（GB）", "मेमोरी बजट (GB)", "Presupuesto de memoria (GB)", "Budget mémoire (GB)", "ميزانية الذاكرة (GB)", "মেমরি বাজেট (GB)", "Orçamento de memória (GB)", "Бюджет памяти (GB)", "میموری بجٹ (GB)", "Speicherbudget (GB)", "メモリ予算 (GB)", "메모리 예산 (GB)", "Anggaran memori (GB)")
+add_tr("mem_auto_now", "Otomatik değer şu an %s (boş belleğin %%40'ı; en az 512 MB, en çok 4 GB).", "Automatic value now %s (40%% of free memory; at least 512 MB, at most 4 GB).", "当前自动值为 %s（可用内存的 40%%；至少 512 MB，最多 4 GB）。", "स्वचालित मान अभी %s है (खाली मेमोरी का 40%%; कम से कम 512 MB, अधिकतम 4 GB)।", "Valor automático actual: %s (40%% de la memoria libre; mínimo 512 MB, máximo 4 GB).", "Valeur automatique actuelle : %s (40 %% de la mémoire libre ; au moins 512 MB, au plus 4 GB).", "القيمة التلقائية الآن %s (40%% من الذاكرة الحرة؛ 512 MB على الأقل و4 GB على الأكثر).", "স্বয়ংক্রিয় মান এখন %s (খালি মেমরির 40%%; কমপক্ষে 512 MB, সর্বোচ্চ 4 GB)।", "Valor automático atual: %s (40%% da memória livre; mínimo 512 MB, máximo 4 GB).", "Автоматическое значение сейчас %s (40%% свободной памяти; не менее 512 MB, не более 4 GB).", "خودکار قدر اس وقت %s ہے (خالی میموری کا 40%%؛ کم از کم 512 MB، زیادہ سے زیادہ 4 GB)۔", "Automatischer Wert derzeit %s (40 %% des freien Arbeitsspeichers; mindestens 512 MB, höchstens 4 GB).", "現在の自動値は %s です（空きメモリの 40%%、最小 512 MB、最大 4 GB）。", "현재 자동 값은 %s입니다(여유 메모리의 40%%, 최소 512 MB, 최대 4 GB).", "Nilai otomatis saat ini %s (40%% dari memori bebas; minimal 512 MB, maksimal 4 GB).")
+add_tr("mem_hint", "Büyük matrisler (birey önbelleği taraması, ek set genotipleri) bu bütçeye göre dilimlenir; bütçe aşılacaksa iş küçültülür, reddedilmez.", "Large matrices (individual cache scan, extra-set genotypes) are split to fit this budget; if it would be exceeded, the work is made smaller, not refused.", "大型矩阵（个体缓存扫描、附加数据集基因型）按此预算分块处理；若将超出预算，则缩小任务而不是拒绝。", "बड़े मैट्रिक्स (व्यक्ति कैश स्कैन, अतिरिक्त सेट जीनोटाइप) इस बजट के अनुसार हिस्सों में बाँटे जाते हैं; बजट पार होने वाला हो तो काम छोटा किया जाता है, रोका नहीं जाता।", "Las matrices grandes (escaneo de la caché de individuos, genotipos de conjuntos adicionales) se dividen según este presupuesto; si se fuera a superar, el trabajo se reduce, no se rechaza.", "Les grandes matrices (balayage du cache des individus, génotypes des jeux supplémentaires) sont découpées selon ce budget ; s'il devait être dépassé, le travail est réduit, pas refusé.", "تُقسَّم المصفوفات الكبيرة (مسح ذاكرة الأفراد المؤقتة، الأنماط الجينية للمجموعات الإضافية) وفق هذه الميزانية؛ وإذا كانت ستُتجاوز يُصغَّر العمل ولا يُرفض.", "বড় ম্যাট্রিক্স (ব্যক্তি ক্যাশ স্ক্যান, অতিরিক্ত সেটের জিনোটাইপ) এই বাজেট অনুযায়ী ভাগ করা হয়; বাজেট ছাড়িয়ে গেলে কাজ ছোট করা হয়, বাতিল করা হয় না।", "Matrizes grandes (varredura do cache de indivíduos, genótipos de conjuntos extras) são divididas conforme este orçamento; se ele fosse ultrapassado, o trabalho é reduzido, não recusado.", "Большие матрицы (сканирование кэша индивидов, генотипы дополнительных наборов) делятся на части по этому бюджету; если он будет превышен, работа уменьшается, а не отклоняется.", "بڑے میٹرکس (افراد کیش اسکین، اضافی سیٹ جینوٹائپس) اس بجٹ کے مطابق حصوں میں تقسیم ہوتے ہیں؛ بجٹ سے بڑھنے لگے تو کام چھوٹا کیا جاتا ہے، رد نہیں کیا جاتا۔", "Große Matrizen (Scan des Individuen-Caches, Genotypen zusätzlicher Sätze) werden nach diesem Budget aufgeteilt; würde es überschritten, wird die Arbeit verkleinert, nicht abgelehnt.", "大きな行列（個体キャッシュのスキャン、追加セットの遺伝子型）はこの予算に合わせて分割されます。予算を超えそうな場合は処理を小さくし、拒否はしません。", "큰 행렬(개체 캐시 스캔, 추가 세트 유전자형)은 이 예산에 맞게 나누어 처리됩니다. 예산을 넘을 것 같으면 작업을 줄이며 거부하지 않습니다.", "Matriks besar (pemindaian cache individu, genotipe set tambahan) dibagi sesuai anggaran ini; jika anggaran akan terlampaui, pekerjaan diperkecil, tidak ditolak.")
+add_tr("mem_warn80", "Elle girilen bellek bütçesi (%s) toplam belleğin (%s) %%80'inden fazla. Değer kabul edildi.", "The manual memory budget (%s) is more than 80%% of total memory (%s). The value was accepted.", "手动设置的内存预算（%s）超过总内存（%s）的 80%%。已接受该值。", "मैनुअल मेमोरी बजट (%s) कुल मेमोरी (%s) के 80%% से अधिक है। मान स्वीकार किया गया।", "El presupuesto de memoria manual (%s) supera el 80%% de la memoria total (%s). Se aceptó el valor.", "Le budget mémoire manuel (%s) dépasse 80 %% de la mémoire totale (%s). La valeur a été acceptée.", "ميزانية الذاكرة اليدوية (%s) أكبر من 80%% من إجمالي الذاكرة (%s). قُبلت القيمة.", "ম্যানুয়াল মেমরি বাজেট (%s) মোট মেমরির (%s) 80%%-এর বেশি। মানটি গ্রহণ করা হয়েছে।", "O orçamento de memória manual (%s) é maior que 80%% da memória total (%s). O valor foi aceito.", "Заданный вручную бюджет памяти (%s) больше 80%% общей памяти (%s). Значение принято.", "دستی میموری بجٹ (%s) کل میموری (%s) کے 80%% سے زیادہ ہے۔ قدر قبول کر لی گئی۔", "Das manuelle Speicherbudget (%s) beträgt mehr als 80 %% des gesamten Arbeitsspeichers (%s). Der Wert wurde übernommen.", "手動のメモリ予算（%s）は総メモリ（%s）の 80%% を超えています。値は受け付けられました。", "수동 메모리 예산(%s)이 전체 메모리(%s)의 80%%를 넘습니다. 값이 적용되었습니다.", "Anggaran memori manual (%s) melebihi 80%% dari total memori (%s). Nilai diterima.")
+add_tr("cache_gb", "Önbellek disk sınırı (GB)", "Cache disk limit (GB)", "缓存磁盘上限（GB）", "कैश डिस्क सीमा (GB)", "Límite de disco de la caché (GB)", "Limite disque du cache (GB)", "حد القرص لذاكرة التخزين المؤقت (GB)", "ক্যাশ ডিস্ক সীমা (GB)", "Limite de disco do cache (GB)", "Предел диска для кэша (GB)", "کیش ڈسک حد (GB)", "Datenträgergrenze des Caches (GB)", "キャッシュのディスク上限 (GB)", "캐시 디스크 한도 (GB)", "Batas disk cache (GB)")
+add_tr("cache_hint", "Birey önbelleği ve etiket frekansları bu sınırla tutulur. Taramada ek bireyler (harici etiket dosyaları, sanal etiketler) önbellek toplamı sınırın %75'ini aşmadıkça yazılır; kalanlar sonraki taramalarda. Sınırı yükseltirseniz bütün panel önbelleğe girebilir.", "The individual cache and label frequencies are kept within this limit. During a scan, extra individuals (external label files, virtual labels) are written while the cache total stays below 75% of the limit; the rest in later scans. If you raise the limit, the whole panel can enter the cache.", "个体缓存和标签频率保持在此上限内。扫描时，只要缓存总量低于上限的 75%，就写入附加个体（外部标签文件、虚拟标签）；其余在以后的扫描中写入。提高上限后，整个面板都可以进入缓存。", "व्यक्ति कैश और लेबल आवृत्तियाँ इस सीमा में रखी जाती हैं। स्कैन के दौरान अतिरिक्त व्यक्ति (बाहरी लेबल फ़ाइलें, वर्चुअल लेबल) तब तक लिखे जाते हैं जब तक कैश का कुल आकार सीमा के 75% से कम रहे; बाकी बाद के स्कैन में। सीमा बढ़ाने पर पूरा पैनल कैश में आ सकता है।", "La caché de individuos y las frecuencias de etiquetas se mantienen dentro de este límite. Durante un escaneo, los individuos adicionales (archivos de etiquetas externos, etiquetas virtuales) se escriben mientras el total de la caché quede por debajo del 75% del límite; el resto en escaneos posteriores. Si sube el límite, todo el panel puede entrar en la caché.", "Le cache des individus et les fréquences des étiquettes sont maintenus sous cette limite. Pendant un balayage, les individus supplémentaires (fichiers d'étiquettes externes, étiquettes virtuelles) sont écrits tant que le total du cache reste sous 75 % de la limite ; le reste lors des balayages suivants. Si vous augmentez la limite, tout le panel peut entrer dans le cache.", "تُحفظ ذاكرة الأفراد المؤقتة وترددات التسميات ضمن هذا الحد. أثناء المسح يُكتب الأفراد الإضافيون (ملفات التسميات الخارجية، التسميات الافتراضية) ما دام إجمالي الذاكرة المؤقتة أقل من 75% من الحد؛ والباقي في عمليات مسح لاحقة. إذا رفعت الحد يمكن أن تدخل اللوحة كلها في الذاكرة المؤقتة.", "ব্যক্তি ক্যাশ ও লেবেল ফ্রিকোয়েন্সি এই সীমার মধ্যে রাখা হয়। স্ক্যানের সময় অতিরিক্ত ব্যক্তি (বাহ্যিক লেবেল ফাইল, ভার্চুয়াল লেবেল) লেখা হয় যতক্ষণ ক্যাশের মোট আকার সীমার 75%-এর নিচে থাকে; বাকিগুলো পরের স্ক্যানে। সীমা বাড়ালে পুরো প্যানেল ক্যাশে আসতে পারে।", "O cache de indivíduos e as frequências dos rótulos ficam dentro deste limite. Durante uma varredura, indivíduos extras (arquivos de rótulos externos, rótulos virtuais) são gravados enquanto o total do cache ficar abaixo de 75% do limite; o restante em varreduras posteriores. Se aumentar o limite, o painel inteiro pode entrar no cache.", "Кэш индивидов и частоты меток хранятся в пределах этого лимита. При сканировании дополнительные индивиды (внешние файлы меток, виртуальные метки) записываются, пока общий объём кэша ниже 75% лимита; остальные — при следующих сканированиях. Если повысить лимит, в кэш может войти вся панель.", "افراد کیش اور لیبل فریکوئنسیز اس حد میں رکھی جاتی ہیں۔ اسکین کے دوران اضافی افراد (بیرونی لیبل فائلیں، ورچوئل لیبل) اس وقت تک لکھے جاتے ہیں جب تک کیش کا کل حجم حد کے 75% سے کم رہے؛ باقی بعد کے اسکینز میں۔ حد بڑھانے پر پورا پینل کیش میں آ سکتا ہے۔", "Individuen-Cache und Label-Frequenzen werden innerhalb dieser Grenze gehalten. Bei einem Scan werden zusätzliche Individuen (externe Label-Dateien, virtuelle Labels) geschrieben, solange die Cache-Summe unter 75 % der Grenze bleibt; der Rest bei späteren Scans. Wenn Sie die Grenze erhöhen, kann das ganze Panel in den Cache gelangen.", "個体キャッシュとラベル頻度はこの上限内に保たれます。スキャン時、追加の個体（外部ラベルファイル、仮想ラベル）はキャッシュ合計が上限の 75% 未満である限り書き込まれ、残りは以降のスキャンで書き込まれます。上限を上げるとパネル全体がキャッシュに入ることがあります。", "개체 캐시와 레이블 빈도는 이 한도 안에서 유지됩니다. 스캔할 때 추가 개체(외부 레이블 파일, 가상 레이블)는 캐시 합계가 한도의 75% 미만인 동안 기록되며, 나머지는 이후 스캔에서 기록됩니다. 한도를 높이면 패널 전체가 캐시에 들어갈 수 있습니다.", "Cache individu dan frekuensi label dijaga dalam batas ini. Saat pemindaian, individu tambahan (file label eksternal, label virtual) ditulis selama total cache tetap di bawah 75% batas; sisanya pada pemindaian berikutnya. Jika batas dinaikkan, seluruh panel dapat masuk ke cache.")
+add_tr("scan_min", "Ek bireyler için tarama süre sınırı (dk)", "Scan time limit for extra individuals (min)", "附加个体的扫描时间上限（分钟）", "अतिरिक्त व्यक्तियों के लिए स्कैन समय सीमा (मिनट)", "Límite de tiempo de escaneo para individuos adicionales (min)", "Limite de durée de balayage pour les individus supplémentaires (min)", "حد وقت المسح للأفراد الإضافيين (دقيقة)", "অতিরিক্ত ব্যক্তিদের জন্য স্ক্যান সময়সীমা (মিনিট)", "Limite de tempo de varredura para indivíduos extras (min)", "Предел времени сканирования для дополнительных индивидов (мин)", "اضافی افراد کے لیے اسکین وقت کی حد (منٹ)", "Scan-Zeitlimit für zusätzliche Individuen (min)", "追加個体のスキャン時間上限（分）", "추가 개체 스캔 시간 한도(분)", "Batas waktu pemindaian untuk individu tambahan (menit)")
+add_tr("scan_hint", "Panel taramasında modelin bireyleri her zaman okunur; ek bireyler (harici etiket dosyaları, sanal etiketler) tahmini ek süre bu sınırı aşmayacak kadar eklenir, kalanlar sonraki taramalarda. 0: ek birey okunmaz.", "In a panel scan the model's individuals are always read; extra individuals (external label files, virtual labels) are added only as far as the estimated extra time stays within this limit, the rest in later scans. 0: no extra individuals are read.", "面板扫描时始终读取模型的个体；附加个体（外部标签文件、虚拟标签）只在预计额外时间不超过此上限时加入，其余在以后的扫描中加入。0：不读取附加个体。", "पैनल स्कैन में मॉडल के व्यक्ति हमेशा पढ़े जाते हैं; अतिरिक्त व्यक्ति (बाहरी लेबल फ़ाइलें, वर्चुअल लेबल) केवल उतने जोड़े जाते हैं जितने से अनुमानित अतिरिक्त समय इस सीमा के भीतर रहे, बाकी बाद के स्कैन में। 0: कोई अतिरिक्त व्यक्ति नहीं पढ़ा जाता।", "En un escaneo del panel siempre se leen los individuos del modelo; los individuos adicionales (archivos de etiquetas externos, etiquetas virtuales) se añaden solo mientras el tiempo adicional estimado no supere este límite; el resto en escaneos posteriores. 0: no se leen individuos adicionales.", "Lors d'un balayage du panel, les individus du modèle sont toujours lus ; les individus supplémentaires (fichiers d'étiquettes externes, étiquettes virtuelles) ne sont ajoutés que tant que la durée supplémentaire estimée reste sous cette limite, le reste lors des balayages suivants. 0 : aucun individu supplémentaire n'est lu.", "في مسح اللوحة يُقرأ أفراد النموذج دائمًا؛ ويُضاف الأفراد الإضافيون (ملفات التسميات الخارجية، التسميات الافتراضية) بقدر ما يبقى الوقت الإضافي المقدَّر ضمن هذا الحد، والباقي في عمليات مسح لاحقة. 0: لا يُقرأ أي فرد إضافي.", "প্যানেল স্ক্যানে মডেলের ব্যক্তিরা সবসময় পড়া হয়; অতিরিক্ত ব্যক্তি (বাহ্যিক লেবেল ফাইল, ভার্চুয়াল লেবেল) কেবল ততটাই যোগ হয় যতক্ষণ আনুমানিক অতিরিক্ত সময় এই সীমার মধ্যে থাকে, বাকিরা পরের স্ক্যানে। 0: কোনো অতিরিক্ত ব্যক্তি পড়া হয় না।", "Na varredura do painel os indivíduos do modelo são sempre lidos; indivíduos extras (arquivos de rótulos externos, rótulos virtuais) são adicionados apenas enquanto o tempo extra estimado ficar dentro deste limite, o restante em varreduras posteriores. 0: nenhum indivíduo extra é lido.", "При сканировании панели индивиды модели читаются всегда; дополнительные индивиды (внешние файлы меток, виртуальные метки) добавляются, пока оценочное дополнительное время не превышает этот предел, остальные — при следующих сканированиях. 0: дополнительные индивиды не читаются.", "پینل اسکین میں ماڈل کے افراد ہمیشہ پڑھے جاتے ہیں؛ اضافی افراد (بیرونی لیبل فائلیں، ورچوئل لیبل) صرف اتنے شامل ہوتے ہیں کہ اندازاً اضافی وقت اس حد کے اندر رہے، باقی بعد کے اسکینز میں۔ 0: کوئی اضافی فرد نہیں پڑھا جاتا۔", "Bei einem Panel-Scan werden die Individuen des Modells immer gelesen; zusätzliche Individuen (externe Label-Dateien, virtuelle Labels) werden nur hinzugefügt, solange die geschätzte Zusatzzeit innerhalb dieses Limits bleibt, der Rest bei späteren Scans. 0: keine zusätzlichen Individuen.", "パネルスキャンではモデルの個体は常に読み込まれます。追加個体（外部ラベルファイル、仮想ラベル）は、推定追加時間がこの上限内に収まる範囲でのみ加えられ、残りは以降のスキャンで加えられます。0：追加個体は読み込みません。", "패널 스캔에서 모델 개체는 항상 읽습니다. 추가 개체(외부 레이블 파일, 가상 레이블)는 예상 추가 시간이 이 한도를 넘지 않는 만큼만 더하고, 나머지는 이후 스캔에서 더합니다. 0: 추가 개체를 읽지 않습니다.", "Dalam pemindaian panel, individu model selalu dibaca; individu tambahan (file label eksternal, label virtual) hanya ditambahkan selama perkiraan waktu tambahan tetap dalam batas ini, sisanya pada pemindaian berikutnya. 0: tidak ada individu tambahan yang dibaca.")
+add_tr("k11_act2", "Harici etiket dosyalarında / sanal etiketlerde birey önbelleğinde olmayan %d panel bireyi var; önbellek disk sınırı nedeniyle bir sonraki panel taramasına bunlardan %d birey girecek (bir kerelik %s), kalanlar sonraki taramalarda.", "The external label files / virtual labels contain %d panel individuals not yet in the individual cache; because of the cache disk limit the next panel scan adds %d of them (once, %s), the rest in later scans.", "外部标签文件 / 虚拟标签中有 %d 个面板个体尚未进入个体缓存；由于缓存磁盘上限，下一次面板扫描将加入其中 %d 个（一次性，%s），其余在以后的扫描中加入。", "बाहरी लेबल फ़ाइलों / वर्चुअल लेबलों में %d पैनल व्यक्ति हैं जो अभी व्यक्ति कैश में नहीं हैं; कैश डिस्क सीमा के कारण अगले पैनल स्कैन में इनमें से %d जोड़े जाएँगे (एक बार, %s), बाकी बाद के स्कैन में।", "Los archivos de etiquetas externos / etiquetas virtuales contienen %d individuos del panel que aún no están en la caché; por el límite de disco de la caché, el próximo escaneo del panel añadirá %d de ellos (una vez, %s), el resto en escaneos posteriores.", "Les fichiers d'étiquettes externes / étiquettes virtuelles contiennent %d individus du panel absents du cache ; en raison de la limite disque du cache, le prochain balayage du panel en ajoutera %d (une fois, %s), le reste lors des balayages suivants.", "تحتوي ملفات التسميات الخارجية / التسميات الافتراضية على %d من أفراد اللوحة غير الموجودين بعد في ذاكرة الأفراد المؤقتة؛ وبسبب حد القرص سيضيف المسح التالي للوحة %d منهم (مرة واحدة، %s)، والباقي في عمليات مسح لاحقة.", "বাহ্যিক লেবেল ফাইল / ভার্চুয়াল লেবেলে %d জন প্যানেল ব্যক্তি আছেন যারা এখনও ব্যক্তি ক্যাশে নেই; ক্যাশ ডিস্ক সীমার কারণে পরের প্যানেল স্ক্যানে এদের %d জন যোগ হবে (একবার, %s), বাকিরা পরের স্ক্যানে।", "Os arquivos de rótulos externos / rótulos virtuais contêm %d indivíduos do painel ainda fora do cache; devido ao limite de disco do cache, a próxima varredura do painel adicionará %d deles (uma vez, %s), o restante em varreduras posteriores.", "Во внешних файлах меток / виртуальных метках %d индивидов панели ещё нет в кэше; из-за предела диска следующее сканирование панели добавит %d из них (однократно, %s), остальные — при следующих сканированиях.", "بیرونی لیبل فائلوں / ورچوئل لیبلز میں %d پینل افراد ہیں جو ابھی افراد کیش میں نہیں؛ کیش ڈسک حد کی وجہ سے اگلے پینل اسکین میں ان میں سے %d شامل ہوں گے (ایک بار، %s)، باقی بعد کے اسکینز میں۔", "Die externen Label-Dateien / virtuellen Labels enthalten %d Panel-Individuen, die noch nicht im Individuen-Cache sind; wegen der Datenträgergrenze des Caches fügt der nächste Panel-Scan %d davon hinzu (einmalig, %s), den Rest bei späteren Scans.", "外部ラベルファイル / 仮想ラベルに、個体キャッシュにまだない %d 人のパネル個体があります。キャッシュのディスク上限のため、次回のパネルスキャンではそのうち %d 人を追加し（1 回のみ、%s）、残りは以降のスキャンで追加します。", "외부 레이블 파일 / 가상 레이블에 아직 개체 캐시에 없는 패널 개체 %d명이 있습니다. 캐시 디스크 한도 때문에 다음 패널 스캔에서 그중 %d명을 추가하고(1회, %s), 나머지는 이후 스캔에서 추가합니다.", "File label eksternal / label virtual berisi %d individu panel yang belum ada di cache individu; karena batas disk cache, pemindaian panel berikutnya menambahkan %d di antaranya (sekali, %s), sisanya pada pemindaian berikutnya.")
+add_tr("ov_block", "Aynı birey birden fazla popülasyonda: %s. Koşu başlatılmadı. Aynı kişinin kopyaları (.AG / .SG gibi) için akrabalık denetimini açabilirsiniz.", "The same individual is in more than one population: %s. The run was not started. For copies of the same person (such as .AG / .SG) you can turn on the kinship check.", "同一个体出现在多个群体中：%s。未开始运行。对于同一人的副本（如 .AG / .SG），可以开启亲缘关系检查。", "एक ही व्यक्ति एक से अधिक जनसंख्या में है: %s। रन शुरू नहीं हुआ। एक ही व्यक्ति की प्रतियों (जैसे .AG / .SG) के लिए आप रिश्तेदारी जाँच चालू कर सकते हैं।", "El mismo individuo está en más de una población: %s. No se inició la ejecución. Para copias de la misma persona (como .AG / .SG) puede activar la comprobación de parentesco.", "Le même individu figure dans plus d'une population : %s. L'exécution n'a pas été lancée. Pour les copies d'une même personne (comme .AG / .SG), vous pouvez activer le contrôle de parenté.", "الفرد نفسه موجود في أكثر من مجموعة سكانية: %s. لم يبدأ التشغيل. لنسخ الشخص نفسه (مثل .AG / .SG) يمكنك تشغيل فحص القرابة.", "একই ব্যক্তি একাধিক জনগোষ্ঠীতে আছেন: %s। রান শুরু হয়নি। একই ব্যক্তির কপির জন্য (যেমন .AG / .SG) আত্মীয়তা যাচাই চালু করতে পারেন।", "O mesmo indivíduo está em mais de uma população: %s. A execução não foi iniciada. Para cópias da mesma pessoa (como .AG / .SG), você pode ativar a verificação de parentesco.", "Один и тот же индивид входит в несколько популяций: %s. Запуск не начат. Для копий одного человека (например, .AG / .SG) можно включить проверку родства.", "ایک ہی فرد ایک سے زیادہ آبادیوں میں ہے: %s۔ رن شروع نہیں ہوا۔ ایک ہی شخص کی نقول (جیسے .AG / .SG) کے لیے آپ رشتہ داری کی جانچ آن کر سکتے ہیں۔", "Dasselbe Individuum ist in mehr als einer Population: %s. Der Lauf wurde nicht gestartet. Für Kopien derselben Person (etwa .AG / .SG) können Sie die Verwandtschaftsprüfung einschalten.", "同じ個体が複数の集団に含まれています：%s。実行は開始されませんでした。同一人物のコピー（.AG / .SG など）には血縁チェックをオンにできます。", "같은 개체가 둘 이상의 집단에 있습니다: %s. 실행을 시작하지 않았습니다. 같은 사람의 사본(.AG / .SG 등)에는 친족 검사를 켤 수 있습니다.", "Individu yang sama ada di lebih dari satu populasi: %s. Proses tidak dimulai. Untuk salinan orang yang sama (seperti .AG / .SG) Anda dapat menyalakan pemeriksaan kekerabatan.")
+add_tr("ov_queue_skip", "Aynı birey birden fazla popülasyonda olduğu için %d model kuyruktan atlandı: %s", "%d model(s) skipped from the queue because the same individual is in more than one population: %s", "由于同一个体出现在多个群体中，已从队列中跳过 %d 个模型：%s", "एक ही व्यक्ति एक से अधिक जनसंख्या में होने के कारण %d मॉडल कतार से छोड़े गए: %s", "Se omitieron %d modelos de la cola porque el mismo individuo está en más de una población: %s", "%d modèle(s) ignoré(s) dans la file car le même individu figure dans plus d'une population : %s", "تم تخطي %d نموذجًا من قائمة الانتظار لأن الفرد نفسه موجود في أكثر من مجموعة سكانية: %s", "একই ব্যক্তি একাধিক জনগোষ্ঠীতে থাকায় সারি থেকে %dটি মডেল বাদ দেওয়া হয়েছে: %s", "%d modelo(s) pulado(s) na fila porque o mesmo indivíduo está em mais de uma população: %s", "Из очереди пропущено моделей: %d, так как один и тот же индивид входит в несколько популяций: %s", "ایک ہی فرد ایک سے زیادہ آبادیوں میں ہونے کی وجہ سے قطار سے %d ماڈل چھوڑ دیے گئے: %s", "%d Modell(e) in der Warteschlange übersprungen, weil dasselbe Individuum in mehr als einer Population ist: %s", "同じ個体が複数の集団に含まれるため、キューから %d 個のモデルをスキップしました：%s", "같은 개체가 둘 이상의 집단에 있어 대기열에서 모델 %d개를 건너뛰었습니다: %s", "%d model dilewati dari antrean karena individu yang sama ada di lebih dari satu populasi: %s")
+add_tr("k7_rm_link", "bireyleri çıkar", "remove individuals", "移除个体", "व्यक्तियों को हटाएँ", "quitar individuos", "retirer des individus", "إزالة أفراد", "ব্যক্তি সরান", "remover indivíduos", "исключить индивидов", "افراد ہٹائیں", "Individuen entfernen", "個体を除く", "개체 제외", "keluarkan individu")
+add_tr("k7_rm_title", "Bireyleri modelden çıkar", "Remove individuals from the model", "从模型中移除个体", "मॉडल से व्यक्तियों को हटाएँ", "Quitar individuos del modelo", "Retirer des individus du modèle", "إزالة أفراد من النموذج", "মডেল থেকে ব্যক্তি সরান", "Remover indivíduos do modelo", "Исключить индивидов из модели", "ماڈل سے افراد ہٹائیں", "Individuen aus dem Modell entfernen", "モデルから個体を除く", "모델에서 개체 제외", "Keluarkan individu dari model")
+add_tr("k7_rm_hint", "İşaretlediğiniz bireyler çıkarılarak her etiket için <etiket>_selected alt küme etiketi kurulur ve Left / Right kutusunda etiketin yerine geçer. Asıl etiket bütün bireylerini korur.", "For each label, a subset label <label>_selected without the individuals you tick is created and replaces the label in the Left / Right box. The original label keeps all its individuals.", "对每个标签，去掉您勾选的个体后建立子集标签 <标签>_selected，并在 Left / Right 框中替换该标签。原标签保留其全部个体。", "हर लेबल के लिए, आपके चुने व्यक्तियों को हटाकर उपसमुच्चय लेबल <लेबल>_selected बनाया जाता है और वह Left / Right बॉक्स में लेबल की जगह लेता है। मूल लेबल अपने सभी व्यक्तियों को रखता है।", "Para cada etiqueta se crea una etiqueta subconjunto <etiqueta>_selected sin los individuos que marque, que sustituye a la etiqueta en la casilla Left / Right. La etiqueta original conserva todos sus individuos.", "Pour chaque étiquette, une étiquette sous-ensemble <étiquette>_selected sans les individus cochés est créée et remplace l'étiquette dans la case Left / Right. L'étiquette d'origine garde tous ses individus.", "لكل تسمية تُنشأ تسمية جزئية <التسمية>_selected بدون الأفراد الذين تحددهم، وتحل محل التسمية في مربع Left / Right. تحتفظ التسمية الأصلية بجميع أفرادها.", "প্রতিটি লেবেলের জন্য, আপনার টিক দেওয়া ব্যক্তিদের বাদ দিয়ে উপসেট লেবেল <লেবেল>_selected তৈরি হয় এবং Left / Right বাক্সে লেবেলের জায়গা নেয়। মূল লেবেল তার সব ব্যক্তি রাখে।", "Para cada rótulo é criado um rótulo subconjunto <rótulo>_selected sem os indivíduos marcados, que substitui o rótulo na caixa Left / Right. O rótulo original mantém todos os seus indivíduos.", "Для каждой метки создаётся метка-подмножество <метка>_selected без отмеченных индивидов; она заменяет метку в поле Left / Right. Исходная метка сохраняет всех своих индивидов.", "ہر لیبل کے لیے، آپ کے نشان زد افراد کو نکال کر ذیلی لیبل <لیبل>_selected بنایا جاتا ہے اور Left / Right خانے میں لیبل کی جگہ لیتا ہے۔ اصل لیبل اپنے تمام افراد رکھتا ہے۔", "Für jedes Label wird ein Teilmengen-Label <Label>_selected ohne die angehakten Individuen erstellt; es ersetzt das Label im Feld Left / Right. Das ursprüngliche Label behält alle seine Individuen.", "各ラベルについて、チェックした個体を除いた部分集合ラベル <ラベル>_selected を作成し、Left / Right 欄でラベルと置き換えます。元のラベルはすべての個体を保持します。", "각 레이블마다 체크한 개체를 뺀 부분집합 레이블 <레이블>_selected를 만들어 Left / Right 칸에서 레이블을 대체합니다. 원래 레이블은 모든 개체를 유지합니다.", "Untuk setiap label dibuat label subset <label>_selected tanpa individu yang Anda centang, dan menggantikan label itu di kotak Left / Right. Label asli tetap memuat semua individunya.")
+add_tr("k7_rm_none", "Listelenecek birey yok (eşik altı ya da kapsamı bilinmeyen birey yok).", "There are no individuals to list (none below the threshold or with unknown coverage).", "没有可列出的个体（没有低于阈值或覆盖度未知的个体）。", "सूची के लिए कोई व्यक्ति नहीं है (सीमा से नीचे या अज्ञात कवरेज वाला कोई नहीं)।", "No hay individuos que listar (ninguno por debajo del umbral ni con cobertura desconocida).", "Aucun individu à lister (aucun sous le seuil ni de couverture inconnue).", "لا يوجد أفراد لعرضهم (لا أحد دون العتبة أو بتغطية غير معروفة).", "তালিকায় কোনো ব্যক্তি নেই (সীমার নিচে বা অজানা কভারেজের কেউ নেই)।", "Não há indivíduos para listar (nenhum abaixo do limiar ou com cobertura desconhecida).", "Нет индивидов для списка (нет ниже порога и с неизвестным покрытием).", "فہرست کے لیے کوئی فرد نہیں (حد سے کم یا نامعلوم کوریج والا کوئی نہیں)۔", "Keine Individuen aufzulisten (keine unter der Schwelle oder mit unbekannter Abdeckung).", "一覧にする個体はありません（しきい値未満やカバレッジ不明の個体はありません）。", "나열할 개체가 없습니다(임계값 미만이거나 커버리지를 모르는 개체 없음).", "Tidak ada individu untuk didaftar (tidak ada yang di bawah ambang atau cakupannya tidak diketahui).")
+add_tr("k7_apply", "Uygula", "Apply", "应用", "लागू करें", "Aplicar", "Appliquer", "تطبيق", "প্রয়োগ করুন", "Aplicar", "Применить", "لاگو کریں", "Anwenden", "適用", "적용", "Terapkan")
+add_tr("k7_in", "Modelde", "In model", "在模型中", "मॉडल में", "En el modelo", "Dans le modèle", "في النموذج", "মডেলে", "No modelo", "В модели", "ماڈل میں", "Im Modell", "モデルに含む", "모델에 포함", "Dalam model")
+add_tr("k7_sel_apply", "Seçimi uygula", "Apply selection", "应用选择", "चयन लागू करें", "Aplicar selección", "Appliquer la sélection", "تطبيق التحديد", "নির্বাচন প্রয়োগ করুন", "Aplicar seleção", "Применить выбор", "انتخاب لاگو کریں", "Auswahl anwenden", "選択を適用", "선택 적용", "Terapkan pilihan")
+add_tr("k7_sel_hint", "İşaretli bireylerle <etiket>_selected alt küme etiketi kurulur; pencere bir kutudan açıldıysa o kutuda etiketin yerine geçer.", "A subset label <label>_selected is created from the ticked individuals; if the window was opened from a box, it replaces the label in that box.", "用勾选的个体建立子集标签 <标签>_selected；若窗口是从某个框打开的，则在该框中替换该标签。", "चुने गए व्यक्तियों से उपसमुच्चय लेबल <लेबल>_selected बनता है; यदि विंडो किसी बॉक्स से खोली गई थी तो वह उस बॉक्स में लेबल की जगह लेता है।", "Con los individuos marcados se crea una etiqueta subconjunto <etiqueta>_selected; si la ventana se abrió desde una casilla, sustituye a la etiqueta en esa casilla.", "Une étiquette sous-ensemble <étiquette>_selected est créée avec les individus cochés ; si la fenêtre a été ouverte depuis une case, elle remplace l'étiquette dans cette case.", "تُنشأ تسمية جزئية <التسمية>_selected من الأفراد المحددين؛ وإذا فُتحت النافذة من مربع فإنها تحل محل التسمية في ذلك المربع.", "টিক দেওয়া ব্যক্তিদের নিয়ে উপসেট লেবেল <লেবেল>_selected তৈরি হয়; উইন্ডোটি কোনো বাক্স থেকে খোলা হলে সেই বাক্সে লেবেলের জায়গা নেয়।", "Um rótulo subconjunto <rótulo>_selected é criado com os indivíduos marcados; se a janela foi aberta a partir de uma caixa, ele substitui o rótulo nessa caixa.", "Из отмеченных индивидов создаётся метка-подмножество <метка>_selected; если окно открыто из поля, она заменяет метку в этом поле.", "نشان زد افراد سے ذیلی لیبل <لیبل>_selected بنتا ہے؛ اگر ونڈو کسی خانے سے کھولی گئی تھی تو یہ اس خانے میں لیبل کی جگہ لیتا ہے۔", "Aus den angehakten Individuen wird ein Teilmengen-Label <Label>_selected erstellt; wurde das Fenster aus einem Feld geöffnet, ersetzt es dort das Label.", "チェックした個体から部分集合ラベル <ラベル>_selected を作成します。ウィンドウを欄から開いた場合は、その欄でラベルと置き換えます。", "체크한 개체로 부분집합 레이블 <레이블>_selected를 만듭니다. 창을 어떤 칸에서 열었다면 그 칸에서 레이블을 대체합니다.", "Label subset <label>_selected dibuat dari individu yang dicentang; jika jendela dibuka dari sebuah kotak, label itu digantikan di kotak tersebut.")
+add_tr("k7_done", "%s etiketi kuruldu: %d birey.", "Label %s created: %d individual(s).", "已建立标签 %s：%d 个个体。", "लेबल %s बनाया गया: %d व्यक्ति।", "Etiqueta %s creada: %d individuos.", "Étiquette %s créée : %d individu(s).", "أُنشئت التسمية %s: %d فردًا.", "লেবেল %s তৈরি হয়েছে: %d ব্যক্তি।", "Rótulo %s criado: %d indivíduo(s).", "Создана метка %s: %d индивидов.", "لیبل %s بن گیا: %d افراد۔", "Label %s erstellt: %d Individuen.", "ラベル %s を作成しました：%d 個体。", "레이블 %s를 만들었습니다: 개체 %d개.", "Label %s dibuat: %d individu.")
+add_tr("k7_reuse", "%s etiketi zaten aynı bireylerle var; o kullanıldı (%d birey).", "Label %s already exists with the same individuals; it was used (%d individual(s)).", "标签 %s 已以相同个体存在，已使用该标签（%d 个个体）。", "लेबल %s इन्हीं व्यक्तियों के साथ पहले से है; उसी का उपयोग हुआ (%d व्यक्ति)।", "La etiqueta %s ya existe con los mismos individuos; se usó esa (%d individuos).", "L'étiquette %s existe déjà avec les mêmes individus ; elle a été utilisée (%d individu(s)).", "التسمية %s موجودة بالأفراد أنفسهم؛ استُخدمت (%d فردًا).", "লেবেল %s একই ব্যক্তিদের নিয়ে আগে থেকেই আছে; সেটিই ব্যবহার হয়েছে (%d ব্যক্তি)।", "O rótulo %s já existe com os mesmos indivíduos; ele foi usado (%d indivíduo(s)).", "Метка %s с теми же индивидами уже есть; использована она (%d индивидов).", "لیبل %s انہی افراد کے ساتھ پہلے سے موجود ہے؛ وہی استعمال ہوا (%d افراد)۔", "Label %s mit denselben Individuen gibt es bereits; es wurde verwendet (%d Individuen).", "同じ個体のラベル %s が既にあるため、それを使用しました（%d 個体）。", "같은 개체로 된 레이블 %s가 이미 있어 그것을 사용했습니다(개체 %d개).", "Label %s dengan individu yang sama sudah ada; label itu dipakai (%d individu).")
+add_tr("k7_nochg", "Bütün bireyler seçili; değişiklik yok.", "All individuals are selected; nothing changed.", "已选中全部个体；无变化。", "सभी व्यक्ति चुने हुए हैं; कोई बदलाव नहीं।", "Todos los individuos están seleccionados; sin cambios.", "Tous les individus sont sélectionnés ; aucun changement.", "جميع الأفراد محددون؛ لا تغيير.", "সব ব্যক্তি নির্বাচিত; কোনো পরিবর্তন নেই।", "Todos os indivíduos estão selecionados; nada mudou.", "Выбраны все индивиды; изменений нет.", "تمام افراد منتخب ہیں؛ کوئی تبدیلی نہیں۔", "Alle Individuen sind ausgewählt; keine Änderung.", "すべての個体が選択されています。変更はありません。", "모든 개체가 선택되어 있어 변경이 없습니다.", "Semua individu terpilih; tidak ada perubahan.")
+add_tr("k7_empty", "%s etiketinde birey kalmıyor; uygulanmadı.", "No individuals would remain in label %s; not applied.", "标签 %s 中将不剩任何个体；未应用。", "लेबल %s में कोई व्यक्ति नहीं बचेगा; लागू नहीं किया गया।", "No quedaría ningún individuo en la etiqueta %s; no se aplicó.", "Il ne resterait aucun individu dans l'étiquette %s ; non appliqué.", "لن يبقى أي فرد في التسمية %s؛ لم يُطبَّق.", "লেবেল %s-এ কোনো ব্যক্তি থাকবে না; প্রয়োগ করা হয়নি।", "Não restaria nenhum indivíduo no rótulo %s; não aplicado.", "В метке %s не останется индивидов; не применено.", "لیبل %s میں کوئی فرد باقی نہیں رہے گا؛ لاگو نہیں کیا گیا۔", "Im Label %s bliebe kein Individuum; nicht angewendet.", "ラベル %s に個体が残らないため、適用しませんでした。", "레이블 %s에 남는 개체가 없어 적용하지 않았습니다.", "Tidak ada individu yang tersisa di label %s; tidak diterapkan.")
+add_tr("k7_pick", "Önce birey işaretleyin.", "Tick individuals first.", "请先勾选个体。", "पहले व्यक्तियों को चुनें।", "Marque primero individuos.", "Cochez d'abord des individus.", "حدّد الأفراد أولًا.", "আগে ব্যক্তিদের টিক দিন।", "Marque indivíduos primeiro.", "Сначала отметьте индивидов.", "پہلے افراد پر نشان لگائیں۔", "Haken Sie zuerst Individuen an.", "先に個体をチェックしてください。", "먼저 개체를 체크하세요.", "Centang individu terlebih dahulu.")
+add_tr("k7_unk", "kapsam bilinmiyor", "coverage unknown", "覆盖度未知", "कवरेज अज्ञात", "cobertura desconocida", "couverture inconnue", "التغطية غير معروفة", "কভারেজ অজানা", "cobertura desconhecida", "покрытие неизвестно", "کوریج نامعلوم", "Abdeckung unbekannt", "カバレッジ不明", "커버리지 알 수 없음", "cakupan tidak diketahui")
+add_tr("k5_live_unk", "Left/Right'ta %d bireyin kapsamı bilinmiyor (süzülmez).", "Coverage of %d individual(s) in Left/Right is unknown (not filtered).", "Left/Right 中有 %d 个个体覆盖度未知（不过滤）。", "Left/Right में %d व्यक्तियों का कवरेज अज्ञात है (फ़िल्टर नहीं होगा)।", "Se desconoce la cobertura de %d individuos en Left/Right (no se filtran).", "La couverture de %d individu(s) dans Left/Right est inconnue (non filtrés).", "تغطية %d فردًا في Left/Right غير معروفة (لا تُصفّى).", "Left/Right-এ %d জন ব্যক্তির কভারেজ অজানা (ফিল্টার হবে না)।", "A cobertura de %d indivíduo(s) em Left/Right é desconhecida (não filtrados).", "Покрытие %d индивидов в Left/Right неизвестно (не фильтруются).", "Left/Right میں %d افراد کی کوریج نامعلوم ہے (فلٹر نہیں ہوں گے)۔", "Die Abdeckung von %d Individuen in Left/Right ist unbekannt (nicht gefiltert).", "Left/Right の %d 個体はカバレッジ不明です（除外されません）。", "Left/Right의 개체 %d개는 커버리지를 알 수 없습니다(걸러지지 않음).", "Cakupan %d individu di Left/Right tidak diketahui (tidak disaring).")
+add_tr("k5_card_unk", "kapsamı bilinmeyen %d birey süzülmedi", "%d individual(s) with unknown coverage were not filtered", "%d 个覆盖度未知的个体未被过滤", "अज्ञात कवरेज वाले %d व्यक्ति फ़िल्टर नहीं हुए", "%d individuos con cobertura desconocida no se filtraron", "%d individu(s) de couverture inconnue n'ont pas été filtrés", "لم يُصفَّ %d فردًا تغطيتهم غير معروفة", "অজানা কভারেজের %d জন ব্যক্তি ফিল্টার হননি", "%d indivíduo(s) com cobertura desconhecida não foram filtrados", "%d индивидов с неизвестным покрытием не отфильтрованы", "نامعلوم کوریج والے %d افراد فلٹر نہیں ہوئے", "%d Individuen mit unbekannter Abdeckung wurden nicht gefiltert", "カバレッジ不明の %d 個体は除外されていません", "커버리지를 모르는 개체 %d개는 걸러지지 않았습니다", "%d individu dengan cakupan tidak diketahui tidak disaring")
+add_tr("k5_unk_warn", "Kapsam hesabı sürüyor: Left/Right'ta %d bireyin kapsamı henüz bilinmiyor, bu koşuda süzülmeyecek. Hesap koşudan sonra kaldığı yerden devam edecek.", "The coverage calculation is still running: the coverage of %d individual(s) in Left/Right is not known yet; they will not be filtered in this run. The calculation continues from where it stopped after the run.", "覆盖度计算仍在进行：Left/Right 中 %d 个个体的覆盖度尚不清楚，本次运行不会过滤它们。运行结束后计算将从中断处继续。", "कवरेज गणना अभी चल रही है: Left/Right में %d व्यक्तियों का कवरेज अभी पता नहीं है; इस रन में उन्हें फ़िल्टर नहीं किया जाएगा। रन के बाद गणना वहीं से जारी रहेगी।", "El cálculo de cobertura sigue en curso: aún no se conoce la cobertura de %d individuos en Left/Right; no se filtrarán en esta ejecución. El cálculo continuará desde donde se detuvo tras la ejecución.", "Le calcul de couverture est en cours : la couverture de %d individu(s) dans Left/Right n'est pas encore connue ; ils ne seront pas filtrés dans cette exécution. Le calcul reprendra là où il s'est arrêté après l'exécution.", "حساب التغطية ما زال جاريًا: تغطية %d فردًا في Left/Right غير معروفة بعد؛ لن يُصفَّوا في هذا التشغيل. سيستأنف الحساب من حيث توقف بعد التشغيل.", "কভারেজ গণনা এখনও চলছে: Left/Right-এ %d জন ব্যক্তির কভারেজ এখনও জানা নেই; এই রানে তাদের ফিল্টার করা হবে না। রানের পরে গণনা যেখানে থেমেছিল সেখান থেকে চলবে।", "O cálculo de cobertura ainda está em andamento: a cobertura de %d indivíduo(s) em Left/Right ainda não é conhecida; eles não serão filtrados nesta execução. O cálculo continua de onde parou após a execução.", "Расчёт покрытия ещё идёт: покрытие %d индивидов в Left/Right пока неизвестно; в этом запуске они не будут отфильтрованы. После запуска расчёт продолжится с места остановки.", "کوریج کا حساب ابھی جاری ہے: Left/Right میں %d افراد کی کوریج ابھی معلوم نہیں؛ اس رن میں وہ فلٹر نہیں ہوں گے۔ رن کے بعد حساب وہیں سے جاری رہے گا۔", "Die Abdeckungsberechnung läuft noch: Die Abdeckung von %d Individuen in Left/Right ist noch unbekannt; sie werden in diesem Lauf nicht gefiltert. Nach dem Lauf setzt die Berechnung dort fort, wo sie stand.", "カバレッジ計算はまだ実行中です。Left/Right の %d 個体はカバレッジがまだ分からないため、この実行では除外されません。実行後、計算は中断した所から続きます。", "커버리지 계산이 아직 진행 중입니다. Left/Right의 개체 %d개는 커버리지를 아직 알 수 없어 이번 실행에서는 걸러지지 않습니다. 실행이 끝나면 계산은 멈춘 곳에서 이어집니다.", "Perhitungan cakupan masih berjalan: cakupan %d individu di Left/Right belum diketahui; mereka tidak disaring pada proses ini. Perhitungan dilanjutkan dari titik berhentinya setelah proses selesai.")
+add_tr("k5_def", "Kapsam: aktif panelle uyumlu, bireyde çağrılmış otozomal SNP sayısı. Bir modelin kullandığı SNP sayısı bundan farklıdır ve sonuçta \"SNP Used\" olarak yazılır.", "Coverage: the number of autosomal SNPs that are called in the individual and compatible with the active panel. The number of SNPs a model actually uses is a different figure, reported as \"SNP Used\" in the results.", "覆盖度：该个体中已检出且与当前面板兼容的常染色体 SNP 数。模型实际使用的 SNP 数是另一个数值，在结果中显示为“SNP Used”。", "कवरेज: व्यक्ति में कॉल किए गए और सक्रिय पैनल के अनुकूल ऑटोसोमल SNP की संख्या। किसी मॉडल द्वारा वास्तव में उपयोग किए गए SNP की संख्या अलग होती है और परिणामों में \"SNP Used\" के रूप में दी जाती है।", "Cobertura: número de SNP autosómicos llamados en el individuo y compatibles con el panel activo. El número de SNP que un modelo utiliza realmente es otra cifra y aparece como \"SNP Used\" en los resultados.", "Couverture : nombre de SNP autosomiques appelés chez l'individu et compatibles avec le panel actif. Le nombre de SNP réellement utilisés par un modèle est un autre chiffre, indiqué sous « SNP Used » dans les résultats.", "التغطية: عدد مواقع SNP الجسمية المُستدعاة لدى الفرد والمتوافقة مع اللوحة النشطة. أما عدد مواقع SNP التي يستخدمها النموذج فعليًا فهو رقم مختلف ويظهر في النتائج باسم \"SNP Used\".", "কভারেজ: ব্যক্তির মধ্যে কল করা এবং সক্রিয় প্যানেলের সঙ্গে সামঞ্জস্যপূর্ণ অটোসোমাল SNP-এর সংখ্যা। কোনো মডেল প্রকৃতপক্ষে যত SNP ব্যবহার করে তা আলাদা সংখ্যা এবং ফলাফলে \"SNP Used\" হিসেবে দেখানো হয়।", "Cobertura: número de SNPs autossômicos chamados no indivíduo e compatíveis com o painel ativo. O número de SNPs que um modelo realmente usa é outro valor, informado como \"SNP Used\" nos resultados.", "Покрытие: число аутосомных SNP, определённых у индивида и совместимых с активной панелью. Число SNP, реально используемых моделью, — другая величина; в результатах она указана как «SNP Used».", "کوریج: فرد میں کال کیے گئے اور فعال پینل سے ہم آہنگ آٹوسومل SNP کی تعداد۔ کسی ماڈل کے حقیقتاً استعمال کردہ SNP کی تعداد ایک الگ عدد ہے جو نتائج میں \"SNP Used\" کے طور پر درج ہوتی ہے۔", "Abdeckung: Anzahl der autosomalen SNPs, die beim Individuum aufgerufen und mit dem aktiven Panel kompatibel sind. Die Anzahl der SNPs, die ein Modell tatsächlich verwendet, ist ein anderer Wert und steht in den Ergebnissen als „SNP Used“.", "カバレッジ：その個体でコールされ、現在のパネルと互換性のある常染色体 SNP の数。モデルが実際に使用する SNP 数は別の値で、結果には「SNP Used」として表示されます。", "커버리지: 해당 개체에서 호출되었고 활성 패널과 호환되는 상염색체 SNP 수. 모델이 실제로 사용하는 SNP 수는 다른 값이며 결과에 \"SNP Used\"로 표시됩니다.", "Cakupan: jumlah SNP autosomal yang terpanggil pada individu dan kompatibel dengan panel aktif. Jumlah SNP yang benar-benar dipakai sebuah model adalah angka lain, yang dilaporkan sebagai \"SNP Used\" pada hasil.")
 add_tr("k11_scan_left", "panel taranıyor - kalan ~%s", "scanning the panel - ~%s left", "正在扫描面板 - 剩余约 %s", "पैनल स्कैन हो रहा है - ~%s शेष", "escaneando el panel - quedan ~%s", "balayage du panel - ~%s restant", "جارٍ مسح اللوحة - المتبقي ~%s", "প্যানেল স্ক্যান হচ্ছে - বাকি ~%s", "varrendo o painel - restam ~%s", "сканирование панели - осталось ~%s", "پینل اسکین ہو رہا ہے - باقی ~%s", "Panel wird gescannt - noch ~%s", "パネル走査中 - 残り約 %s", "패널 스캔 중 - 약 %s 남음", "memindai panel - sisa ~%s")
 add_tr("k11_lt1", "~1 dk'dan az", "under ~1 min", "不到约 1 分钟", "~1 मिनट से कम", "menos de ~1 min", "moins de ~1 min", "أقل من ~1 دقيقة", "~১ মিনিটের কম", "menos de ~1 min", "меньше ~1 мин", "~1 منٹ سے کم", "unter ~1 Min.", "約1分未満", "약 1분 미만", "kurang dari ~1 mnt")
 add_tr("k11_min", "~%d dk", "~%d min", "约 %d 分钟", "~%d मिनट", "~%d min", "~%d min", "~%d دقيقة", "~%d মিনিট", "~%d min", "~%d мин", "~%d منٹ", "~%d Min.", "約 %d 分", "약 %d분", "~%d mnt")
@@ -7198,7 +7458,7 @@ build_ui <- function(lang = "tr") {
   # NOT: page_navbar tam bir SAYFA uretir; uiOutput icine gomulemez.
   # Sayfa-ici esdegeri navset_bar kullaniliyor (ayni nav_panel API'si).
   navset_bar(
-    title = tags$span(tags$strong("qpAdm Studio v6.8"),
+    title = tags$span(tags$strong("qpAdm Studio v6.9"),
                       tags$small(" by mozy70", class = "ms-1", style = "opacity:.65;font-weight:400;")),
     id = "main_nav", fillable = FALSE,
     header = tagList(if (is_rtl(lang)) tags$style(HTML("body{direction:rtl;} .navbar{direction:rtl;}")) else NULL,
@@ -7270,7 +7530,17 @@ build_ui <- function(lang = "tr") {
           input_switch("panel_use", tr("panel_use_pool"), value = TRUE),
           hint(tr("panel_wide_warn")),
           actionButton("panel_build", tr("panel_build"), class = "btn-primary w-100", icon = icon("cubes")),
-          actionButton("panel_stop", tr("stop"), class = "btn-outline-danger w-100 mt-2", icon = icon("stop"))),
+          actionButton("panel_stop", tr("stop"), class = "btn-outline-danger w-100 mt-2", icon = icon("stop")),
+          # v6.9 (B1, B7): bellek butcesi ve onbellek disk siniri
+          tags$hr(), div(class = "fw-bold mb-1", tr("mem_title")),
+          radioButtons("mem_mode", tr("mem_mode"), choices = stats::setNames(c("auto", "manual"), c(tr("mem_auto"), tr("mem_manual"))), selected = "auto", inline = TRUE),
+          conditionalPanel("input.mem_mode == 'manual'", numericInput("mem_gb", tr("mem_gb"), 2, min = 0.5, max = 4096, step = 0.5)),
+          div(class = "small text-muted mb-2", textOutput("mem_auto_txt", inline = TRUE)),
+          hint(tr("mem_hint")),
+          numericInput("cache_gb", tr("cache_gb"), 8, min = 1, max = 100000, step = 1),
+          hint(tr("cache_hint")),
+          numericInput("scan_min", tr("scan_min"), 5, min = 0, max = 100000, step = 1),   # v6.9 (B3 c)
+          hint(tr("scan_hint"))),
         card(full_screen = TRUE, card_header(tr("panel_status")),
           card_body(uiOutput("panel_progress_ui"), uiOutput("panel_status_ui"),
             tags$hr(), div(class = "fw-bold mb-1", tr("panel_list")), DTOutput("panel_table")))
@@ -7340,7 +7610,7 @@ build_ui <- function(lang = "tr") {
             div(class = "d-grid gap-2",
               actionButton("run_true", tr("run_allsnps_true"), class = "btn-warning", icon = icon("bolt"))),
             div(class = "mt-2", title = tr("kin_switch_hint"), input_switch("kin_on", tr("kin_switch"), value = FALSE)),   # v6.8 (K10)
-            div(class = "mt-2", numericInput("cov_min", tr("k5_min"), value = 0, min = 0, step = 10000, width = "100%"),   # v6.8 (K5): kapsam esigi + cikarma anahtari
+            div(class = "mt-2", title = tr("k5_def"), numericInput("cov_min", tr("k5_min"), value = 0, min = 0, step = 10000, width = "100%"),   # v6.8 (K5): kapsam esigi + cikarma anahtari
               input_switch("cov_drop", tr("k5_drop"), value = FALSE), uiOutput("k5_live")),
             tags$hr(class = "my-2"),
             input_switch("enable_false", tr("enable_false_switch"), value = FALSE),
@@ -7851,7 +8121,7 @@ build_ui <- function(lang = "tr") {
             tags$li(tr("help_c1")), tags$li(tr("help_c2")), tags$li(tr("help_c3")),
             tags$li(tr("help_c4")), tags$li(tr("help_c5"))),
           tags$hr(), h6(tr("paste_formats")), tags$pre(PASTE_EX), tags$hr(), p(tr("sel_hint")),
-          tags$hr(), p(class = "text-muted small", "qpAdm Studio v6.8 • admixtools2 GUI • by mozy70")))
+          tags$hr(), p(class = "text-muted small", "qpAdm Studio v6.9 • admixtools2 GUI • by mozy70")))
     ),
 
     nav_spacer(),
@@ -8197,7 +8467,8 @@ span.qps-ass-p{color:#2e9d4f;font-weight:600;} span.qps-ass-q{color:#b38600;font
       var op=t.closest('.option'),it=op?s.options[op.getAttribute('data-value')]:null;if(q&&it&&window.qpsScore&&!(qpsScore(q)(it)>0)){toast(K.w.ld,t);return;}}
     if(PEND&&Date.now()-PEND<15000){toast(K.w.pd,t);return;}
     if(s)REST={s:s,q:q};
-    PEND=Date.now();if(window.Shiny&&Shiny.setInputValue)Shiny.setInputValue('qps_info',{k:t.getAttribute('data-qps-k'),ctx:ctx,n:Math.random()},{priority:'event'});},true);
+    var sc=t.closest('.selectize-control'),bx=(sc&&sc.previousElementSibling&&sc.previousElementSibling.id)?sc.previousElementSibling.id:'';if(!bx){var cz=t.closest('[id^=chips_]');if(cz)bx=cz.id.replace(/^chips_/,'');}
+    PEND=Date.now();if(window.Shiny&&Shiny.setInputValue)Shiny.setInputValue('qps_info',{k:t.getAttribute('data-qps-k'),ctx:ctx,box:bx,n:Math.random()},{priority:'event'});},true);
   /* pencere kapaninca acilir liste ve arama metni yerinde; arama metni secili gelir (yeni yazilan onun yerine gecer) */
   function restore(){if(!REST||document.querySelector('.modal.show'))return;var r=REST;REST=null;if(!r.s)return;try{r.s.focus();if(r.q){r.s.setTextboxValue(r.q);if(r.s.onSearchChange)r.s.onSearchChange(r.q);r.s.lastQuery=r.q;}r.s.refreshOptions(true);r.s.open();if(r.q)r.s.$control_input[0].select();}catch(x){}}
   $(document).on('hidden.bs.modal',function(){if(REST)setTimeout(restore,350);});
@@ -8636,6 +8907,17 @@ server <- function(input, output, session) {
 
   updateSelectInput(session, "png_res", selected = defs$png_res)
   if (isTRUE(defs$def_kin)) session$onFlushed(function() update_switch("kin_on", value = TRUE), once = TRUE)   # v6.8 (K10): ilk cizimden sonra
+  # v6.9 (B1, B7): bellek butcesi ve onbellek disk siniri -- kayitli degerler, degisince kaydedilir
+  local({ dx <- defs_extra(defs); session$onFlushed(function() { if (identical(dx$mem_mode, "manual")) updateRadioButtons(session, "mem_mode", selected = "manual")
+    if (isTRUE(is.finite(dx$mem_gb) && dx$mem_gb > 0)) updateNumericInput(session, "mem_gb", value = dx$mem_gb)
+    if (isTRUE(is.finite(dx$cache_gb) && dx$cache_gb > 0)) updateNumericInput(session, "cache_gb", value = dx$cache_gb)
+    if (isTRUE(is.finite(dx$scan_min) && dx$scan_min >= 0)) updateNumericInput(session, "scan_min", value = dx$scan_min) }, once = TRUE) })
+  observeEvent(input$scan_min, { v <- suppressWarnings(as.numeric(input$scan_min)); if (!isTRUE(is.finite(v) && v >= 0)) return(); if (!isTRUE(identical(v, suppressWarnings(as.numeric(rv$defx$scan_min %||% NA))))) def_store(scan_min = v) }, ignoreInit = TRUE)   # v6.9 (B3 c)
+  observeEvent(input$mem_mode, { v <- if (identical(input$mem_mode, "manual")) "manual" else "auto"; if (!identical(v, as.character(rv$defx$mem_mode %||% "auto"))) def_store(mem_mode = v) }, ignoreInit = TRUE)
+  observeEvent(input$mem_gb, { v <- suppressWarnings(as.numeric(input$mem_gb)); if (!isTRUE(is.finite(v) && v > 0)) return(); ov <- suppressWarnings(as.numeric(rv$defx$mem_gb %||% NA))
+    if (!isTRUE(identical(v, ov))) { def_store(mem_gb = v); tm <- qps_mem_total(); if (isTRUE(v * 1e9 > 0.8 * tm)) showNotification(sprintf(tr("mem_warn80"), sprintf("%.1f GB", v), sprintf("%.1f GB", tm / 1e9)), type = "warning", duration = 10) } }, ignoreInit = TRUE)
+  observeEvent(input$cache_gb, { v <- suppressWarnings(as.numeric(input$cache_gb)); if (!isTRUE(is.finite(v) && v > 0)) return(); if (!isTRUE(identical(v, suppressWarnings(as.numeric(rv$defx$cache_gb %||% NA))))) def_store(cache_gb = v) }, ignoreInit = TRUE)
+  output$mem_auto_txt <- renderText({ lang_rv(); input$mem_mode; invalidateLater(30000); sprintf(tr("mem_auto_now"), sprintf("%.1f GB", qps_mem_budget("auto") / 1e9)) })
   observeEvent(input$kin_on, { v <- isTRUE(input$kin_on); if (!identical(v, isTRUE(rv$defx$def_kin))) def_store(def_kin = v) }, ignoreInit = TRUE)
   # v6.8 (K10): akrabalik denetimi arka plan argumani (qpAdm ve rotasyon)
   kin_arg <- function(pfx, orig) { kf <- qps_kin_bg; environment(kf) <- globalenv()
@@ -8699,10 +8981,11 @@ server <- function(input, output, session) {
   # Kosu kapisi: roles = rol adi -> degerler. Kullanilan bireysel girdiler kosunun sanal setine girer; birey kendi grubundan
   # cikar (bildirilir), butun bireyleri ayrica secilmis grup duser (block_empty = TRUE: kosu durur), ayni birey iki rolde ya da
   # iki girdide -> kosu yok (NULL). Doner list(roles, sp, vfam).
-  ind_check <- function(roles, block_empty = FALSE, notify = TRUE) {
+  # v6.9 (C8): ov = TRUE -> ayni birey denetimi ve alt kume cozumu burada (ic_resolve); qpAdm kapsam suzmesinden sonra cagirir.
+  ind_check <- function(roles, block_empty = FALSE, notify = TRUE, ov = TRUE) {
     ent <- rv$split_ent %||% SPLIT_EMPTY; vals <- unlist(roles, use.names = FALSE)
     sp <- ent[ent$VirtualLabel %in% vals, , drop = FALSE]
-    if (!nrow(sp)) return(list(roles = roles, sp = NULL, vfam = rv$vfam))
+    if (!nrow(sp)) { ic <- list(roles = roles, sp = NULL, vfam = rv$vfam); return(if (ov) ic_resolve(ic) else ic) }
     nrole <- vapply(sp$VirtualLabel, function(v) sum(vapply(roles, function(r) v %in% r, logical(1))), integer(1))
     bad <- unique(c(sp$VirtualLabel[nrole > 1], sp$VirtualLabel[sp$SampleID %in% sp$SampleID[duplicated(sp$SampleID)]]))
     if (length(bad)) { showNotification(sprintf(tr("k3_dup"), paste(bad, collapse = ", ")), type = "error", duration = NULL); return(NULL) }
@@ -8716,10 +8999,25 @@ server <- function(input, output, session) {
         } else notes <- c(notes, sprintf(tr("k3_less"), L, r, length(out))) }
       roles[[r]] <- v[keep] }
     if (notify && length(notes)) showNotification(HTML(paste(htmltools::htmlEscape(notes), collapse = "<br>")), type = "warning", duration = 15)
-    list(roles = roles, sp = sp, vfam = split_vfam(rv$vfam, sp))
+    ic <- list(roles = roles, sp = sp, vfam = split_vfam(rv$vfam, sp)); if (ov) ic_resolve(ic) else ic
   }
-  run_prefix <- function(ic) if (is.null(ic$sp) && !isTRUE(ic$pdm)) eff_prefix() else split_prefix(ic$vfam)   # v6.3 test: + on tanimli kurallar
-  run_vkey <- function(ic) if (is.null(ic$sp) && !isTRUE(ic$pdm)) pool_vkey() else paste0(vfam_hash(ic$vfam), "#", labfile_fp(rv$prefix))
+  # v6.9 (C8, C8b, C8c): son uyelikte (bireysel girdiler etiketinden cikmis, kapsam suzmesi drop'ta) ayni kimlik birden cok
+  # popta -> bildirim + konsol, NULL. Gecerse alt kume etiketleri kosu icin cozulur (C9; ic$sub -> kosunun kendi oneki).
+  ov_lm <- function(vf) { b <- xs_base(); vfam_apply_labels(b, vf, known = unlist(b, use.names = FALSE)) }
+  ov_text <- function(cf, roles_on = TRUE, k = 5L) { ids <- unique(cf$ID)
+    one <- function(i) { x <- cf[cf$ID == i, , drop = FALSE]; paste0(i, " \u2192 ", paste(if (roles_on) sprintf("%s (%s)", x$Label, x$Role) else x$Label, collapse = ", ")) }
+    paste0(paste(vapply(utils::head(ids, k), one, ""), collapse = "; "), if (length(ids) > k) sprintf(" (+%d)", length(ids) - k) else "") }
+  ov_notify <- function(cf, roles_on = TRUE, pre = "") { txt <- ov_text(cf, roles_on)
+    showNotification(paste0(pre, sprintf(tr("ov_block"), txt)), type = "error", duration = NULL)
+    console_add(sprintf("[%s] %srun not started: the same individual is in more than one population: %s", format(Sys.time(), "%H:%M:%S"), pre, gsub("\u2192", "->", txt, fixed = TRUE))) }
+  # panelin .fam'inda yinelenen IID (ayni kimlik iki satirda, iki etikette): ayri bireyler; C8 saymaz (ek setli kosuda xs_pan_dupiid)
+  ov_pdup <- function() { b <- unlist(isolate(rv$base_labelmap), use.names = FALSE); unique(b[duplicated(b)]) }
+  ic_resolve <- function(ic, drop = character(0), pre = "") { cf <- vfam_overlap(ic$roles, ov_lm(ic$vfam), c(drop, ov_pdup()))
+    if (!is.null(cf)) { ov_notify(cf, length(ic$roles) > 1L && !identical(names(ic$roles), "pops"), pre); return(NULL) }
+    pops <- unique(unlist(ic$roles, use.names = FALSE)); vf <- ic$vfam
+    ic$sub <- isTRUE(any(vfam_is_sub(vf) & vf$VirtualLabel %in% pops)); ic$vfam <- vfam_run(vf, pops); ic }
+  run_prefix <- function(ic) if (is.null(ic$sp) && !isTRUE(ic$pdm) && !isTRUE(ic$sub)) eff_prefix() else split_prefix(ic$vfam)   # v6.3 test: + on tanimli kurallar; v6.9 (C9): alt kume etiketi
+  run_vkey <- function(ic) if (is.null(ic$sp) && !isTRUE(ic$pdm) && !isTRUE(ic$sub)) pool_vkey() else paste0(vfam_hash(ic$vfam), "#", labfile_fp(rv$prefix))
   set_sel <- function(id, sel, base = NULL) updateSelectizeInput(session, id, choices = if (identical(id, "target")) tgt_choices(rv$labels) else rv$labels, selected = sel, server = TRUE,
     merge = if (!is.null(base)) list(base = base))   # v6.8 S7: base verilirse ekleme / donusum (kutunun o anki icerigine)
 
@@ -8800,7 +9098,7 @@ server <- function(input, output, session) {
   # =========================================================================
   # v5.9 karar 9: havuz anahtari = sanal kurallarin ozeti + setin etiket dosyasi
   # parmak izi. Etiket dosyasi degisince eski havuz BULUNMAZ (bayat f2 korumasi).
-  pool_vkey <- function() paste0(vfam_hash(rv$vfam), "#", labfile_fp(rv$prefix))
+  pool_vkey <- function() paste0(vfam_hash(vfam_mv(rv$vfam)), "#", labfile_fp(rv$prefix))   # v6.9 (C9): alt kume satirlari havuz anahtarina girmez
   # v6.2 (Ek): havuz icerik baglami. vf = kosunun sanal kurallari (bireysel girdiler dahil). lm her seferinde setin kendi
   # etiketlerinden yeniden kurulur (rv$labelmap ile ayni kural: vfam_apply_labels).
   pool_ctx <- function(vf = rv$vfam) list(orig = if (is.null(rv$prefix)) NULL else normalizePath(rv$prefix, mustWork = FALSE),
@@ -8842,7 +9140,7 @@ server <- function(input, output, session) {
   # Gecerli prefix: sanal kural varsa gecici prefix, yoksa orijinal.
   eff_prefix <- function() {
     if (is.null(rv$prefix)) return(NULL)
-    if (!nrow(rv$vfam)) return(rv$prefix)
+    if (!nrow(vfam_mv(rv$vfam))) return(rv$prefix)   # v6.9 (C9)
     tryCatch({
       bd <- vfam_base_dir(rv$prefix, CACHE_BASE)   # once genotiple AYNI klasor -> hard link calisir
       p <- build_vfam_prefix(rv$prefix, rv$vfam, bd, allow_copy = isTRUE(input$vfam_allow_copy))
@@ -8907,7 +9205,7 @@ server <- function(input, output, session) {
     origlab <- vapply(ids, function(i) { hit <- names(orig)[vapply(orig, function(v) i %in% v, logical(1))]
       if (length(hit)) hit[1] else NA_character_ }, character(1))
     cur <- rv$vfam
-    cur <- cur[!cur$SampleID %in% ids, , drop = FALSE]
+    cur <- cur[!(cur$SampleID %in% ids & !vfam_is_sub(cur)), , drop = FALSE]   # v6.9 (C9): alt kume etiketleri kalir
     if (!"Source" %in% names(cur)) cur$Source <- if (nrow(cur)) "manual" else character(0)
     newv <- rbind(cur, data.frame(SampleID = ids, VirtualLabel = gname, OriginalLabel = origlab, Source = "manual", stringsAsFactors = FALSE))
     vfam_try(newv, notify = TRUE, done = function() {
@@ -9215,9 +9513,9 @@ server <- function(input, output, session) {
 
   # v6.8 (K11 a): harici dosyalarin onbellekte olmayan panel bireyleri bir sonraki taramaya bir kerelik sure ekler
   k11_act_note <- function() { if (!length(xs_ok_sets())) return(invisible(NULL)); pan <- tryCatch(xs_panel(), error = function(e) NULL); if (is.null(pan) || !k11_snpmajor(pan)) return(invisible(NULL))
-    un <- k11_uncached(k11_extra_ids(), pan); if (!length(un)) return(invisible(NULL)); sec <- k11_rates(nrow(pan$snp))$c1 * length(un)
-    console_add(sprintf("[%s] individual cache: %d panel individual(s) of the external label files / virtual labels are not cached yet; the next panel scan adds ~%.0f s once", format(Sys.time(), "%H:%M:%S"), length(un), sec))
-    if (sec >= 60) showNotification(sprintf(tr("k11_act"), length(un), k11_dk(sec)), type = "message", duration = 12)
+    un <- k11_uncached(k11_extra_ids(), pan); if (!length(un)) return(invisible(NULL)); ft <- k11_fit(k11_extra_groups(), character(0), pan); sec <- k11_rates(nrow(pan$snp))$c1 * ft$x   # v6.9 (B3, B8): disk sinirina gore
+    console_add(sprintf("[%s] individual cache: %d panel individual(s) of the external label files / virtual labels are not cached yet; the next panel scan adds %d of them (disk budget %.1f GB, time limit %s min), ~%.0f s once", format(Sys.time(), "%H:%M:%S"), length(un), ft$x, qps_cache_max(isolate(rv$defx$cache_gb)) / 1e9, format(qps_scan_min(isolate(rv$defx$scan_min))), sec))
+    if (sec >= 60) showNotification(if (ft$x < length(un)) sprintf(tr("k11_act2"), length(un), ft$x, k11_dk(sec)) else sprintf(tr("k11_act"), length(un), k11_dk(sec)), type = "message", duration = 12)
     invisible(NULL) }
   # Aktiflestirince: harici eslemeyi sanal etiket kurallarina cevir
   observeEvent(input$ext_active, safe_run({
@@ -9235,7 +9533,7 @@ server <- function(input, output, session) {
       # satirlar kural olmaz ama o bireylerdeki elle kurallar yine kalkar: harici
       # dosya kendi bireyleri icin son soz sahibidir (eski davranisla ayni sonuc).
       chg <- use[use$Status == "CONFLICT", , drop = FALSE]
-      manual <- rv$vfam[!rv$vfam$SampleID %in% use$SampleID, , drop = FALSE]  # elle kurallar oncelikli degil: harici uygulanir
+      manual <- rv$vfam[!(rv$vfam$SampleID %in% use$SampleID & !vfam_is_sub(rv$vfam)), , drop = FALSE]  # elle kurallar oncelikli degil: harici uygulanir; v6.9 (C9): alt kume etiketleri kalir
       if (!nrow(chg) && nrow(manual) == nrow(rv$vfam)) { showNotification(tr("ext_all_same"), type = "message", duration = 8)
         update_switch("ext_active", value = FALSE); return() }
       add <- data.frame(SampleID = chg$SampleID, VirtualLabel = chg$ExternalLabel, OriginalLabel = chg$OriginalLabel, Source = rep("ext", nrow(chg)), stringsAsFactors = FALSE)
@@ -9494,7 +9792,7 @@ server <- function(input, output, session) {
     s <- adv_set(); fl <- s$Label[match(p$SampleID, s$SampleID)]
     back <- p$Guncel == fl                                  # orijinal etiketine donen: kural kalkar
     v <- rv$vfam; if (!"Source" %in% names(v)) v$Source <- if (nrow(v)) "manual" else character(0)
-    v <- v[!v$SampleID %in% p$SampleID, , drop = FALSE]
+    v <- v[!(v$SampleID %in% p$SampleID & !vfam_is_sub(v)), , drop = FALSE]   # v6.9 (C9): alt kume etiketleri kalir
     add <- p[!back, , drop = FALSE]
     if (nrow(add)) v <- rbind(v, data.frame(SampleID = add$SampleID, VirtualLabel = add$Guncel, OriginalLabel = fl[!back], Source = rep("adv", nrow(add)), stringsAsFactors = FALSE))
     vfam_try(v, done = function() { rv$adv_edit_p <- adv_nil
@@ -10254,7 +10552,7 @@ server <- function(input, output, session) {
       status = vapply(xs, function(x) x$status, ""), ind = vapply(xs, function(x) as.integer(x$n_ind %||% 0L), 0L),
       snp = vapply(xs, function(x) suppressWarnings(as.numeric(x$kit$called_auto %||% NA)), 0), file = vapply(xs, function(x) as.character(x$kit$raw_name %||% basename(x$prefix)), ""),
       note = vapply(xs, function(x) xs_why_text(x$why[1]), ""), stringsAsFactors = FALSE)
-    dt <- datatable(df, rownames = FALSE, escape = setdiff(names(df), "labels"), filter = "top", selection = "multiple", class = "compact stripe hover",
+    dt <- datatable(df, rownames = FALSE, escape = -which(names(df) == "labels"), filter = "top", selection = "multiple", class = "compact stripe hover",   # v6.9: ad degil sira (DT adlari colnames basliklarinda arar)
       colnames = c(tr("k4_c_set"), tr("k4_c_labels"), tr("k4_c_status"), tr("xs_ind"), "SNP", tr("k4_c_file"), tr("k4_c_note")), options = list(pageLength = 10, scrollX = TRUE, dom = "ftip"))
     DT::formatStyle(dt, "status", backgroundColor = DT::styleEqual(c("green", "yellow", "red"), c("#d4edda", "#fff3cd", "#f8d7da")))
   }, server = TRUE)
@@ -10301,7 +10599,9 @@ server <- function(input, output, session) {
     us <- names(xm)
     bs <- lapply(us, function(n) { x <- sets[[n]]; list(name = x$name, prefix = x$prefix, sig = x$sig, type = x$type %||% "plink", ploidy = x$ploidy, vcf_gp = if (identical(x$kit$format_code, "vcf")) (x$kit$vcf_gp %||% "?") else NULL, merged = identical(x$kit$format_code, "merged"), map = lapply(xm[[n]], function(ids) unname(x$raw[ids])), ren = x$ren) })   # v6.6: type, ploidy; v6.8 (K9): ren
     lmk <- m[pops]; for (n in us) for (p in names(xm[[n]])) lmk[[p]] <- c(lmk[[p]], paste0("\u0002xset:", sets[[n]]$sig))
-    list(bg = list(panel = pan$prefix, panel_type = pan$type, panel_sig = pan$sig, pmap = pm, sets = bs, ind_extra = k11_extra_ids(setdiff(unlist(pm, use.names = FALSE), character(0)))),   # v6.8 (K11)
+    list(bg = list(panel = pan$prefix, panel_type = pan$type, panel_sig = pan$sig, pmap = pm, sets = bs, ind_extra = k11_extra_groups(unlist(pm, use.names = FALSE)),   # v6.8 (K11); v6.9 (B4): etiket gruplari
+                   cache_max = qps_cache_max(isolate(rv$defx$cache_gb)), mem_budget = mem_budget_now(),   # v6.9 (G1, B1, B7)
+                   scan_sec = 60 * qps_scan_min(isolate(rv$defx$scan_min)), scan_rate = k11_rates(nrow(pan$snp))$c1),   # v6.9 (B3 c)
          vsuf = xs_vsuf(vapply(us, function(n) sets[[n]]$sig, ""), unlist(lapply(xm, names), use.names = FALSE), lmk),   # v6.4 (madde 2)
          lm = m[intersect(pops, names(m))], lm_key = lmk, xpops = unlist(lapply(xm, names), use.names = FALSE), used = us)
   }
@@ -10309,11 +10609,25 @@ server <- function(input, output, session) {
   k11_extra_ids <- function(skip = character(0)) { pid <- unlist(isolate(rv$base_labelmap), use.names = FALSE)
     e <- c(if (isTRUE(isolate(input$ext_active)) && !is.null(isolate(rv$ext_map))) as.character(isolate(rv$ext_map)$SampleID), as.character(isolate(rv$vfam)$SampleID %||% character(0)))
     setdiff(intersect(unique(e), pid), skip) }
+  # v6.9 (B4): ayni bireyler etiket gruplari halinde -- once sanal etiketler (Set Yonetimi sirasiyla), sonra etkin harici
+  # dosyanin etiketleri kucukten buyuge; bir birey ilk grubunda
+  k11_extra_groups <- function(skip = character(0)) { pid <- unlist(isolate(rv$base_labelmap), use.names = FALSE); vf <- isolate(rv$vfam); seen <- as.character(skip); out <- list()
+    if (!is.null(vf) && nrow(vf)) for (g in unique(as.character(vf$VirtualLabel))) { u <- setdiff(intersect(unique(as.character(vf$SampleID[vf$VirtualLabel == g])), pid), seen); if (length(u)) { out[[length(out) + 1L]] <- u; seen <- c(seen, u) } }
+    em <- if (isTRUE(isolate(input$ext_active))) isolate(rv$ext_map) else NULL
+    if (!is.null(em) && nrow(em)) { gl <- lapply(split(as.character(em$SampleID), as.character(em$Label)), function(u) setdiff(intersect(unique(u), pid), seen)); gl <- gl[lengths(gl) > 0]
+      for (u in gl[order(lengths(gl))]) { u <- setdiff(u, seen); if (length(u)) { out[[length(out) + 1L]] <- u; seen <- c(seen, u) } } }
+    out }
+  # v6.9 (B3, B8): disk sinirina gore bir sonraki taramaya girecek ek birey sayisi (arka plandaki secimin aynisi)
+  k11_ctot <- local({ t0 <- 0; v <- 0; function() { if (as.numeric(Sys.time()) - t0 > 10) { fl <- list.files(XS_CACHE_DIR, "^((afs|snp)_.*\\.rds|ind_.*\\.bin)$", full.names = TRUE); v <<- sum(file.size(fl), na.rm = TRUE); t0 <<- as.numeric(Sys.time()) }; v } })
+  k11_fit <- function(groups, need_un, pan) { rl <- ceiling(nrow(pan$snp) / 4); av <- 0.75 * qps_cache_max(isolate(rv$defx$cache_gb)) - k11_ctot() - as.numeric(rl) * length(need_un); xs <- character(0); yy <- character(0)
+    ncap <- floor(60 * qps_scan_min(isolate(rv$defx$scan_min)) / k11_rates(nrow(pan$snp))$c1)   # v6.9 (B3 c): sure siniri
+    for (g in groups) { u <- k11_uncached(setdiff(g, c(need_un, xs)), pan); if (!length(u)) next; yy <- union(yy, u); if (as.numeric(rl) * length(u) <= av && length(xs) + length(u) <= ncap) { xs <- c(xs, u); av <- av - as.numeric(rl) * length(u) } }
+    list(x = length(xs), y = length(yy)) }
   # v6.8 (K11, K12): birey onbellegi dosyalari (arka plandaki ad kuraliyla ayni) ve tarama suresi kestirimi
   k11_adx <- function() tryCatch({ d <- suppressWarnings(utils::packageDescription("admixtools")); paste(as.character(d$Version), if (is.null(d$RemoteSha)) "" else as.character(d$RemoteSha)) }, error = function(e) "")
   k11_meas <- reactiveVal(NULL)   # oturumda olculen tarama: list(n, t, nsnp)
   k11_rates <- function(nsnp) { f <- nsnp / 2142271; c1 <- K11_C1_2M * f; c0 <- K11_C0_2M * f; m <- k11_meas()
-    if (!is.null(m) && isTRUE(m$n > 0) && isTRUE(m$nsnp > 0)) { c1 <- K11_C1_2M * m$nsnp / 2142271 * nsnp / m$nsnp; c0 <- max(0, m$t - c1 * m$n) * nsnp / m$nsnp }
+    if (!is.null(m) && isTRUE(m$n >= 200) && isTRUE(m$nsnp > 0)) c1 <- max(0.2 * c1, (m$t * nsnp / m$nsnp - c0) / m$n)   # v6.9 (B3 c): >= 200 bireylik olcumden birey basina sure
     list(c0 = c0, c1 = c1) }
   k11_uncached <- function(ids, pan) { if (!length(ids) || is.null(pan)) return(ids); if (!k11_snpmajor(pan)) return(character(0))
     ids[!file.exists(k12_ind_file(XS_CACHE_DIR, k12_ind_prefix(pan$sig, k11_adx()), ids))] }
@@ -10333,8 +10647,8 @@ server <- function(input, output, session) {
     kf <- function(p) file.path(XS_CACHE_DIR, paste0("afs_", digest::digest(list(v = 2L, sig = pan$sig, ids = sort(as.character(m[[p]])), adjph = aj, adx = adx), algo = "xxhash64"), ".rds"))
     miss <- pp[!file.exists(vapply(pp, kf, ""))]; if (!length(miss)) return(NULL)
     need <- unique(unlist(m[miss], use.names = FALSE)); un <- k11_uncached(need, pan); if (!length(un)) return(NULL)
-    xu <- k11_uncached(k11_extra_ids(need), pan); r <- k11_rates(nrow(pan$snp))
-    list(a = r$c0 + r$c1 * length(un), b = r$c1 * length(xu), nb = length(xu)) })
+    ft <- k11_fit(k11_extra_groups(need), un, pan); r <- k11_rates(nrow(pan$snp))   # v6.9 (B3, B8): disk sinirina gore
+    list(a = r$c0 + r$c1 * length(un), b = r$c1 * ft$x, nb = ft$x) })
   # v6.8 (K4): Target'ta birden cok ek kit hedefi -> kit basina havuz satiri (allsnps=FALSE); sure oturumda kurulan kit havuzlarindan
   k4_meas <- reactiveVal(numeric(0))
   k4_parse <- function(txt) { d <- grep("^QPS_KPOOL_DONE ", txt, value = TRUE); if (!length(d)) return(invisible(NULL)); v <- suppressWarnings(as.numeric(vapply(strsplit(d, " ", fixed = TRUE), function(z) z[3], "")))
@@ -10378,7 +10692,7 @@ server <- function(input, output, session) {
   # Birey / etiket adi gecen her yerde "i" (tarayicida tek belge duzeyi dinleyici -> input$qps_info). .anno (panel klasoru,
   # klasordeki zip'lerin ici, harici etiket olarak yuklenen .anno; secim panel kimlikleriyle en cok eslesen) ve .janno (Poseidon)
   # oturumda bir kez okunur. Kapsam: AADR panelinde .anno'nun panelin SNP setine denk dusen sutunundan; yoksa ilk gecis
-  # (arka plan, panel imzasiyla onbellek); ham kitte _kit.txt called_auto; ek PLINK / GENO setinde panelde olan SNP'lerden ilk gecis.
+  # (arka plan, panel imzasiyla onbellek); ham kitte _kit.txt called_auto; ek PLINK / GENO setinde analizin kabul kuralini (xs_align) gecen SNP'lerden ilk gecis (v6.9 H1).
   # ===========================================================================================================
   k6 <- new.env(parent = emptyenv()); k6$jn <- list(); k6$jobs <- list(); k6$failed <- character(0)
   # v6.8 S3: harita verisi pencereyle birlikte gelir (ayri cikti yok); tarayici Leaflet ile cizer
@@ -10418,14 +10732,35 @@ server <- function(input, output, session) {
   k5_cov <- reactiveVal(stats::setNames(numeric(0), character(0))); k5_pend <- reactiveVal(FALSE); k5_tick <- reactiveVal(0)
   k5_cov_file <- function(prefix, extra = "") { fs <- tryCatch(geno_fileset(prefix), error = function(e) NULL); if (is.null(fs)) return(NULL)
     gf <- if (identical(fs$type, "plink")) fs$files[["bed"]] else fs$files[["geno"]]
-    file.path(CACHE_BASE, paste0("cov_", digest::digest(list(normalizePath(gf, mustWork = FALSE), file.size(gf), as.numeric(file.mtime(gf)), file.size(fs$labfile), as.numeric(file.mtime(fs$labfile)), extra), algo = "xxhash64"), ".rds")) }
+    # v6.9 (H1): anahtarda SNP tanim dosyalarinin (.bim / .snp) boyutu + tarihi ve kural surumu ("v2": ek set kapsami xs_align
+    # kuraliyla); ek sette panelin SNP dosyasi da. Panelin kendi kapsami (kural degismedi) eski anahtarli dosyadan tasinir.
+    sf <- function(z) { f <- if (identical(z$type, "plink")) z$files[["bim"]] else z$files[["snp"]]; c(file.size(f), as.numeric(file.mtime(f))) }
+    base <- list(normalizePath(gf, mustWork = FALSE), file.size(gf), as.numeric(file.mtime(gf)), file.size(fs$labfile), as.numeric(file.mtime(fs$labfile)), extra)
+    ps <- if (nzchar(extra)) { pf <- tryCatch(geno_fileset(extra), error = function(e) NULL); if (is.null(pf)) NULL else sf(pf) } else NULL
+    nf <- file.path(CACHE_BASE, paste0("cov_", digest::digest(c(base, list("v2", sf(fs), ps)), algo = "xxhash64"), ".rds"))
+    if (!nzchar(extra) && !file.exists(nf)) { of <- file.path(CACHE_BASE, paste0("cov_", digest::digest(base, algo = "xxhash64"), ".rds")); if (file.exists(of)) try(file.copy(of, nf), silent = TRUE) }
+    nf }
   k5_panel_snp <- function() { fs <- tryCatch(geno_fileset(isolate(rv$prefix)), error = function(e) NULL); if (is.null(fs)) return(NULL); if (identical(fs$type, "plink")) fs$files[["bim"]] else fs$files[["snp"]] }
   k5_job <- function(prefix, cf, want, panel_snp, name) { if (!is.null(k6$jobs[[cf]]) || cf %in% k6$failed || isTRUE(getOption("qps.cov_off"))) return(invisible(FALSE))
-    out <- paste0(cf, ".part"); logf <- tempfile(fileext = ".log")
-    p <- tryCatch(qps_r_bg(func = qps_cov_bg, args = list(prefix = prefix, out = out, panel_snp = panel_snp, want = want), stdout = logf, stderr = "2>&1"), error = function(e) NULL)
+    out <- paste0(cf, ".part"); logf <- tempfile(fileext = ".log"); ar <- list(prefix = prefix, out = out, panel_snp = panel_snp, want = want, align = if (is.null(panel_snp)) NULL else { af <- xs_align; environment(af) <- globalenv(); af })   # v6.9 (H1)
+    if (k6_busy()) { k6$jobs[[cf]] <- list(p = NULL, out = out, cf = cf, log = logf, name = name, args = ar, paused = TRUE); k5_pend(TRUE); k5_tick(isolate(k5_tick()) + 1); return(invisible(TRUE)) }   # v6.9 (C1): analiz suruyor -> bekler
+    p <- k6_spawn(ar, logf)
     if (is.null(p)) { k6$failed <- c(k6$failed, cf); return(invisible(FALSE)) }
-    QPS_PROCS$l <- lapply(QPS_PROCS$l, function(z) { if (identical(z$p, p)) z$kind <- "aux"; z })   # onbellek isi: kapanisi bekletmez
-    k6$jobs[[cf]] <- list(p = p, out = out, cf = cf, log = logf, name = name); k5_pend(TRUE); k5_tick(isolate(k5_tick()) + 1); invisible(TRUE) }
+    k6$jobs[[cf]] <- list(p = p, out = out, cf = cf, log = logf, name = name, args = ar, paused = FALSE); k5_pend(TRUE); k5_tick(isolate(k5_tick()) + 1); invisible(TRUE) }
+  # v6.9 (C1): kapsam hesabi analiz isleri (qpAdm, rotasyon, f-istatistikleri, qpGraph, FST, panel havuzu) ve on tanimli kuyruk
+  # surerken durdurulur; bitince ayni girdiyle yeniden baslatilir, qps_cov_bg yarim dosyadan surer.
+  k6_spawn <- function(ar, logf) { p <- tryCatch(qps_r_bg(func = qps_cov_bg, args = ar, stdout = logf, stderr = "2>&1"), error = function(e) NULL)
+    if (!is.null(p)) QPS_PROCS$l <- lapply(QPS_PROCS$l, function(z) { if (identical(z$p, p)) z$kind <- "aux"; z })   # onbellek isi: kapanisi bekletmez
+    p }
+  k6_busy <- function() isolate(any(vapply(list(rv$proc, rv$rot_proc, rv$fst_proc, rv$panel_proc, rv$fs_proc, rv$qg_proc), function(p) !is.null(p) && qps_alive(p), TRUE)) || isTRUE(rv$pdmq$state %in% "running"))
+  k6_pause_tick <- function() { if (!length(k6$jobs)) return(invisible(NULL)); b <- k6_busy()
+    for (cf in names(k6$jobs)) { j <- k6$jobs[[cf]]
+      if (b && !isTRUE(j$paused)) { j$paused <- TRUE; k6$jobs[[cf]] <- j; try(j$p$kill(), silent = TRUE); removeNotification("k5cov")
+        console_add(sprintf("[%s] coverage (first pass): %s - paused while an analysis runs; it continues from where it stopped afterwards", format(Sys.time(), "%H:%M:%S"), j$name)) }
+      else if (!b && isTRUE(j$paused)) { logf <- tempfile(fileext = ".log"); p <- k6_spawn(j$args, logf)
+        if (is.null(p)) { k6$jobs[[cf]] <- NULL; k6$failed <- c(k6$failed, cf); next }
+        j$p <- p; j$log <- logf; j$paused <- FALSE; k6$jobs[[cf]] <- j; console_add(sprintf("[%s] coverage (first pass): %s - resumed", format(Sys.time(), "%H:%M:%S"), j$name)) } }
+    invisible(NULL) }
   k5_refresh <- function() { pfx <- isolate(rv$prefix); if (is.null(pfx)) { k5_cov(stats::setNames(numeric(0), character(0))); return(invisible()) }
     ids <- unique(unlist(isolate(rv$base_labelmap), use.names = FALSE)); cov <- stats::setNames(rep(NA_real_, length(ids)), ids); miss <- ids
     qps_step("bs_cov", length(ids))   # v6.8 S9
@@ -10439,10 +10774,13 @@ server <- function(input, output, session) {
       raw <- vapply(ix, function(i) if (!is.null(x$raw) && i %in% names(x$raw)) unname(x$raw[[i]]) else i, ""); cf <- k5_cov_file(x$prefix, extra = normalizePath(pfx, mustWork = FALSE)); if (is.null(cf)) next
       r <- if (file.exists(cf)) tryCatch(readRDS(cf), error = function(e) NULL) else NULL
       if (!is.null(r)) cov[ix] <- unname(r[raw]) else k5_job(x$prefix, cf, NULL, k5_panel_snp(), x$name) }
-    k5_cov(cov); k5_pend(length(k6$jobs) > 0L); invisible() }
+    k5_cov(cov); k5_pend(length(k6$jobs) > 0L)
+    cur <- paste0(c(k5_cov_file(pfx), unlist(lapply(xs_ok_sets(), function(x) k5_cov_file(x$prefix, extra = normalizePath(pfx, mustWork = FALSE))))), ".part.ckpt")   # v6.9 (C1): baska panelin yarim dosyalari silinir
+    ok0 <- list.files(CACHE_BASE, "^cov_.*\\.rds\\.part\\.ckpt$", full.names = TRUE); unlink(ok0[!(normalizePath(ok0, mustWork = FALSE) %in% normalizePath(cur, mustWork = FALSE))])
+    invisible() }
   observeEvent(list(rv$base_labelmap, rv$xsets, rv$defx$anno_pick), safe_run(k5_refresh(), tr("k5_min")), ignoreNULL = FALSE)
-  observe({ k5_tick(); if (!length(k6$jobs)) return(); invalidateLater(1000)
-    for (cf in names(k6$jobs)) { j <- k6$jobs[[cf]]; alive <- qps_alive(j$p); txt <- tryCatch(readLines(j$log, warn = FALSE), error = function(e) character(0))
+  observe({ k5_tick(); if (!length(k6$jobs)) return(); invalidateLater(1000); k6_pause_tick()   # v6.9 (C1)
+    for (cf in names(k6$jobs)) { j <- k6$jobs[[cf]]; if (isTRUE(j$paused)) next; alive <- qps_alive(j$p); txt <- tryCatch(readLines(j$log, warn = FALSE), error = function(e) character(0))
       pl <- utils::tail(grep("^QPS_COV ", txt, value = TRUE), 1)
       if (alive && length(pl)) { z <- strsplit(pl, " ", fixed = TRUE)[[1]]; showNotification(sprintf(tr("k5_cov_run"), j$name, sprintf("%s/%s", z[2], z[3]), fmt_dur(as.numeric(z[4]))), id = "k5cov", duration = NULL, type = "message") }
       if (alive) next
@@ -10464,20 +10802,25 @@ server <- function(input, output, session) {
   k5_members <- function(L, lm) { if (grepl("\u0001", L, fixed = TRUE)) return(sub("^.*\u0001", "", L)); sp <- split_reg(); if (L %in% sp$VirtualLabel && !(L %in% names(lm))) return(sp$SampleID[sp$VirtualLabel == L]); lm[[L]] %||% character(0) }
   k5_plan <- function(targets, lr, lm, thr = k5_thr(), exc = k5_exc(), cov = k5_cov()) {
     low <- list(); tl <- list(); lowf <- function(m) { v <- unname(cov[m]); m[is.finite(v) & v < thr] }
-    if (thr > 0) { for (L in unique(lr)) { x <- lowf(k5_members(L, lm)); if (length(x)) low[[L]] <- x }; for (t in unique(targets)) { x <- lowf(k5_members(t, lm)); if (length(x)) tl[[t]] <- x } }
+    unk <- list(); tu <- list(); unf <- function(m) m[!is.finite(unname(cov[m]))]   # v6.9 (C6): kapsami bilinmeyen (suzulmez)
+    if (thr > 0) { for (L in unique(lr)) { m <- k5_members(L, lm); x <- lowf(m); if (length(x)) low[[L]] <- x; u <- unf(m); if (length(u)) unk[[L]] <- u }; for (t in unique(targets)) { m <- k5_members(t, lm); x <- lowf(m); if (length(x)) tl[[t]] <- x; u <- unf(m); if (length(u)) tu[[t]] <- u } }
     dr <- lapply(low, function(z) setdiff(z, exc)); ex <- lapply(low, function(z) intersect(z, exc)); dr <- dr[lengths(dr) > 0]; ex <- ex[lengths(ex) > 0]
     full <- names(dr)[vapply(names(dr), function(L) length(dr[[L]]) >= length(k5_members(L, lm)), logical(1))]
-    list(thr = thr, drop = dr, exc = ex, tlow = tl, full = full, cov = cov[unique(c(unlist(low), unlist(tl)))]) }
+    list(thr = thr, drop = dr, exc = ex, tlow = tl, full = full, cov = cov[unique(c(unlist(low), unlist(tl)))], unk = unk, tunk = tu) }
   k5_note_en <- function(pl) { if (is.null(pl)) return(""); cv <- function(ids) paste(sprintf("%s (%s)", ids, qps_fmt_int(unname(pl$cov[ids]), ",")), collapse = ", ")
     out <- c(sprintf("coverage threshold %s SNPs: %d individual(s) excluded from Left/Right, %d exception(s)", format(pl$thr, big.mark = ",", scientific = FALSE), length(unlist(pl$drop)), length(unlist(pl$exc))),
       unlist(lapply(names(pl$drop), function(L) sprintf("  excluded %s: %s", L, cv(pl$drop[[L]])))), unlist(lapply(names(pl$exc), function(L) sprintf("  exception %s: %s", L, cv(pl$exc[[L]])))),
-      unlist(lapply(names(pl$tlow), function(L) sprintf("  target below threshold %s: %s", L, cv(pl$tlow[[L]])))))
+      unlist(lapply(names(pl$tlow), function(L) sprintf("  target below threshold %s: %s", L, cv(pl$tlow[[L]])))),
+      if (length(unlist(pl$unk))) sprintf("coverage unknown (not filtered): %d individual(s) -- %s", length(unique(unlist(pl$unk))), paste(vapply(names(pl$unk), function(L) sprintf("%s: %s", L, paste(pl$unk[[L]], collapse = ", ")), ""), collapse = "; ")),   # v6.9 (C6)
+      if (length(unlist(pl$tunk))) sprintf("target coverage unknown: %s", paste(unique(unlist(pl$tunk)), collapse = ", ")))
     paste(out, collapse = "\n") }
   output$k5_live <- renderUI({ lang_rv(); thr <- k5_thr(); if (thr <= 0) return(NULL)
     if (isTRUE(k5_pend())) return(div(class = "small text-muted", icon("hourglass-half"), " ", tr("k5_pending")))
     pl <- k5_plan(input$target %||% character(0), c(input$left %||% character(0), input$right %||% character(0)), rv$labelmap); nd <- length(unlist(pl$drop)); ne <- length(unlist(pl$exc)); nt <- length(unlist(pl$tlow))
-    if (!isTRUE(input$cov_drop)) return(if (nd + ne + nt) div(class = "small text-muted", sprintf(tr("k5_live_off"), k5_fmt_thr(thr), nd + ne + nt)) else NULL)
-    div(class = "small", if (nd + ne) tagList(sprintf(tr("k5_live"), k5_fmt_thr(thr), nd, length(unique(c(names(pl$drop), names(pl$exc))))), if (ne) sprintf(tr("k5_live_exc"), ne) else "", " - ", actionLink("k5_show", tr("k5_show"))) else sprintf(tr("k5_live_none"), k5_fmt_thr(thr)),
+    nu <- length(unique(unlist(pl$unk))); rmk <- if (nd + ne + nu) tagList(" - ", actionLink("k7_rm_open", tr("k7_rm_link"))) else NULL   # v6.9 (C6, C7)
+    if (!isTRUE(input$cov_drop)) return(if (nd + ne + nt) div(class = "small text-muted", sprintf(tr("k5_live_off"), k5_fmt_thr(thr), nd + ne + nt), rmk) else NULL)
+    div(class = "small", if (nd + ne) tagList(sprintf(tr("k5_live"), k5_fmt_thr(thr), nd, length(unique(c(names(pl$drop), names(pl$exc))))), if (ne) sprintf(tr("k5_live_exc"), ne) else "", " - ", actionLink("k5_show", tr("k5_show"))) else sprintf(tr("k5_live_none"), k5_fmt_thr(thr)), rmk,
+      if (nu) div(class = "text-warning", icon("triangle-exclamation"), " ", sprintf(tr("k5_live_unk"), nu)),   # v6.9 (H4): uyari renginde
       if (length(pl$full)) div(class = "text-danger", sprintf(tr("k5_all_out"), paste(pl$full, collapse = ", "))), if (nt) div(class = "text-warning", sprintf(tr("k5_live_tgt"), nt))) })
   k5_list_ui <- function(pl, editable = TRUE) { rows <- list(); for (L in unique(c(names(pl$drop), names(pl$exc)))) for (i in c(pl$drop[[L]], pl$exc[[L]])) rows[[length(rows) + 1L]] <- list(L = L, i = i)
     if (!length(rows)) return(p(class = "text-muted", tr("k5_list_none")))
@@ -10498,7 +10841,9 @@ server <- function(input, output, session) {
   observeEvent(k5_thr_d(), { v <- k5_thr_d(); if (!identical(v, as.numeric(rv$defx$def_cov_min %||% 0))) def_store(def_cov_min = v) }, ignoreInit = TRUE)
   observeEvent(input$cov_drop, { v <- isTRUE(input$cov_drop); if (!identical(v, isTRUE(rv$defx$def_cov_drop))) def_store(def_cov_drop = v) }, ignoreInit = TRUE)
   output$k5_note_ui <- renderUI({ lang_rv(); r <- shown_run(); pl <- r$meta$k5; if (is.null(pl)) return(NULL)
+    nu <- length(unique(unlist(pl$unk)))   # v6.9 (C6, C7)
     div(class = "small border rounded p-2 mt-2", icon("filter"), " ", actionLink("k5_card_list", sprintf(tr("k5_card"), k5_fmt_thr(pl$thr), length(unlist(pl$drop)), length(unlist(pl$exc)))),
+      if (nu) tagList("; ", tags$span(class = "text-warning", icon("triangle-exclamation"), " ", sprintf(tr("k5_card_unk"), nu))), if (length(unlist(pl$drop)) + length(unlist(pl$exc)) + nu) tagList(" - ", actionLink("k7_rm_card", tr("k7_rm_link"))),
       if (length(pl$tlow)) div(class = "text-warning", sprintf(tr("k5_tgt_low"), paste(unlist(lapply(names(pl$tlow), function(L) paste0(L, ": ", paste(pl$tlow[[L]], collapse = ", ")))), collapse = "; ")))) })
   # ---- tarayiciya ad listeleri ve acilir liste bilgileri ----
   k6_ass_map <- function(ids) { an <- tryCatch(k6_anno(), error = function(e) NULL); if (is.null(an) || is.na(an$cols$ass)) return(list())
@@ -10517,14 +10862,15 @@ server <- function(input, output, session) {
   observeEvent(input$qps_info, safe_run({ session$sendCustomMessage("qps_k6_ack", 1); m <- input$qps_info; k <- as.character(m$k %||% ""); ctx <- as.character(m$ctx %||% ""); if (!length(k) || !nzchar(k)) return()
     if (grepl("\u0001", k, fixed = TRUE)) { ctx <- sub("\u0001.*$", "", k); k <- sub("^.*\u0001", "", k) }
     lm <- rv$labelmap; sp <- split_reg()
-    if (k %in% names(lm)) { if (length(lm[[k]]) == 1L) k6_open("ind", lm[[k]][1], k) else k6_open("lab", k); return() }
+    bx <- as.character(m$box %||% ""); if (!length(bx) || !(bx %in% names(K4_BOXES))) bx <- ""   # v6.9 (C7)
+    if (k %in% names(lm)) { if (length(lm[[k]]) == 1L) k6_open("ind", lm[[k]][1], k) else k6_open("lab", k, box = bx); return() }
     if (k %in% sp$VirtualLabel) { k6_open("ind", sp$SampleID[match(k, sp$VirtualLabel)], k); return() }
     if (k %in% unlist(lm, use.names = FALSE)) { k6_open("ind", k, if (nzchar(ctx) && ctx %in% names(lm)) ctx else k6_panel_lab(k)); return() }
     showNotification(sprintf(tr("info_unknown"), k), type = "warning", duration = 6) }, tr("info_tip")))
   # v6.8 S3/S6: pencere Shiny'nin tek penceresinden bagimsiz (#qps-k6m): acik bir onay penceresinin yerine gecmez, ustunde
   # acilir. Icerik insertUI ile; birey -> etiket gecisinde ayni kabukta degisir.
-  k6_open <- function(kind, k, ctx = "", filt = NULL) { k6$n <- (k6$n %||% 0L) + 1L; n <- k6$n
-    k6_cur(list(kind = kind, k = k, ctx = ctx, filt = filt, t = as.numeric(Sys.time()), n = n))
+  k6_open <- function(kind, k, ctx = "", filt = NULL, box = "") { k6$n <- (k6$n %||% 0L) + 1L; n <- k6$n
+    k6_cur(list(kind = kind, k = k, ctx = ctx, filt = filt, box = as.character(box %||% ""), t = as.numeric(Sys.time()), n = n))   # v6.9 (C7): box = pencerenin acildigi kutu
     ui <- if (identical(kind, "lab")) k6_lab_modal(k, filt) else k6_ind_modal(k, ctx)
     removeUI("#qps-k6-body > .qps-k6c", multiple = TRUE, immediate = TRUE)
     insertUI("#qps-k6-body", "beforeEnd", ui = div(class = "qps-k6c", `data-n` = n, ui), immediate = TRUE) }
@@ -10589,7 +10935,7 @@ server <- function(input, output, session) {
       add(tr("info_f_dam"), paste(c(if (nzchar(g(cl$dam))) paste0("damage ", g(cl$dam)), if (nzchar(g(cl$ang))) paste0("ANGSD ", g(cl$ang)), if (nzchar(g(cl$hcx))) paste0("hapConX ", g(cl$hcx))), collapse = " \u00b7 "))
       if (nzchar(g(cl$pub)) || nzchar(g(cl$doi))) add(tr("info_f_pub"), tagList(g(cl$pub), if (nzchar(g(cl$doi)) && !g(cl$doi) %in% c("..", "n/a")) tags$span(class = "ms-2", tags$a(href = if (grepl("^http", g(cl$doi))) g(cl$doi) else paste0("https://doi.org/", g(cl$doi)), target = "_blank", g(cl$doi)))))
     } else { add(tr("info_f_label"), pl); if (!identical(s$kind, "panel")) add(tr("info_f_src"), sprintf(tr("info_extra"), s$x$name)) }
-    add(tr("info_f_snp"), k6_snp_tag(unname(cov)))
+    add(tr("info_f_snp"), tagList(k6_snp_tag(unname(cov)), div(class = "small text-muted", tr("k5_def"))))   # v6.9 (H2): kapsamin tanimi
     kit <- if (identical(s$kind, "kit")) { kv <- s$x$kit; tagList(tags$h6(class = "mt-3", tr("info_kit")), tags$table(class = "table table-sm small mb-1", tags$tbody(lapply(intersect(c("raw_name", "format", "build", "build_verified", "matched_auto", "called_auto", "dropped_allele", "allele_mismatch_rate", "panel"), names(kv)), function(k) tags$tr(tags$th(class = "pe-3", k), tags$td(as.character(kv[[k]]))))))) }
     jn <- k6_janno(s$prefix); jr <- if (!is.null(jn)) jn$row[s$raw] else NA
     jt <- if (!is.null(jn) && !is.na(jr)) { z <- jn$df[jr, , drop = FALSE]; f <- c("Date_Type", "Date_C14_Labnr", "Date_C14_Uncal_BP", "Date_C14_Uncal_BP_Err", "Date_BC_AD_Start", "Date_BC_AD_Median", "Date_BC_AD_Stop", "Location", "Site", "Country", "Latitude", "Longitude", "Genotype_Ploidy", "Nr_SNPs", "Genetic_Sex", "Y_Haplogroup", "MT_Haplogroup", "Relation_Degree", "Relation_To", "Relation_Type", "Publication", "Note"); f <- intersect(f, names(z)); f <- f[nzchar(as.character(unlist(z[1, f])))]
@@ -10616,29 +10962,65 @@ server <- function(input, output, session) {
       numericInput("k6_f_thr", tr("k5_f_thr"), value = if (isTRUE(isolate(k5_thr()) > 0)) isolate(k5_thr()) else 200000, min = 0, step = 10000, width = "180px"),
       numericInput("k6_f_top", tr("k5_f_top"), value = NA, min = 1, step = 1, width = "180px"), div(class = "pb-2", uiOutput("k6_f_info", inline = TRUE)), div(class = "pb-1", actionButton("k6_f_make", tr("k5_f_make_btn"), class = "btn-primary btn-sm")))
     k6_dialog(tagList(icon("tags"), " ", sprintf(tr("info_title_lab"), lab, length(ids))),
-      div(class = "qps-k6", `data-qps-ctxlab` = lab, fl, if (hasll) k6_map_box(k6_map_df(rw), "40vh") else div(class = "text-muted small mb-2", tr("map_none")), k6_legend(rw), div(class = "mt-2 qps-k6tw", k6_tbl_html(rw)))) }
+      div(class = "qps-k6", `data-qps-ctxlab` = lab, fl, if (hasll) k6_map_box(k6_map_df(rw), "40vh") else div(class = "text-muted small mb-2", tr("map_none")), k6_legend(rw),
+        div(class = "d-flex flex-wrap align-items-center gap-2 mt-2", tags$button(type = "button", class = "btn btn-sm btn-outline-primary", icon("check-square"), " ", tr("k7_sel_apply"),   # v6.9 (C7)
+          onclick = "var c=this.closest('.qps-k6');var ids=[].slice.call(c.querySelectorAll('input.qps-k7in:checked')).map(function(x){return x.getAttribute('data-id');});Shiny.setInputValue('k7_lab_apply',{lab:c.getAttribute('data-qps-ctxlab'),ids:ids,n:Math.random()},{priority:'event'});"),
+          span(class = "small text-muted", tr("k7_sel_hint"))),
+        div(class = "mt-2 qps-k6tw", k6_tbl_html(rw)))) }
   # v6.8 S3: etiket tablosu pencereyle birlikte (duz HTML); siralama, satir <-> harita baglantisi tarayicida
   k6_tbl_html <- function(rw) { rw$o <- seq_len(nrow(rw)); rw <- rw[order(-ifelse(is.finite(rw$mean), rw$mean, -Inf)), , drop = FALSE]; thr <- isolate(k5_thr()); big <- tr("k5_big")   # v6.8 S10: o = k6_fsel'in sirasi (esitlik)
     key <- paste(rw$person, round(rw$lat, 4), round(rw$lon, 4)); nv <- function(x) if (is.finite(x)) format(x, scientific = FALSE, trim = TRUE) else ""
     th <- function(lab, t = "s", d = NULL) tags$th(`data-t` = t, `data-d` = d, lab)
     rows <- lapply(seq_len(nrow(rw)), function(i) { sn <- rw$snp[i]; la <- rw$lat[i]; lo <- rw$lon[i]; bp <- rw$mean[i]
       tags$tr(class = if (thr > 0 && is.finite(sn) && sn < thr) "qps-low" else NULL, `data-id` = rw$id[i], `data-o` = rw$o[i], `data-person` = rw$person[i], `data-snp` = nv(sn), `data-key` = if (is.finite(la)) key[i] else "",
+        tags$td(`data-v` = "1", tags$input(type = "checkbox", class = "form-check-input qps-k7in", `data-id` = rw$id[i], checked = NA, onclick = "event.stopPropagation();this.parentNode.setAttribute('data-v',this.checked?'1':'0');")),   # v6.9 (C7): Modelde
         tags$td(`data-v` = rw$id[i], rw$id[i]), tags$td(`data-v` = nv(bp), k6_date_tag(rw$full[i], bp, rw$method[i], short = TRUE)),
         tags$td(class = "qps-n", `data-v` = nv(bp), if (is.finite(bp)) qps_fmt_int(bp, big) else ""), tags$td(`data-v` = rw$place[i], rw$place[i]), tags$td(`data-v` = rw$ass[i], k6_ass_tag(rw$ass[i])),
         tags$td(class = "qps-n", `data-v` = nv(sn), if (is.finite(sn)) qps_fmt_int(sn, big) else ""),
         tags$td(class = "qps-n", `data-v` = nv(la), if (is.finite(la)) sprintf("%.4f", la) else tr("map_noloc_cell")), tags$td(class = "qps-n", `data-v` = nv(lo), if (is.finite(lo)) sprintf("%.4f", lo) else "")) })
-    tags$table(class = "table table-sm table-hover qps-k6tbl", `data-fin` = tr("k6_f_in"), `data-fout` = tr("k6_f_out"), tags$thead(tags$tr(th(tr("info_f_id")), th(tr("info_f_date"), "n"), th(tr("info_c_bp"), "n", "d"), th(tr("info_c_place")), th("ASSESSMENT"), th("SNP", "n"), th(tr("info_c_lat"), "n"), th(tr("info_c_lon"), "n"))), tags$tbody(rows)) }
+    tags$table(class = "table table-sm table-hover qps-k6tbl", `data-fin` = tr("k6_f_in"), `data-fout` = tr("k6_f_out"), tags$thead(tags$tr(th(tr("k7_in"), "n"), th(tr("info_f_id")), th(tr("info_f_date"), "n"), th(tr("info_c_bp"), "n", "d"), th(tr("info_c_place")), th("ASSESSMENT"), th("SNP", "n"), th(tr("info_c_lat"), "n"), th(tr("info_c_lon"), "n"))), tags$tbody(rows)) }
   output$k6_f_info <- renderUI({ cu <- k6_cur(); req(cu, !is.null(cu$filt)); rw <- k6_rows(k6_lab_ids(cu$k)); s <- k6_fsel(rw, input$k6_f_thr, input$k6_f_top)
     tags$span(class = "small", sprintf(tr("k5_f_sel"), length(s), nrow(rw)), tags$b(class = "ms-2", k6_fname(cu$k, input$k6_f_thr, input$k6_f_top))) })
   k6_fname <- function(lab, thr, top) { thr <- suppressWarnings(as.numeric(thr %||% 0)); top <- suppressWarnings(as.integer(top %||% 0))
     b <- if (isTRUE(top > 0)) paste0(lab, "_top", top) else paste0(lab, "_min", format(round(thr), scientific = FALSE, trim = TRUE)); n <- b; i <- 2L; taken <- c(names(isolate(rv$labelmap)), split_reg()$VirtualLabel); while (n %in% taken) { n <- paste0(b, "_", i); i <- i + 1L }; n }
+  # v6.9 (C7, C7a, C9): <etiket>_selected alt kume etiketi (kopya). Ad _selected, _selected2, ...; ayni bireylerle bir
+  # _selectedN zaten varsa o kullanilir. Asil etiket bir _selectedN ise kok ad kullanilir (ust uste ek yok).
+  k7_make <- function(L, ids) { lm <- isolate(rv$labelmap); base <- sub("_selected[0-9]*$", "", L); if (!nzchar(base)) base <- L
+    taken <- c(names(lm), split_reg()$VirtualLabel); cand <- paste0(base, "_selected", c("", 2:999))
+    for (nm in cand) { if (nm %in% taken) { if (setequal(lm[[nm]] %||% character(0), ids)) return(list(name = nm, reused = TRUE)); next }; break }
+    cur <- isolate(rv$vfam); if (!"Source" %in% names(cur)) cur$Source <- if (nrow(cur)) "manual" else character(0)
+    vfam_commit(rbind(cur, data.frame(SampleID = ids, VirtualLabel = nm, OriginalLabel = base, Source = "subset", stringsAsFactors = FALSE)), notify = FALSE)
+    console_add(sprintf("[%s] subset label: %d of %d sample(s) of '%s' -> '%s'", format(Sys.time(), "%H:%M:%S"), length(ids), length(lm[[L]] %||% character(0)), L, nm)); list(name = nm, reused = FALSE) }
+  k7_swap <- function(box, L, nm) { if (!nzchar(box %||% "") || !(box %in% names(K4_BOXES))) return(invisible(FALSE)); v <- as.character(isolate(input[[box]]) %||% character(0)); pos <- match(L, v); if (is.na(pos)) return(invisible(FALSE))
+    v2 <- setdiff(v, c(L, nm)); v2 <- append(v2, nm, after = pos - 1L); sel_snap$v[[box]] <- v2; set_sel(box, v2, base = v); invisible(TRUE) }
+  k7_note <- function(r, n) showNotification(sprintf(tr(if (r$reused) "k7_reuse" else "k7_done"), r$name, n), type = "message", duration = 8)
+  observeEvent(input$k7_lab_apply, safe_run({ m <- input$k7_lab_apply; cu <- k6_cur(); L <- as.character(m$lab %||% ""); if (is.null(cu) || !identical(L, cu$k)) return()
+    all <- k6_lab_ids(L); ids <- intersect(as.character(unlist(m$ids)), all)
+    if (!length(ids)) { showNotification(tr("k7_pick"), type = "warning"); return() }
+    if (setequal(ids, all)) { showNotification(tr("k7_nochg"), type = "message"); return() }
+    r <- k7_make(L, ids); k7_swap(cu$box, L, r$name); session$sendCustomMessage("qps_k6_hide", 1); k7_note(r, length(ids)) }, tr("k7_sel_apply")))
+  # kapsam listesinden "bireyleri cikar": Left / Right etiketlerinin esik alti ve kapsami bilinmeyen bireyleri
+  k7_rm_cur <- reactiveVal(NULL)
+  k7_rm_show <- function(pl) { rows <- list(); for (L in unique(c(names(pl$drop), names(pl$exc), names(pl$unk)))) for (i in unique(c(pl$drop[[L]], pl$exc[[L]], pl$unk[[L]]))) rows[[length(rows) + 1L]] <- list(L = L, i = i)
+    k7_rm_cur(pl)
+    body <- if (!length(rows)) p(class = "text-muted", tr("k7_rm_none")) else tagList(p(class = "small text-muted", tr("k7_rm_hint")), div(class = "qps-k5list", checkboxGroupInput("k7_rm_pick", NULL, choiceValues = vapply(rows, function(r) paste0(r$L, "\u0001", r$i), ""),
+      choiceNames = lapply(rows, function(r) { v <- unname(pl$cov[r$i]); if (!length(v) || is.na(v)) v <- unname(k5_cov()[r$i]); tags$span(tags$span(class = "text-muted", r$L), " \u00b7 ", tags$span(`data-qps-k` = r$i, `data-qps-ctx` = r$L, r$i), " - ", if (length(v) && is.finite(v)) k5_n(v) else tr("k7_unk")) }))))
+    showModal(modalDialog(title = tr("k7_rm_title"), size = "l", easyClose = TRUE, body, footer = tagList(modalButton(tr("info_close")), if (length(rows)) actionButton("k7_rm_apply", tr("k7_apply"), class = "btn-primary")))) }
+  observeEvent(input$k7_rm_open, k7_rm_show(k5_plan(input$target %||% character(0), c(input$left %||% character(0), input$right %||% character(0)), rv$labelmap)))
+  observeEvent(input$k7_rm_card, { pl <- shown_run()$meta$k5; if (is.null(pl)) return(); k7_rm_show(pl) })
+  observeEvent(input$k7_rm_apply, safe_run({ pk <- as.character(input$k7_rm_pick %||% character(0)); if (!length(pk)) { showNotification(tr("k7_pick"), type = "warning"); return() }
+    Ls <- sub("\u0001.*$", "", pk); Is <- sub("^.*\u0001", "", pk); lm <- rv$labelmap; done <- 0L
+    for (L in unique(Ls)) { all <- k5_members(L, lm); keep <- setdiff(all, Is[Ls == L])
+      if (!length(keep)) { showNotification(sprintf(tr("k7_empty"), L), type = "error", duration = 10); next }
+      r <- k7_make(L, keep); for (bx in c("left", "right")) k7_swap(bx, L, r$name); k7_note(r, length(keep)); done <- done + 1L; lm <- rv$labelmap }
+    if (done) removeModal() }, tr("k7_rm_title")))
   # Sag tik "Kapsama gore suz...": etiket penceresi suzme bolumuyle; sonuc kalici sanal etiket, o kutuda asil etiketin yerine
   observeEvent(input$qps_sel_covf, { m <- input$qps_sel_covf; id <- as.character(m$id %||% ""); L <- as.character(unlist(m$v))[1]; if (!length(L) || is.na(L) || !(L %in% names(rv$labelmap))) { showNotification(tr("msg_split_none"), type = "warning"); return() }
     k6_open("lab", L, filt = list(box = id)) })
   observeEvent(input$k6_f_make, safe_run({ cu <- k6_cur(); req(cu, !is.null(cu$filt)); L <- cu$k; rw <- k6_rows(k6_lab_ids(L)); s <- k6_fsel(rw, input$k6_f_thr, input$k6_f_top)
     if (!length(s)) { showNotification(tr("k5_f_none"), type = "warning"); return() }
-    nm <- k6_fname(L, input$k6_f_thr, input$k6_f_top); cur <- rv$vfam; cur <- cur[!cur$SampleID %in% s, , drop = FALSE]
-    newv <- rbind(cur, data.frame(SampleID = s, VirtualLabel = nm, OriginalLabel = vapply(s, k6_panel_lab, ""), Source = "manual", stringsAsFactors = FALSE))
+    nm <- k6_fname(L, input$k6_f_thr, input$k6_f_top); cur <- rv$vfam; if (!"Source" %in% names(cur)) cur$Source <- if (nrow(cur)) "manual" else character(0)
+    newv <- rbind(cur, data.frame(SampleID = s, VirtualLabel = nm, OriginalLabel = L, Source = "subset", stringsAsFactors = FALSE))   # v6.9 (C9): kopya; asil etiket bireylerini korur
     box <- cu$filt$box %||% ""; vfam_commit(newv, notify = FALSE)
     if (nzchar(box) && box %in% names(K4_BOXES)) { v <- as.character(isolate(input[[box]]) %||% character(0)); pos <- match(L, v); v <- setdiff(v, c(L, nm)); v <- if (is.na(pos)) c(v, nm) else append(v, nm, after = pos - 1L)
       sel_snap$v[[box]] <- v; set_sel(box, v, base = as.character(isolate(input[[box]]) %||% character(0))) }   # v6.8 S7
@@ -10653,7 +11035,17 @@ server <- function(input, output, session) {
   xs_uses <- function(pops, vf = NULL) { e <- xs_ekids(); pops <- unique(as.character(pops)); if (!length(e) || !length(pops)) return(character(0))
     m <- vfam_apply_labels(xs_base(), vf %||% split_vfam(isolate(rv$vfam), split_reg())); pops[vapply(pops, function(p) any((m[[p]] %||% character(0)) %in% e), logical(1))] }
   # v6.8 (K8): genotip kipli analizin sanal genotip seti argumani (arka planda data$fun(data) onegi dondurur)
-  vgeno_arg <- function(xc) { f <- qps_vgeno_bg; environment(f) <- globalenv(); list(qps_vg = TRUE, fun = f, xi = xc$bg) }
+  # v6.9 (G1, D4): bellek butcesi (Panel sekmesindeki ayar ADIM 2) ve sanal genotip setinin 2 bitlik matrisi butceyi asarsa uyari
+  mem_unm <- FALSE   # v6.9 (H3): bos bellek olculemiyorsa oturumda bir kez konsol satiri
+  mem_budget_now <- function() { md <- as.character(isolate(rv$defx$mem_mode) %||% "auto")
+    if (!identical(md, "manual") && !mem_unm && !isTRUE(is.finite(qps_mem_avail()))) { mem_unm <<- TRUE; console_add(sprintf("[%s] memory budget: free memory could not be measured (package ps); using 1 GB", format(Sys.time(), "%H:%M:%S"))) }
+    qps_mem_budget(md, isolate(rv$defx$mem_gb) %||% NA_real_) }
+  vgeno_arg <- function(xc) { f <- qps_vgeno_bg; environment(f) <- globalenv(); bud <- mem_budget_now()
+    nx <- sum(vapply(xc$bg$sets, function(s) length(unlist(s$map, use.names = FALSE)), 0)); ns <- tryCatch(nrow(xs_panel()$snp), error = function(e) NA_real_)
+    xrb <- if (isTRUE(is.finite(ns))) ceiling(ns / 4) * nx else 0
+    if (xrb > bud) { showNotification(sprintf(tr("vg_mem_warn"), sprintf("%.1f GB", xrb / 1e9), sprintf("%.1f GB", bud / 1e9)), type = "warning", duration = 12)
+      console_add(sprintf("[%s] virtual merge (genotype mode): estimated memory %.1f GB above the memory budget %.1f GB; trying anyway", format(Sys.time(), "%H:%M:%S"), xrb / 1e9, bud / 1e9)) }
+    list(qps_vg = TRUE, fun = f, xi = xc$bg, budget = bud) }
 
   # ---- v6.1 ADIM 1: VARSAYILANLAR (Set Yonetimi > Varsayilanlar) ----
   def_store <- function(...) { d <- rv$defx; v <- list(...); for (k in names(v)) d[k] <- list(v[[k]]); rv$defx <- d; save_defaults() }
@@ -11057,7 +11449,7 @@ server <- function(input, output, session) {
     # v6.2 (K3): bireysel girdiler BUTUN kutularda; birey kendi grubundan cikar (grup onsuz kosar, bos kalan grup duser),
     # ayni birey iki rolde -> kosu yok. Kosunun sanal seti = kullanicinin kurallari + kullanilan girdiler (ic$vfam).
     # v6.2 (K9): sirali modelde Left rolu = setlerin birlesimi; dusen etiketler her setten cikar.
-    ic <- ind_check(list(Target = targets, Left = lall, Right = right), notify = !isTRUE(confirmed)); if (is.null(ic)) return()
+    ic <- ind_check(list(Target = targets, Left = lall, Right = right), notify = !isTRUE(confirmed), ov = FALSE); if (is.null(ic)) return()   # v6.9 (C8): denetim kapsam suzmesinden sonra
     drop <- setdiff(lall, ic$roles$Left); sets <- lapply(sets, function(x) setdiff(x, drop))
     targets <- ic$roles$Target; right <- ic$roles$Right; lall <- ic$roles$Left; left <- if (seqm) lall else sets[[1]]
     emp <- c("Target", "Left", "Right")[c(!length(targets), !length(lall), !length(right))]
@@ -11075,11 +11467,16 @@ server <- function(input, output, session) {
     if (!is.null(ov$rules) && nrow(ov$rules)) { run_vfam <- split_vfam(run_vfam, ov$rules); ic$vfam <- run_vfam; ic$pdm <- TRUE }   # v6.3 test
     # v6.8 (K5): anahtar acikken Left / Right'taki esik alti bireyler (istisnalar haric) bu kosuda cikarilir: kosu sanal kurallariyla
     # ayri bir etikete tasinirlar (havuz anahtari etkilenir). Target bireyleri cikarilmaz, isaretlenir. Bir etiketin hepsi cikarsa kosu yok.
-    k5i <- NULL
-    if (isTRUE(input$cov_drop) && k5_thr() > 0) { k5i <- k5_plan(targets, unique(c(lall, right)), vfam_lm_base(run_vfam))
+    k5i <- NULL; kr <- NULL
+    k5s <- ov$k5s %||% list(on = isTRUE(input$cov_drop), thr = k5_thr(), exc = k5_exc(), cov = k5_cov())   # v6.9 (C5): kuyrukta kuyruk basindaki degerler
+    if (isTRUE(k5s$on) && isTRUE(k5s$thr > 0)) { k5i <- k5_plan(targets, unique(c(lall, right)), vfam_lm_base(run_vfam), thr = k5s$thr, exc = k5s$exc, cov = k5s$cov)
+      nu <- length(unique(unlist(k5i$unk)))   # v6.9 (C1 iv)
+      if (nu && length(k6$jobs) && is.null(ov$k5s)) showNotification(sprintf(tr("k5_unk_warn"), nu), type = "warning", duration = 15)
       if (length(k5i$full)) { showNotification(sprintf(tr("k5_all_out"), paste(k5i$full, collapse = ", ")), type = "error", duration = NULL); return() }
-      if (length(k5i$drop)) { kr <- data.frame(SampleID = unlist(k5i$drop, use.names = FALSE), VirtualLabel = K5_DROP_LAB, OriginalLabel = rep(names(k5i$drop), lengths(k5i$drop)), Source = "coverage", stringsAsFactors = FALSE)
-        run_vfam <- split_vfam(run_vfam, kr); ic$vfam <- run_vfam; ic$pdm <- TRUE } }
+      if (length(k5i$drop)) kr <- data.frame(SampleID = unlist(k5i$drop, use.names = FALSE), VirtualLabel = K5_DROP_LAB, OriginalLabel = rep(names(k5i$drop), lengths(k5i$drop)), Source = "coverage", stringsAsFactors = FALSE) }
+    # v6.9 (C8): ayni birey denetimi bireysel girdiler ve kapsam suzmesinden sonra (sirali modelde setlerin birlesimi: tek .fam)
+    ic$vfam <- run_vfam; ic$roles <- list(Target = targets, Left = lall, Right = right); ic <- ic_resolve(ic, drop = unlist(k5i$drop, use.names = FALSE)); if (is.null(ic)) return(); run_vfam <- ic$vfam
+    if (!is.null(kr)) { run_vfam <- split_vfam(run_vfam, kr); ic$vfam <- run_vfam; ic$pdm <- TRUE }
     pops <- unique(c(targets, lall, right))
     if (seqm && !isTRUE(confirmed)) { seq_confirm(mode, length(sets), pops); return() }
     if (!seqm && !is.null(sp) && !isTRUE(confirmed)) { split_confirm(mode, sp, left, right, length(targets)); return() }
@@ -11544,8 +11941,21 @@ server <- function(input, output, session) {
     warn <- ids[vapply(rs[ids], function(r) any(vapply(r$issues, function(z) z$code %in% c("missing", "right_dropped", "target_dropped"), logical(1))), logical(1))]
     if (!confirmed && identical(md, "auto") && length(warn)) { pdm_confirm(ids, red, warn); return() }   # sirayla kipte notlar kartta; calistir = onay
     if (length(red)) showNotification(sprintf(tr("pdm_conf_red"), length(red), paste(vapply(red, function(i) sprintf("%s (%s)", cl$models[[i]]$name, paste(vapply(rs[[i]]$issues, pdm_iss_tr, ""), collapse = "; ")), ""), collapse = " | ")), type = "warning", duration = 15)
+    # v6.9 (C8d): ayni birey birden cok popta olan modeller kuyruk basinda listelenip atlanir (kapsam suzmesi kuyruk basindaki degerlerle)
+    ovb <- list(); for (i in ids) { r <- rs[[i]]; g <- pdm_group_of(i); rl <- if (is.null(g)) r$rules else g$rules; tg0 <- if (length(r$labels$target)) r$labels$target else tgt
+      vf <- if (!is.null(rl) && nrow(rl)) split_vfam(rv$vfam, rl) else rv$vfam; dr <- character(0)
+      if (isTRUE(input$cov_drop) && k5_thr() > 0) dr <- unlist(k5_plan(tg0, unique(c(r$labels$left, r$labels$right)), vfam_lm_base(vf))$drop, use.names = FALSE)
+      cf <- vfam_overlap(list(Target = tg0, Left = r$labels$left, Right = r$labels$right), ov_lm(vf), c(dr, ov_pdup())); if (!is.null(cf)) ovb[[as.character(i)]] <- ov_text(cf, k = 3L) }
+    if (length(ovb)) { oi <- as.integer(names(ovb)); ids <- setdiff(ids, oi); nm <- vapply(oi, function(i) cl$models[[i]]$name, "")
+      showNotification(sprintf(tr("ov_queue_skip"), length(oi), paste(sprintf("%s: %s", nm, unlist(ovb)), collapse = " | ")), type = "warning", duration = NULL)
+      console_add(sprintf("[%s] predefined queue: %d model(s) skipped (the same individual in more than one population): %s", format(Sys.time(), "%H:%M:%S"), length(oi), gsub("\u2192", "->", paste(sprintf("%s: %s", nm, unlist(ovb)), collapse = " | "), fixed = TRUE)))
+      if (!length(ids)) { showNotification(tr("pdm_nothing"), type = "error", duration = NULL); return() } }
     rv$pdm_sum <- pdm_sum_red(red, tgt)
-    rv$pdmq <- list(jobs = pdm_jobs(ids), pos = 1L, mode = md, state = "running", tgt = tgt, t0 = Sys.time(), red = red, inflight = FALSE, prefix = rv$prefix)
+    if (length(ovb)) rv$pdm_sum <- rbind(rv$pdm_sum, do.call(rbind, lapply(names(ovb), function(i) { x <- cl$models[[as.integer(i)]]; tl <- unique(x$pops$label[x$pops$role == "target"]); if (!length(tl)) tl <- tgt; if (!length(tl)) tl <- "\u2014"
+      data.frame(model = x$name, allsnps = x$allsnps %||% "TRUE", target = tl, p = NA_real_, chisq = NA_real_, dof = NA_real_, feasible = NA_character_, weights = "", reference = "",
+                 notes = paste("not run: the same individual is in more than one population:", gsub("\u2192", "->", ovb[[i]], fixed = TRUE)), file = x$src, stringsAsFactors = FALSE) })))
+    rv$pdmq <- list(jobs = pdm_jobs(ids), pos = 1L, mode = md, state = "running", tgt = tgt, t0 = Sys.time(), red = red, inflight = FALSE, prefix = rv$prefix,
+                    k5s = list(on = isTRUE(input$cov_drop), thr = k5_thr(), exc = k5_exc(), cov = k5_cov()))   # v6.9 (C5): kapsam suzmesi kuyruk basindaki degerlerle
     pdm_state_save()
     if (identical(md, "step") && !identical(isolate(rv$pdm_cur), ids[1])) { pdm_load(ids[1]); q <- rv$pdmq; q$state <- "waiting"; rv$pdmq <- q; pdm_state_save()   # secili model kirmiziydi: ilk calisabilen kutulara
       showNotification(sprintf(tr("pdm_next_loaded"), cl$models[[ids[1]]]$name), type = "message", duration = 6); return() }
@@ -11616,7 +12026,7 @@ server <- function(input, output, session) {
     pm <- pdm_meta_for(i, rules, g, edited = use_boxes && pdm_boxes_edited(i)); pm$pool_n <- length(pool); pm$md <- jb$md
     if (length(x$params)) notes <- c(notes, paste("file parameters:", paste(sprintf("%s=%s", names(x$params), unlist(x$params)), collapse = ", ")))
     pm$notes <- notes
-    ov <- c(list(rules = rules, model = x$name, params = x$params, pdm = pm, pool_pops = pool, nav = (k == 1L || use_boxes)),
+    ov <- c(list(rules = rules, model = x$name, params = x$params, pdm = pm, pool_pops = pool, nav = (k == 1L || use_boxes), k5s = q$k5s),   # v6.9 (C5)
             if (use_boxes) list(boxes = TRUE) else list(target = tg, left = r$labels$left, right = r$labels$right))
     q$inflight <- TRUE; q$state <- "running"; rv$pdmq <- q
     if (!use_boxes && !length(tg)) launched <- FALSE

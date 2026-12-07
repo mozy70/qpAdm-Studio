@@ -1,5 +1,5 @@
 ================================================================================
-  qpAdm Studio v6.8 by mozy70
+  qpAdm Studio v6.9 by mozy70
   KURULUM VE KULLANIM KILAVUZU  /  INSTALLATION AND USER GUIDE
   (Türkçe: bölüm A  |  English: section B)
 ================================================================================
@@ -10,9 +10,9 @@
 ################################################################################
 
 Klasordeki dosyalar (v6.8'den itibaren intcal20.14c de):
-  - qpAdm Studio v6.8.R         -> programin kendisi (tek dosya)
-  - qpAdm Studio v6.8 Installation.R -> arayuz paketlerini kuran betik
-  - qpAdm Studio v6.8 Installation.txt -> bu kilavuz
+  - qpAdm Studio v6.9.R         -> programin kendisi (tek dosya)
+  - qpAdm Studio v6.9 Installation.R -> arayuz paketlerini kuran betik
+  - qpAdm Studio v6.9 Installation.txt -> bu kilavuz
   - intcal20.14c                 -> radyokarbon kalibrasyon egrisi (IntCal20; bilgi penceresi)
 
 --------------------------------------------------------------------------------
@@ -21,7 +21,7 @@ Klasordeki dosyalar (v6.8'den itibaren intcal20.14c de):
   "qpAdm Studio BASLAT.bat" paylasim zip'inin icindedir; ayrica bir sey
   indirmeniz gerekmez.
   1) Zip'i bir klasore cikarin (sag tik > Tumunu ayikla). "qpAdm Studio
-     BASLAT.bat", "qpAdm Studio v6.8.R" dosyasinin yaninda durmali (zip'ten
+     BASLAT.bat", "qpAdm Studio v6.9.R" dosyasinin yaninda durmali (zip'ten
      cikinca oyledir).
   2) "qpAdm Studio BASLAT.bat" dosyasina cift tiklayin. Windows bir guvenlik
      uyarisi gosterirse "Calistir" (ya da "Ek bilgi" > "Yine de calistir").
@@ -83,7 +83,7 @@ ADIM 5 -- Program klasoru
   Temiz bir klasor ac (orn. C:\qpadm\) ve 3 dosyayi oraya kopyala.
 
 ADIM 6 -- Arayuz paketleri
-  RStudio'da "qpAdm Studio v6.8 Installation.R" dosyasini ac ve "Source" tusuna bas.
+  RStudio'da "qpAdm Studio v6.9 Installation.R" dosyasini ac ve "Source" tusuna bas.
   Kurulanlar: shiny, bslib, DT, shinyFiles, openxlsx, digest, callr, ggplot2,
   ggpubr, patchwork, scales, ragg, cowplot
   (rlang guncellemesi istenirse bunu RStudio'da DEGIL, duz Rgui'de yap.)
@@ -91,7 +91,7 @@ ADIM 6 -- Arayuz paketleri
 ADIM 7 -- Calistirma
   Session > Set Working Directory > Choose Directory... (program klasorunu sec)
   Console'a:
-      app <- source("qpAdm Studio v6.8.R", encoding = "UTF-8")$value
+      app <- source("qpAdm Studio v6.9.R", encoding = "UTF-8")$value
       shiny::runApp(app)
   Program varsayilan olarak tarayicida acilir: port 7654; o port baska bir
   programca kullaniliyorsa 7655-7699 arasindaki ilk bos port (v6.4). Programi
@@ -127,9 +127,9 @@ SIK KARSILASILAN SORUNLAR
       dosya penceresini acar. Bir pencere zaten aciksa ikincisi acilmaz
       ("zaten acik" uyarisi); acik pencereyi kapatin.
   * ONEMLI -- ZIP ICINDEN CALISTIRMA: Dosyayi ZIP'ten CIKARMADAN calistirma.
-      Yanlis:  C:/qpadm/qpAdm Studio v6.8.zip/qpAdm Studio v6.8.R
+      Yanlis:  C:/qpadm/qpAdm Studio v6.9.zip/qpAdm Studio v6.9.R
       Dogru :  ZIP'i sag tik > "Tumunu ayikla" ile C:/qpadm/ icine cikar, sonra
-               C:/qpadm/qpAdm Studio v6.8.R dosyasini calistir.
+               C:/qpadm/qpAdm Studio v6.9.R dosyasini calistir.
       ZIP icinden calistirinca R dosyayi dogru kodlamayla okuyamaz ve
       "invalid UTF-8" uyarilari ile Turkce karakterler bozulur.
   * ONEMLI -- RSTUDIO KODLAMASI (UTF-8) VE DOSYANIN BOZULMASI
@@ -152,6 +152,37 @@ SIK KARSILASILAN SORUNLAR
       calismasini etkilemez. Asil risk bozuk gorunumun KAYDEDILMESIDIR; dosya
       kisalir ve program acilmaz. Boyle olursa dosyayi ZIP'ten yeniden cikar.
 
+
+--------------------------------------------------------------------------------
+  v6.9 NOTLARI
+--------------------------------------------------------------------------------
+  - Yeni paket yok.
+  - Panel sekmesinde "Bellek ve onbellek": bellek butcesi (Otomatik: bos bellegin
+    %40'i, en az 512 MB, en cok 4 GB; ya da Elle GB), onbellek disk siniri (GB,
+    varsayilan 8) ve ek bireyler icin tarama sure siniri (dk, varsayilan 5).
+    Degerler kaydedilir. Buyuk matrisler butceye gore dilimlenir.
+  - Birey onbellegi taramasi panel uzerinden bir kez gecer ve satirlari once tek
+    bir gecici dosyaya, sonra birey dosyalarina yazar; bellek butcesini asmaz.
+    Ek bireyler (sanal etiketler, harici etiket dosyalari) disk ve sure siniri
+    elverdikce eklenir, kalanlar sonraki taramalarda.
+  - Ek sette yinelenen SNP kimliginin butun satirlari kullanilmaz (kart sari).
+  - Genotip kipinde panelin "0" alleli frekans kipindeki kurala gore uzlastirilir;
+    konsolda "allele reconciliation (genotype mode)" satiri.
+  - Ayni birey bir analizde birden fazla popta olamaz: kosu baslamaz, ileti hangi
+    bireyin hangi etiketlerde oldugunu soyler.
+  - "Kapsama gore suz" ve "bireyleri cikar" ile kurulan <etiket>_selected /
+    _min / _top etiketleri asil etiketin bireylerini almaz (kopya).
+  - Kapsam hesabi analiz surerken durur, sonra kaldigi yerden devam eder.
+  - Kapsam = aktif panelle uyumlu, bireyde cagrili otozomal SNP sayisi. Ek
+    setlerde analizin SNP kabul kuraliyla sayilir (kimlik + ayni kromozom +
+    allel uyumu). Kapsami bilinmeyen bireyler suzulmez; canli satirda ve
+    sonuc kartinda sari uyariyla, RAW ve Excel'de satir olarak yazilir.
+  - Duzeltme: Windows'ta ek setle genotip kipli analizler (karisim f3, genotip
+    kipli f4/D ve f4-orani, qpGraph genotip kipi, FST) "Unexpected bed file
+    size!" hatasi veriyordu (v6.8'den beri). Dort ve daha fazla ek sette set
+    tablosu hatasi da giderildi.
+  - Sanal birlestirme gercek veride PLINK ile diskte birlestirilmis kopyayla
+    karsilastirildi: frekanslar, f2 / f3 / f4, qpAdm ve FST ayni.
 
 --------------------------------------------------------------------------------
   v6.8 NOTLARI
@@ -857,9 +888,9 @@ SIK KARSILASILAN SORUNLAR
 ################################################################################
 
 Files in the folder (intcal20.14c too since v6.8):
-  - qpAdm Studio v6.8.R         -> the program itself (single file)
-  - qpAdm Studio v6.8 Installation.R -> script that installs the interface packages
-  - qpAdm Studio v6.8 Installation.txt -> this guide
+  - qpAdm Studio v6.9.R         -> the program itself (single file)
+  - qpAdm Studio v6.9 Installation.R -> script that installs the interface packages
+  - qpAdm Studio v6.9 Installation.txt -> this guide
   - intcal20.14c                 -> radiocarbon calibration curve (IntCal20; info window)
 
 --------------------------------------------------------------------------------
@@ -868,7 +899,7 @@ Files in the folder (intcal20.14c too since v6.8):
   "qpAdm Studio BASLAT.bat" is inside the share zip; nothing else needs to
   be downloaded.
   1) Extract the zip into a folder (right-click > Extract All).
-     "qpAdm Studio BASLAT.bat" must sit next to "qpAdm Studio v6.8.R" (it does
+     "qpAdm Studio BASLAT.bat" must sit next to "qpAdm Studio v6.9.R" (it does
      after extraction).
   2) Double-click "qpAdm Studio BASLAT.bat". If Windows shows a security
      warning, choose "Run" (or "More info" > "Run anyway").
@@ -934,7 +965,7 @@ STEP 5 -- Program folder
   Create a clean folder (e.g. C:\qpadm\) and copy all three files into it.
 
 STEP 6 -- Interface packages
-  Open "qpAdm Studio v6.8 Installation.R" in RStudio and press "Source".
+  Open "qpAdm Studio v6.9 Installation.R" in RStudio and press "Source".
   It installs: shiny, bslib, DT, shinyFiles, openxlsx, digest, callr, ggplot2,
   ggpubr, patchwork, scales, ragg, cowplot
   (If it asks you to update rlang, do that in plain Rgui, NOT in RStudio.)
@@ -942,7 +973,7 @@ STEP 6 -- Interface packages
 STEP 7 -- Running the app
   Session > Set Working Directory > Choose Directory... (pick the program folder)
   Then in the Console:
-      app <- source("qpAdm Studio v6.8.R", encoding = "UTF-8")$value
+      app <- source("qpAdm Studio v6.9.R", encoding = "UTF-8")$value
       shiny::runApp(app)
   The program opens in the browser by default: port 7654; if another program
   uses that port, the first free port between 7655 and 7699 (v6.4). To stop
@@ -978,9 +1009,9 @@ COMMON PROBLEMS
       own file dialog. If a dialog is already open a second one is not opened
       ("already open" warning); close the open dialog.
   * IMPORTANT -- DO NOT RUN FROM INSIDE THE ZIP. Extract it first.
-      Wrong:  C:/qpadm/qpAdm Studio v6.8.zip/qpAdm Studio v6.8.R
+      Wrong:  C:/qpadm/qpAdm Studio v6.9.zip/qpAdm Studio v6.9.R
       Right:  right-click the ZIP > "Extract All" into C:/qpadm/, then run
-              C:/qpadm/qpAdm Studio v6.8.R
+              C:/qpadm/qpAdm Studio v6.9.R
       Running from inside the ZIP prevents R from reading the file with the
       correct encoding ("invalid UTF-8" warnings, broken characters).
   * IMPORTANT -- RSTUDIO ENCODING (UTF-8) AND FILE CORRUPTION
@@ -1003,6 +1034,42 @@ COMMON PROBLEMS
       affect the program. The real risk is SAVING the garbled view; the file
       gets truncated and the program no longer starts. If that happens,
       extract the file again from the ZIP.
+
+--------------------------------------------------------------------------------
+  v6.9 NOTES
+--------------------------------------------------------------------------------
+  - No new package.
+  - Panel tab, "Memory and cache": memory budget (Automatic: 40% of free memory,
+    at least 512 MB, at most 4 GB; or Manual GB), cache disk limit (GB, default
+    8) and the scan time limit for extra individuals (min, default 5). The values
+    are saved. Large matrices are split to fit the budget.
+  - The individual cache scan reads the panel once and writes the rows first to a
+    single temporary file, then to the individual files; it stays within the
+    memory budget. Extra individuals (virtual labels, external label files) are
+    added as far as the disk and time limits allow, the rest in later scans.
+  - All rows of a duplicated SNP ID in an extra set are not used (yellow card).
+  - In genotype mode the panel's "0" allele is reconciled with the rule of the
+    frequency mode; console line "allele reconciliation (genotype mode)".
+  - The same individual cannot be in more than one population of an analysis:
+    the run does not start, and the message says which individual is in which
+    labels.
+  - <label>_selected / _min / _top labels made with "Filter by coverage" and
+    "remove individuals" do not take individuals away from the original label
+    (copies).
+  - The coverage calculation pauses while an analysis runs and continues from
+    where it stopped afterwards.
+  - Coverage = the number of autosomal SNPs called in the individual and
+    compatible with the active panel. For extra sets it is counted by the
+    SNP acceptance rule of the analysis (ID + same chromosome + matching
+    alleles). Individuals with unknown coverage are not filtered; they are
+    shown with a yellow warning in the live line and on the result card and
+    listed in RAW and Excel.
+  - Fix: on Windows, genotype-mode analyses with extra sets (admixture f3,
+    genotype-mode f4/D and f4-ratio, qpGraph genotype mode, FST) stopped with
+    "Unexpected bed file size!" (since v6.8). The set table error with four
+    or more extra sets is fixed as well.
+  - The virtual merge was checked on real data against a copy merged on disk
+    with PLINK: frequencies, f2 / f3 / f4, qpAdm and FST are identical.
 
 --------------------------------------------------------------------------------
   v6.8 NOTES
