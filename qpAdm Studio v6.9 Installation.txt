@@ -177,6 +177,16 @@ SIK KARSILASILAN SORUNLAR
     setlerde analizin SNP kabul kuraliyla sayilir (kimlik + ayni kromozom +
     allel uyumu). Kapsami bilinmeyen bireyler suzulmez; canli satirda ve
     sonuc kartinda sari uyariyla, RAW ve Excel'de satir olarak yazilir.
+  - Panelin kapsam onbellegi .bim / .snp dosyasina baglidir. v6.9'un ilk
+    acilisinda panelin kapsami arka planda bir kez yeniden hesaplanir (buyuk
+    panelde birkac dakika; bu sirada kapsami bilinmeyen bireyler suzulmez).
+  - Panel sekmesinde "Ornek bilgisi ve kapsam" anahtari (varsayilan acik,
+    kaydedilir). Kapatilirsa .anno / .janno dosyalari okunmaz ve kapsam
+    hesaplanmaz: kapsam esigi ve kapsama gore suzme, bilgi pencerelerindeki
+    .anno alanlari ve harita, ASSESSMENT uyarilari ve on tanimli modellerde
+    ayni kisinin baska kopyasiyla eslestirme calismaz (kapatirken liste
+    gosterilir). Analizler etkilenmez; yarim kalan kapsam hesabi silinmez,
+    anahtar acilinca kaldigi yerden surer.
   - Duzeltme: Windows'ta ek setle genotip kipli analizler (karisim f3, genotip
     kipli f4/D ve f4-orani, qpGraph genotip kipi, FST) "Unexpected bed file
     size!" hatasi veriyordu (v6.8'den beri). Dort ve daha fazla ek sette set
@@ -1064,6 +1074,18 @@ COMMON PROBLEMS
     alleles). Individuals with unknown coverage are not filtered; they are
     shown with a yellow warning in the live line and on the result card and
     listed in RAW and Excel.
+  - The panel's coverage cache is tied to its .bim / .snp file. On the first
+    start of v6.9 the panel's coverage is recomputed once in the background
+    (a few minutes on a large panel; meanwhile individuals with unknown
+    coverage are not filtered).
+  - "Sample info and coverage" switch on the Panel tab (on by default,
+    saved). When it is off, .anno / .janno files are not read and coverage
+    is not computed: the coverage threshold and filter, the .anno fields
+    and map of the info windows, ASSESSMENT warnings and the matching of a
+    missing sample to another copy of the same person in predefined models
+    do not work (the list is shown when turning it off). Analyses are not
+    affected; an unfinished coverage calculation is kept and continues
+    when the switch is turned on again.
   - Fix: on Windows, genotype-mode analyses with extra sets (admixture f3,
     genotype-mode f4/D and f4-ratio, qpGraph genotype mode, FST) stopped with
     "Unexpected bed file size!" (since v6.8). The set table error with four

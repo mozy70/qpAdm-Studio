@@ -17,6 +17,7 @@ v6.9:
 - Panelde bilinmeyen ("0") allel olan SNP'lerde ek setlerle allel uzlaşması iki hesap yolunda da aynı kuralla, set sırasından bağımsız; ek sette yinelenen SNP kimlikleri kullanılmaz.
 - Aynı birey bir analizde birden fazla popta olamaz (koşu başlamaz, ileti bireyi ve etiketleri söyler). "Kapsama göre süz" ve "bireyleri çıkar" etiketleri asıl etiketten birey almayan kopyalardır; etiket penceresinde "Modelde" kutucuklarıyla birey seçimi.
 - Kapsam = aktif panelle uyumlu, bireyde çağrılı otozomal SNP sayısı; ek setlerde analizin SNP kabul kuralıyla sayılır. Kapsam hesabı analiz sürerken durur, sonra kaldığı yerden sürer; kapsamı bilinmeyen bireyler uyarıyla gösterilir ve çıktılara yazılır.
+- Panel sekmesinde "Örnek bilgisi ve kapsam" anahtarı (varsayılan açık). Kapatılırsa .anno okunmaz ve kapsam hesaplanmaz; çalışmayacak özellikler kapatırken listelenir, analizler etkilenmez. Panelin kapsam önbelleği .bim / .snp dosyasına bağlıdır; v6.9'un ilk açılışında panel kapsamı arka planda bir kez yeniden hesaplanır.
 - Düzeltmeler: Windows'ta ek setle genotip kipli analizler (karışım f3, genotip kipli f4/D ve f4-oranı, qpGraph genotip kipi, FST) "Unexpected bed file size!" hatası veriyordu; dört ve daha fazla ek sette set tablosu hatası.
 - Sanal birleştirme gerçek veride PLINK ile diskte birleştirilmiş kopyayla karşılaştırıldı: frekanslar, f2 / f3 / f4, qpAdm ve FST aynı.
 
@@ -56,6 +57,7 @@ v6.9:
 - On SNPs with an unknown ("0") panel allele, alleles are reconciled with the extra sets by the same rule in both computation paths, independent of the set order; duplicate SNP IDs in an extra set are not used.
 - The same individual cannot be in more than one population of an analysis (the run does not start; the message names the individual and the labels). "Filter by coverage" and "remove individuals" labels are copies that do not take individuals away from the original label; individuals can be picked with the "In model" boxes of the label window.
 - Coverage = the number of autosomal SNPs called in the individual and compatible with the active panel; for extra sets it is counted by the SNP acceptance rule of the analysis. The coverage calculation pauses while an analysis runs and resumes afterwards; individuals with unknown coverage are shown with a warning and written to the outputs.
+- "Sample info and coverage" switch on the Panel tab (on by default). When it is off, .anno is not read and coverage is not computed; the features that stop working are listed when turning it off, and analyses are not affected. The panel's coverage cache is tied to its .bim / .snp file; on the first start of v6.9 the panel's coverage is recomputed once in the background.
 - Fixes: on Windows, genotype-mode analyses with extra sets (admixture f3, genotype-mode f4/D and f4-ratio, qpGraph genotype mode, FST) stopped with "Unexpected bed file size!"; the set table error with four or more extra sets.
 - The virtual merge was checked on real data against a copy merged on disk with PLINK: frequencies, f2 / f3 / f4, qpAdm and FST are identical.
 
