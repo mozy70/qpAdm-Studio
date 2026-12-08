@@ -120,6 +120,8 @@
 #   (eski anahtarda .bim / .snp yoktu); panelin kendi kapsami anahtar surumu "v3" ile bir kez yeniden hesaplanir.
 #   v6.9 J3 (yama_v69_11.py): Panel sekmesinde "Ornek bilgisi ve kapsam" anahtari (info_on; varsayilan acik, kaydedilir).
 #   Kapaliyken .anno / .janno okunmaz, kapsam hesaplanmaz, kapsam esigi ve suzmesi devre disi; kapatirken onay penceresi.
+#   v6.9 J4 (yama_v69_12.py; bagimsiz inceleme 4): anahtar kapaliyken kayitli kapsam esigi korunur; dil degisiminde anahtar
+#   ve Panel ayarlari (bellek, onbellek, sure) kayitli degerle kurulur (build_ui px); on tanimli modeller anahtarla yenilenir.
 # v6.5 (2026-11-15; kararlar claude/qpAdm_Studio_v6.5_kararlari.md; olcum C:\qpAdm\Qpadm studio\olcum_v65):
 #   v6.5 ADIM 1 (yama_v65_1.py): allsnps=TRUE ek setsiz toplu / sirali / on tanimli kosuda TEK GENOTIP GECISI
 #   (qps_geno_pass: 2f6957a f4blockdat_from_geno dongusunun kopyasi; olcumde 3 modelde weights / popdrop / rankdrop /
@@ -7465,8 +7467,9 @@ PASTE_EX <- "Pop1,Pop2   |   \"Pop1\",\"Pop2\"   |   right=c(\"Pop1\",\"Pop2\")"
 sfb <- function(...) { t <- shinyFilesButton(...); t[[length(t)]] }
 sdb <- function(...) { t <- shinyDirButton(...);  t[[length(t)]] }
 
-build_ui <- function(lang = "tr") {
+build_ui <- function(lang = "tr", px = list()) {   # v6.9 (J4): px = kayitli Panel ayarlari (dil degisiminde UI bunlarla kurulur)
   set_lang(lang)
+  pxn <- function(k, d, lo) { v <- suppressWarnings(as.numeric(px[[k]] %||% NA)); if (length(v) == 1L && isTRUE(is.finite(v) && v >= lo)) v else d }
   ph <- list(placeholder = tr("select_search"), score = I("qpsScore"), render = I("qpsRender"))   # v6.1 (K17): sunucuyla ayni siralama; v6.8 (K5, K6): secenekte kapsam ve "i"
   dirbtn <- function(id) span(class = "qps-dirbtn",
     sdb(id, paste0(" ", tr("save_folder")), tr("save_folder"), icon = icon("folder-open"), class = "btn-sm"))
@@ -7549,15 +7552,15 @@ build_ui <- function(lang = "tr") {
           actionButton("panel_stop", tr("stop"), class = "btn-outline-danger w-100 mt-2", icon = icon("stop")),
           # v6.9 (B1, B7): bellek butcesi ve onbellek disk siniri
           tags$hr(), div(class = "fw-bold mb-1", tr("mem_title")),
-          radioButtons("mem_mode", tr("mem_mode"), choices = stats::setNames(c("auto", "manual"), c(tr("mem_auto"), tr("mem_manual"))), selected = "auto", inline = TRUE),
-          conditionalPanel("input.mem_mode == 'manual'", numericInput("mem_gb", tr("mem_gb"), 2, min = 0.5, max = 4096, step = 0.5)),
+          radioButtons("mem_mode", tr("mem_mode"), choices = stats::setNames(c("auto", "manual"), c(tr("mem_auto"), tr("mem_manual"))), selected = if (identical(as.character(px$mem_mode %||% ""), "manual")) "manual" else "auto", inline = TRUE),
+          conditionalPanel("input.mem_mode == 'manual'", numericInput("mem_gb", tr("mem_gb"), pxn("mem_gb", 2, 0.01), min = 0.5, max = 4096, step = 0.5)),
           div(class = "small text-muted mb-2", textOutput("mem_auto_txt", inline = TRUE)),
           hint(tr("mem_hint")),
-          numericInput("cache_gb", tr("cache_gb"), 8, min = 1, max = 100000, step = 1),
+          numericInput("cache_gb", tr("cache_gb"), pxn("cache_gb", 8, 0.01), min = 1, max = 100000, step = 1),
           hint(tr("cache_hint")),
-          numericInput("scan_min", tr("scan_min"), 5, min = 0, max = 100000, step = 1),   # v6.9 (B3 c)
+          numericInput("scan_min", tr("scan_min"), pxn("scan_min", 5, 0), min = 0, max = 100000, step = 1),   # v6.9 (B3 c)
           hint(tr("scan_hint")),
-          tags$hr(), input_switch("info_on", tr("info_on"), value = TRUE), hint(tr("info_on_hint"))),   # v6.9 (J3)
+          tags$hr(), input_switch("info_on", tr("info_on"), value = !isFALSE(px$info_on)), hint(tr("info_on_hint"))),   # v6.9 (J3, J4)
         card(full_screen = TRUE, card_header(tr("panel_status")),
           card_body(uiOutput("panel_progress_ui"), uiOutput("panel_status_ui"),
             tags$hr(), div(class = "fw-bold mb-1", tr("panel_list")), DTOutput("panel_table")))
@@ -8746,7 +8749,7 @@ server <- function(input, output, session) {
   # DIL: arayuzu secilen dilde yeniden kur, secimleri KORU
   # =========================================================================
   lang_rv <- reactiveVal("tr")
-  output$app_ui <- renderUI({ build_ui(lang_rv()) })
+  output$app_ui <- renderUI({ build_ui(lang_rv(), px = isolate(rv$defx)) })   # v6.9 (J4)
   # tr() sunucu tarafinda da secili dili kullansin
   observe({ set_lang(lang_rv()) })
 
@@ -10726,7 +10729,6 @@ server <- function(input, output, session) {
   # setine denk dusuyorsa kullanilir (sutunun en buyuk degeri panelin otozomal SNP sayisinin %99,5-%100,1'i; K5 tanima kurali).
   # v6.9 (J3): "Ornek bilgisi ve kapsam" anahtari. k9_on tepkisel durum; info_on() tepkisiz okuma.
   k9_on <- reactiveVal(!isFALSE(defs_extra(defs)$info_on)); info_on <- function() isTRUE(isolate(k9_on()))
-  if (!info_on()) session$onFlushed(function() update_switch("info_on", value = FALSE), once = TRUE)
   k9_set <- function(v) { v <- isTRUE(v); k9_on(v); def_store(info_on = v); console_add(sprintf("[%s] sample info and coverage: %s", format(Sys.time(), "%H:%M:%S"), if (v) "on" else "off (.anno is not read, coverage is not computed)")) }
   observeEvent(input$info_on, { v <- isTRUE(input$info_on); if (identical(v, info_on())) return(); if (v) return(k9_set(TRUE))
     showModal(modalDialog(title = tr("info_off_title"), easyClose = FALSE, tags$p(tr("info_off_intro")), tags$ul(lapply(c("info_off_1", "info_off_2", "info_off_3", "info_off_4"), function(k) tags$li(tr(k)))),
@@ -10870,7 +10872,7 @@ server <- function(input, output, session) {
     console_add(sprintf("[%s] coverage exceptions saved: %d individual(s)", format(Sys.time(), "%H:%M:%S"), length(ex))) })
   if (!is.null(defs$def_cov_min) && isTRUE(defs$def_cov_min > 0)) session$onFlushed(function() updateNumericInput(session, "cov_min", value = defs$def_cov_min), once = TRUE)
   if (isTRUE(defs$def_cov_drop)) session$onFlushed(function() update_switch("cov_drop", value = TRUE), once = TRUE)
-  observeEvent(k5_thr_d(), { v <- k5_thr_d(); if (!identical(v, as.numeric(rv$defx$def_cov_min %||% 0))) def_store(def_cov_min = v) }, ignoreInit = TRUE)
+  observeEvent(k5_thr_d(), { if (!isTRUE(k9_on())) return(); v <- k5_thr_d(); if (!identical(v, as.numeric(rv$defx$def_cov_min %||% 0))) def_store(def_cov_min = v) }, ignoreInit = TRUE)
   observeEvent(input$cov_drop, { v <- isTRUE(input$cov_drop); if (!identical(v, isTRUE(rv$defx$def_cov_drop))) def_store(def_cov_drop = v) }, ignoreInit = TRUE)
   output$k5_note_ui <- renderUI({ lang_rv(); r <- shown_run(); pl <- r$meta$k5; if (is.null(pl)) return(NULL)
     nu <- length(unique(unlist(pl$unk)))   # v6.9 (C6, C7)
@@ -10880,7 +10882,7 @@ server <- function(input, output, session) {
   # ---- tarayiciya ad listeleri ve acilir liste bilgileri ----
   k6_ass_map <- function(ids) { an <- tryCatch(k6_anno(), error = function(e) NULL); if (is.null(an) || is.na(an$cols$ass)) return(list())
     h <- ids[ids %in% names(an$row)]; if (!length(h)) return(list()); g <- qps_ass_grp(an$df[[an$cols$ass]][an$row[h]]); k <- nzchar(g); stats::setNames(as.list(g[k]), h[k]) }
-  observe({ lm <- rv$labelmap; cov <- k5_cov(); pend <- k5_pend(); lang_rv(); thr <- k5_thr_d(); sp <- split_reg()
+  observe({ k9_on(); lm <- rv$labelmap; cov <- k5_cov(); pend <- k5_pend(); lang_rv(); thr <- k5_thr_d(); sp <- split_reg()
     ids <- unique(c(unlist(lm, use.names = FALSE), sp$SampleID)); labs <- unique(c(names(lm), sp$VirtualLabel)); qps_step("bs_keys", length(labs), length(ids))   # v6.8 S9
     v <- cov[intersect(names(cov), ids)]; v <- v[is.finite(v)]; ic <- if (length(v)) stats::setNames(as.list(k5_n(v)), names(v)) else list()
     cv <- unname(cov[match(unlist(lm, use.names = FALSE), names(cov))]); gr <- factor(rep.int(seq_along(lm), lengths(lm)), levels = seq_along(lm))   # v6.8 S9: ad eslemesi bir kez (eskisi etiket basina 23 bin adlik arama)
@@ -11719,6 +11721,7 @@ server <- function(input, output, session) {
   pdm_bad_res <- function(msg) list(status = "red", issues = list(list(code = "error", n = NA, what = msg)), rules = SPLIT_EMPTY[, c("SampleID", "VirtualLabel", "OriginalLabel", "Source")],
                                     labels = list(target = character(0), left = character(0), right = character(0)), comp = list(), n = c(target = 0, left = 0, right = 0), pops = NULL)
   pdm_res <- reactive({
+    k9_on()   # v6.9 (J4): anahtar degisince .anno eslestirmesi yenilenir
     cl <- rv$pdm_coll; if (is.null(cl) || !length(cl$models) || !length(rv$labelmap)) return(list())
     lm <- rv$labelmap; lo <- pdm_lab_of(lm); ids <- names(lo)
     need <- any(vapply(cl$models, function(x) any(nzchar(x$pops$sample_id) & !(x$pops$sample_id %in% ids)), logical(1)))
